@@ -184,7 +184,7 @@ import PhotoAxisCore
         canvas.display(d,pipeline:p)
         let candidate=d.presentedModel
         for _ in 0..<200 {if canvas.presentedModel==candidate {break};try await Task.sleep(for:.milliseconds(10))}
-        XCTAssertEqual(canvas.presentedModel,candidate);XCTAssertNotNil(canvas.metal.image)
+        XCTAssertEqual(canvas.presentedModel,candidate);XCTAssertNotNil(canvas.metal.evaluatedImage)
         d.applySession();XCTAssertEqual(d.history.entries.count,1)
         let warmDecodes=await p.normalizedDecodeCount
         var timings:[Double]=[]

@@ -27,6 +27,14 @@ struct EmbeddedImage: Sendable {
     let name: String
     let ppi: Double
     let convertedToSDR: Bool
+    private let verifiedDigest: String?
+    var hasVerifiedDigest: Bool { verifiedDigest == descriptor.id }
+    init(descriptor: SourceDescriptor, data: Data, name: String, ppi: Double, convertedToSDR: Bool) {
+        self.descriptor = descriptor; self.data = data; self.name = name; self.ppi = ppi; self.convertedToSDR = convertedToSDR; verifiedDigest = nil
+    }
+    fileprivate init(validatedDescriptor descriptor: SourceDescriptor, data: Data, name: String, ppi: Double, convertedToSDR: Bool) {
+        self.descriptor = descriptor; self.data = data; self.name = name; self.ppi = ppi; self.convertedToSDR = convertedToSDR; verifiedDigest = descriptor.id
+    }
 }
 
 enum ImageInput: Sendable {
@@ -48,6 +56,8 @@ struct ImportBudget: Sendable {
 /// temporary decode/output buffers live only for one serial operation.
 actor ImagePipeline {
     private let context: CIContext
+    private let device: (any MTLDevice)?
+    private let queue: (any MTLCommandQueue)?
     private var perspectiveKernel:CIWarpKernel?
     private var scanFilters: ScanFilters?
     private let srgb = CGColorSpace(name: CGColorSpace.sRGB)!
@@ -56,11 +66,29 @@ actor ImagePipeline {
     private(set) var cacheBytes = 0
     private(set) var normalizedDecodeCount = 0
     static let cacheLimit = 256 * 1024 * 1024
+    private let decodedCacheLimit: Int
+    private struct PreviewKey: Equatable { let id: String; let edge: Int }
+    private var previewSources = BoundedRasterCache<PreviewKey>(limit: 64 * 1024 * 1024)
+    private(set) var previewDecodeCount = 0
 
-    init() {
+    private struct TypedKey: Equatable { let content: LayerContent }
+    private struct ClipKey: Equatable {
+        let width: Int, height: Int, maskWidth: Int, maskHeight: Int
+        let polygons: [[Point2D]]
+    }
+    private var typedCache = BoundedRasterCache<TypedKey>(limit: 64 * 1024 * 1024)
+    private var clipCache = BoundedRasterCache<ClipKey>(limit: 32 * 1024 * 1024)
+    private var paintMasks = BoundedRasterCache<PaintMaskKey>(limit: 32 * 1024 * 1024)
+    private let usesRasterCache: Bool
+    var derivedCacheBytes: Int { typedCache.bytes + clipCache.bytes + paintMasks.bytes + previewSources.bytes }
+    var rasterMisses: Int { typedCache.misses + clipCache.misses + paintMasks.misses }
+    init(usesRasterCache: Bool = true, decodedCacheLimit: Int = ImagePipeline.cacheLimit) {
+        self.decodedCacheLimit = max(0, decodedCacheLimit)
+        self.usesRasterCache = usesRasterCache
         let options: [CIContextOption: Any] = [.workingColorSpace: CGColorSpace(name: CGColorSpace.linearSRGB)!,
             .outputColorSpace: CGColorSpace(name: CGColorSpace.sRGB)!, .cacheIntermediates: false]
-        if let device = MTLCreateSystemDefaultDevice() { context = CIContext(mtlDevice: device, options: options) }
+        let gpu = MTLCreateSystemDefaultDevice(); device = gpu; queue = gpu?.makeCommandQueue()
+        if let gpu { context = CIContext(mtlDevice: gpu, options: options) }
         else { context = CIContext(options: options) }
     }
 
@@ -143,7 +171,7 @@ actor ImagePipeline {
         } else { data = originalData }
         let id = Self.digest(data)
         insert(normalized, id: id)
-        return EmbeddedImage(descriptor: SourceDescriptor(id: id, size: size), data: data,
+        return EmbeddedImage(validatedDescriptor: SourceDescriptor(id: id, size: size), data: data,
             name: input.name, ppi: info.ppi, convertedToSDR: info.highDepth || hasGainMap)
     }
 
@@ -189,12 +217,12 @@ actor ImagePipeline {
         let source = try imageSource(data); try validateType(source, clipboard: false)
         let info = try metadata(source)
         guard try CanvasSize(width: info.width, height: info.height) == descriptor.size else { throw ProjectError.assetMismatch }
-        return EmbeddedImage(descriptor: descriptor, data: data, name: descriptor.id, ppi: ppi, convertedToSDR: info.highDepth || hasHDRGainMap(source))
+        return EmbeddedImage(validatedDescriptor: descriptor, data: data, name: descriptor.id, ppi: ppi, convertedToSDR: info.highDepth || hasHDRGainMap(source))
     }
     func projectPreview(model: PhotoDocumentModel, assets: [String:EmbeddedImage]) throws -> CGImage {
         let bounds = CGRect(x:0,y:0,width:model.canvas.width,height:model.canvas.height)
         let factor = min(1,512 / Double(max(model.canvas.width,model.canvas.height)))
-        let image = try composite(model:model,assets:assets).cropped(to:bounds).transformed(by:.init(scaleX:factor,y:factor))
+        let image = try composite(model:model,assets:assets,clipSamplingScale:factor).cropped(to:bounds).transformed(by:.init(scaleX:factor,y:factor))
         let rect = CGRect(x:0,y:0,width:max(1,Int((Double(model.canvas.width)*factor).rounded(.down))),height:max(1,Int((Double(model.canvas.height)*factor).rounded(.down))))
         guard let result = context.createCGImage(image,from:rect,format:.RGBA8,colorSpace:srgb) else { throw ProjectError.invalidDocument }
         return result
@@ -203,15 +231,15 @@ actor ImagePipeline {
         if let old = cache.removeValue(forKey: id) { cacheBytes -= old.bytesPerRow * old.height }
         lru.removeAll { $0 == id }
         let cost = image.bytesPerRow * image.height
-        while cacheBytes + cost > Self.cacheLimit, let first = lru.first { remove(first) }
-        guard cost <= Self.cacheLimit else { return }
+        while cacheBytes + cost > decodedCacheLimit, let first = lru.first { remove(first) }
+        guard cost <= decodedCacheLimit else { return }
         cache[id] = image; lru.append(id); cacheBytes += cost
     }
     private func remove(_ id: String) {
         if let image = cache.removeValue(forKey: id) { cacheBytes -= image.bytesPerRow * image.height }
         lru.removeAll { $0 == id }
     }
-    func retainCache(for ids: Set<String>) { for id in Array(cache.keys) where !ids.contains(id) { remove(id) }; context.clearCaches() }
+    func retainCache(for ids: Set<String>) { for id in Array(cache.keys) where !ids.contains(id) { remove(id) }; if ids.isEmpty { typedCache.clear(); clipCache.clear(); paintMasks.clear(); previewSources.clear(); context.clearCaches() } }
     func normalizedImage(_ asset: EmbeddedImage) throws -> CGImage {
         if let image = cache[asset.descriptor.id] { lru.removeAll { $0 == asset.descriptor.id }; lru.append(asset.descriptor.id); return image }
         let source = try imageSource(asset.data)
@@ -225,7 +253,29 @@ actor ImagePipeline {
         insert(image, id: asset.descriptor.id); return image
     }
 
-    func render(model: PhotoDocumentModel, assets: [String: EmbeddedImage], viewport: ViewportState, samplingScale: Double = 1, lightweightClip: Bool = false, appearance: CanvasAppearance = CanvasAppearance()) throws -> CGImage {
+    private func sourceImage(_ asset: EmbeddedImage, samplingScale: Double) throws -> CIImage {
+        let size = asset.descriptor.size, largest = max(size.width, size.height)
+        let required = max(256, Double(largest) * samplingScale)
+        let edge = min(8000, Int(pow(2, ceil(log2(required)))))
+        guard usesRasterCache, edge < largest else { return CIImage(cgImage: try normalizedImage(asset)) }
+        let key = PreviewKey(id: asset.descriptor.id, edge: edge)
+        let image: CGImage
+        if let cached = previewSources.image(for: key) { image = cached }
+        else {
+            try Task.checkCancellation()
+            let source = try imageSource(asset.data)
+            guard let decoded = CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: edge,
+                kCGImageSourceShouldCacheImmediately: true, kCGImageSourceShouldAllowFloat: false,
+                kCGImageSourceDecodeRequest: kCGImageSourceDecodeToSDR] as CFDictionary) else { throw ImageImportError.unreadable }
+            let ci = CIImage(cgImage: decoded, options: [.colorSpace: sourceColorSpace(source, decoded: decoded)])
+            guard let normalized = context.createCGImage(ci, from: ci.extent, format: .RGBA8, colorSpace: srgb) else { throw ImageImportError.unreadable }
+            image = normalized; previewDecodeCount += 1; previewSources.insert(image, for: key)
+        }
+        return CIImage(cgImage: image).transformed(by: .init(scaleX: Double(size.width) / Double(image.width), y: Double(size.height) / Double(image.height)))
+    }
+
+    private func viewportGraph(model: PhotoDocumentModel, assets: [String: EmbeddedImage], viewport: ViewportState, samplingScale: Double = 1, lightweightClip: Bool = false, appearance: CanvasAppearance = CanvasAppearance()) throws -> (CIImage, CGRect) {
         try Task.checkCancellation()
         guard samplingScale.isFinite, (0.25...1).contains(samplingScale) else { throw ImageImportError.unreadable }
         let w = Int((viewport.width * viewport.backingScale * samplingScale).rounded()), h = Int((viewport.height * viewport.backingScale * samplingScale).rounded())
@@ -245,9 +295,29 @@ actor ImagePipeline {
         let transparency = appearance.showsTransparency ? checker : CIImage(color:CIColor(red:0.55,green:0.55,blue:0.55)).cropped(to:visibleCanvas)
         let output = composite.cropped(to: canvasRect).transformed(by: mapping)
             .composited(over: transparency.composited(over: background)).cropped(to: viewportRect)
-        guard let frame = context.createCGImage(output, from: viewportRect, format: .RGBA8, colorSpace: srgb) else { throw ImageImportError.unreadable }
+        return (output, viewportRect)
+    }
+    func render(model: PhotoDocumentModel, assets: [String: EmbeddedImage], viewport: ViewportState, samplingScale: Double = 1,
+                lightweightClip: Bool = false, appearance: CanvasAppearance = CanvasAppearance()) throws -> CGImage {
+        let (output, rect) = try viewportGraph(model: model, assets: assets, viewport: viewport, samplingScale: samplingScale, lightweightClip: lightweightClip, appearance: appearance)
+        guard let frame = context.createCGImage(output, from: rect, format: .RGBA8, colorSpace: srgb) else { throw ImageImportError.unreadable }
+        try Task.checkCancellation(); return frame
+    }
+    /// Texture is published only after GPU completion and is never modified afterwards.
+    func renderTexture(model: PhotoDocumentModel, assets: [String: EmbeddedImage], viewport: ViewportState, samplingScale: Double = 1,
+                       lightweightClip: Bool = false, appearance: CanvasAppearance = CanvasAppearance()) async throws -> TextureFrame {
+        let (image, rect) = try viewportGraph(model: model, assets: assets, viewport: viewport, samplingScale: samplingScale, lightweightClip: lightweightClip, appearance: appearance)
+        guard let device, let buffer = queue?.makeCommandBuffer() else { throw ImageImportError.unreadable }
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: Int(rect.width), height: Int(rect.height), mipmapped: false)
+        descriptor.storageMode = .shared; descriptor.usage = [.shaderRead, .shaderWrite, .renderTarget]
+        guard let texture = device.makeTexture(descriptor: descriptor) else { throw ImageImportError.unreadable }
+        context.render(image, to: texture, commandBuffer: buffer, bounds: rect, colorSpace: srgb)
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            buffer.addCompletedHandler { _ in continuation.resume() }; buffer.commit()
+        }
         try Task.checkCancellation()
-        return frame
+        guard buffer.status == .completed else { throw ImageImportError.unreadable }
+        return TextureFrame(texture: texture)
     }
 
     /// Shared image-only output for pixel validation and the future export path. No checkerboard or overlay.
@@ -265,7 +335,7 @@ actor ImagePipeline {
         guard CGImageDestinationFinalize(destination) else { throw ImageImportError.unreadable }
         try Task.checkCancellation()
         let data = buffer as Data
-        return EmbeddedImage(descriptor:SourceDescriptor(id:Self.digest(data),size:snapshot.model.canvas),data:data,name:name,ppi:snapshot.model.ppi,convertedToSDR:false)
+        return EmbeddedImage(validatedDescriptor:SourceDescriptor(id:Self.digest(data),size:snapshot.model.canvas),data:data,name:name,ppi:snapshot.model.ppi,convertedToSDR:false)
     }
     private func paintImage(_ paint: PaintContent, assets: [String: EmbeddedImage], scale: Double = 1) throws -> CIImage {
         var images: [String: CGImage] = [:]
@@ -273,6 +343,7 @@ actor ImagePipeline {
             guard let asset = assets[id] else { throw DocumentError.missingSource }
             images[id] = try normalizedImage(asset)
         }
+        if usesRasterCache { return try PaintRasterizer.image(paint, sources: images, samplingScale: scale, maskCache: &paintMasks) }
         return try PaintRasterizer.image(paint,sources:images,samplingScale:scale)
     }
     /// Shares the full layer graph; preview only changes the evaluation extent.
@@ -285,7 +356,8 @@ actor ImagePipeline {
             width = max(1,Int((Double(width)*factor).rounded())); height = max(1,Int((Double(height)*factor).rounded()))
         }
         let rect = CGRect(x:0,y:0,width:width,height:height)
-        var image = try composite(model:model,assets:snapshot.assets)
+        let previewScale = previewEdge == nil ? 1 : min(1, min(Double(width)/Double(model.canvas.width), Double(height)/Double(model.canvas.height)))
+        var image = try composite(model:model,assets:snapshot.assets,clipSamplingScale:previewScale)
             .cropped(to:CGRect(x:0,y:0,width:model.canvas.width,height:model.canvas.height))
             .transformed(by:.init(scaleX:Double(width)/Double(model.canvas.width),y:Double(height)/Double(model.canvas.height)))
         if options.format == .jpeg || !options.transparency {
@@ -293,6 +365,26 @@ actor ImagePipeline {
             image = image.composited(over:matte)
         }
         guard let result = context.createCGImage(image,from:rect,format:.RGBA8,colorSpace:srgb) else { throw ImageImportError.unreadable }
+        try Task.checkCancellation(); return result
+    }
+    private func typedImage(_ content: LayerContent) throws -> CGImage {
+        let key = TypedKey(content: content)
+        if usesRasterCache, let cached = typedCache.image(for: key) { return cached }
+        let image: CGImage
+        switch content {
+        case .text(let text): image = try ContentRasterizer.textImage(text)
+        case .shape(let shape): image = try ContentRasterizer.shapeImage(shape)
+        default: throw ImageImportError.unreadable
+        }
+        if usesRasterCache { typedCache.insert(image, for: key) }; return image
+    }
+    /// Top-left document ROI. Evaluate the same graph at full sampling, without
+    /// allocating the rest of the canvas. Filters retain their dependency halo.
+    func renderRegion(model: PhotoDocumentModel, assets: [String: EmbeddedImage], region: EvidenceRegion) throws -> CGImage {
+        try Task.checkCancellation(); try region.validate(in: model.canvas)
+        let rect = CGRect(x: region.x, y: model.canvas.height - region.y - region.height, width: region.width, height: region.height)
+        let image = try composite(model: model, assets: assets)
+        guard let result = context.createCGImage(image, from: rect, format: .RGBA8, colorSpace: srgb) else { throw ImageImportError.unreadable }
         try Task.checkCancellation(); return result
     }
     private func composite(model:PhotoDocumentModel,assets:[String:EmbeddedImage],clipSamplingScale:Double = 1) throws -> CIImage {
@@ -309,12 +401,12 @@ actor ImagePipeline {
             switch layer.content {
             case .image(let id):
                 guard let asset = assets[id] else { throw DocumentError.missingSource }
-                local = try AdjustmentFilters.apply(layer.adjustments,to:CIImage(cgImage:try normalizedImage(asset)))
+                local = try AdjustmentFilters.apply(layer.adjustments,to:try sourceImage(asset, samplingScale: clipSamplingScale))
             case .shape(let shape):
                 if shape.kind == .rectangle && shape.strokeWidth==0 {
                     local=CIImage(color:CIColor(red:shape.fill.red,green:shape.fill.green,blue:shape.fill.blue,alpha:shape.fill.alpha)).cropped(to:CGRect(x:0,y:0,width:shape.size.width,height:shape.size.height))
-                }else{local=CIImage(cgImage:try ContentRasterizer.shapeImage(shape))}
-            case .text(let text): local=CIImage(cgImage:try ContentRasterizer.textImage(text))
+                }else{local=CIImage(cgImage:try typedImage(.shape(shape)))}
+            case .text(let text): local=CIImage(cgImage:try typedImage(.text(text)))
             case .paint(let paint): local = try paintImage(paint,assets:assets,scale:clipSamplingScale)
             }
             var retainedMask: CIImage?
@@ -322,15 +414,21 @@ actor ImagePipeline {
                 let width=Int(local.extent.width),height=Int(local.extent.height)
                 _=try CanvasSize(width:width,height:height)
                 let maskWidth = max(1,Int(ceil(Double(width)*clipSamplingScale))), maskHeight = max(1,Int(ceil(Double(height)*clipSamplingScale)))
-                guard let mask=CGContext(data:nil,width:maskWidth,height:maskHeight,bitsPerComponent:8,bytesPerRow:maskWidth,space:CGColorSpaceCreateDeviceGray(),bitmapInfo:0) else {throw ImageImportError.unreadable}
-                mask.scaleBy(x:Double(maskWidth)/Double(width),y:Double(maskHeight)/Double(height))
-                for polygon in layer.clip {
-                    mask.beginPath();mask.move(to:CGPoint(x:polygon[0].x,y:Double(height)-polygon[0].y))
-                    for p in polygon.dropFirst(){mask.addLine(to:CGPoint(x:p.x,y:Double(height)-p.y))}
-                    mask.closePath();mask.clip()
+                let key = ClipKey(width: width, height: height, maskWidth: maskWidth, maskHeight: maskHeight, polygons: layer.clip)
+                let image: CGImage
+                if usesRasterCache, let cached = clipCache.image(for: key) { image = cached }
+                else {
+                    guard let mask=CGContext(data:nil,width:maskWidth,height:maskHeight,bitsPerComponent:8,bytesPerRow:maskWidth,space:CGColorSpaceCreateDeviceGray(),bitmapInfo:0) else {throw ImageImportError.unreadable}
+                    mask.scaleBy(x:Double(maskWidth)/Double(width),y:Double(maskHeight)/Double(height))
+                    for polygon in layer.clip {
+                        mask.beginPath();mask.move(to:CGPoint(x:polygon[0].x,y:Double(height)-polygon[0].y))
+                        for p in polygon.dropFirst(){mask.addLine(to:CGPoint(x:p.x,y:Double(height)-p.y))}
+                        mask.closePath();mask.clip()
+                    }
+                    mask.setFillColor(gray:1,alpha:1);mask.fill(CGRect(x:0,y:0,width:width,height:height))
+                    guard let made=mask.makeImage() else{throw ImageImportError.unreadable}
+                    image = made; if usesRasterCache { clipCache.insert(image, for: key) }
                 }
-                mask.setFillColor(gray:1,alpha:1);mask.fill(CGRect(x:0,y:0,width:width,height:height))
-                guard let image=mask.makeImage() else{throw ImageImportError.unreadable}
                 let clipMask = CIImage(cgImage:image).transformed(by:.init(scaleX:Double(width)/Double(maskWidth),y:Double(height)/Double(maskHeight)))
                 retainedMask = clipMask
                 local=local.applyingFilter("CIBlendWithMask",parameters:["inputBackgroundImage":CIImage.empty(),"inputMaskImage":clipMask])
@@ -376,8 +474,8 @@ actor ImagePipeline {
         switch layer.content {
         case .image(let id):
             guard let asset = assets[id] else { return nil }; ci = try AdjustmentFilters.apply(layer.adjustments,to:CIImage(cgImage:try normalizedImage(asset)))
-        case .shape(let shape): ci=CIImage(cgImage:try ContentRasterizer.shapeImage(shape))
-        case .text(let text): ci=CIImage(cgImage:try ContentRasterizer.textImage(text))
+        case .shape(let shape): ci=CIImage(cgImage:try typedImage(.shape(shape)))
+        case .text(let text): ci=CIImage(cgImage:try typedImage(.text(text)))
         case .paint(let paint): ci = try paintImage(paint,assets:assets,scale:min(1,64/Double(max(paint.size.width,paint.size.height))))
         }
         if let settings = layer.scan, settings.enabled {
@@ -406,8 +504,8 @@ actor ImagePipeline {
                                           y: local.y-scan.curveY*h*0.12*4*u*(1-u)*sin(.pi*v))
                     guard LayerGeometry.contains(local:samplePoint,size:try model.localSize(of:layer),clips:layer.clip) else { continue }
                 }
-            case .shape(let shape):image=try ContentRasterizer.shapeImage(shape)
-            case .text(let text):image=try ContentRasterizer.textImage(text)
+            case .shape(let shape):image=try typedImage(.shape(shape))
+            case .text(let text):image=try typedImage(.text(text))
             case .paint(let paint):
                 let rect = CGRect(x:floor(local.x),y:Double(paint.size.height)-floor(local.y)-1,width:1,height:1)
                 guard let pixel = context.createCGImage(try paintImage(paint,assets:assets),from:rect,format:.RGBA8,colorSpace:srgb) else { continue }

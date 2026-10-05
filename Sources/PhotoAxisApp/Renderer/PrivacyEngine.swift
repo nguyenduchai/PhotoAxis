@@ -7,6 +7,11 @@ import PhotoAxisCore
 /// Serial, bounded raster work. Output patches are opaque, preventing the original
 /// lower layer from showing through a blurred alpha channel.
 actor PrivacyEngine {
+    private struct PreviewKey: Equatable { let region: EvidenceRegion; let style: PrivacyStyle; let strength: Double }
+    private var previewSource: CGImage?
+    private var previewCache = BoundedRasterCache<PreviewKey>(limit: 32 * 1024 * 1024)
+    var previewCacheBytes: Int { previewCache.bytes }
+    var previewPatchCount: Int { previewCache.misses }
     private let context = CIContext(options: [.workingColorSpace: CGColorSpace(name: CGColorSpace.linearSRGB)!,
                                               .outputColorSpace: CGColorSpace(name: CGColorSpace.sRGB)!, .cacheIntermediates: false])
     private let srgb = CGColorSpace(name: CGColorSpace.sRGB)!
@@ -31,22 +36,29 @@ actor PrivacyEngine {
         try Task.checkCancellation(); return result
     }
     func preview(image: CGImage, modelSize: CanvasSize, regions: [EvidenceRegion], style: PrivacyStyle, strength: Double) throws -> CGImage {
+        try Task.checkCancellation()
         guard regions.count <= 20 else { throw DocumentError.resourceLimit }
+        if previewSource !== image { previewCache.clear(); previewSource = image }
         let canvas = try ContentRasterizer.context(CanvasSize(width: image.width, height: image.height))
         canvas.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
         canvas.setBlendMode(.copy); canvas.interpolationQuality = .none
         for region in regions {
+            try Task.checkCancellation()
             try region.validate(in: modelSize)
             let sx = Double(image.width) / Double(modelSize.width), sy = Double(image.height) / Double(modelSize.height)
             let left = Int(floor(Double(region.x) * sx)), top = Int(floor(Double(region.y) * sy))
             let right = min(image.width, Int(ceil(Double(region.x + region.width) * sx)))
             let bottom = min(image.height, Int(ceil(Double(region.y + region.height) * sy)))
             let scaled = EvidenceRegion(x: left, y: top, width: right - left, height: bottom - top)
-            let masked = try patch(image: image, region: scaled, style: style, strength: strength)
+            let key = PreviewKey(region: scaled, style: style, strength: strength)
+            let masked: CGImage
+            if let cached = previewCache.image(for: key) { masked = cached }
+            else { masked = try patch(image: image, region: scaled, style: style, strength: strength); previewCache.insert(masked, for: key) }
             canvas.draw(masked, in: CGRect(x: left, y: image.height - bottom, width: scaled.width, height: scaled.height))
         }
         guard let result = canvas.makeImage() else { throw ImageImportError.unreadable }; return result
     }
+    func clearPreview() { previewSource = nil; previewCache.clear() }
     func patches(image: CGImage, regions: [EvidenceRegion], style: PrivacyStyle, strength: Double, ppi: Double) throws -> [PrivacyPatch] {
         guard !regions.isEmpty, regions.count <= 20 else { throw DocumentError.invalidValue }
         return try regions.map { region in

@@ -24,10 +24,10 @@ import PhotoAxisCore
         canvas.display(d,pipeline:p); canvas.pan(x:18.5,y:7.25)
         let wanted = d.viewport
         for _ in 0..<100 {
-            if canvas.presentedViewport == wanted, canvas.metal.image?.width == Int(640*window.backingScaleFactor) { break }
+            if canvas.presentedViewport == wanted, canvas.metal.frameWidth == Int(640*window.backingScaleFactor) { break }
             try await Task.sleep(for:.milliseconds(10))
         }
-        XCTAssertEqual(canvas.presentedViewport,wanted); XCTAssertEqual(canvas.metal.image?.width,Int(640*window.backingScaleFactor)); XCTAssertEqual(d.model,original); XCTAssertEqual(d.history.stateID,state)
+        XCTAssertEqual(canvas.presentedViewport,wanted); XCTAssertEqual(canvas.metal.frameWidth,Int(640*window.backingScaleFactor)); XCTAssertEqual(d.model,original); XCTAssertEqual(d.history.stateID,state)
         // Coalescing an unchanged display must not cancel its pending latest frame.
         canvas.display(d,pipeline:p); canvas.display(d,pipeline:p)
         try await Task.sleep(for:.milliseconds(200)); XCTAssertEqual(canvas.presentedViewport,wanted)

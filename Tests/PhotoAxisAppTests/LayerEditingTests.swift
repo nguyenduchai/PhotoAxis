@@ -195,7 +195,7 @@ final class LayerEditingTests:XCTestCase {
         document.undoManager?.undo();XCTAssertEqual(document.model,original)
         try document.setTransformValue(.angle,30);document.applySession()
         try await Task.sleep(for:.milliseconds(200))
-        let frame=try XCTUnwrap(canvas.metal.image);try writePNG(frame,"transform-preview.png")
+        let frame=try XCTUnwrap(canvas.metal.evaluatedImage);try writePNG(frame,"transform-preview.png")
         XCTAssertEqual(canvas.overlay.selectedCorners.count,4)
         let expected=try LayerGeometry.corners(size:document.model.localSize(of:document.selectedLayer!),transform:document.selectedLayer!.transform)
         for (index,point) in expected.enumerated(){let p=document.viewport.transform.viewPoint(fromDocument:point);XCTAssertEqual(canvas.overlay.selectedCorners[index].x,p.x,accuracy:1e-6);XCTAssertEqual(canvas.overlay.selectedCorners[index].y,p.y,accuracy:1e-6)}

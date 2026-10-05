@@ -33,7 +33,7 @@ enum PhotoSheetEngine {
         guard !entries.isEmpty, entries.count <= maximumPhotos else { throw DocumentError.resourceLimit }
         var bytes = 0
         for entry in entries {
-            guard !entry.data.isEmpty, entry.data.count <= 16 * 1024 * 1024, entry.caption.utf8.count <= 4096 else { throw DocumentError.resourceLimit }
+            guard entry.pixels.pixelCount <= 4_000_000, !entry.data.isEmpty, entry.data.count <= 16 * 1024 * 1024, entry.caption.utf8.count <= 4096 else { throw DocumentError.resourceLimit }
             bytes += entry.data.count; guard bytes <= maximumBytes else { throw DocumentError.resourceLimit }
         }
     }
@@ -60,7 +60,7 @@ enum PhotoSheetEngine {
     }
     /// One page is rasterized at a time, including its text. PDF cannot retain
     /// hidden originals, EXIF, OCR text or source photographs behind a cover.
-    static func page(entries: [PhotoSheetEntry], settings: PhotoSheetSettings, index: Int, dpi: Double, language: String) throws -> CGImage {
+    static func page(entries: [PhotoSheetEntry], settings: PhotoSheetSettings, index: Int, dpi: Double, language: String, previewImages: [UUID: CGImage] = [:]) throws -> CGImage {
         try validate(entries, settings: settings); try Task.checkCancellation()
         let count = pageCount(entries.count, perPage: settings.perPage)
         guard (0..<count).contains(index), [90.0, 150.0, 300.0].contains(dpi) else { throw DocumentError.invalidValue }
@@ -86,12 +86,17 @@ enum PhotoSheetEngine {
             let y = size.height - margin - header - Double(offset / columns + 1) * height - Double(offset / columns) * gap
             let captionHeight = entry.caption.isEmpty && !settings.showsFileNames ? 28.0 : min(76, height * 0.34)
             let photoCell = CGRect(x: x, y: y + captionHeight, width: width, height: height - captionHeight)
-            guard let source = CGImageSourceCreateWithData(entry.data as CFData, nil), CGImageSourceGetCount(source) == 1,
-                  let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
-                  properties[kCGImagePropertyPixelWidth] as? Int == entry.pixels.width,
-                  properties[kCGImagePropertyPixelHeight] as? Int == entry.pixels.height,
-                  entry.pixels.pixelCount <= 4_000_000,
-                  let image = CGImageSourceCreateImageAtIndex(source, 0, [kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else { throw ImageImportError.unreadable }
+            let image: CGImage
+            if let cached = previewImages[entry.id] { image = cached }
+            else {
+                guard let source = CGImageSourceCreateWithData(entry.data as CFData, nil), CGImageSourceGetCount(source) == 1,
+                      let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+                      properties[kCGImagePropertyPixelWidth] as? Int == entry.pixels.width,
+                      properties[kCGImagePropertyPixelHeight] as? Int == entry.pixels.height,
+                      entry.pixels.pixelCount <= 4_000_000,
+                      let decoded = CGImageSourceCreateImageAtIndex(source, 0, [kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else { throw ImageImportError.unreadable }
+                image = decoded
+            }
             let imageRect = imageRect(source: entry.pixels, cell: photoCell)
             context.interpolationQuality = .high; context.draw(image, in: imageRect)
             let number = (language == "vi" ? "Ảnh " : "Photo ") + String(start + offset + 1)

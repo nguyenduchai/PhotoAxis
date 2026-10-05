@@ -1,6 +1,7 @@
 import AppKit
 import MetalKit
 import CoreImage
+import QuartzCore
 import PhotoAxisCore
 
 @MainActor
@@ -8,6 +9,10 @@ final class MetalPresentationView: MTKView, MTKViewDelegate {
     private let presentation: CIContext?
     private let queue: (any MTLCommandQueue)?
     var image: CGImage? { didSet { needsDisplay = true } }
+    var texture: TextureFrame? { didSet { needsDisplay = true } }
+    var requestTime = 0.0, inputTime: Double?
+    var interactive = false
+    var presentationObserver: (@Sendable (CanvasPerformanceTrace.Sample) -> Void)?
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
     init() {
         let device = MTLCreateSystemDefaultDevice()
@@ -21,11 +26,26 @@ final class MetalPresentationView: MTKView, MTKViewDelegate {
     required init(coder: NSCoder) { fatalError("Use init()") }
     func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {}
     func draw(in view: MTKView) {
-        guard let image, let drawable = currentDrawable, let buffer = queue?.makeCommandBuffer(), let presentation else { return }
+        guard image != nil || texture != nil else { return }
+        guard let drawable = currentDrawable, let buffer = queue?.makeCommandBuffer(), let presentation else { return }
+        let source: CIImage
+        if let texture, let ci = CIImage(mtlTexture: texture.texture, options: [.colorSpace: colorspace!]) { source = ci }
+        else if let image { source = CIImage(cgImage: image) }
+        else { return }
         // Evaluation/decoding already completed off-main. This encodes only presentation of the viewport bitmap.
-        let bitmap = CIImage(cgImage:image).transformed(by:.init(scaleX:drawableSize.width/CGFloat(image.width),y:drawableSize.height/CGFloat(image.height)))
+        let bitmap = source.transformed(by:.init(scaleX:drawableSize.width/source.extent.width,y:drawableSize.height/source.extent.height))
         presentation.render(bitmap, to: drawable.texture, commandBuffer: buffer,
                             bounds: CGRect(origin: .zero, size: drawableSize), colorSpace: colorspace!)
+        if presentationObserver != nil || ProcessInfo.processInfo.environment["PHOTOAXIS_PERFORMANCE_TRACE"] != nil {
+            let requested = requestTime, input = inputTime, active = interactive, observer = presentationObserver
+            drawable.addPresentedHandler { value in
+                let sample = CanvasPerformanceTrace.Sample(requestTime: requested, presentedTime: value.presentedTime, inputTime: input, interactive: active)
+                observer?(sample)
+                if ProcessInfo.processInfo.environment["PHOTOAXIS_PERFORMANCE_TRACE"] != nil {
+                    Task(priority: .utility) { await CanvasPerformanceTrace.shared.record(sample) }
+                }
+            }
+        }
         buffer.present(drawable); buffer.commit()
     }
 }
@@ -90,7 +110,28 @@ final class WelcomeCanvasView: SurfaceView {
     lazy var perspectiveEditing = PerspectiveInteraction(canvas:self)
     lazy var cropping = CropInteraction(canvas:self)
     private let welcome = NSStackView(frame: NSRect(x: 0, y: 0, width: 430, height: 180))
-    private var renderTask: Task<Void, Never>?
+    private struct FrameRequest {
+        let key: RenderKey
+        let assets: [String: EmbeddedImage]
+        let id: UUID, revision: UInt64
+        let requestTime: Double, inputTime: Double?
+        let hasSession: Bool
+    }
+    private lazy var renderQueue: LatestWorkQueue<FrameRequest, CanvasFrame> = makeRenderQueue()
+    private func makeRenderQueue() -> LatestWorkQueue<FrameRequest, CanvasFrame> {
+        LatestWorkQueue<FrameRequest, CanvasFrame>(operation: { [weak self] request in
+        guard let pipeline = self?.pipeline else { throw CancellationError() }
+        let key = request.key
+        if ProcessInfo.processInfo.environment["PHOTOAXIS_GPU_PREVIEW"] != "0" {
+            do { return .texture(try await pipeline.renderTexture(model: key.model, assets: request.assets, viewport: key.viewport,
+                samplingScale: key.samplingScale, lightweightClip: key.lightweightClip, appearance: key.appearance)) }
+            catch is CancellationError { throw CancellationError() }
+            catch { /* CPU bitmap route remains available if Metal cannot allocate. */ }
+        }
+        return .bitmap(try await pipeline.render(model: key.model, assets: request.assets, viewport: key.viewport,
+                                         samplingScale: key.samplingScale, lightweightClip: key.lightweightClip, appearance: key.appearance))
+    }, completion: { [weak self] request, result in self?.present(request, result: result) })
+    }
     private var settleTask: Task<Void,Never>?
     private struct RenderKey: Equatable {
         let model: PhotoDocumentModel, viewport: ViewportState
@@ -106,7 +147,6 @@ final class WelcomeCanvasView: SurfaceView {
     }
     var canvasAppearance = CanvasAppearance() { didSet { if canvasAppearance != oldValue { surfaceColor = NSColor(white:canvasAppearance.background.gray,alpha:1); requestRender() } } }
     private var requestedKey: RenderKey?
-    private var generation = UUID()
     private var panStart: NSPoint?
     private var lastPointer: NSPoint?
     private var cursorPoint: NSPoint?
@@ -152,7 +192,7 @@ final class WelcomeCanvasView: SurfaceView {
         let switched = self.document !== document || self.pipeline !== pipeline
         self.document = document; self.pipeline = pipeline
         welcome.isHidden = document != nil
-        if switched { painting.reset(); livePerspectiveTask?.cancel(); livePerspectiveKey = nil; requestedKey = nil; settleTask?.cancel(); contentEditing.reset(); perspectiveEditing.reset(); cropping.reset(); editing.resetPointer(); spaceHeld = false; panStart = nil; lastPointer = nil; dragCursor = nil; cursorPoint = nil; metal.image = nil; metal.isHidden = true; overlay.isHidden = true; presentedViewport = nil; presentedModel = nil; presentedIsInteractive = false }
+        if switched { renderQueue.cancel(); painting.reset(); livePerspectiveTask?.cancel(); livePerspectiveKey = nil; requestedKey = nil; settleTask?.cancel(); contentEditing.reset(); perspectiveEditing.reset(); cropping.reset(); editing.resetPointer(); spaceHeld = false; panStart = nil; lastPointer = nil; dragCursor = nil; cursorPoint = nil; metal.image = nil; metal.texture = nil; metal.isHidden = true; overlay.isHidden = true; presentedViewport = nil; presentedModel = nil; presentedIsInteractive = false }
         resizeViewport(); updateCropOverlay(); updatePerspectiveOverlay(); updateLivePerspective(); updatePaintCursorVisibility(); contentEditing.refresh(); requestRender(interactive:document?.hasSession == true)
         window?.invalidateCursorRects(for: self)
     }
@@ -262,7 +302,7 @@ final class WelcomeCanvasView: SurfaceView {
         return .tool(document.activeTool)
     }
     func requestRender(interactive:Bool = false) {
-        guard let document, let pipeline, bounds.width > 0, bounds.height > 0 else { renderTask?.cancel(); settleTask?.cancel(); requestedKey = nil; return }
+        guard let document, pipeline != nil, bounds.width > 0, bounds.height > 0 else { renderQueue.cancel(); settleTask?.cancel(); requestedKey = nil; return }
         let id = document.model.id, revision = document.model.revision
         let model = document.presentedModel, assets = document.assets, viewport = document.viewport
         let selectedID = document.selectedLayerID
@@ -272,20 +312,27 @@ final class WelcomeCanvasView: SurfaceView {
         let samplingScale = interactive ? max(0.25,min(1,1/viewport.backingScale)) : 1
         let key = RenderKey(model:model,viewport:viewport,selectedID:selectedID,handles:handles,samplingScale:samplingScale,lightweightClip:interactive,appearance:canvasAppearance)
         guard requestedKey != key else { return }
-        requestedKey = key; renderTask?.cancel(); settleTask?.cancel(); generation = UUID(); let token = generation
+        requestedKey = key; settleTask?.cancel()
         if interactive {
             settleTask = Task { [weak self] in
                 do { try await Task.sleep(for:.milliseconds(150)) } catch { return }
                 guard let self, self.document?.model.id == id else { return }; requestRender(interactive:false)
             }
         }
-        let appearance = canvasAppearance
-        renderTask = Task { [weak self] in
-            do {
-                let frame = try await pipeline.render(model: model, assets: assets, viewport: viewport, samplingScale:samplingScale, lightweightClip:interactive, appearance:appearance)
-                guard let self, !Task.isCancelled, generation == token, self.document?.model.id == id,
-                      self.document?.model.revision == revision else { return }
-                metal.image = frame; metal.isHidden = false; overlay.isHidden = false
+        let now = CACurrentMediaTime(), event = NSApp.currentEvent
+        let input = event.flatMap { now - $0.timestamp >= 0 && now - $0.timestamp < 0.25 ? $0.timestamp : nil }
+        renderQueue.submit(FrameRequest(key: key, assets: assets, id: id, revision: revision, requestTime: now, inputTime: input, hasSession: document.hasSession))
+    }
+    private func present(_ request: FrameRequest, result: Result<CanvasFrame, any Error>) {
+        guard let document, document.model.id == request.id, document.model.revision == request.revision, document.hasSession == request.hasSession else { return }
+        let model = request.key.model, viewport = request.key.viewport, selectedID = request.key.selectedID
+        let handles = request.key.handles, interactive = request.key.lightweightClip
+        switch result {
+        case .success(let frame):
+                metal.requestTime = request.requestTime; metal.inputTime = request.inputTime; metal.interactive = interactive
+                switch frame { case .bitmap(let image): metal.texture = nil; metal.image = image
+                case .texture(let texture): metal.image = nil; metal.texture = texture }
+                metal.isHidden = false; overlay.isHidden = false
                 presentedViewport = viewport; presentedModel = model; presentedIsInteractive = interactive
                 let origin = viewport.transform.viewPoint(fromDocument: .init(x: 0, y: 0))
                 overlay.rectangle = NSRect(x: origin.x, y: origin.y,
@@ -302,12 +349,12 @@ final class WelcomeCanvasView: SurfaceView {
                 updateCropOverlay(); updatePerspectiveOverlay()
                 window?.invalidateCursorRects(for: self)
                 setAccessibilityValue(String(format: localization.text("document.canvasStatus"), model.canvas.width, model.canvas.height, viewport.zoom * 100))
-            } catch is CancellationError {} catch {
-                guard let self, generation == token else { return }; requestedKey = nil
-                renderFailed?(localization.text("document.renderError"))
-            }
+        case .failure(let error):
+            guard !(error is CancellationError), requestedKey == request.key else { return }
+            requestedKey = nil; renderFailed?(localization.text("document.renderError"))
         }
     }
+
     func zoom(to value: Double, anchor: NSPoint? = nil) {
         guard let document else { return }
         document.viewport.setZoom(value, anchor: anchor.map { .init(x: $0.x, y: $0.y) }); navigationChanged()

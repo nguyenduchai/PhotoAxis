@@ -19,6 +19,8 @@ final class DocumentCoordinator {
     private let preferences: WorkspacePreferences?
     private let opensLegacyProjectsAsCopies: Bool
     let pipeline: ImagePipeline
+    let utilityPipeline = ImagePipeline(decodedCacheLimit: 128 * 1024 * 1024)
+    let backgroundPipeline = ImagePipeline()
     let projectStore: ProjectStore
     let exportStore: ExportStore
     let recoveryStore: RecoveryStore
@@ -39,9 +41,9 @@ final class DocumentCoordinator {
     init(localization: L10n, pipeline: ImagePipeline = ImagePipeline(), recoveryRoot: URL? = nil, preferences: WorkspacePreferences? = nil, opensLegacyProjectsAsCopies: Bool = false) {
         self.opensLegacyProjectsAsCopies = opensLegacyProjectsAsCopies
         self.preferences = preferences
-        self.localization = localization; self.pipeline = pipeline; projectStore = ProjectStore(pipeline:pipeline)
-        exportStore = ExportStore(pipeline:pipeline)
-        recoveryStore = RecoveryStore(root:recoveryRoot ?? RecoveryStore.defaultRoot,pipeline:pipeline)
+        self.localization = localization; self.pipeline = pipeline; projectStore = ProjectStore(pipeline:backgroundPipeline)
+        exportStore = ExportStore(pipeline:backgroundPipeline)
+        recoveryStore = RecoveryStore(root:recoveryRoot ?? RecoveryStore.defaultRoot,pipeline:backgroundPipeline)
         if opensLegacyProjectsAsCopies { protectInvestigationDestination = Self.protectLegacyDestination }
     }
     /// Production no longer manages cases. Never write into an old case archive,
@@ -89,7 +91,7 @@ final class DocumentCoordinator {
         guard documents.contains(where: { $0.model.id == id }) else { return }
         activeID = id; changed?()
         let ids = Set(active?.assets.keys.map { $0 } ?? [])
-        Task { await pipeline.retainCache(for: ids) }
+        Task { await pipeline.retainCache(for: ids); await utilityPipeline.retainCache(for: []); await backgroundPipeline.retainCache(for: ids) }
     }
     func remove(_ id: UUID) {
         guard let index = documents.firstIndex(where: { $0.model.id == id }) else { return }
@@ -98,11 +100,11 @@ final class DocumentCoordinator {
         if activeID == id { activeID = documents.isEmpty ? nil : documents[min(index, documents.count - 1)].model.id }
         changed?()
         let ids = Set(active?.assets.keys.map { $0 } ?? [])
-        Task { await pipeline.retainCache(for: ids) }
+        Task { await pipeline.retainCache(for: ids); await utilityPipeline.retainCache(for: []); await backgroundPipeline.retainCache(for: ids) }
     }
     func startRecovery() {
         guard recoveryLoop == nil else { return }
-        recoveryLoop = Task { [weak self] in
+        recoveryLoop = Task(priority: .utility) { [weak self] in
             while !Task.isCancelled {
                 do { try await Task.sleep(for:.seconds(self?.preferences?.files.recoverySeconds ?? 10)) } catch { break }
                 guard let self else { break }; await flushRecovery()

@@ -12,6 +12,6 @@ echo "Benchmark result: $result"
 python3 - "$result" <<'PY_CHECK'
 import json,subprocess,sys
 r=json.loads(subprocess.check_output(['xcrun','xcresulttool','get','test-results','summary','--path',sys.argv[1]]))
-assert r['passedTests']==3 and r['failedTests']==0 and r['skippedTests']==0, 'Benchmark was not actually measured: '+str({k:r[k] for k in ['passedTests','failedTests','skippedTests']})
-print('PASS: all 3 Release benchmark cases executed, no skips')
+assert r['passedTests']==6 and r['failedTests']==0 and r['skippedTests']==0, 'Benchmark was not actually measured: '+str({k:r[k] for k in ['passedTests','failedTests','skippedTests']})
+print('PASS: all 6 Release benchmark cases executed, no skips')
 PY_CHECK

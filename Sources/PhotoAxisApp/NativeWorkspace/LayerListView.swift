@@ -32,8 +32,10 @@ final class LayerSelectionList: NSScrollView, NSTableViewDataSource, NSTableView
     private weak var document: PhotoDocument?
     private var localization = L10n(choice: .system)
     private var displayed: [PhotoLayer] = []
+    private struct RowKey: Equatable { let id: UUID; let name: String; let visible: Bool; let locked: Bool; let kind: Int; let interactionLocked: Bool }
+    private var rowKeys: [RowKey] = []
     private var refreshing = false
-    private var thumbnails: [UUID: (LayerContent, ImageAdjustments, NSImage)] = [:]
+    private var thumbnails: [UUID: (LayerContent, ImageAdjustments, ScanSettings?, NSImage)] = [:]
     private var thumbnailTask: Task<Void,Never>?
     private var generation = UUID()
     private static let dragType = NSPasteboard.PasteboardType("local.photoaxis.layer")
@@ -51,27 +53,32 @@ final class LayerSelectionList: NSScrollView, NSTableViewDataSource, NSTableView
     }
     required init?(coder: NSCoder) { fatalError("Use init(frame:)") }
     func update(_ document: PhotoDocument?, localization: L10n? = nil, pipeline: ImagePipeline? = nil) {
+        let languageChanged = localization.map { $0.language != self.localization.language } ?? false
         if let localization { self.localization = localization }
         let switched = self.document !== document
         if switched { thumbnails = [:]; thumbnailTask?.cancel(); generation = UUID() }
         self.document = document; displayed = document.map { Array($0.presentedModel.layers.reversed()) } ?? []
-        refreshing = true; table.reloadData()
+        let keys = displayed.map { layer in RowKey(id: layer.id, name: layer.name, visible: layer.isVisible, locked: layer.isLocked, kind: { switch layer.content { case .image: return 0; case .text: return 1; case .shape: return 2; case .paint: return 3 } }(), interactionLocked: document?.isInteractionLocked ?? true) }
+        refreshing = true
+        if switched || rowKeys != keys || languageChanged { table.reloadData(); rowKeys = keys }
         if let row = displayed.firstIndex(where: { $0.id == document?.selectedLayerID }) { table.selectRowIndexes(IndexSet(integer:row), byExtendingSelection:false) }
         else { table.deselectAll(nil) }
         refreshing = false
         guard let document, let pipeline else { return }
-        let missing = displayed.filter { thumbnails[$0.id]?.0 != $0.content || thumbnails[$0.id]?.1 != $0.adjustments }
+        let missing = displayed.filter { thumbnails[$0.id]?.0 != $0.content || thumbnails[$0.id]?.1 != $0.adjustments || thumbnails[$0.id]?.2 != $0.scan }
         thumbnailTask?.cancel(); generation = UUID()
         guard !missing.isEmpty else { return }
         let token = generation, assets = document.assets
         thumbnailTask = Task { [weak self] in
+            // Canvas frames take precedence during a draft; thumbnails settle afterwards.
+            do { try await Task.sleep(for: .milliseconds(document.hasSession ? 180 : 35)) } catch { return }
             for layer in missing {
                 guard !Task.isCancelled else { return }
                 let image = try? await pipeline.thumbnail(layer:layer,assets:assets)
                 guard let self, !Task.isCancelled, generation == token else { return }
-                if let image { thumbnails[layer.id] = (layer.content, layer.adjustments, NSImage(cgImage:image,size:NSSize(width:image.width,height:image.height))) }
+                if let image { thumbnails[layer.id] = (layer.content, layer.adjustments, layer.scan, NSImage(cgImage:image,size:NSSize(width:image.width,height:image.height))) }
                 if let row = displayed.firstIndex(where: { $0.id == layer.id }) {
-                    (table.view(atColumn:0,row:row,makeIfNecessary:false) as? LayerRowView)?.thumbnail.image = thumbnails[layer.id]?.2
+                    (table.view(atColumn:0,row:row,makeIfNecessary:false) as? LayerRowView)?.thumbnail.image = thumbnails[layer.id]?.3
                 }
             }
         }
@@ -84,7 +91,7 @@ final class LayerSelectionList: NSScrollView, NSTableViewDataSource, NSTableView
         let typeKey: String
         switch layer.content { case .paint: typeKey="layer.paintKind"; case .image: typeKey="layer.imageKind"; case .shape: typeKey="layer.shapeKind"; case .text: typeKey="layer.textKind" }
         cell.kind.stringValue = localization.text(typeKey)
-        cell.thumbnail.image = thumbnails[layer.id]?.2
+        cell.thumbnail.image = thumbnails[layer.id]?.3
         cell.eye.image = NSImage(systemSymbolName:layer.isVisible ? "eye" : "eye.slash",accessibilityDescription:localization.text("layer.visible"))
         cell.lock.image = NSImage(systemSymbolName:layer.isLocked ? "lock.fill" : "lock.open",accessibilityDescription:localization.text("layer.locked"))
         cell.eye.setAccessibilityLabel(localization.text("layer.visible") + ": " + layer.name)

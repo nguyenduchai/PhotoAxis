@@ -153,4 +153,99 @@ import PhotoAxisCore
         }
         try write("stress.json",["canvasPixels":40_000_000,"layersPerDocument":50,"uniqueSourcePixelsPerDocument":120_000_000,"tabs":5,"cycles":cycles,"completedRecoveryFiveTabsSeconds":recoverySeconds,"recoveryGoalSeconds":30,"recoveryGoalMet":recoverySeconds<=30,"full40MPPNGExportSeconds":fullExportSeconds,"fixtureSHA256":assets.map{$0.descriptor.id},"scope":"real Image I/O/renderer/ZIP/atomic writes, five separately reopened projects; screenshots/physical input and macOS14 not covered. Memory samples include allocator/driver retention; high-water RSS is cumulative, Metal allocated size is a sampled API value, not a GPU peak trace."])
     }
+    func testRasterCacheAndDirectTextureComparison() async throws {
+        try requireOptIn(); let size = try CanvasSize(width: 6000, height: 4000)
+        let cached = ImagePipeline(), reference = ImagePipeline(usesRasterCache: false)
+        let base = try await cached.prepare(.file(jpeg(size, seed: 0)), budget: ImportBudget())
+        let overlay = try await cached.prepare(.file(jpeg(CanvasSize(width: 2000,height: 2000),seed: 4)),budget: ImportBudget())
+        let original = try model(size,assets: [base,overlay],extraLayers: 8), assets = [base.descriptor.id: base,overlay.descriptor.id: overlay], view = viewport(size)
+        var modes: [String: Any] = [:]
+        for mode in ["uncachedBitmap", "cachedBitmap", "cachedTexture"] {
+            let pipeline = mode == "uncachedBitmap" ? reference : cached
+            var all: [Double] = []
+            for _ in 0..<5 {
+                for n in 0..<20 {
+                    var model = original
+                    try model.perspectiveCrop(PerspectiveQuad([.init(x: 100+Double(n*3),y: 100),.init(x: 5900,y: 150),.init(x: 5800,y: 3900),.init(x: 150,y: 3800)]),output: size)
+                    let start = now()
+                    if mode == "cachedTexture" { _ = try await pipeline.renderTexture(model: model,assets: assets,viewport: view,samplingScale: 0.5,lightweightClip: true) }
+                    else { _ = try await pipeline.render(model: model,assets: assets,viewport: view,samplingScale: 0.5,lightweightClip: true) }
+                    all.append(now()-start)
+                }
+            }
+            modes[mode] = stats(all)
+        }
+        try write("cache-texture.json", ["scope": "Same synthetic corner fixture; bitmap evaluation vs GPU-completed texture; excludes actual display/input", "modes": modes,
+            "derivedCacheBytes": await cached.derivedCacheBytes, "previewDecodeCount": await cached.previewDecodeCount])
+    }
+    func testUtilityPreviewAndOCRRegionPreparation() async throws {
+        try requireOptIn(); let p = ImagePipeline(), size = try CanvasSize(width: 6000,height: 4000)
+        let asset = try await p.prepare(.file(jpeg(size, seed: 0)),budget: ImportBudget())
+        let model = try model(size,assets: [asset],extraLayers: 0), assets = [asset.descriptor.id: asset]
+        let snapshot = ProjectSnapshot(model: model,assets: assets,stateID: UUID())
+        let image = try await p.exportImage(snapshot: snapshot,options: ExportOptions(size: size,ppi: 72),previewEdge: 2000)
+        let privacy = PrivacyEngine(), sheet = PhotoSheetPreviewRenderer()
+        let regions = (0..<5).map { EvidenceRegion(x: 100+$0*800,y: 200,width: 650,height: 500) }
+        let bytes = try InvestigationSharing.pngBytes(image,ppi: 72), entrySize = try CanvasSize(width: image.width,height: image.height)
+        var entries = (0..<6).map { PhotoSheetEntry(name: "Fixture \($0)",pixels: entrySize,data: bytes,caption: "Ảnh kiểm thử") }
+        let settings = PhotoSheetSettings(perPage: 6)
+        var sheetCold: [Double] = [], sheetWarm: [Double] = [], privacyTimes: [Double] = [], roiTimes: [Double] = [], fullTimes: [Double] = []
+        for run in 0..<5 {
+            let cold = PhotoSheetPreviewRenderer(), coldStart = now()
+            _ = try await cold.page(entries: entries,settings: settings,index: 0,language: "vi"); sheetCold.append(now()-coldStart)
+            for n in 0..<20 {
+                entries[0].caption = "Chú thích \(run)-\(n)"
+                var start = now(); _ = try await sheet.page(entries: entries,settings: settings,index: 0,language: "vi"); sheetWarm.append(now()-start)
+                start = now(); _ = try await privacy.preview(image: image,modelSize: size,regions: regions,style: .blur,strength: Double(20+n)); privacyTimes.append(now()-start)
+            }
+            var start = now(); _ = try await p.renderDocument(model: model,assets: assets); fullTimes.append(now()-start)
+            start = now(); _ = try await p.renderRegion(model: model,assets: assets,region: regions[0]); roiTimes.append(now()-start)
+        }
+        try write("utilities.json", ["scope": "Worker only; preview page 6 photos/90PPI; 5 blur regions on 2000px preview; OCR image preparation excludes Vision recognition", "sheetCold": stats(sheetCold),"sheetWarm": stats(sheetWarm),
+            "privacy": stats(privacyTimes),"fullCanvasPreparation": stats(fullTimes),"roiPreparation": stats(roiTimes),"sheetDecodes": await sheet.decodeCount,"sheetCacheBytes": await sheet.cacheBytes])
+    }
+
+    private final class PresentationSamples: @unchecked Sendable {
+        private let lock = NSLock(); private var values: [CanvasPerformanceTrace.Sample] = []
+        func append(_ value: CanvasPerformanceTrace.Sample) { lock.lock(); values.append(value); lock.unlock() }
+        func snapshot() -> [CanvasPerformanceTrace.Sample] { lock.lock(); defer { lock.unlock() }; return values }
+    }
+    func testNativePresentationProbe() async throws {
+        try requireOptIn(); let p = ImagePipeline(), size = try CanvasSize(width: 6000,height: 4000)
+        let base = try await p.prepare(.file(jpeg(size,seed: 0)),budget: ImportBudget())
+        let overlay = try await p.prepare(.file(jpeg(CanvasSize(width: 2000,height: 2000),seed: 4)),budget: ImportBudget())
+        let model = try model(size,assets: [base,overlay],extraLayers: 8)
+        let loc = L10n(choice: .vietnamese), coordinator = DocumentCoordinator(localization: loc,pipeline: p)
+        let snapshot = ProjectSnapshot(model: model,assets: [base.descriptor.id: base,overlay.descriptor.id: overlay],stateID: UUID())
+        try coordinator.add(PhotoDocument(loaded: snapshot,url: nil,localization: loc))
+        let suite = "PhotoAxis.PerformanceProbe." + UUID().uuidString, defaults = UserDefaults(suiteName: suite)!
+        let window = WorkspaceWindowController(preferences: WorkspacePreferences(defaults: defaults),localization: loc,restoreFrame: false)
+        defer { window.close(); defaults.removePersistentDomain(forName: suite) }
+        let samples = PresentationSamples()
+        window.workspaceView.canvas.metal.presentationObserver = { samples.append($0) }
+        window.showWindow(nil); window.workspaceView.refreshDocuments(coordinator)
+        try await Task.sleep(for: .milliseconds(250))
+        var activeWindows: [[Double]] = []
+        for _ in 0..<5 {
+            let begin = now()
+            for n in 0..<30 {
+                window.workspaceView.canvas.pan(x: n % 2 == 0 ? 2 : -2,y: 0)
+                try await Task.sleep(for: .milliseconds(16))
+            }
+            activeWindows.append([begin, now()])
+            try await Task.sleep(for: .milliseconds(180))
+        }
+        try await Task.sleep(for: .milliseconds(250))
+        let valid = samples.snapshot().filter { $0.interactive && $0.presentedTime > $0.requestTime }
+        var result: [String: Any] = ["scope": "Native MTKView drawable presentation from synthetic pan requests; NOT physical mouse latency or M1/16GB qualification", "presentationAvailable": !valid.isEmpty,"count": valid.count]
+        result["activeWindows"] = activeWindows
+        result["gpuPreviewEnabled"] = ProcessInfo.processInfo.environment["PHOTOAXIS_GPU_PREVIEW"] != "0"
+        result["activeWindowFPS"] = activeWindows.map { range in Double(valid.filter { $0.presentedTime >= range[0] && $0.presentedTime <= range[1] }.count) / (range[1]-range[0]) }
+        if !valid.isEmpty {
+            result["requestToPresent"] = stats(valid.map { $0.presentedTime-$0.requestTime })
+            result["samples"] = valid.map { ["requestTime": $0.requestTime,"presentedTime": $0.presentedTime] }
+        }
+        try write("native-presentation.json",result)
+    }
+
 }

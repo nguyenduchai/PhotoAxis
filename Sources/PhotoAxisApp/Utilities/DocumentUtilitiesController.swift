@@ -22,6 +22,8 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
     private var controls: [String: NSButton] = [:]
     private weak var workspace: WorkspaceView?
     private let privacyEngine = PrivacyEngine()
+    private let sheetRenderer = PhotoSheetPreviewRenderer()
+    private var sheetView: UtilityCanvasView?
     private var ocrTask: Task<Void, Never>?, captureTask: Task<Void, Never>?, privacyTask: Task<Void, Never>?, sheetTask: Task<Void, Never>?, sheetPreviewTask: Task<Void, Never>?
     private var previewGeneration = UUID(), captureGeneration = UUID(), sheetGeneration = UUID(), ocrGeneration = UUID(), privacyGeneration = UUID()
     private var capture: UtilityCanvasView?, previewOriginal: CGImage?
@@ -158,6 +160,7 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
         updateControls()
     }
     private func cancelInteractive() {
+        privacyPreviewQueue.cancel(); Task { await privacyEngine.clearPreview() }
         ocrGeneration = UUID(); ocrTask?.cancel(); ocrTask = nil; ocrBusy = false
         captureGeneration = UUID(); captureTask?.cancel(); captureTask = nil
         privacyGeneration = UUID(); previewGeneration = UUID(); privacyTask?.cancel(); privacyTask = nil; privacyBusy = false
@@ -179,9 +182,10 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
             guard let self else { return }
             defer { if ocrGeneration == token { ocrBusy = false; ocrTask = nil; updateControls() } }
             do {
-                let image = try await coordinator.pipeline.renderDocument(model: snapshot.model, assets: snapshot.assets)
+                let image = try await coordinator.utilityPipeline.renderRegion(model: snapshot.model, assets: snapshot.assets, region: region)
                 try Task.checkCancellation()
-                let result = try await OCRExecution.run { try recognize(image, region, $0) }
+                let local = EvidenceRegion(x: 0, y: 0, width: region.width, height: region.height)
+                let result = try await OCRExecution.run { try recognize(image, local, $0) }
                 try Task.checkCancellation(); guard context == anchor, ocrGeneration == token else { return }
                 ocrText.string = result.text; ocrPanel.status.stringValue = localization.text(result.text.isEmpty ? "ocr.noText" : "ocr.completed")
             } catch { if context == anchor, ocrGeneration == token { failure(error, panel: ocrPanel) } }
@@ -207,7 +211,7 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
         captureTask = Task { [weak self] in
             guard let self else { return }
             do {
-                let image = try await coordinator.pipeline.exportImage(snapshot: snapshot, options: ExportOptions(size: snapshot.model.canvas, ppi: snapshot.model.ppi), previewEdge: 2000)
+                let image = try await coordinator.utilityPipeline.exportImage(snapshot: snapshot, options: ExportOptions(size: snapshot.model.canvas, ppi: snapshot.model.ppi), previewEdge: 2000)
                 try Task.checkCancellation(); guard context == anchor, captureGeneration == generation, workspace?.sidebar.selectedPage == (privacy ? 3 : 1) else { return }
                 let picker = UtilityCanvasView(image: image, sourceSize: snapshot.model.canvas, selectable: true, multiple: privacy)
                 picker.regions = privacy ? privacyRegions : ocrRegion.map { [$0] } ?? []
@@ -229,24 +233,42 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
     private var selectedPrivacyStyle: PrivacyStyle { PrivacyStyle.allCases[max(0, privacyMode.indexOfSelectedItem)] }
     @objc private func selectPrivacyRegions() { guard canUseImage, !privacyBusy else { return }; prepareCapture(privacy: true) }
     @objc func privacyOptionsChanged() { schedulePrivacyPreview() }
+    private struct PrivacyPreviewRequest {
+        let image: CGImage; let canvas: CanvasSize; let regions: [EvidenceRegion]
+        let style: PrivacyStyle; let strength: Double; let anchor: String?; let generation: UUID
+    }
+    private lazy var privacyPreviewQueue: LatestWorkQueue<PrivacyPreviewRequest, CGImage> = makePrivacyPreviewQueue()
+    private func makePrivacyPreviewQueue() -> LatestWorkQueue<PrivacyPreviewRequest, CGImage> {
+        LatestWorkQueue<PrivacyPreviewRequest, CGImage>(operation: { [weak self] request in
+        guard let self else { throw CancellationError() }
+        return try await privacyEngine.preview(image: request.image, modelSize: request.canvas, regions: request.regions, style: request.style, strength: request.strength)
+    }, completion: { [weak self] request, result in
+        guard let self, context == request.anchor, workspace?.sidebar.selectedPage == 3 else { return }
+        switch result {
+        case .success(let image):
+            capture?.updateImage(image)
+            // Intermediate frames stay visible during a continuous drag. Apply is
+            // enabled only when the displayed image matches the latest parameters.
+            if previewGeneration == request.generation {
+                renderedPrivacy = true; capture?.regions = request.regions
+                privacyPanel.status.stringValue = String(format: localization.text("privacy.regionsFormat"), request.regions.count) + " " + localization.text("privacy.reviewFaces")
+                updateControls()
+            }
+        case .failure(let error):
+            if previewGeneration == request.generation, !(error is CancellationError) { failure(error, panel: privacyPanel) }
+        }
+    })
+    }
     private func schedulePrivacyPreview() {
         guard let image = previewOriginal, let canvas = coordinator.active?.model.canvas, workspace?.sidebar.selectedPage == 3 else { return }
-        let regions = privacyRegions, style = selectedPrivacyStyle, value = strength.doubleValue, anchor = context, generation = UUID()
-        previewGeneration = generation; renderedPrivacy = false; privacyTask?.cancel(); updateControls()
-        privacyTask = Task { [weak self] in
-            guard let self else { return }
-            do {
-                try await Task.sleep(for: .milliseconds(65)); try Task.checkCancellation()
-                let preview = try await privacyEngine.preview(image: image, modelSize: canvas, regions: regions, style: style, strength: value)
-                try Task.checkCancellation(); guard context == anchor, previewGeneration == generation else { return }
-                capture?.updateImage(preview); capture?.regions = regions; renderedPrivacy = true
-                privacyPanel.status.stringValue = String(format: localization.text("privacy.regionsFormat"), regions.count) + " " + localization.text("privacy.reviewFaces"); updateControls()
-            } catch { if previewGeneration == generation { failure(error, panel: privacyPanel) } }
-        }
+        previewGeneration = UUID(); renderedPrivacy = false; updateControls()
+        privacyPreviewQueue.submit(PrivacyPreviewRequest(image: image, canvas: canvas, regions: privacyRegions, style: selectedPrivacyStyle,
+            strength: strength.doubleValue, anchor: context, generation: previewGeneration))
     }
     @objc private func removeLastPrivacy() { if !privacyRegions.isEmpty { privacyRegions.removeLast() }; capture?.regions = privacyRegions; schedulePrivacyPreview() }
     @objc private func clearPrivacy() { privacyRegions = []; capture?.regions = []; schedulePrivacyPreview() }
     @objc func cancelPrivacy() {
+        privacyPreviewQueue.cancel(); Task { await privacyEngine.clearPreview() }
         privacyTask?.cancel(); previewGeneration = UUID(); privacyGeneration = UUID(); privacyBusy = false
         privacyRegions = []; renderedPrivacy = false; capture?.regions = []
         if let previewOriginal { capture?.updateImage(previewOriginal) }
@@ -273,7 +295,7 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
         guard canUseImage, !privacyBusy, renderedPrivacy, !privacyRegions.isEmpty, let document = coordinator.active else { return }
         let snapshot = document.snapshot(), regions = privacyRegions, style = selectedPrivacyStyle, value = strength.doubleValue, anchor = context, generation = UUID()
         privacyGeneration = generation; privacyBusy = true; privacyPanel.status.stringValue = localization.text("utility.preparing"); updateControls()
-        privacyTask?.cancel()
+        privacyPreviewQueue.cancel(); privacyTask?.cancel()
         privacyTask = Task { [weak self, weak document] in
             guard let self, let document else { return }
             defer { if privacyGeneration == generation { privacyBusy = false; updateControls() } }
@@ -281,7 +303,7 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
                 let patches: [PrivacyPatch]
                 if style == .cover { patches = regions.map { PrivacyPatch(region: $0, asset: nil) } }
                 else {
-                    let image = try await coordinator.pipeline.renderDocument(model: snapshot.model, assets: snapshot.assets)
+                    let image = try await coordinator.utilityPipeline.renderDocument(model: snapshot.model, assets: snapshot.assets)
                     patches = try await privacyEngine.patches(image: image, regions: regions, style: style, strength: value, ppi: snapshot.model.ppi)
                 }
                 try Task.checkCancellation(); guard context == anchor, privacyGeneration == generation else { return }
@@ -323,7 +345,7 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
         guard canUseImage, !sheetBusy, let document = coordinator.active else { return }
         let snapshot = document.snapshot(); startAdding {
             let size = try ImagePipeline.reducedSize(width: snapshot.model.canvas.width, height: snapshot.model.canvas.height, pixelBudget: 4_000_000)
-            let image = try await self.coordinator.pipeline.exportImage(snapshot: snapshot, options: ExportOptions(size: size, ppi: snapshot.model.ppi))
+            let image = try await self.coordinator.utilityPipeline.exportImage(snapshot: snapshot, options: ExportOptions(size: size, ppi: snapshot.model.ppi))
             let data = try InvestigationSharing.pngBytes(image, ppi: snapshot.model.ppi)
             return [PhotoSheetEntry(name: snapshot.model.name, pixels: size, data: data)]
         }
@@ -338,8 +360,8 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
             var output: [PhotoSheetEntry] = []
             for url in urls {
                 try Task.checkCancellation()
-                let asset = try await self.coordinator.pipeline.prepare(.file(url), budget: ImportBudget(remainingPixels: 4_000_000), allowResize: true)
-                let image = try await self.coordinator.pipeline.normalizedImage(asset)
+                let asset = try await self.coordinator.utilityPipeline.prepare(.file(url), budget: ImportBudget(remainingPixels: 4_000_000), allowResize: true)
+                let image = try await self.coordinator.utilityPipeline.normalizedImage(asset)
                 let data = try InvestigationSharing.pngBytes(image, ppi: 72)
                 output.append(PhotoSheetEntry(name: url.lastPathComponent, pixels: asset.descriptor.size, data: data))
                 guard output.reduce(0, { $0 + $1.data.count }) + self.entries.reduce(0, { $0 + $1.data.count }) <= PhotoSheetEngine.maximumBytes else { throw DocumentError.resourceLimit }
@@ -391,12 +413,15 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
             guard let self else { return }
             do {
                 try await Task.sleep(for: .milliseconds(90)); try Task.checkCancellation()
-                let task = Task.detached(priority: .userInitiated) { try PhotoSheetEngine.page(entries: entries, settings: settings, index: index, dpi: 90, language: language) }
-                let image = try await withTaskCancellationHandler(operation: { try await task.value }, onCancel: { task.cancel() })
+                let image = try await sheetRenderer.page(entries: entries, settings: settings, index: index, language: language)
                 try Task.checkCancellation(); guard sheetGeneration == token, workspace?.sidebar.selectedPage == 2 else { return }
-                let preview = UtilityCanvasView(image: image, sourceSize: try CanvasSize(width: image.width, height: image.height))
-                preview.setAccessibilityIdentifier("sheet.preview"); preview.setAccessibilityLabel(localization.text("sheet.preview"))
-                workspace?.showPresentation(preview)
+                let size = try CanvasSize(width: image.width, height: image.height)
+                if let sheetView, sheetView.sourceSize == size, workspace?.presentation === sheetView { sheetView.updateImage(image) }
+                else {
+                    let preview = UtilityCanvasView(image: image, sourceSize: size)
+                    preview.setAccessibilityIdentifier("sheet.preview"); preview.setAccessibilityLabel(localization.text("sheet.preview"))
+                    sheetView = preview; workspace?.showPresentation(preview)
+                }
                 sheetPanel.status.stringValue = String(format: localization.text("sheet.summary"), entries.count, count)
             } catch { if sheetGeneration == token { failure(error, panel: sheetPanel) } }
         }

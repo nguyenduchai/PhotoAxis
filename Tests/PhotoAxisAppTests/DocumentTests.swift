@@ -288,7 +288,7 @@ final class DocumentAppTests: XCTestCase {
         let deadline = Date().addingTimeInterval(5)
         while canvas.presentedViewport != white.viewport && Date() < deadline { try await Task.sleep(for: .milliseconds(10)) }
         XCTAssertEqual(canvas.presentedViewport, white.viewport)
-        let image = try XCTUnwrap(canvas.metal.image)
+        let image = try XCTUnwrap(canvas.metal.evaluatedImage)
         try assertColor(image, x: image.width / 2, y: image.height / 2, red: 1, green: 1, blue: 1)
         let expectedOrigin = white.viewport.transform.viewPoint(fromDocument: .init(x: 0, y: 0))
         XCTAssertEqual(canvas.overlay.rectangle.minX, expectedOrigin.x, accuracy: 1e-8)

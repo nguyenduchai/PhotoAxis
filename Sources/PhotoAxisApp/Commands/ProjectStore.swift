@@ -38,7 +38,7 @@ actor ProjectStore {
         var entries: [(String,Data)] = [("document.json",json)]
         for source in schema.sources {
             guard let asset = snapshot.assets[source.id], asset.descriptor == source,
-                  ImagePipeline.digest(asset.data) == source.id else { throw ProjectError.assetMismatch }
+                  (asset.hasVerifiedDigest || ImagePipeline.digest(asset.data) == source.id) else { throw ProjectError.assetMismatch }
             entries.append(("assets/"+source.id,asset.data))
         }
         let preview = try await pipeline.projectPreview(model: snapshot.model, assets: snapshot.assets)
