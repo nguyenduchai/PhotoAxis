@@ -19,8 +19,8 @@ final class DocumentCoordinator {
     private let preferences: WorkspacePreferences?
     private let opensLegacyProjectsAsCopies: Bool
     let pipeline: ImagePipeline
-    let utilityPipeline = ImagePipeline(decodedCacheLimit: 128 * 1024 * 1024)
-    let backgroundPipeline = ImagePipeline()
+    let utilityPipeline: ImagePipeline
+    let backgroundPipeline: ImagePipeline
     let projectStore: ProjectStore
     let exportStore: ExportStore
     let recoveryStore: RecoveryStore
@@ -41,7 +41,10 @@ final class DocumentCoordinator {
     init(localization: L10n, pipeline: ImagePipeline = ImagePipeline(), recoveryRoot: URL? = nil, preferences: WorkspacePreferences? = nil, opensLegacyProjectsAsCopies: Bool = false) {
         self.opensLegacyProjectsAsCopies = opensLegacyProjectsAsCopies
         self.preferences = preferences
-        self.localization = localization; self.pipeline = pipeline; projectStore = ProjectStore(pipeline:backgroundPipeline)
+        self.localization = localization; self.pipeline = pipeline
+        utilityPipeline = ImagePipeline(decodedCacheLimit: 128 * 1024 * 1024, renderResources: pipeline.renderResources)
+        backgroundPipeline = ImagePipeline(renderResources: pipeline.renderResources)
+        projectStore = ProjectStore(pipeline:backgroundPipeline)
         exportStore = ExportStore(pipeline:backgroundPipeline)
         recoveryStore = RecoveryStore(root:recoveryRoot ?? RecoveryStore.defaultRoot,pipeline:backgroundPipeline)
         if opensLegacyProjectsAsCopies { protectInvestigationDestination = Self.protectLegacyDestination }

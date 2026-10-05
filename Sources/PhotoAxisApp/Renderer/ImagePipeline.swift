@@ -51,10 +51,27 @@ struct ImportBudget: Sendable {
     var layerCount = 0
 }
 
+/// Core Image explicitly permits concurrent rendering through one immutable
+/// CIContext. Filters and pixel caches remain owned by their individual actors.
+/// Sharing the context avoids retaining a second large Metal buffer pool for
+/// project/recovery work. Each pipeline still has its own command queue.
+final class ImageRenderResources: @unchecked Sendable {
+    let context: CIContext
+    let device: (any MTLDevice)?
+    init() {
+        let options: [CIContextOption: Any] = [.workingColorSpace: CGColorSpace(name: CGColorSpace.linearSRGB)!,
+            .outputColorSpace: CGColorSpace(name: CGColorSpace.sRGB)!, .cacheIntermediates: false]
+        device = MTLCreateSystemDefaultDevice()
+        if let device { context = CIContext(mtlDevice: device, options: options) }
+        else { context = CIContext(options: options) }
+    }
+}
+
 /// Image I/O, color conversion, decoded cache and preview evaluation share one worker.
 /// No NSView or mutable document crosses this boundary. Cache is at most 256 MiB;
 /// temporary decode/output buffers live only for one serial operation.
 actor ImagePipeline {
+    nonisolated let renderResources: ImageRenderResources
     private let context: CIContext
     private let device: (any MTLDevice)?
     private let queue: (any MTLCommandQueue)?
@@ -82,14 +99,12 @@ actor ImagePipeline {
     private let usesRasterCache: Bool
     var derivedCacheBytes: Int { typedCache.bytes + clipCache.bytes + paintMasks.bytes + previewSources.bytes }
     var rasterMisses: Int { typedCache.misses + clipCache.misses + paintMasks.misses }
-    init(usesRasterCache: Bool = true, decodedCacheLimit: Int = ImagePipeline.cacheLimit) {
+    init(usesRasterCache: Bool = true, decodedCacheLimit: Int = ImagePipeline.cacheLimit, renderResources: ImageRenderResources? = nil) {
         self.decodedCacheLimit = max(0, decodedCacheLimit)
         self.usesRasterCache = usesRasterCache
-        let options: [CIContextOption: Any] = [.workingColorSpace: CGColorSpace(name: CGColorSpace.linearSRGB)!,
-            .outputColorSpace: CGColorSpace(name: CGColorSpace.sRGB)!, .cacheIntermediates: false]
-        let gpu = MTLCreateSystemDefaultDevice(); device = gpu; queue = gpu?.makeCommandQueue()
-        if let gpu { context = CIContext(mtlDevice: gpu, options: options) }
-        else { context = CIContext(options: options) }
+        let resources = renderResources ?? ImageRenderResources()
+        self.renderResources = resources; context = resources.context
+        device = resources.device; queue = resources.device?.makeCommandQueue()
     }
 
     static func reducedSize(width: Int, height: Int, pixelBudget: Int) throws -> CanvasSize {

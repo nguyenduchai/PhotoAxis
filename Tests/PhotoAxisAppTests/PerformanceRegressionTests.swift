@@ -44,6 +44,25 @@ import PhotoAxisCore
         let actual = try await p.renderRegion(model: model, assets: assets, region: region)
         XCTAssertEqual(try pixels(actual), try pixels(expected))
     }
+    func testSharedRenderResourcesKeepConcurrentWorkersAndCacheClearsPixelCorrect() async throws {
+        let p = ImagePipeline(), coordinator = DocumentCoordinator(localization: L10n(choice: .vietnamese), pipeline: p)
+        let (model, assets) = try await fixture(p)
+        let expected = try await p.renderDocument(model: model, assets: assets)
+        let roi = EvidenceRegion(x: 7, y: 19, width: 133, height: 77)
+        let cropped = try XCTUnwrap(expected.cropping(to: CGRect(x: roi.x, y: roi.y, width: roi.width, height: roi.height)))
+        XCTAssertTrue(coordinator.utilityPipeline.renderResources === p.renderResources)
+        XCTAssertTrue(coordinator.backgroundPipeline.renderResources === p.renderResources)
+        for _ in 0..<8 {
+            async let canvas = p.renderDocument(model: model, assets: assets)
+            async let utility = coordinator.utilityPipeline.renderRegion(model: model, assets: assets, region: roi)
+            async let background = coordinator.backgroundPipeline.renderDocument(model: model, assets: assets)
+            async let clear: Void = coordinator.utilityPipeline.retainCache(for: [])
+            let (a, b, c, _) = try await (canvas, utility, background, clear)
+            XCTAssertEqual(try pixels(a), try pixels(expected))
+            XCTAssertEqual(try pixels(b), try pixels(cropped))
+            XCTAssertEqual(try pixels(c), try pixels(expected))
+        }
+    }
     func testCompletedStrokeMasksAreReusedAndLiveStrokeInvalidatesOnlyItself() throws {
         let size = try CanvasSize(width: 240, height: 160)
         var paint = PaintContent(size: size, strokes: (0..<12).map { PaintStroke(points: [.init(x: 20, y: Double(20 + $0*8))], diameter: 10, hardness: 0.2) })

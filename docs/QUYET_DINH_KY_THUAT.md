@@ -226,3 +226,10 @@ EmbeddedImage giữ Data/descriptor immutable. Chỉ ImagePipeline trong cùng f
 PrivacyPreview dùng queue mới và patch LRU32MiB gắn với identity của CGImage nguồn; thay nguồn xóa cache. Apply chỉ bật khi generation vừa hiển thị bằng generation thông số hiện tại. OCR dùng renderRegion top-left từ cùng graph, CI dependency halo giữ đúng hiệu ứng; recognizer nhận ROI local và vẫn accurate/VI/cancellation. PhotoSheetPreviewRenderer actor cache64MiB thumbnail90PPI; đổi caption không đổi ID source. Export đọc lại sanitized entry300PPI và raster PDF như trước. Kiểm thử đọc texture GPU bằng CIContext riêng trong test target, tránh thêm readback vào giao diện sản phẩm.
 
 Trace chỉ bật khi PHOTOAXIS_PERFORMANCE_TRACE có đường dẫn cục bộ QA; tối đa2.000mẫu, ghi timestamp request/input/present, không nội dung tài liệu hay mạng. Native presentation probe là pan mô phỏng qua NSView/MTKView; không thay physical-input hoặc máy đích. Metal MDB_MAP_FULL vẫn ghi trong bằng chứng nếu xuất hiện, không xóa cache hệ thống hoặc tắt cảnh báo để tạo PASS.
+
+
+### ADR-028 bổ sung — dùng chung context sau đo lifecycle riêng
+
+Lượt thử tách worker và tạo CIContext riêng giữ Metal allocation gần gấp đôi trong process mới (cycle4 sau đóng:1.231,34→2.552,27MiB), dù RSS chỉ tăng nhẹ. Vì vậy coordinator vẫn giữ ba actor/queue/cache riêng nhưng dùng chung ImageRenderResources immutable (CIContext/device), từng pipeline có command queue riêng. CIFilter/kernel mutable không chia sẻ giữa actor. Apple công bố CIContext dùng được từ nhiều thread; [tài liệu CIContext](https://developer.apple.com/documentation/coreimage/cicontext). Không dùng khóa tuần tự quanh toàn bộ worker vì sẽ đưa tác vụ nền về cùng hàng đợi tương tác.
+
+Regression đồng thời canvas/full export/ROI và clearCaches kiểm pixel từ tám lượt, cùng phép đo lifecycle fresh-process trước/sau dùng để đánh giá pool. Cache pixel của actor vẫn giới hạn độc lập; clearCaches không thay nội dung texture đã hoàn tất. Dữ liệu thử context riêng được giữ làm bằng chứng thử nghiệm, không dùng làm số đo sản phẩm cuối.
