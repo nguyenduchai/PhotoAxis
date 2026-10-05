@@ -1,0 +1,87 @@
+{
+  "scope": "Independent audit of files produced through native Release VI UI; synthetic data only",
+  "project": {
+    "formatVersion": 4,
+    "canvas": {
+      "height": 4000,
+      "width": 6000
+    },
+    "layers": 5,
+    "paintKinds": [
+      "clone",
+      "brush"
+    ],
+    "lockedCoverCount": 2,
+    "originalBytesPreserved": true,
+    "sourceSHA256": "a72af49f16aae3ca478d926ccbf4b61bd99dc3e13f33fedde11b80410a7a8611",
+    "allEmbeddedHashesValid": true,
+    "crcValid": true,
+    "previewSize": [
+      512,
+      341
+    ]
+  },
+  "flattenedPNG": {
+    "size": [
+      6000,
+      4000
+    ],
+    "opaqueBlackPixelCount": 1491140,
+    "coverPixelsVerified": true,
+    "outsidePaintBoundingBoxesAndCoversCount": 22297010,
+    "outsideMaximumChannelDifference": 4,
+    "outsideEqualPixels": 12919101,
+    "metadataKeys": [
+      "dpi",
+      "exif",
+      "icc_profile"
+    ],
+    "appleNormalizedReference": {
+      "scope": "Independent ImageIO + CoreImage sRGB decode of unchanged JPEG, excludes covers and conservative brush/clone bounding boxes",
+      "maximumChannelDifference": 1,
+      "equalPixels": 22296969,
+      "totalPixels": 22297010
+    }
+  },
+  "sheet": {
+    "size": [
+      2480,
+      3508
+    ],
+    "dpi": [
+      299.9994,
+      299.9994
+    ],
+    "pdfPages": 1,
+    "a4Points": [
+      595.276,
+      841.89
+    ],
+    "pdfRasterSize": [
+      2480,
+      3508
+    ],
+    "pngEqualsPDFRaster": true,
+    "selectableText": false,
+    "attachments": false,
+    "annotations": false
+  },
+  "files": {
+    "native-build11.paxis": {
+      "sha256": "5c03a5e4a5d32a409f11f2a645e344f223768b88e9431299c06e82f786904916",
+      "bytes": 9769135
+    },
+    "native-flat-build11.png": {
+      "sha256": "75fed77373227be8e2e58dfb0763c397021b88c5a4e53e6a1ce9e3054e20a7f0",
+      "bytes": 7037568
+    },
+    "native-sheet-build11.png": {
+      "sha256": "9364c7084ea37f63bdd447096355597b67cb5dce5f56c5ca6c1e61a78c1d4b4b",
+      "bytes": 1346394
+    },
+    "native-sheet-build11.pdf": {
+      "sha256": "26e8cb35f9f1a10083b5943b980b0ea6cf0076bbeeb486f1b12a0c662a5503e5",
+      "bytes": 1443170
+    }
+  }
+}

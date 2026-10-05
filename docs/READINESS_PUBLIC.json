@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "build": "10",
+  "build": "11",
   "R01": {
     "status": "BLOCKED_EXTERNAL",
     "evidence": [
@@ -35,9 +35,15 @@
       "docs/bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/ci-summary.json",
       "docs/bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md",
       "docs/bao-cao/TIEN_ICH_BAO_MAT_2026-10-05.md",
-      "docs/bao-cao/bang-chung/UTILITIES-PRIVACY-20261004/ci-summary.json"
+      "docs/bao-cao/bang-chung/UTILITIES-PRIVACY-20261004/ci-summary.json",
+      "docs/bao-cao/HIEU_NANG_2026-10-05.md",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/build-manifest.json",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-qa.json",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-output-audit.json",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/delivery-receipt.json",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-final-output-audit.json"
     ],
-    "reason": "Build10 removes case/video/measurement/audit/comparison from production UI by owner scope change, retaining current-canvas Vietnamese OCR and redesigned photo sheets; adds cover/blur/pixelate layers. Local227:223PASS/1knownTelexFAIL/3SKIP;17newPASS,ReleasePASS. Native VI preview/live modes/Apply/Undo/Redo/Save scoped; hosted export reads native project with independent93914opaque/930086outsideequal/PDFbitmap audit PASS. Remaining OCR/Sheet/native EN/export/reopen check interrupted by Mac lock. Baseline19/43 belongs to build3; target/IME/performance/fullquota/signing/install qualifications remain open. Final CI5d89d7a macOS15.7.9/Xcode16.4:227total222PASS/0FAIL/5SKIP,17newPASS,Debug/test/ReleasePASS; does not override localTelexFAIL or native/target qualification."
+    "reason": "Build11 local three-group performance optimization completed. Full241:234PASS/1knownTelexFAIL/6opt-inSKIP;11new regressionsPASS;separate6ReleasebenchmarksPASS;ReleasePASS. Same-fixture worker p95 reduced61.4-72.8%, recovery14.80to10.61s. NativeVI GPU/pan/Brush/Clone/Privacy/SheetPDFPNG/OCRROI/save-reopen scoped PASS;27interactive presentation samples p95input-to-present87.48ms, synthetic10layer probe148frames/51-54FPS; not physicalinput/referenceM1 qualification. OutputSHA/CRC/originalbytes/opaque covers/PDFbitmap/UTF8 auditsPASS. PeakRSS not reduced. Baseline19/43 is build3 history. Build11 remoteCI not run. Target/IME/fullacceptance/MetalQoS/fullquota/signing/install qualifications remain open."
   },
   "R03": {
     "status": "CHUA_KIEM_CHUNG",
@@ -58,9 +64,15 @@
       "docs/bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md",
       "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/delivery-receipt.json",
       "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/distribution-manifest.json",
-      "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/native-final-audit.json"
+      "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/native-final-audit.json",
+      "docs/bao-cao/HIEU_NANG_2026-10-05.md",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/build-manifest.json",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-qa.json",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-output-audit.json",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/delivery-receipt.json",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-final-output-audit.json"
     ],
-    "reason": "Build9 local Release UUID7071B413-36F3-3955-B896-7BA783D2A75F arm64/minOS14/ad-hoc verified; QA UUID/Core matches. Final DeveloperID/full acceptance missing."
+    "reason": "Build11 local Release arm64/minOS14/UUID78290373-5F14-3F49-870C-3C38048FDA19/ad-hoc verified; QA UUID/Core and deliverybinary/Core match. App plus corresponding GPL source archive delivered separately; DeveloperID/fullacceptance/notary still missing."
   },
   "R04": {
     "status": "BLOCKED_EXTERNAL",
@@ -171,9 +183,15 @@
       "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/native-final-audit.json",
       "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/pages-https.json",
       "docs/bao-cao/TIEN_ICH_BAO_MAT_2026-10-05.md",
-      "docs/bao-cao/bang-chung/UTILITIES-PRIVACY-20261004/delivery-receipt.json"
+      "docs/bao-cao/bang-chung/UTILITIES-PRIVACY-20261004/delivery-receipt.json",
+      "docs/bao-cao/HIEU_NANG_2026-10-05.md",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/build-manifest.json",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-qa.json",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-output-audit.json",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/delivery-receipt.json",
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-final-output-audit.json"
     ],
-    "reason": "Build10 localDMG from clean ccef7e9 matches final Release binary/Core/UUID; mount/tree/codesign/GPL/source/detach/copy hash PASS. Native privacy scoped + hosted export reading native project with independent pixel/PDF audit PASS. Native OCR/Sheet/export/ENreopen incomplete after Mac lock; target/fullacceptance/clean Gatekeeper/offlineinstall/signing qualification remains open."
+    "reason": "Build11 separate local app/source delivery SHA/UUID/Core/codesign PASS; nativeVI currentcanvas/privacy/sheetPDFPNG/OCRROI/save-reopen and independent output audits completed in documented scope. No newDMG or signedinstaller. Build10 localDMG receipt is historical. Clean target/Gatekeeper/offline/install/fullacceptance/fullquota qualification remains open."
   },
   "R12": {
     "status": "CHUA_KIEM_CHUNG",

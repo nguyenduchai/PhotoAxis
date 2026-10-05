@@ -1,0 +1,39 @@
+{
+  "scope": "Native Release VI, CUA pointer/key input, mixed pan/Brush/Clone, one synthetic24MP image with up to5layers; no continuous mouse trajectory or baseline10layer/referenceM1 qualification",
+  "presentationTrace": {
+    "validSamples": 51,
+    "interactiveSamples": 30,
+    "inputToPresent": {
+      "count": 30,
+      "medianMS": 46.37572952196933,
+      "p95MS": 75.80795901594684,
+      "maximumMS": 76.16608368698508
+    },
+    "requestToPresent": {
+      "count": 30,
+      "medianMS": 43.943312506598886,
+      "p95MS": 68.92737500311341,
+      "maximumMS": 69.04279167065397
+    }
+  },
+  "observedWorkflows": [
+    "24MPGPUcanvas visible and correct orientation",
+    "fit and100percent zoom",
+    "pan16successive drags, final viewport stable",
+    "Brush black40px stroke,Undo removesone,Redo restores",
+    "Clone fixedsource sampled via OptionReturn,derivedstroke visible",
+    "Save schema4project with3layers,then2lockedcovers as5layers",
+    "Privacy twoROIs,black toblur,realstrengthdrag50to82.59,blackApply",
+    "PhotoSheet AddCurrent usescommittedcovers,VIcaptionupdatespreview",
+    "nativeSheetPDFandPNGexportsuccess",
+    "OCR ROI29,30,1398,397 recognizesexactthreeVI lines; outsideROIlineexcluded;UTF8TXTnativeexport",
+    "savedproject reopen5layers/lockedcovers/source preserved"
+  ],
+  "qualification": {
+    "nativeVIENAllWorkflows": false,
+    "referenceHardware": false,
+    "nativeContinuousFPS": false,
+    "coldWarmVisionLatency": false
+  },
+  "nativeUIEvidence": "CUA AX observations and screenshots in this task; independent output files and audit stored here; not a fullA01-A43 acceptance"
+}

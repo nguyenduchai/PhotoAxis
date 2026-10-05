@@ -1,0 +1,49 @@
+{
+  "sourceCommit": "680726844d4a91cff624907f5296d8b345718494",
+  "scope": "Final shared-context Release files exported through nativeVI UI after reopening original5layerproject and BrushUndo. Initial project/fullPNG audited separately at source7b4.",
+  "sheet": {
+    "pngSize": [
+      2480,
+      3508
+    ],
+    "dpi": [
+      299.9994,
+      299.9994
+    ],
+    "pdfPages": 1,
+    "pdfRasterSize": [
+      2480,
+      3508
+    ],
+    "pngEqualsPDFRaster": true,
+    "selectableText": false,
+    "attachments": false,
+    "annotations": false,
+    "matchesInitialSheetPixels": true,
+    "maximumDifferenceFromInitial": 0
+  },
+  "ocr": {
+    "exactThreeLinesUTF8": true,
+    "outsideROIExcluded": true,
+    "region": [
+      29,
+      30,
+      1398,
+      397
+    ]
+  },
+  "files": {
+    "native-sheet-context-final.png": {
+      "sha256": "9364c7084ea37f63bdd447096355597b67cb5dce5f56c5ca6c1e61a78c1d4b4b",
+      "bytes": 1346394
+    },
+    "native-sheet-context-final.pdf": {
+      "sha256": "0a11bbcd7e12dabd1996abb64243ac1bd28b15c46d271e620a0c61140abdd592",
+      "bytes": 1443170
+    },
+    "native-ocr-context-final.txt": {
+      "sha256": "0ec166fe0bb4406857eb15a2ab50db1a9e52cdcdb48890faf9780a3ef4b813c6",
+      "bytes": 108
+    }
+  }
+}

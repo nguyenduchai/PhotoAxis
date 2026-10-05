@@ -1,3 +1,17 @@
+# Phạm vi build 11 — tối ưu hiệu năng, 05/10/2026
+
+Cả ba nhóm tối ưu đã triển khai và kiểm thử local. Full suite có 241 ca: 234 PASS / 1 FAIL Telex đã biết / 6 SKIP opt-in; 11 hồi quy mới PASS và 6 benchmark Release riêng PASS. Hai lượt native VI đã kiểm GPU/pan/Brush/Clone/Privacy, bảng ảnh PDF/PNG, OCR ROI và lưu/mở lại, có audit độc lập; phạm vi từng source được ghi trong báo cáo. Source cuối `6807268`; chưa chạy CI remote hoặc deploy build 11. Các phần build 10 trở xuống là lịch sử.
+
+- **PERF-03 cập nhật:** worker p95 8,80–15,57 ms trên 24 MP/10 layer; trace 27 mẫu native input → present p95 87,48 ms trên ảnh 24 MP/tối đa 5 layer. Probe cuối có 148 frame/5 lượt pan mô phỏng, 50,84–54,13 FPS. Chưa nghiệm thu FPS liên tục với chuột thật, máy M1 16 GB/macOS 14/non-Retina hoặc settle end-to-end.
+- **Bộ nhớ:** cache pixel/entry có giới hạn; decoded cache rỗng sau 5 vòng lifecycle. Không nhận giảm RAM đỉnh: process benchmark trước 3 test/sau 6 test có RSS 2.668,59 → 2.673,31 MiB. Phép đo process riêng cuối có pool Metal 1.426,52 MiB, vẫn cao hơn baseline 15,8%. Metal API allocation là snapshot driver/device, không phải GPU peak; chưa chứng nhận không leak dài hạn.
+- **PERF-01/02 còn mở:** `MDB_MAP_FULL` vẫn có trong logs, suite cuối còn hai cảnh báo QoS. Không xóa cache hệ điều hành hoặc tắt cảnh báo để tạo PASS.
+- **OCR:** native ROI đọc đúng 3 dòng và xuất TXT, chưa đo cold/warm Vision riêng; accurate/VI/cancel giữ nguyên. Bảng ảnh giữ snapshot lúc thêm, preview 90 PPI/xuất 300 PPI; quota 100 ảnh/maximum PDF chưa nghiệm thu. Patch blur cố định sau Apply; phải rà vùng che khi di chuyển nội dung. Gợi ý gương mặt chưa nghiệm thu fixture positive.
+- `.paxis` chứa nguồn dưới nét/lớp che. Chia sẻ output đã gộp và kiểm tra. Telex/VNI, native VI/EN đầy đủ, A01–A43, dữ liệu Scan thực/full batch, quota Paint/Privacy, máy đích và Developer ID/notary/cài sạch còn mở; 19/43 là nghiệm thu build 3.
+
+[Báo cáo và số đo đầy đủ](bao-cao/HIEU_NANG_2026-10-05.md), [bằng chứng](bao-cao/bang-chung/PERFORMANCE-20261005/README.md).
+
+---
+
 # Phạm vi build10 — 05/10/2026
 
 OCR/Bảng ảnh/Privacy hiện hành thay thế các trang hồsơ/đo/video/audit/so sánh cũ. Dự ánmanagedlegacy mởbản sao unsaved, tệp hồsơgiữnguyên. `.paxis`giữnguồn, chia sẻ bằngflattenedPNG/JPEG/PDF. Bảngảnhsnapshotlúcthêm, khôngđồngbộtheotab; draft/OCRchỉRAM, chưalưu/recovery. RasterPDFkhôngcopychữ. Captionquádàibáolỗi;4MPeach/100photos/128MiBbound. BlurpatchsauApplyfixed; underlyingcontentmove phải kiểm vùngche; facegợiýmanualreview, chưapositivefixturequalification.

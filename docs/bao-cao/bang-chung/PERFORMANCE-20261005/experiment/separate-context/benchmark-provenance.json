@@ -1,0 +1,17 @@
+{
+  "beforeSourceCommit": "7d56a92abb188dbb50f5c739cbc32a1eb378abc7",
+  "afterSourceCommit": "7b4b376b9737e00e667e974039883c7f57379e56",
+  "afterSourceFingerprintSHA256": "e0e83dd94b12b0c008ce48bc78148ebef0b547bde5d10bf5cbe032d12edca91f",
+  "benchmarkConfiguration": "Release ENABLE_TESTABILITY=YES, optin6tests; comparisonbefore original3tests",
+  "benchmarkBinaryUUID": "42DC76E4-805E-3E18-90F5-F274F9492C3A",
+  "productionReleaseBinaryUUID": "6F443C34-8D1E-3F06-864A-62B1AF2E82ED",
+  "productionConfiguration": "Release ENABLE_TESTABILITY=NO; sameSourcesTestsConfigprojectcheckout; UUID differsby compiler/testability settings",
+  "host": {
+    "chip": "Apple M1 Pro",
+    "ramBytes": 34359738368,
+    "os": "27.0.1",
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "display": "Retina2x"
+  },
+  "load": "Foreground user PhotoAxis and other apps remained running; same fixed synthetic fixture/samehost butOSloadvariability; noreferenceM1/16GB/macOS14/nonRetina qualification"
+}
