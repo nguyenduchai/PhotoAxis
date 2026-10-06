@@ -182,7 +182,7 @@ import PhotoAxisCore
                 try XCTUnwrap(bitmap.representation(using:.png,properties:[:])).write(to:output.appendingPathComponent(tool.rawValue+".png"))
             }
         }
-        XCTAssertEqual(hashes.count,9)
+        XCTAssertEqual(hashes.count,ToolKind.allCases.count-3)
         document.activeTool = .zoom
         canvas.mouseMoved(with:event(.mouseMoved,at:point,flags:.option)); XCTAssertTrue(NSCursor.current === CanvasCursors.cursor(.zoomOut))
         document.activeTool = .cloneStamp

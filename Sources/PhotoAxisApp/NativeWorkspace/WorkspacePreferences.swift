@@ -126,5 +126,11 @@ final class WorkspacePreferences {
         get { (defaults.data(forKey:Self.brushKey).flatMap { try? JSONDecoder().decode(BrushSettings.self,from:$0) } ?? BrushSettings()).validated() }
         set { if let data = try? JSONEncoder().encode(newValue.validated()) { defaults.set(data,forKey:Self.brushKey) } }
     }
+    func storedData(_ key: String) -> Data? { defaults.data(forKey:key) }
+    func storeData(_ data: Data?, key: String) { defaults.set(data,forKey:key) }
+    var focusedWorkspace: Bool {
+        get { defaults.object(forKey:"workspace.focused.v1") == nil || defaults.bool(forKey:"workspace.focused.v1") }
+        set { defaults.set(newValue,forKey:"workspace.focused.v1") }
+    }
     func resetPresentation() { resetLayout(); rulerUnit = .pixels; canvasAppearance = CanvasAppearance() }
 }

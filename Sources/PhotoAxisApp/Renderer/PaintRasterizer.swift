@@ -33,6 +33,10 @@ enum PaintRasterizer {
                 mask.scaleBy(x:Double(w)/box.width,y:Double(h)/box.height)
                 mask.setBlendMode(.lighten); mask.setFillColor(gray:1,alpha:1)
                 let gradient = CGGradient(colorsSpace:CGColorSpace(name:CGColorSpace.linearGray)!,colors:[CGColor(gray:1,alpha:1),CGColor(gray:0,alpha:1)] as CFArray,locations:[0,1])!
+                if let s = stroke.selection {
+                    let rect = CGRect(x:s.x-box.x,y:box.height-(s.y-box.y)-s.height,width:s.width,height:s.height)
+                    if s.kind == .ellipse { mask.addEllipse(in:rect); mask.clip() } else { mask.clip(to:rect) }
+                }
                 let radius = stroke.diameter/2
                 for (index,p) in stroke.samples().enumerated() {
                     if index % 128 == 0 { try Task.checkCancellation() }
@@ -49,9 +53,18 @@ enum PaintRasterizer {
             }
             let regionMask = CIImage(cgImage:bitmap).transformed(by:CGAffineTransform(scaleX:box.width/Double(w),y:box.height/Double(h)))
                 .transformed(by:CGAffineTransform(translationX:box.x,y:Double(paint.size.height)-box.y-box.height))
+            if stroke.kind == .erase {
+                let weighted = regionMask.applyingFilter("CIColorMatrix",parameters:[
+                    "inputRVector":CIVector(x:stroke.opacity,y:0,z:0,w:0),
+                    "inputGVector":CIVector(x:0,y:stroke.opacity,z:0,w:0),
+                    "inputBVector":CIVector(x:0,y:0,z:stroke.opacity,w:0)])
+                output = CIImage(color:CIColor(red:0,green:0,blue:0,alpha:0)).cropped(to:canvas)
+                    .applyingFilter("CIBlendWithMask",parameters:["inputBackgroundImage":output,"inputMaskImage":weighted]).cropped(to:canvas)
+                continue
+            }
             let ink: CIImage
             switch stroke.kind {
-            case .brush: ink = CIImage(color:CIColor(cgColor:ContentRasterizer.color(stroke.color))).cropped(to:canvas)
+            case .brush, .erase: ink = CIImage(color:CIColor(cgColor:ContentRasterizer.color(stroke.color))).cropped(to:canvas)
             case .clone:
                 guard let id = stroke.sourceID, let source = sources[id], let offset = stroke.sourceOffset else { throw DocumentError.missingSource }
                 ink = CIImage(cgImage:source).transformed(by:CGAffineTransform(translationX:-offset.x,y:Double(paint.size.height-source.height)+offset.y)).cropped(to:canvas)

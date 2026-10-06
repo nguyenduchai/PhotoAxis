@@ -21,6 +21,10 @@ extension PhotoDocument {
             var adjustment=model.layer(id)!.adjustments;adjustment.enabled=enabled;try model.setAdjustments(id,adjustment)
         }
     }
+    func applyAdjustments(_ settings: ImageAdjustments) throws {
+        guard resolveSession(), let id = selectedLayerID else { throw DocumentError.activeSession }
+        try perform(.adjustments) { try $0.setAdjustments(id,settings) }
+    }
     func resetAdjustments() throws {
         guard resolveSession(),let id=selectedLayerID else {throw DocumentError.activeSession}
         try perform(.adjustments) {try $0.setAdjustments(id,ImageAdjustments())}

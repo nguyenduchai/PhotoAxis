@@ -8,7 +8,7 @@ struct ImageAdjustmentTests {
         let image=try m.place(.init(id:"asset",size:m.canvas),name:"Image",above:nil)
         let shape=try m.insertContent(.shape(.init(kind:.rectangle,size:m.canvas,fill:.white)),name:"Shape",transform:.identity,above:nil)
         for field in ImageAdjustmentField.allCases {
-            for value in [field.range.lowerBound,0,field.range.upperBound] {
+            for value in [field.range.lowerBound,field.range.upperBound]+(field.range.contains(0) ? [0]:[]) {
                 var a=ImageAdjustments();a[field]=value;try m.setAdjustments(image,a);#expect(m.layer(image)?.adjustments==a)
             }
             for value in [field.range.lowerBound-0.01,field.range.upperBound+0.01,Double.nan,Double.infinity] {

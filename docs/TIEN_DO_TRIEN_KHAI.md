@@ -1,3 +1,9 @@
+# Công cụ cơ bản — build12, 06/10/2026
+
+**IN_PROGRESS — đã triển khai source, đang kiểm thử và sửa lỗi:** Tẩy Paint, Levels/histogram, Guides/căn cạnh, preset chỉnh ảnh, xuất nhanh, vùng chọn chữ nhật/elip; Eyedropper vùng mẫu/màu gần đây và bố cục Tập trung/Đầy đủ. [Phạm vi đã duyệt](DAC_TA_CONG_CU_CO_BAN.md), [hướng dẫn](HUONG_DAN_CONG_CU_CO_BAN.md). Chưa nhận public stable; `releaseReady=false` và các gate trước vẫn mở.
+
+---
+
 # Tối ưu hiệu năng — build 11, 05/10/2026
 
 **DONE triển khai local cả ba nhóm H01–H13 đã được duyệt.** Queue ưu tiên input mới nhất; cache có giới hạn/source-preview/GPU texture; giảm refresh layer, cache Brush/Clone/Privacy/Bảng ảnh, OCR ROI; tách worker tương tác/tiện ích/background và bỏ băm lặp byte immutable đã kiểm. Nguồn/Undo/schema/chất lượng xuất giữ nguyên. Source triển khai `6807268`, nhánh `codex/performance-latency`.

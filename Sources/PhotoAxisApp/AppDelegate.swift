@@ -60,6 +60,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
 
     private func showWorkspace() {
         if workspace == nil { workspace = WorkspaceWindowController(preferences: preferences, localization: localization) }
+        workspace?.workspaceView.optionsBar.quickExport = { [weak self] preset in self?.showExport(preset:preset) }
         workspace?.showWindow(nil)
         workspace?.window?.makeKeyAndOrderFront(nil)
         workspace?.window?.makeFirstResponder(workspace?.workspaceView.canvas)
@@ -124,10 +125,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
     }
     @objc private func saveProject() { guard let document = documents.active else { return }; Task { _ = await documents.save(document,saveAs:false) } }
     @objc private func saveProjectAs() { guard let document = documents.active else { return }; Task { _ = await documents.save(document,saveAs:true) } }
-    @objc private func exportImage() {
+    @objc private func exportImage() { showExport(preset:nil) }
+    private func showExport(preset:QuickExportPreset?) {
         guard let document = documents.active, !documents.isSaving, !documents.isImporting,
               document.resolveSession(), let window = workspace?.window, exportSheet == nil else { return }
         let sheet = ExportController(snapshot:document.snapshot(),pipeline:documents.pipeline,localization:localization,defaults:preferences.files)
+        if let preset { sheet.usePreset(preset) }
         exportSheet = sheet
         var requested: (ProjectSnapshot,ExportOptions)?
         sheet.confirmed = { requested = ($0,$1) }

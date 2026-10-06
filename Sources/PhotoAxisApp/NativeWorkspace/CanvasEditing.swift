@@ -8,7 +8,7 @@ final class CanvasEditing {
     weak var canvas: WelcomeCanvasView?
     private var pickTask: Task<Void,Never>?
     private var pickID = UUID()
-    private var pending: (start: NSPoint, latest: NSPoint, released: Bool, shift: Bool)?
+    private var pending: (start: NSPoint, latest: NSPoint, released: Bool, shift: Bool, bypass: Bool)?
     private var gesture: Gesture?
     private var keyboardMove = false
     private struct Gesture {
@@ -25,12 +25,12 @@ final class CanvasEditing {
     func resetPointer() {
         cancelPendingPick()
         if gesture?.commitsOnRelease == true { gesture?.document.cancelSession() }
-        gesture = nil; keyboardMove = false
+        gesture?.document.activeGuides = nil; gesture = nil; keyboardMove = false
     }
     private func point(_ view: NSPoint, document: PhotoDocument) -> Point2D {
         document.viewport.transform.documentPoint(fromView: .init(x:view.x,y:view.y))
     }
-    func down(_ view: NSPoint, shift: Bool) {
+    func down(_ view: NSPoint, shift: Bool, bypassGuides: Bool = false) {
         guard let canvas, let document = canvas.document, !document.isInteractionLocked,
               canvas.presentedViewport == document.viewport else { return }
         resetPointer()
@@ -41,7 +41,7 @@ final class CanvasEditing {
             do { try document.startTransform(); begin(view,document:document,handle:handle,commit:false) } catch { NSSound.beep() }
         } else if document.activeTool == .move {
             if document.autoSelect, let pipeline = canvas.imagePipeline {
-                let token = UUID(); pickID = token; pending = (view,view,false,shift)
+                let token = UUID(); pickID = token; pending = (view,view,false,shift,bypassGuides)
                 let model = document.model, assets = document.assets, hit = point(view,document:document)
                 pickTask = Task { [weak self, weak document] in
                     let id = try? await pipeline.hitTest(model:model,assets:assets,point:hit)
@@ -51,8 +51,8 @@ final class CanvasEditing {
                     guard let id else { return }
                     document.selectLayer(id)
                     begin(state.start,document:document,handle:nil,commit:true)
-                    dragged(state.latest,shift:state.shift)
-                    if state.released { up(state.latest,shift:state.shift) }
+                    dragged(state.latest,shift:state.shift,bypassGuides:state.bypass)
+                    if state.released { up(state.latest,shift:state.shift,bypassGuides:state.bypass) }
                 }
             } else { begin(view,document:document,handle:nil,commit:true) }
         }
@@ -64,8 +64,8 @@ final class CanvasEditing {
         let angle = (try? LayerGeometry.angle(size:document.presentedModel.localSize(of:layer),transform:layer.transform,clips:layer.clip)) ?? 0
         gesture = Gesture(document:document,start:point(view,document:document),matrix:layer.transform,bounds:bounds,handle:handle,commitsOnRelease:commit,angle:angle)
     }
-    func dragged(_ view:NSPoint, shift:Bool) {
-        if pending != nil { pending?.latest = view; pending?.shift = shift; return }
+    func dragged(_ view:NSPoint, shift:Bool, bypassGuides:Bool = false) {
+        if pending != nil { pending?.latest = view; pending?.shift = shift; pending?.bypass = bypassGuides; return }
         guard let gesture else { return }
         let document = gesture.document, current = point(view,document:gesture.document)
         do {
@@ -90,23 +90,31 @@ final class CanvasEditing {
                     sx = ratio; sy = ratio
                 }
                 operation = try LayerGeometry.scale(x:sx,y:sy,around:anchor)
-            } else { operation = try LayerGeometry.translation(x:current.x-gesture.start.x,y:current.y-gesture.start.y) }
+            } else {
+                var dx = current.x-gesture.start.x, dy = current.y-gesture.start.y
+                document.activeGuides = nil
+                if document.smartGuides && !bypassGuides {
+                    let snap = GuideSnap.translation(bounds:gesture.bounds,canvas:document.model.canvas,dx:dx,dy:dy,tolerance:6*document.viewport.backingScale/document.viewport.zoom)
+                    dx = snap.dx; dy = snap.dy; document.activeGuides = snap
+                }
+                operation = try LayerGeometry.translation(x:dx,y:dy)
+            }
             let matrix = try gesture.matrix.followed(by:operation)
             try document.preview { try $0.setTransform($1,matrix) }
         } catch { document.invalidateSession() }
     }
-    func up(_ view:NSPoint, shift:Bool) {
-        if pending != nil { pending?.latest = view; pending?.shift = shift; pending?.released = true; return }
-        dragged(view,shift:shift)
+    func up(_ view:NSPoint, shift:Bool, bypassGuides:Bool = false) {
+        if pending != nil { pending?.latest = view; pending?.shift = shift; pending?.released = true; pending?.bypass = bypassGuides; return }
+        dragged(view,shift:shift,bypassGuides:bypassGuides)
         if gesture?.commitsOnRelease == true { gesture?.document.applySession() }
-        gesture = nil
+        gesture?.document.activeGuides = nil; gesture?.document.changed?(); gesture = nil
     }
     /// Releasing the mouse while Space pans ends the gesture at its last edit,
     /// without turning the viewport displacement into a layer displacement.
     func finishPointer() {
         cancelPendingPick()
         if gesture?.commitsOnRelease == true { gesture?.document.applySession() }
-        gesture = nil
+        gesture?.document.activeGuides = nil; gesture?.document.changed?(); gesture = nil
     }
     func keyDown(_ event:NSEvent) -> Bool {
         guard let document = canvas?.document else { return false }

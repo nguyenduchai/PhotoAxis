@@ -54,7 +54,7 @@ import PhotoAxisCore
             pickTask?.cancel();let token=UUID();pickToken=token;let model=d.model,assets=d.assets
             pickTask=Task { [weak self,weak d] in
                 guard let self,let d,let pipeline=c.imagePipeline else{return}
-                if let color=try? await pipeline.sample(model:model,assets:assets,point:p),!Task.isCancelled,pickToken==token,c.document===d,d.model==model{d.setForeground(color)}
+                if let color=try? await pipeline.sample(model:model,assets:assets,point:p,sampleSize:d.eyedropperSize),!Task.isCancelled,pickToken==token,c.document===d,d.model==model{d.setForeground(color)}
             }
         default:break
         }

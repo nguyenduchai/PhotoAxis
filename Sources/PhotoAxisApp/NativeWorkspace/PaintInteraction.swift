@@ -136,7 +136,7 @@ import PhotoAxisCore
         }
         aligned.isHidden = d.activeTool != .cloneStamp; aligned.state = d.brushSettings.aligned ? .on:.off
         let key = d.activeTool == .cloneStamp && d.paintMessageKey == "paint.help" ? "paint.cloneHelp":d.paintMessageKey
-        help.stringValue = localization.text(d.canPaint ? key:"paint.unavailable"); help.toolTip = help.stringValue
+        help.stringValue = localization.text(d.canPaint ? key : d.activeTool == .eraser ? "paint.eraseUnavailable":"paint.unavailable"); help.toolTip = help.stringValue
     }
     private func change(_ i: Int, value: Double) {
         guard let d = document, value.isFinite, (sliders[i].minValue...sliders[i].maxValue).contains(value) else { return }

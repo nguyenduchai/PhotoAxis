@@ -51,6 +51,21 @@ extension PhotoDocument {
             try model.setTransform(id, model.layer(id)!.transform.followed(by: operation))
         }
     }
+    func alignSelected(_ edge: String) throws {
+        guard let id = selectedLayerID, resolveSession() else { return }
+        try perform(.align) { model in
+            let b = try model.bounds(of:id)
+            let dx: Double, dy: Double
+            switch edge {
+            case "left": dx = -b.x; dy = 0
+            case "right": dx = Double(model.canvas.width)-b.x-b.width; dy = 0
+            case "top": dx = 0; dy = -b.y
+            case "bottom": dx = 0; dy = Double(model.canvas.height)-b.y-b.height
+            default: throw DocumentError.invalidValue
+            }
+            try model.setTransform(id,model.layer(id)!.transform.followed(by:LayerGeometry.translation(x:dx,y:dy)))
+        }
+    }
     func centerSelected() throws {
         guard let id = selectedLayerID, resolveSession() else { return }
         try perform(.align) { model in

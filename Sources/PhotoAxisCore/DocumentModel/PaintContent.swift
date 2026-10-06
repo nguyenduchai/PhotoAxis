@@ -2,20 +2,21 @@ import Foundation
 
 /// Editable strokes retain immutable source references, never rewrite an intake image.
 public struct PaintStroke: Codable, Equatable, Sendable {
-    public enum Kind: String, Codable, Sendable { case brush, clone }
+    public enum Kind: String, Codable, Sendable { case brush, clone, erase }
     public var kind: Kind
     public var points: [Point2D]
     public var diameter: Double
     public var hardness: Double
     public var opacity: Double
     public var color: RGBAColor
+    public var selection: PixelSelection?
     public var sourceID: String?
     /// Sample source at destination + offset, in top-left layer pixels.
     public var sourceOffset: Point2D?
     public init(kind: Kind = .brush, points: [Point2D], diameter: Double, hardness: Double = 1,
-                opacity: Double = 1, color: RGBAColor = .black, sourceID: String? = nil, sourceOffset: Point2D? = nil) {
+                opacity: Double = 1, color: RGBAColor = .black, sourceID: String? = nil, sourceOffset: Point2D? = nil, selection: PixelSelection? = nil) {
         self.kind = kind; self.points = points; self.diameter = diameter; self.hardness = hardness
-        self.opacity = opacity; self.color = color; self.sourceID = sourceID; self.sourceOffset = sourceOffset
+        self.opacity = opacity; self.color = color; self.selection = selection; self.sourceID = sourceID; self.sourceOffset = sourceOffset
     }
     public var spacing: Double { max(1, diameter * 0.15) }
     public func validate(in size: CanvasSize) throws {
@@ -23,11 +24,12 @@ public struct PaintStroke: Codable, Equatable, Sendable {
               hardness.isFinite, (0...1).contains(hardness), opacity.isFinite, (0...1).contains(opacity), color.isValid,
               points.allSatisfy({ $0.x.isFinite && $0.y.isFinite && (0...Double(size.width)).contains($0.x) && (0...Double(size.height)).contains($0.y) }) else { throw DocumentError.invalidValue }
         switch kind {
-        case .brush: guard sourceID == nil, sourceOffset == nil else { throw DocumentError.invalidValue }
+        case .brush, .erase: guard sourceID == nil, sourceOffset == nil else { throw DocumentError.invalidValue }
         case .clone:
             guard let sourceID, ProjectSchema.isSourceID(sourceID), let sourceOffset,
                   [sourceOffset.x,sourceOffset.y].allSatisfy({ $0.isFinite && abs($0) <= 16_000 }) else { throw DocumentError.invalidValue }
         }
+        try selection?.validate(in:size)
         guard sampleCount <= 65_536 else { throw DocumentError.resourceLimit }
     }
     public var sampleCount: Int {
@@ -93,6 +95,7 @@ public extension PhotoDocumentModel {
             guard layer.isVisible else { throw DocumentError.invalidValue }
             paint.strokes.append(stroke); try next.setContent(id,.paint(paint)); target = id
         } else {
+            guard stroke.kind != .erase else { throw DocumentError.invalidValue }
             let paint = PaintContent(size:canvas,strokes:[stroke])
             target = try next.insertContent(.paint(paint),name:name,transform:.identity,above:selectedID)
         }

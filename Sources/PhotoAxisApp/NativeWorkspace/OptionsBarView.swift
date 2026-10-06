@@ -3,6 +3,8 @@ import PhotoAxisCore
 
 @MainActor
 final class OptionsBarView: SurfaceView {
+    var quickExport: ((QuickExportPreset) -> Void)?
+    let exportButton = NSPopUpButton()
     var fitCanvas: (() -> Void)?
     var actualPixels: (() -> Void)?
     var focusCanvas: (() -> Void)?
@@ -17,6 +19,7 @@ final class OptionsBarView: SurfaceView {
     private(set) var usesOverflow = false
     private weak var document: PhotoDocument?
     private var mode = ""
+    private var sampleSize: NSPopUpButton?
     private var paintControls: PaintControlsView?
     private var cropControls:CropOptionsView?
     private var perspectiveControls:PerspectiveOptionsView?
@@ -43,13 +46,16 @@ final class OptionsBarView: SurfaceView {
         applyButton.target = self; applyButton.action = #selector(apply)
         cancelButton.target = self; cancelButton.action = #selector(cancel)
         options.orientation = .horizontal; options.spacing = 12; options.alignment = .centerY
+        exportButton.addItems(withTitles:[localization.text("export.quick")]+QuickExportPreset.allCases.map { localization.text($0.localizationKey) })
+        exportButton.target = self; exportButton.action = #selector(exportPreset); exportButton.setAccessibilityLabel(localization.text("export.quick")); exportButton.identifier = .init("export.quick")
+        addSubview(exportButton)
         for child in [toolLabel, options, overflowButton, cancelButton, applyButton] { addSubview(child) }
         configure(for: .move)
     }
     required init?(coder: NSCoder) { fatalError("Use init(localization:)") }
 
     func configure(for tool: ToolKind) {
-        mode = ""; paintControls = nil; transformControls = nil;cropControls=nil;perspectiveControls=nil
+        mode = ""; sampleSize = nil; paintControls = nil; transformControls = nil;cropControls=nil;perspectiveControls=nil
         toolLabel.stringValue = localization.text(tool.key)
         options.arrangedSubviews.forEach { options.removeArrangedSubview($0); $0.removeFromSuperview() }
         if tool == .hand || tool == .zoom {
@@ -61,9 +67,20 @@ final class OptionsBarView: SurfaceView {
             options.addArrangedSubview(WorkspaceStyle.label(localization.text(tool == .hand ? "document.handHelp" : "document.zoomHelp"), size: 11, secondary: true))
             overflowButton.flyout = nil; needsLayout = true; return
         }
-        if tool == .brush || tool == .cloneStamp {
+        if tool == .brush || tool == .cloneStamp || tool == .eraser {
             let controls = PaintControlsView(localization:localization); controls.settingsChanged = { [weak self] in self?.paintSettingsChanged?() }; controls.alignmentChanged = { [weak self] in self?.paintAlignmentChanged?() }; paintControls = controls; options.addArrangedSubview(controls)
             let menu = NSMenu(); let item = menu.addItem(withTitle:localization.text("options.more"),action:#selector(showPaintPopover),keyEquivalent:""); item.target = self; overflowButton.flyout = menu; needsLayout = true; return
+        }
+        if tool == .marqueeRectangle || tool == .marqueeEllipse {
+            options.addArrangedSubview(WorkspaceStyle.label(localization.text("selection.help"),size:11,secondary:true))
+            let clear = NSButton(title:localization.text("selection.clear"),target:self,action:#selector(clearSelection))
+            clear.bezelStyle = .rounded; clear.controlSize = .small; options.addArrangedSubview(clear)
+            overflowButton.flyout = nil; needsLayout = true; return
+        }
+        if tool == .eyedropper {
+            options.addArrangedSubview(WorkspaceStyle.label(localization.text("color.sampleSize"),size:11))
+            let popup = NSPopUpButton(); popup.addItems(withTitles:["1 × 1","3 × 3","5 × 5"]); popup.target = self; popup.action = #selector(changeSampleSize(_:)); popup.setAccessibilityLabel(localization.text("color.sampleSize")); sampleSize = popup; options.addArrangedSubview(popup)
+            overflowButton.flyout = nil; needsLayout = true; return
         }
         if [.type,.rectangle,.ellipse,.line,.eyedropper].contains(tool) {
             let key=tool == .type ? "type.help":tool == .eyedropper ? "color.sampleHelp":"shape.help"
@@ -90,6 +107,7 @@ final class OptionsBarView: SurfaceView {
 
     func display(_ document: PhotoDocument?) {
         self.document = document
+        exportButton.isEnabled = document != nil && document?.isInteractionLocked == false
         let next = document?.contentSession != nil ? (document?.contentSession?.draft.isText == true ? "type":"shape") : document?.perspectiveSession != nil ? "perspective" : document?.cropSession != nil ? "crop" : document?.toolSession?.command == .transform ? "transform" : document?.activeTool.rawValue ?? "empty"
         if mode != next {
             configure(for: document?.activeTool ?? .move)
@@ -125,19 +143,36 @@ final class OptionsBarView: SurfaceView {
                     button.state = (key == "options.autoSelect" ? document?.autoSelect : document?.showTransformControls) == true ? .on : .off
                     options.addArrangedSubview(button)
                 }
+                let guides = NSButton(checkboxWithTitle:localization.text("guides.enabled"),target:self,action:#selector(toggleGuides(_:)))
+                guides.state = document?.smartGuides == true ? .on:.off; guides.font = .systemFont(ofSize:11); options.addArrangedSubview(guides)
                 let center = NSButton(title: localization.text("transform.center"), target: self, action: #selector(centerLayer))
                 center.bezelStyle = .rounded; center.controlSize = .small; center.isEnabled = document?.canEditSelection == true
                 options.addArrangedSubview(center)
+                let align = NSPopUpButton(); align.addItems(withTitles:[localization.text("align.title")]+["left","right","top","bottom"].map { localization.text("align."+$0) }); align.target = self; align.action = #selector(alignLayer(_:)); align.setAccessibilityLabel(localization.text("align.title")); options.addArrangedSubview(align)
+                let menu = NSMenu(); menu.autoenablesItems = false
+                for key in ["options.autoSelect","options.transformControls","guides.enabled"] {
+                    let item = menu.addItem(withTitle:localization.text(key),action:#selector(toggleMoveOption(_:)),keyEquivalent:""); item.target = self; item.representedObject = key
+                }
+                for edge in ["left","right","top","bottom"] { let item = menu.addItem(withTitle:localization.text("align."+edge),action:#selector(alignMenu(_:)),keyEquivalent:""); item.representedObject = edge; item.target = self }
+                let item = menu.addItem(withTitle:localization.text("transform.center"),action:#selector(centerLayer),keyEquivalent:""); item.target = self
+                overflowButton.flyout = menu
             }
             mode = next
         }
         if next == "move" {
+            for item in overflowButton.flyout?.items ?? [] {
+                if let key = item.representedObject as? String, ["options.autoSelect","options.transformControls","guides.enabled"].contains(key) {
+                    item.state = (key == "options.autoSelect" ? document?.autoSelect : key == "options.transformControls" ? document?.showTransformControls : document?.smartGuides) == true ? .on:.off
+                } else { item.isEnabled = document?.canEditSelection == true }
+            }
             for case let button as NSButton in options.arrangedSubviews {
                 if button.action == #selector(toggleAuto(_:)) { button.state = document?.autoSelect == true ? .on : .off }
                 else if button.action == #selector(toggleControls(_:)) { button.state = document?.showTransformControls == true ? .on : .off }
+                else if button.action == #selector(toggleGuides(_:)) { button.state = document?.smartGuides == true ? .on:.off }
                 else { button.isEnabled = document?.canEditSelection == true }
             }
         }
+        sampleSize?.selectItem(at:[1,3,5].firstIndex(of:document?.eyedropperSize ?? 1) ?? 0)
         paintControls?.refresh(document)
         (popover.contentViewController?.view as? PaintControlsView)?.refresh(document)
         perspectiveControls?.refresh(document)
@@ -152,10 +187,24 @@ final class OptionsBarView: SurfaceView {
         applyButton.toolTip = localization.text(hint); cancelButton.toolTip = localization.text(hint)
         needsLayout = true
     }
+    @objc private func exportPreset() { let index = exportButton.indexOfSelectedItem; exportButton.selectItem(at:0); if index > 0 { quickExport?(QuickExportPreset.allCases[index-1]) } }
     @objc private func apply() { focusCanvas?(); document?.applySession() }
     @objc private func cancel() { focusCanvas?(); document?.cancelSession() }
     @objc private func toggleAuto(_ sender:NSButton) { document?.autoSelect = sender.state == .on }
     @objc private func toggleControls(_ sender:NSButton) { document?.showTransformControls = sender.state == .on; document?.changed?() }
+    @objc private func changeSampleSize(_ sender:NSPopUpButton) { document?.eyedropperSize = [1,3,5][sender.indexOfSelectedItem] }
+    @objc private func clearSelection() { document?.pixelSelection = nil; document?.changed?(); focusCanvas?() }
+    @objc private func toggleGuides(_ sender:NSButton) { document?.smartGuides = sender.state == .on; document?.activeGuides = nil; document?.changed?() }
+    @objc private func alignLayer(_ sender:NSPopUpButton) { let index = sender.indexOfSelectedItem; sender.selectItem(at:0); if index > 0 { do { try document?.alignSelected(["left","right","top","bottom"][index-1]) } catch { NSSound.beep() } } }
+    @objc private func alignMenu(_ sender:NSMenuItem) { if let edge = sender.representedObject as? String { do { try document?.alignSelected(edge) } catch { NSSound.beep() } } }
+    @objc private func toggleMoveOption(_ sender:NSMenuItem) {
+        switch sender.representedObject as? String {
+        case "options.autoSelect": document?.autoSelect.toggle()
+        case "options.transformControls": document?.showTransformControls.toggle()
+        case "guides.enabled": document?.smartGuides.toggle(); document?.activeGuides = nil
+        default: break
+        }; document?.changed?()
+    }
     @objc private func centerLayer() { do { try document?.centerSelected() } catch { NSSound.beep() } }
     @objc private func showPaintPopover() {
         let controls = PaintControlsView(localization:localization); controls.refresh(document)
@@ -189,9 +238,10 @@ final class OptionsBarView: SurfaceView {
     @objc private func actual() { actualPixels?() }
     override func layout() {
         super.layout()
+        exportButton.frame = NSRect(x:bounds.width-130,y:5,width:120,height:26)
         let applyWidth = max(82, applyButton.intrinsicContentSize.width + 16)
         let cancelWidth = max(68, cancelButton.intrinsicContentSize.width + 16)
-        applyButton.frame = NSRect(x: bounds.width - applyWidth - 10, y: 6, width: applyWidth, height: 24)
+        applyButton.frame = NSRect(x: bounds.width - applyWidth - 140, y: 6, width: applyWidth, height: 24)
         cancelButton.frame = NSRect(x: applyButton.frame.minX - cancelWidth - 8, y: 6, width: cancelWidth, height: 24)
         let labelWidth = min(180, toolLabel.intrinsicContentSize.width + 12)
         toolLabel.frame = NSRect(x: 14, y: 10, width: labelWidth, height: 18)

@@ -3,7 +3,9 @@ import PhotoAxisCore
 
 @MainActor
 final class PhotoDocument: NSDocument {
-    private(set) var model: PhotoDocumentModel
+    private(set) var model: PhotoDocumentModel {
+        didSet { if model.canvas != oldValue.canvas { pixelSelection = nil; activeGuides = nil } }
+    }
     private(set) var assets: [String: EmbeddedImage] = [:]
     private(set) var history: DocumentHistory
     var viewport = ViewportState()
@@ -27,6 +29,10 @@ final class PhotoDocument: NSDocument {
     var background:RGBAColor = .white
     var textDefaults=TextContent(text:"",fontName:"Helvetica",fontSize:48,color:.black)
     var shapeDefaults=ShapeContent(kind:.rectangle,size:try! CanvasSize(width:1,height:1),fill:.black)
+    var pixelSelection: PixelSelection?
+    var smartGuides = true
+    var activeGuides: GuideSnap?
+    var eyedropperSize = 1
     var brushSettings = BrushSettings()
     var paintMessageKey = "paint.help"
     var paintSession: PaintSession?

@@ -540,15 +540,37 @@ actor ImagePipeline {
         return nil
     }
     /// Sample the committed/presented composite in encoded sRGB; no canvas chrome.
-    func sample(model:PhotoDocumentModel,assets:[String:EmbeddedImage],point:Point2D)throws->RGBAColor {
+    func sample(model:PhotoDocumentModel,assets:[String:EmbeddedImage],point:Point2D, sampleSize:Int = 1)throws->RGBAColor {
         guard point.x.isFinite,point.y.isFinite,point.x>=0,point.y>=0,point.x<Double(model.canvas.width),point.y<Double(model.canvas.height) else{throw DocumentError.invalidValue}
-        let rect=CGRect(x:floor(point.x),y:Double(model.canvas.height)-floor(point.y)-1,width:1,height:1)
-        var rgba=[UInt8](repeating:0,count:4)
-        let image=try composite(model:model,assets:assets)
-        rgba.withUnsafeMutableBytes{context.render(image,toBitmap:$0.baseAddress!,rowBytes:4,bounds:rect,format:.RGBA8,colorSpace:srgb)}
-        let alpha=Double(rgba[3])/255
-        guard alpha>0 else{return .clear}
-        return RGBAColor(red:min(1,Double(rgba[0])/255/alpha),green:min(1,Double(rgba[1])/255/alpha),blue:min(1,Double(rgba[2])/255/alpha),alpha:alpha)
+        guard [1,3,5].contains(sampleSize) else { throw DocumentError.invalidValue }
+        let radius = sampleSize/2
+        let x = max(0,Int(floor(point.x))-radius), y = max(0,Int(floor(point.y))-radius)
+        let w = min(model.canvas.width,Int(floor(point.x))+radius+1)-x, h = min(model.canvas.height,Int(floor(point.y))+radius+1)-y
+        let rect = CGRect(x:x,y:model.canvas.height-y-h,width:w,height:h)
+        var rgba = [UInt8](repeating:0,count:w*h*4)
+        let image = try composite(model:model,assets:assets)
+        rgba.withUnsafeMutableBytes { context.render(image,toBitmap:$0.baseAddress!,rowBytes:w*4,bounds:rect,format:.RGBA8,colorSpace:srgb) }
+        var values = [Double](repeating:0,count:4)
+        for i in stride(from:0,to:rgba.count,by:4) { for c in 0..<4 { values[c] += Double(rgba[i+c])/255 } }
+        guard values[3] > 0 else { return .clear }
+        return RGBAColor(red:min(1,values[0]/values[3]),green:min(1,values[1]/values[3]),blue:min(1,values[2]/values[3]),alpha:values[3]/Double(w*h))
+    }
+
+    /// A bounded source histogram; unaffected by adjustment gestures and canvas navigation.
+    func sourceHistogram(_ asset: EmbeddedImage) throws -> [Int] {
+        let scale = min(1,512.0/Double(max(asset.descriptor.size.width,asset.descriptor.size.height)))
+        let ci = try sourceImage(asset,samplingScale:scale).transformed(by:.init(scaleX:scale,y:scale))
+        let extent = ci.extent.integral, w = Int(extent.width), h = Int(extent.height)
+        guard w > 0, h > 0, w*h <= 1_048_576 else { throw DocumentError.resourceLimit }
+        var data = [UInt8](repeating:0,count:w*h*4), bins = [Int](repeating:0,count:256)
+        data.withUnsafeMutableBytes { context.render(ci,toBitmap:$0.baseAddress!,rowBytes:w*4,bounds:extent,format:.RGBA8,colorSpace:srgb) }
+        for i in stride(from:0,to:data.count,by:4) {
+            if i % 16384 == 0 { try Task.checkCancellation() }
+            let a = Double(data[i+3]); guard a > 0 else { continue }
+            let value = (0.2126*Double(data[i])+0.7152*Double(data[i+1])+0.0722*Double(data[i+2]))*255/a
+            bins[min(255,max(0,Int(value.rounded())))] += 1
+        }
+        return bins
     }
 
 }

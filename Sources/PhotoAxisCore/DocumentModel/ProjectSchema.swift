@@ -104,16 +104,17 @@ public struct ProjectSchema: Codable, Sendable {
 
     public init(_ model: PhotoDocumentModel) {
         id = model.id; name = model.name; canvas = model.canvas; ppi = model.ppi; revision = model.revision
-        formatVersion = model.layers.contains(where: { if case .paint = $0.content { return true }; return false }) ? 4 : model.layers.contains(where: { $0.scan != nil }) ? 3 : (model.investigation == nil ? 1 : 2)
+        formatVersion = model.layers.contains(where: { $0.adjustments.hasLevels || { if case .paint(let p) = $0.content { return p.strokes.contains { $0.kind == .erase || $0.selection != nil } }; return false }($0) }) ? 5 : model.layers.contains(where: { if case .paint = $0.content { return true }; return false }) ? 4 : model.layers.contains(where: { $0.scan != nil }) ? 3 : (model.investigation == nil ? 1 : 2)
         sources = model.sources.values.sorted { $0.id < $1.id }; layers = model.layers.map(Layer.init); investigation = model.investigation
     }
     public func model() throws -> PhotoDocumentModel {
         guard formatIdentifier == "photoaxis.document" else { throw ProjectError.invalidDocument }
-        guard formatVersion <= 4 else { throw ProjectError.newerVersion(formatVersion) }
-        guard (1...4).contains(formatVersion) else { throw ProjectError.unsupportedVersion(formatVersion) }
+        guard formatVersion <= 5 else { throw ProjectError.newerVersion(formatVersion) }
+        guard (1...5).contains(formatVersion) else { throw ProjectError.unsupportedVersion(formatVersion) }
         guard formatVersion >= 3 || ((formatVersion == 2) == (investigation != nil)),
               formatVersion >= 3 || layers.allSatisfy({ $0.scan == nil }),
-              formatVersion == 4 || layers.allSatisfy({ $0.paint == nil }) else { throw ProjectError.invalidDocument }
+              formatVersion >= 4 || layers.allSatisfy({ $0.paint == nil }) else { throw ProjectError.invalidDocument }
+        guard formatVersion >= 5 || layers.allSatisfy({ !($0.imageAdjustments?.hasLevels ?? false) && ($0.paint?.strokes.allSatisfy { $0.kind != .erase && $0.selection == nil } ?? true) }) else { throw ProjectError.invalidDocument }
         if let investigation { guard investigation.itemID == id else { throw ProjectError.invalidDocument } }
         guard name.utf8.count <= 4096, layers.count <= DocumentLimits.maximumLayers,
               sources.count <= DocumentLimits.maximumLayers, Set(layers.map(\.id)).count == layers.count,
@@ -178,8 +179,8 @@ public struct ProjectSchema: Codable, Sendable {
         struct Header: Decodable { let formatIdentifier: String; let formatVersion: Int }
         let header = try JSONDecoder().decode(Header.self,from:data)
         guard header.formatIdentifier == "photoaxis.document" else { throw ProjectError.invalidDocument }
-        guard header.formatVersion <= 4 else { throw ProjectError.newerVersion(header.formatVersion) }
-        guard (1...4).contains(header.formatVersion) else { throw ProjectError.unsupportedVersion(header.formatVersion) }
+        guard header.formatVersion <= 5 else { throw ProjectError.newerVersion(header.formatVersion) }
+        guard (1...5).contains(header.formatVersion) else { throw ProjectError.unsupportedVersion(header.formatVersion) }
         let result = try JSONDecoder().decode(Self.self, from: data); _ = try result.model(); return result
     }
 }

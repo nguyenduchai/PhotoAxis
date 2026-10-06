@@ -27,17 +27,21 @@ struct PaintSession {
 extension PhotoDocument {
     var canPaint: Bool {
         guard !isInteractionLocked, !hasSession || paintSession != nil else { return false }
+        if activeTool == .eraser {
+            guard let layer = selectedLayer, case .paint(let paint) = layer.content else { return false }
+            return !layer.isLocked && layer.isVisible && layer.transform == .identity && paint.size == model.canvas
+        }
         if let layer = selectedLayer, case .paint = layer.content { return !layer.isLocked && layer.isVisible }
         return model.layers.count < DocumentLimits.maximumLayers
     }
     func startPaint(at point: Point2D, source: EmbeddedImage? = nil, offset: Point2D? = nil) throws {
         guard canPaint, !hasSession else { throw DocumentError.activeSession }
-        let kind: PaintStroke.Kind = activeTool == .cloneStamp ? .clone : .brush
+        let kind: PaintStroke.Kind = activeTool == .eraser ? .erase : activeTool == .cloneStamp ? .clone : .brush
         let stroke = PaintStroke(kind:kind,points:[point],diameter:brushSettings.diameter,hardness:brushSettings.hardness,
-                                 opacity:brushSettings.opacity,color:foreground,sourceID:source?.descriptor.id,sourceOffset:offset)
+                                 opacity:brushSettings.opacity,color:foreground,sourceID:source?.descriptor.id,sourceOffset:offset,selection:pixelSelection)
         var candidate = model
         let id = try candidate.appendPaint(stroke,selectedID:selectedLayerID,source:source?.descriptor,name:localization.text("paint.layer"))
-        paintSession = PaintSession(original:model,previousSelection:selectedLayerID,source:source,command:kind == .brush ? .brush:.cloneStamp,
+        paintSession = PaintSession(original:model,previousSelection:selectedLayerID,source:source,command:kind == .erase ? .eraser : kind == .brush ? .brush:.cloneStamp,
                                     stroke:stroke,candidate:candidate,layerID:id)
         if let source { retainPaintAsset(source) }
         selectedLayerID = id; changed?()

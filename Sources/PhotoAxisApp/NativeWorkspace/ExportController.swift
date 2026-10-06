@@ -2,6 +2,7 @@ import AppKit
 import PhotoAxisCore
 
 @MainActor final class ExportController: NSWindowController, NSTextFieldDelegate {
+    let preset = NSPopUpButton()
     let format = NSPopUpButton(), widthField = NSTextField(), heightField = NSTextField(), ppiField = NSTextField(), qualityField = NSTextField()
     let link = NSButton(checkboxWithTitle:"",target:nil,action:nil), alpha = NSButton(checkboxWithTitle:"",target:nil,action:nil)
     let matte = NSColorWell(), preview = ExportPreviewView(), notice = NSTextField(wrappingLabelWithString:""), exportButton = NSButton()
@@ -12,7 +13,7 @@ import PhotoAxisCore
     init(snapshot: ProjectSnapshot, pipeline: ImagePipeline, localization: L10n, defaults: FilePreferences = FilePreferences()) {
         self.snapshot = snapshot; self.pipeline = pipeline; self.localization = localization
         ratio = Double(snapshot.model.canvas.width)/Double(snapshot.model.canvas.height)
-        let panel = NSPanel(contentRect:NSRect(x:0,y:0,width:680,height:460),styleMask:[.titled],backing:.buffered,defer:false)
+        let panel = NSPanel(contentRect:NSRect(x:0,y:0,width:680,height:496),styleMask:[.titled],backing:.buffered,defer:false)
         panel.title = localization.text("action.export"); panel.isReleasedWhenClosed = false
         let root = SurfaceView(); panel.contentView = root; super.init(window:panel)
         preview.frame = NSRect(x:20,y:25,width:280,height:325); preview.imageScaling = .scaleProportionallyUpOrDown
@@ -36,9 +37,21 @@ import PhotoAxisCore
         cancel.frame = NSRect(x:405,y:415,width:115,height:30); root.addSubview(cancel)
         exportButton.title = localization.text("export.chooseLocation"); exportButton.target = self; exportButton.action = #selector(confirm)
         exportButton.bezelStyle = .rounded; exportButton.keyEquivalent = "\r"; exportButton.frame = NSRect(x:525,y:415,width:135,height:30); root.addSubview(exportButton)
+        preset.addItems(withTitles:[localization.text("export.custom")]+QuickExportPreset.allCases.map { localization.text($0.localizationKey) })
+        preset.target = self; preset.action = #selector(presetChanged); preset.setAccessibilityLabel(localization.text("export.quick")); preset.identifier = .init("export.quick")
+        preset.frame = NSRect(x:20,y:410,width:370,height:28); root.addSubview(preset)
+        cancel.frame.origin.y = 455; exportButton.frame.origin.y = 455
         validateAndPreview()
     }
     required init?(coder:NSCoder) { fatalError("Use snapshot initializer") }
+    func usePreset(_ value:QuickExportPreset) {
+        guard let options = try? value.options(canvas:snapshot.model.canvas,ppi:snapshot.model.ppi) else { return }
+        preset.selectItem(at:(QuickExportPreset.allCases.firstIndex(of:value) ?? 0)+1)
+        format.selectItem(at:options.format == .png ? 0:1); widthField.stringValue = String(options.size.width); heightField.stringValue = String(options.size.height)
+        ppiField.stringValue = DocumentNumber.format(options.ppi,language:Locale.current.identifier); qualityField.stringValue = String(options.quality); alpha.state = options.transparency ? .on:.off; link.state = .on
+        validateAndPreview()
+    }
+    @objc private func presetChanged() { if preset.indexOfSelectedItem > 0 { usePreset(QuickExportPreset.allCases[preset.indexOfSelectedItem-1]) } }
     func validated() throws -> ExportOptions {
         guard let width = Int(widthField.stringValue), let height = Int(heightField.stringValue),
               let ppi = DocumentNumber.parse(ppiField.stringValue,language:Locale.current.identifier),
@@ -54,16 +67,16 @@ import PhotoAxisCore
             if field === widthField { heightField.stringValue = String(Int((Double(value)/ratio).rounded())) }
             else if field === heightField { widthField.stringValue = String(Int((Double(value)*ratio).rounded())) }
         }
-        validateAndPreview()
+        preset.selectItem(at:0); validateAndPreview()
     }
-    @objc func optionsChanged() { validateAndPreview() }
+    @objc func optionsChanged() { preset.selectItem(at:0); validateAndPreview() }
     func validateAndPreview() {
         generation += 1; let requested = generation; previewTask?.cancel()
         qualityField.isEnabled = format.indexOfSelectedItem == 1; alpha.isEnabled = format.indexOfSelectedItem == 0
         matte.isEnabled = format.indexOfSelectedItem == 1 || alpha.state == .off
         do {
             let options = try validated(); exportButton.isEnabled = true; notice.textColor = .secondaryLabelColor
-            notice.stringValue = localization.text("export.help")
+            notice.stringValue = "\(options.format.rawValue.uppercased()) · \(options.size.width) × \(options.size.height) px · \(DocumentNumber.format(options.ppi,language:Locale.current.identifier)) PPI\n"+localization.text("export.help")
             previewTask = Task { [weak self] in
                 guard let self else { return }
                 do {

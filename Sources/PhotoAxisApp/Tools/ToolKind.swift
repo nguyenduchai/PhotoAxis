@@ -1,10 +1,13 @@
 import AppKit
 
 enum ToolKind: String, CaseIterable, Hashable {
-    case brush, cloneStamp, move, crop, perspectiveCrop, eyedropper, type, rectangle, ellipse, line, hand, zoom
+    case eraser, marqueeRectangle, marqueeEllipse, brush, cloneStamp, move, crop, perspectiveCrop, eyedropper, type, rectangle, ellipse, line, hand, zoom
     var key: String { "tool." + rawValue }
     var shortcut: String {
         switch self {
+        case .eraser: "E"
+        case .marqueeRectangle: "M"
+        case .marqueeEllipse: "Shift+M"
         case .brush: "B"
         case .cloneStamp: "S"
         case .move: "V"
@@ -30,6 +33,13 @@ enum ToolKind: String, CaseIterable, Hashable {
                 p.move(to: first); for point in points.dropFirst() { p.line(to: point) }
             }
             switch kind {
+            case .eraser:
+                segment([.init(x:3,y:8),.init(x:13,y:19),.init(x:20,y:12),.init(x:10,y:3),.init(x:3,y:8)])
+                segment([.init(x:8,y:13),.init(x:15,y:6)])
+            case .marqueeRectangle, .marqueeEllipse:
+                p.setLineDash([2,2],count:2,phase:0)
+                if kind == .marqueeRectangle { p.appendRect(.init(x:3,y:4,width:16,height:14)) }
+                else { p.appendOval(in:.init(x:3,y:4,width:16,height:14)) }
             case .brush:
                 segment([.init(x:7,y:6),.init(x:17,y:18),.init(x:20,y:15),.init(x:10,y:4)])
                 p.appendOval(in:.init(x:3,y:2,width:7,height:5))
@@ -73,4 +83,9 @@ enum ToolKind: String, CaseIterable, Hashable {
         image.isTemplate = true
         return image
     }
+}
+
+extension ToolKind {
+    var isPaint: Bool { self == .brush || self == .cloneStamp || self == .eraser }
+    var isMarquee: Bool { self == .marqueeRectangle || self == .marqueeEllipse }
 }

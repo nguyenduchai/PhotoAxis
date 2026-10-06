@@ -16,13 +16,13 @@ final class ToolsRailView: SurfaceView {
     init(localization: L10n) {
         self.localization = localization
         columnsButton = WorkspaceButton(title: localization.text("tools.toggleColumns"), symbol: "chevron.right.2")
-        let tools: [ToolKind] = [.move, .crop, .brush, .cloneStamp, .eyedropper, .type, .rectangle, .hand, .zoom]
+        let tools: [ToolKind] = [.move, .marqueeRectangle, .crop, .brush, .eraser, .cloneStamp, .eyedropper, .type, .rectangle, .hand, .zoom]
         slots = tools.map { tool in
-            let group: [ToolKind] = tool == .crop ? [.crop, .perspectiveCrop] : tool == .rectangle ? [.rectangle, .ellipse, .line] : []
+            let group: [ToolKind] = tool == .marqueeRectangle ? [.marqueeRectangle, .marqueeEllipse] : tool == .crop ? [.crop, .perspectiveCrop] : tool == .rectangle ? [.rectangle, .ellipse, .line] : []
             let label = localization.text(tool.key) + " (" + tool.shortcut + ")"
             let button: WorkspaceButton
             if !group.isEmpty {
-                let key = tool == .crop ? "tools.cropGroup" : "tools.shapeGroup"
+                let key = tool == .marqueeRectangle ? "selection.title" : tool == .crop ? "tools.cropGroup" : "tools.shapeGroup"
                 let disclosure = ToolGroupButton(title: localization.text(key))
                 let menu = NSMenu(title: localization.text(key)); menu.autoenablesItems = false
                 for member in group {
@@ -62,6 +62,12 @@ final class ToolsRailView: SurfaceView {
     @objc private func changeColor(_ sender:NSColorWell){guard let color=RGBAColor(sender.color) else{return};if sender===foreground{document?.setForeground(color)}else{document?.background=color;document?.changed?()}}
     func updateNavigationTools(_ selected: ToolKind?) {
         for button in slots {
+            if let group = button as? ToolGroupButton, button.identifier?.rawValue == "tool.marqueeRectangle" {
+                let active = selected == .marqueeRectangle || selected == .marqueeEllipse
+                button.state = active ? .on:.off; button.image = (active ? selected!:.marqueeRectangle).icon()
+                for item in group.flyout?.items ?? [] { item.isEnabled = selected != nil; item.target = self; item.action = #selector(activateGroup(_:)) }
+                button.toolTip = localization.text("selection.help")
+            }
             if let group=button as? ToolGroupButton,button.identifier?.rawValue == "tool.crop" {
                 button.state=(selected == .crop || selected == .perspectiveCrop) ? .on:.off
                 button.image=(selected == .perspectiveCrop ? ToolKind.perspectiveCrop:ToolKind.crop).icon()
@@ -75,7 +81,7 @@ final class ToolsRailView: SurfaceView {
                 button.toolTip=localization.text(selected == nil ? "feature.noDocument":"shape.help")
             }
             if !button.isEnabled { button.toolTip = localization.text(selected == nil ? "feature.noDocument" : "feature.unavailable") }
-            guard let raw = button.identifier?.rawValue.replacingOccurrences(of: "tool.", with: ""), let tool = ToolKind(rawValue: raw), tool == .hand || tool == .zoom || tool == .move || tool == .type || tool == .eyedropper || tool == .brush || tool == .cloneStamp else { continue }
+            guard let raw = button.identifier?.rawValue.replacingOccurrences(of: "tool.", with: ""), let tool = ToolKind(rawValue: raw), tool == .hand || tool == .zoom || tool == .move || tool == .type || tool == .eyedropper || tool == .brush || tool == .cloneStamp || tool == .eraser else { continue }
             button.isEnabled = selected != nil; button.state = selected == tool ? .on : .off
             button.target = self; button.action = #selector(activateNavigationTool(_:))
             if selected != nil { button.toolTip = button.accessibilityLabel() }

@@ -52,6 +52,8 @@ final class MetalPresentationView: MTKView, MTKViewDelegate {
 
 @MainActor
 final class CanvasBorderOverlay: NSView {
+    var pixelSelection: (NSRect, Bool)? { didSet { needsDisplay = true } }
+    var guideX: CGFloat?, guideY: CGFloat?
     var rectangle: NSRect = .zero { didSet { needsDisplay = true } }
     var selectedCorners: [NSPoint] = [] { didSet { needsDisplay = true } }
     var selectionBounds: NSRect? { didSet { needsDisplay = true } }
@@ -67,6 +69,16 @@ final class CanvasBorderOverlay: NSView {
     override func draw(_ dirtyRect: NSRect) {
         NSColor(white: 0.85, alpha: 0.8).setStroke()
         let path = NSBezierPath(rect: rectangle); path.lineWidth = 1; path.stroke()
+        if let (r,ellipse) = pixelSelection {
+            let p = ellipse ? NSBezierPath(ovalIn:r):NSBezierPath(rect:r)
+            NSColor.black.setStroke(); p.lineWidth = 2; p.stroke()
+            NSColor.white.setStroke(); p.lineWidth = 1; p.setLineDash([4,4],count:2,phase:0); p.stroke()
+        }
+        NSColor.systemPink.setStroke()
+        let guides = NSBezierPath(); guides.lineWidth = 1
+        if let x = guideX { guides.move(to:.init(x:x,y:rectangle.minY)); guides.line(to:.init(x:x,y:rectangle.maxY)) }
+        if let y = guideY { guides.move(to:.init(x:rectangle.minX,y:y)); guides.line(to:.init(x:rectangle.maxX,y:y)) }
+        guides.stroke()
         guard selectedCorners.count >= 3 else { return }
         NSColor.controlAccentColor.setStroke()
         let selected = NSBezierPath(); selected.move(to:selectedCorners[0]); selectedCorners.dropFirst().forEach{selected.line(to:$0)}; selected.close(); selected.stroke()
@@ -143,7 +155,7 @@ final class WelcomeCanvasView: SurfaceView {
     }
     var showsBrushOutline = true { didSet { updatePaintCursorVisibility() } }
     private func updatePaintCursorVisibility() {
-        paintCursor.isHidden = !showsBrushOutline || spaceHeld || (document.map { $0.activeTool != .brush && $0.activeTool != .cloneStamp } ?? true)
+        paintCursor.isHidden = !showsBrushOutline || spaceHeld || (document.map { !$0.activeTool.isPaint } ?? true)
     }
     var canvasAppearance = CanvasAppearance() { didSet { if canvasAppearance != oldValue { surfaceColor = NSColor(white:canvasAppearance.background.gray,alpha:1); requestRender() } } }
     private var requestedKey: RenderKey?
@@ -192,7 +204,7 @@ final class WelcomeCanvasView: SurfaceView {
         let switched = self.document !== document || self.pipeline !== pipeline
         self.document = document; self.pipeline = pipeline
         welcome.isHidden = document != nil
-        if switched { renderQueue.cancel(); painting.reset(); livePerspectiveTask?.cancel(); livePerspectiveKey = nil; requestedKey = nil; settleTask?.cancel(); contentEditing.reset(); perspectiveEditing.reset(); cropping.reset(); editing.resetPointer(); spaceHeld = false; panStart = nil; lastPointer = nil; dragCursor = nil; cursorPoint = nil; metal.image = nil; metal.texture = nil; metal.isHidden = true; overlay.isHidden = true; presentedViewport = nil; presentedModel = nil; presentedIsInteractive = false }
+        if switched { renderQueue.cancel(); selecting.cancel(); painting.reset(); livePerspectiveTask?.cancel(); livePerspectiveKey = nil; requestedKey = nil; settleTask?.cancel(); contentEditing.reset(); perspectiveEditing.reset(); cropping.reset(); editing.resetPointer(); spaceHeld = false; panStart = nil; lastPointer = nil; dragCursor = nil; cursorPoint = nil; metal.image = nil; metal.texture = nil; metal.isHidden = true; overlay.isHidden = true; presentedViewport = nil; presentedModel = nil; presentedIsInteractive = false }
         resizeViewport(); updateCropOverlay(); updatePerspectiveOverlay(); updateLivePerspective(); updatePaintCursorVisibility(); contentEditing.refresh(); requestRender(interactive:document?.hasSession == true)
         window?.invalidateCursorRects(for: self)
     }
@@ -270,7 +282,7 @@ final class WelcomeCanvasView: SurfaceView {
     }
     override func mouseMoved(with event: NSEvent) {
         updateCursor(with: event)
-        if document?.activeTool == .brush || document?.activeTool == .cloneStamp { painting.cursor(convert(event.locationInWindow,from:nil)) }
+        if document?.activeTool.isPaint == true { painting.cursor(convert(event.locationInWindow,from:nil)) }
     }
     override func mouseEntered(with event: NSEvent) { updateCursor(with: event) }
     override func cursorUpdate(with event: NSEvent) { updateCursor(with: event) }
@@ -301,7 +313,17 @@ final class WelcomeCanvasView: SurfaceView {
         }
         return .tool(document.activeTool)
     }
+    lazy var selecting = PixelSelectionInteraction(canvas:self)
+    func updateSelectionOverlay() {
+        guard let d = document else { overlay.pixelSelection = nil; overlay.guideX = nil; overlay.guideY = nil; return }
+        let t = d.viewport.transform, factor = d.viewport.zoom/d.viewport.backingScale
+        overlay.pixelSelection = d.pixelSelection.map { s in let p = t.viewPoint(fromDocument:.init(x:s.x,y:s.y)); return (NSRect(x:p.x,y:p.y,width:s.width*factor,height:s.height*factor),s.kind == .ellipse) }
+        if let x = d.activeGuides?.vertical { overlay.guideX = CGFloat(t.viewPoint(fromDocument:.init(x:x,y:0)).x) } else { overlay.guideX = nil }
+        if let y = d.activeGuides?.horizontal { overlay.guideY = CGFloat(t.viewPoint(fromDocument:.init(x:0,y:y)).y) } else { overlay.guideY = nil }
+        overlay.needsDisplay = true
+    }
     func requestRender(interactive:Bool = false) {
+        updateSelectionOverlay()
         guard let document, pipeline != nil, bounds.width > 0, bounds.height > 0 else { renderQueue.cancel(); settleTask?.cancel(); requestedKey = nil; return }
         let id = document.model.id, revision = document.model.revision
         let model = document.presentedModel, assets = document.assets, viewport = document.viewport
@@ -364,7 +386,7 @@ final class WelcomeCanvasView: SurfaceView {
     private func navigationChanged() { painting.cancel(); contentEditing.reset();contentEditing.refresh(); editing.cancelPendingPick(); viewportChanged?(); updateCropOverlay(); updatePerspectiveOverlay(); requestRender(interactive:true) }
     func selectTool(_ kind: ToolKind) {
         guard let document, document.activeTool == kind || document.resolveSession() else { return }
-        if document.activeTool != kind { contentEditing.reset(); editing.resetPointer(); cropping.reset(); perspectiveEditing.reset() }
+        if document.activeTool != kind { selecting.cancel(); contentEditing.reset(); editing.resetPointer(); cropping.reset(); perspectiveEditing.reset() }
         if kind == .crop { do {try document.startCrop()} catch{return} }
         if kind == .perspectiveCrop {do {try document.startPerspective()} catch{return}}
         document.activeTool = kind; toolChanged?(kind); document.changed?(); requestRender(); window?.invalidateCursorRects(for: self)
@@ -395,27 +417,29 @@ final class WelcomeCanvasView: SurfaceView {
         lastPointer = point
         if spaceHeld || document.activeTool == .hand { panStart = point; NSCursor.closedHand.set() }
         else if document.activeTool == .zoom { zoom(to: document.viewport.zoom * (event.modifierFlags.contains(.option) ? 0.5 : 2), anchor: point) }
-        else if document.activeTool == .brush || document.activeTool == .cloneStamp { painting.down(point,option:event.modifierFlags.contains(.option)) }
+        else if document.activeTool.isMarquee { selecting.down(point) }
+        else if document.activeTool.isPaint { painting.down(point,option:event.modifierFlags.contains(.option)) }
         else if document.activeTool == .crop {cropping.down(point)}
         else if document.activeTool == .perspectiveCrop {perspectiveEditing.down(point)}
         else if [.type,.rectangle,.ellipse,.line,.eyedropper].contains(document.activeTool){contentEditing.down(point,shift:event.modifierFlags.contains(.shift))}
         else if event.clickCount==2,let layer=document.selectedLayer,case .text=layer.content{contentEditing.edit(layer.id)}
-        else { editing.down(point,shift:event.modifierFlags.contains(.shift)) }
+        else { editing.down(point,shift:event.modifierFlags.contains(.shift),bypassGuides:event.modifierFlags.contains(.option)) }
     }
     override func mouseDragged(with event: NSEvent) {
         let point = convert(event.locationInWindow, from: nil)
         if spaceHeld || document?.activeTool == .hand {
             if let start = panStart ?? lastPointer { pan(x:point.x-start.x,y:point.y-start.y) }; panStart=point
-        } else if document?.activeTool == .brush || document?.activeTool == .cloneStamp { painting.drag(point) } else if document?.activeTool == .crop {cropping.drag(point)} else if document?.activeTool == .perspectiveCrop {perspectiveEditing.drag(point)} else if let tool=document?.activeTool,[.rectangle,.ellipse,.line,.type,.eyedropper].contains(tool){contentEditing.drag(point,shift:event.modifierFlags.contains(.shift))} else { editing.dragged(point,shift:event.modifierFlags.contains(.shift)) }
+        } else if document?.activeTool.isMarquee == true { selecting.drag(point,shift:event.modifierFlags.contains(.shift)) } else if document?.activeTool.isPaint == true { painting.drag(point) } else if document?.activeTool == .crop {cropping.drag(point)} else if document?.activeTool == .perspectiveCrop {perspectiveEditing.drag(point)} else if let tool=document?.activeTool,[.rectangle,.ellipse,.line,.type,.eyedropper].contains(tool){contentEditing.drag(point,shift:event.modifierFlags.contains(.shift))} else { editing.dragged(point,shift:event.modifierFlags.contains(.shift),bypassGuides:event.modifierFlags.contains(.option)) }
         lastPointer=point
         updateCursor(with: event)
     }
     override func mouseUp(with event: NSEvent) {
-        if document?.activeTool == .brush || document?.activeTool == .cloneStamp { if !spaceHeld { painting.up(convert(event.locationInWindow,from:nil)) } else { painting.cancel() } }
+        if document?.activeTool.isMarquee == true { if !spaceHeld { selecting.up(convert(event.locationInWindow,from:nil),shift:event.modifierFlags.contains(.shift)) } else { selecting.cancel() } }
+        else if document?.activeTool.isPaint == true { if !spaceHeld { painting.up(convert(event.locationInWindow,from:nil)) } else { painting.cancel() } }
         else if document?.activeTool == .crop {if !spaceHeld {cropping.up(convert(event.locationInWindow,from:nil))}else{cropping.reset()}}
         else if document?.activeTool == .perspectiveCrop {if !spaceHeld {perspectiveEditing.up(convert(event.locationInWindow,from:nil))}else{perspectiveEditing.reset()}}
         else if let tool=document?.activeTool,[.rectangle,.ellipse,.line,.type,.eyedropper].contains(tool){if !spaceHeld{contentEditing.up(convert(event.locationInWindow,from:nil),shift:event.modifierFlags.contains(.shift))}}
-        else if !spaceHeld && document?.activeTool != .hand { editing.up(convert(event.locationInWindow,from:nil),shift:event.modifierFlags.contains(.shift)) }
+        else if !spaceHeld && document?.activeTool != .hand { editing.up(convert(event.locationInWindow,from:nil),shift:event.modifierFlags.contains(.shift),bypassGuides:event.modifierFlags.contains(.option)) }
         else { editing.finishPointer() }
         panStart = nil; lastPointer = nil; dragCursor = nil; updateCursor(with: event); window?.invalidateCursorRects(for: self)
     }
@@ -429,6 +453,8 @@ final class WelcomeCanvasView: SurfaceView {
         zoom(to: document.viewport.zoom * (1 + event.magnification), anchor: convert(event.locationInWindow, from: nil))
     }
     override func keyDown(with event: NSEvent) {
+        if event.modifierFlags.contains(.command), event.charactersIgnoringModifiers?.lowercased() == "d" { document?.pixelSelection = nil; document?.changed?(); return }
+        if document?.activeTool.isMarquee == true, event.keyCode == 53 { selecting.cancel(); document?.pixelSelection = nil; document?.changed?(); return }
         if document?.activeTool == .cloneStamp, event.modifierFlags.contains(.option), [36,76].contains(event.keyCode) { painting.chooseSourceAtCursor(); return }
         if document?.paintSession != nil, event.keyCode == 53 { painting.cancel(); return }
         guard event.modifierFlags.intersection([.command, .control, .option]).isEmpty else { super.keyDown(with: event); return }
@@ -444,9 +470,11 @@ final class WelcomeCanvasView: SurfaceView {
         case 49: spaceHeld = true; paintCursor.isHidden = true; refreshCursor(); window?.invalidateCursorRects(for: self)
         default:
             if event.charactersIgnoringModifiers?.lowercased() == "c" {selectTool(event.modifierFlags.contains(.shift) ? .perspectiveCrop:.crop)}
+            else if event.charactersIgnoringModifiers?.lowercased() == "e" { selectTool(.eraser) }
+            else if event.charactersIgnoringModifiers?.lowercased() == "m" { selectTool(event.modifierFlags.contains(.shift) ? .marqueeEllipse:.marqueeRectangle) }
             else if event.charactersIgnoringModifiers?.lowercased() == "b" { selectTool(.brush) }
             else if event.charactersIgnoringModifiers?.lowercased() == "s" { selectTool(.cloneStamp) }
-            else if let key = event.charactersIgnoringModifiers, ["[","]"].contains(key), let d = document, d.activeTool == .brush || d.activeTool == .cloneStamp { d.brushSettings.diameter = min(1000,max(1,d.brushSettings.diameter * (key == "[" ? 0.8:1.25))); d.changed?() }
+            else if let key = event.charactersIgnoringModifiers, ["[","]"].contains(key), let d = document, d.activeTool.isPaint { d.brushSettings.diameter = min(1000,max(1,d.brushSettings.diameter * (key == "[" ? 0.8:1.25))); d.changed?() }
             else if event.charactersIgnoringModifiers?.lowercased() == "v" { selectTool(.move) }
             else if event.charactersIgnoringModifiers?.lowercased() == "t" {selectTool(.type)}
             else if event.charactersIgnoringModifiers?.lowercased() == "i" {selectTool(.eyedropper)}
