@@ -223,8 +223,27 @@ import PhotoAxisCore
         defer { window.close(); defaults.removePersistentDomain(forName: suite) }
         let samples = PresentationSamples()
         window.workspaceView.canvas.metal.presentationObserver = { samples.append($0) }
+        // Keep this short opt-in measurement visible even if XCTest's app is
+        // inactive. An occluded MTKView may stop acquiring/presenting drawables.
+        // This is a hosted probe condition, not the shipping window policy.
+        window.window?.level = .floating
         window.showWindow(nil); window.workspaceView.refreshDocuments(coordinator)
-        try await Task.sleep(for: .milliseconds(250))
+        window.window?.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+        window.workspaceView.layoutSubtreeIfNeeded()
+        // A fixed delay did not establish that WindowServer had shown even one
+        // drawable. Wait for a real full-quality presentation before measuring.
+        let warmupStart = now()
+        while now() - warmupStart < 5 && !samples.snapshot().contains(where: { !$0.interactive && $0.presentedTime > $0.requestTime }) {
+            if window.workspaceView.canvas.presentedModel == model && !window.workspaceView.canvas.presentedIsInteractive {
+                // Hosted XCTest may leave the window inactive. Request a draw
+                // of the completed full-quality frame; require its actual
+                // presented callback, never a sleep or worker completion alone.
+                window.workspaceView.canvas.metal.draw()
+            }
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        let warmedUp = samples.snapshot().contains { !$0.interactive && $0.presentedTime > $0.requestTime }
         var activeWindows: [[Double]] = []
         for _ in 0..<5 {
             let begin = now()
@@ -236,16 +255,48 @@ import PhotoAxisCore
             try await Task.sleep(for: .milliseconds(180))
         }
         try await Task.sleep(for: .milliseconds(250))
-        let valid = samples.snapshot().filter { $0.interactive && $0.presentedTime > $0.requestTime }
-        var result: [String: Any] = ["scope": "Native MTKView drawable presentation from synthetic pan requests; NOT physical mouse latency or M1/16GB qualification", "presentationAvailable": !valid.isEmpty,"count": valid.count]
+        let raw = samples.snapshot(), metrics = NativePresentationMetrics(samples: raw, windows: activeWindows)
+        let valid = metrics.samples
+        var result: [String: Any] = ["scope": "Visible floating hosted-test MTKView, after an observed full-quality drawable; unique synthetic pan requests only. Foreground/occlusion recorded separately; NOT normal-window physical mouse latency or M1/16GB qualification", "presentationAvailable": !valid.isEmpty,"count": valid.count,
+            "warmupPresented": warmedUp, "warmupSeconds": activeWindows[0][0] - warmupStart,
+            "rawPresentedCount": raw.count, "duplicateDrawablesExcluded": metrics.duplicateCount,
+            "applicationActive": NSApp.isActive, "windowVisible": window.window?.isVisible == true,
+            "windowKey": window.window?.isKeyWindow == true,
+            "windowUnoccluded": window.window?.occlusionState.contains(.visible) == true]
         result["activeWindows"] = activeWindows
         result["gpuPreviewEnabled"] = ProcessInfo.processInfo.environment["PHOTOAXIS_GPU_PREVIEW"] != "0"
-        result["activeWindowFPS"] = activeWindows.map { range in Double(valid.filter { $0.presentedTime >= range[0] && $0.presentedTime <= range[1] }.count) / (range[1]-range[0]) }
+        result["activeWindowFPS"] = metrics.framesPerSecond
         if !valid.isEmpty {
             result["requestToPresent"] = stats(valid.map { $0.presentedTime-$0.requestTime })
             result["samples"] = valid.map { ["requestTime": $0.requestTime,"presentedTime": $0.presentedTime] }
         }
         try write("native-presentation.json",result)
+        try await ProjectStore(pipeline:p).save(snapshot,to:root.appendingPathComponent("native-probe-24mp-10layers.paxis"))
+        XCTAssertTrue(warmedUp, "No full-quality drawable was presented; this run cannot measure native performance")
+        XCTAssertFalse(valid.isEmpty, "No measured pan request reached presentation; a zero-frame probe must not pass")
+        XCTAssertTrue(metrics.framesPerSecond.allSatisfy { $0 > 0 }, "At least one pan run produced no displayed frames; inspect foreground/occlusion diagnostics")
     }
 
+}
+
+/// Redraws of one texture are not additional completed input updates. Exclude
+/// warmup/settle requests and retain the first presentation of each request.
+struct NativePresentationMetrics {
+    let samples: [CanvasPerformanceTrace.Sample]
+    let duplicateCount: Int
+    let framesPerSecond: [Double]
+    init(samples raw: [CanvasPerformanceTrace.Sample], windows: [[Double]]) {
+        let ranges = windows.filter { $0.count == 2 && $0[0].isFinite && $0[1].isFinite && $0[1] > $0[0] }
+        let eligible = raw.filter { sample in
+            sample.interactive && sample.requestTime.isFinite && sample.presentedTime.isFinite && sample.presentedTime > sample.requestTime &&
+                ranges.contains { sample.requestTime >= $0[0] && sample.requestTime < $0[1] }
+        }.sorted { $0.presentedTime < $1.presentedTime }
+        var seen = Set<Double>()
+        let unique = eligible.filter { seen.insert($0.requestTime).inserted }
+        samples = unique
+        duplicateCount = eligible.count - unique.count
+        framesPerSecond = ranges.map { range in
+            Double(unique.filter { $0.requestTime >= range[0] && $0.requestTime < range[1] && $0.presentedTime <= range[1] }.count) / (range[1] - range[0])
+        }
+    }
 }

@@ -5,6 +5,37 @@ import XCTest
 import PhotoAxisCore
 @testable import PhotoAxis
 
+final class PresentationMeasurementTests: XCTestCase {
+    private func sample(_ request: Double, _ presented: Double, interactive: Bool = true) -> CanvasPerformanceTrace.Sample {
+        .init(requestTime: request, presentedTime: presented, inputTime: nil, interactive: interactive)
+    }
+    func testWarmupSettleAndDuplicateRedrawDoNotInflateInteractiveFPS() {
+        let result = NativePresentationMetrics(samples: [
+            sample(0.8, 1.02), // warmup request, presented during the measured run
+            sample(1.1, 1.12), sample(1.1, 1.18), // redraw of the same input
+            sample(1.2, 1.23), sample(1.3, 1.35, interactive: false),
+            sample(1.9, 2.02) // late completion is latency evidence, not a frame in the active interval
+        ], windows: [[1, 2]])
+        XCTAssertEqual(result.samples.map(\.requestTime), [1.1, 1.2, 1.9])
+        XCTAssertEqual(result.samples.first?.presentedTime, 1.12)
+        XCTAssertEqual(result.duplicateCount, 1)
+        XCTAssertEqual(result.framesPerSecond, [2])
+    }
+    func testNoDrawablesAndMissingRunRemainVisibleAsZeroFrames() {
+        let empty = NativePresentationMetrics(samples: [], windows: [[1, 2], [3, 4]])
+        XCTAssertTrue(empty.samples.isEmpty); XCTAssertEqual(empty.framesPerSecond, [0, 0])
+        let partial = NativePresentationMetrics(samples: [sample(1.1, 1.15)], windows: [[1, 2], [3, 4]])
+        XCTAssertEqual(partial.framesPerSecond, [1, 0])
+    }
+    func testInvalidTimingAndPausesCannotBecomePerformanceSamples() {
+        let result = NativePresentationMetrics(samples: [sample(.nan, 1.2), sample(1.1, .infinity),
+            sample(1.2, 1.1), sample(2.5, 2.6), sample(3.1, 3.15)],
+            windows: [[1, 2], [2, 2], [.nan, 3], [3, 4]])
+        XCTAssertEqual(result.samples.map(\.requestTime), [3.1])
+        XCTAssertEqual(result.framesPerSecond, [0, 1])
+    }
+}
+
 @MainActor final class PerformanceRegressionTests: XCTestCase {
     func pixels(_ image: CGImage) throws -> [UInt8] {
         let c = try ContentRasterizer.context(CanvasSize(width: image.width, height: image.height))
