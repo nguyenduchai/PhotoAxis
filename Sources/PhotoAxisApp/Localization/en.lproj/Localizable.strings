@@ -273,7 +273,7 @@
 "adjustment.contrast" = "Contrast";
 "adjustment.saturation" = "Saturation";
 "adjustment.reset" = "Reset Image Adjustments";
-"adjustment.help" = "Exposure −4…+4 EV; other values −100…+100%. Return commits numbers, Escape cancels; toggle to compare.";
+"adjustment.help" = "Exposure −4…+4 EV; color −100…+100%; Levels 0–255, gamma 0.1–10, black below white. Return commits, Escape cancels; toggle to compare.";
 "adjustment.invalid" = "Invalid value. Exposure −4…+4 EV; Brightness/Contrast/Saturation −100…+100.";
 "adjustment.unavailable" = "Select an unlocked image layer and finish the current edit to adjust it.";
 "command.adjustments" = "Image Adjustments";

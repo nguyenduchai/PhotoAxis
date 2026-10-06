@@ -273,7 +273,7 @@
 "adjustment.contrast" = "Độ tương phản";
 "adjustment.saturation" = "Độ bão hòa";
 "adjustment.reset" = "Đặt lại điều chỉnh ảnh";
-"adjustment.help" = "Phơi sáng −4…+4 EV; các giá trị khác −100…+100%. Return chốt số, Escape hủy; bật/tắt để so sánh.";
+"adjustment.help" = "Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.";
 "adjustment.invalid" = "Giá trị không hợp lệ. Phơi sáng −4…+4 EV; Độ sáng/Tương phản/Bão hòa −100…+100.";
 "adjustment.unavailable" = "Chọn layer ảnh không khóa và hoàn tất phiên chỉnh hiện tại để điều chỉnh.";
 "command.adjustments" = "Điều chỉnh ảnh";
