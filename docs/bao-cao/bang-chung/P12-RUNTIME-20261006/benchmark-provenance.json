@@ -1,0 +1,41 @@
+{
+  "testToolingCommit": "4da0a0b3fb0dbc1bf5d265a1d82a309254bf73e5",
+  "shippingSourceCommit": "83bf7fb2fb83b1d759bda6b2d5cd68549e58e4ee",
+  "productionSourceChanged": false,
+  "configuration": "Release arm64 ENABLE_TESTABILITY=YES; isolated app bundle ID local.photoaxis.p12.runtime.tests",
+  "machine": {
+    "chip": "Apple M1 Pro",
+    "ramBytes": 34359738368,
+    "os": "27.0.1",
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "backingScale": 2,
+    "targetM1_16GB": false,
+    "targetMacOS14": false,
+    "nonRetinaHardware": false
+  },
+  "resultBundle": "$BUILD_ROOT/P12-RUNTIME-20261006/all-benchmarks.xcresult",
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "benchmarkAppBinarySHA256": "eb40a826164991c84a8e155c2153d732c0ad5f9d38aba4c23c50bc27e70a053c",
+  "shippingBinaryIsDifferentBuildConfiguration": true,
+  "scope": "Visible floating hosted-test MTKView, after an observed full-quality drawable; unique synthetic pan requests only. Foreground/occlusion recorded separately; NOT normal-window physical mouse latency or M1/16GB qualification",
+  "nativeConditions": {
+    "warmupPresented": true,
+    "warmupSeconds": 0.20276283333078027,
+    "applicationActive": true,
+    "windowVisible": true,
+    "windowKey": true,
+    "windowUnoccluded": true
+  },
+  "runs": 5,
+  "fixture": "synthetic 6000x4000 source seed0 + 2000x2000 seed4; 2 image/4 text/4 shape layers",
+  "physicalPointerMeasured": false,
+  "continuousFPSQualified": false,
+  "productSpeedupClaimed": false,
+  "notes": [
+    "Original low-FPS probe lacked observed warmup/occlusion gating and zero-frame assertions; retained as historical only.",
+    "Floating level is opt-in hosted benchmark setup only; production window behavior is unchanged.",
+    "Native GUI QA used exact shipping build12; no performance trace was generated because LSEnvironment did not enable it."
+  ]
+}

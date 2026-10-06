@@ -1,3 +1,16 @@
+# P12 runtime — cập nhật 06/10/2026, sản phẩm vẫn build 12
+
+Đã sửa **lỗi test báo PASS khi thiếu frame trình bày**, không thay renderer/app. Full suite hiện hành258 ca:251 PASS/1 FAILTelex/6 SKIP;6 benchmarkRelease và18policy testsPASS. [Báo cáo](bao-cao/P12_RUNTIME_2026-10-06.md).
+
+- **PERF-03:** raw3,83–37,78 FPS ở báo cáo công cụ cơ bản là lịch sử từ probe thiếu warmup/occlusion/zero-frame gating; chưa đủ kết luận regression sản phẩm. Probe mới chờ drawable thực, đếm request unique và giữ visible:148 mẫu/5 lượt/51,50–55,55 FPS/p9539,41 ms. Phạm vi floating hosted-test, không chuột thật/normal-window continuous/máyM1–16GB. App code/binary không đổi nên không nhận tăng tốc. Các lượt warmup/occlusion FAIL và số đo riêng144 mẫu được giữ.
+- **A22:** simulated Telex vẫn FAIL. Native phím ASCII sau shortcut chuyển nguồn chưa chuyển dấu; HIToolbox chỉ xác nhậnABC selected, Telex/VNI enabled. Thông tin lịch sử “VNI chưa khả dụng” không còn mô tả host hiện tại, nhưng **enabled không chứng minh active/composition**. Paste/SaveAs/reopen chỉ chứng minh luồng Text/file, không chứng nhận bộ gõ.
+- **PERF-01/02:** `MDB_MAP_FULL` và2QoSwarnings trong suite còn;5 vòng full quota/cache=0 không chứng nhận leak-free/driver ổn định. CPU/GPU memory dài hạn/máy đích/physical settle còn mở.
+- **A39/R02:** native VI open/pan/cancel/paste/SaveAs/WebJPEG/reopen11 lớp và auditPASS theo phạm vi; không full workflow VI–EN/shortcut/layout sweep. Không có physical-input latency trace ở lượtGUI này.19/43 vẫn thuộcbuild 3; public/signing/notary/cài sạch, dữ liệuScan/fullPaint/Privacy/100 ảnh/OCRcoldwarm giữ trạng thái cũ.
+
+Các phần bên dưới giữ làm lịch sử theo build/ngày; mục chưa có nghiệm thu không đổi thành PASS.
+
+---
+
 # Phạm vi build 12 — công cụ cơ bản, 06/10/2026
 
 Gói C01–C09 đã triển khai và kiểm chứng local. Full suite 255 ca: 248 PASS/1 FAIL Telex đã biết/6 SKIP; 14 ca mới PASS. Sáu benchmark riêng và Release PASS. Native VI/EN/bản giao/DMG có bằng chứng trong [báo cáo](bao-cao/CONG_CU_CO_BAN_2026-10-06.md); phần build 11 bên dưới là lịch sử.

@@ -47,9 +47,15 @@
       "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-qa.json",
       "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-output-audit.json",
       "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json",
-      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json"
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json",
+      "docs/bao-cao/P12_RUNTIME_2026-10-06.md",
+      "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/build-manifest.json",
+      "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/native-qa.json",
+      "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/native-output-audit.json",
+      "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/benchmark-provenance.json",
+      "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/release-preflight.json"
     ],
-    "reason": "Build12 C01-C09 local native implementation and scoped QA complete. Full255:248PASS/1knownTelexFAIL/6opt-inSKIP;14newPASS;6ReleasebenchmarksPASS. Worker p95 9.00-17.26ms; synthetic native64samples p95 55.70ms with3.83-37.78FPS; continuous/native/target qualification remains open. VI/EN project/layout and VI Levels/preset/Brush/Eraser/ROI/export audit PASS. Baseline19/43 is historical build3. Target/IME/fullacceptance/MetalQoS/fullquota/signing/install gates and build12 remoteCI remain open."
+    "reason": "Build12 production/source83bf7fb unchanged; P12 runtime tooling4da0a0b fixes zero-frame falsePASS/measurement setup, full258:251PASS/1knownTelexFAIL/6opt-inSKIP;3newregressionsPASS/18toolingPASS/6ReleasebenchmarksPASS. Floating hosted synthetic148samples/51.50-55.55FPS/p9539.41ms; scoped nativeVI Open/pan/cancel/clipboard/SaveAs/WebJPEG/reopen11layers and ZIP/source/ICC/PPI auditPASS. No nativephysicalinput trace/fullA39/IME qualification; ABCselected with Telex/VNIenabled not active-confirmed. Baseline19/43 historicalbuild3. Target/IME/fullacceptance/MetalQoS/fullquota/signing/install/remoteCI gates remain open."
   },
   "R03": {
     "status": "CHUA_KIEM_CHUNG",

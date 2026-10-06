@@ -233,3 +233,10 @@ Trace chỉ bật khi PHOTOAXIS_PERFORMANCE_TRACE có đường dẫn cục bộ
 Lượt thử tách worker và tạo CIContext riêng giữ Metal allocation gần gấp đôi trong process mới (cycle4 sau đóng:1.231,34→2.552,27MiB), dù RSS chỉ tăng nhẹ. Vì vậy coordinator vẫn giữ ba actor/queue/cache riêng nhưng dùng chung ImageRenderResources immutable (CIContext/device), từng pipeline có command queue riêng. CIFilter/kernel mutable không chia sẻ giữa actor. Apple công bố CIContext dùng được từ nhiều thread; [tài liệu CIContext](https://developer.apple.com/documentation/coreimage/cicontext). Không dùng khóa tuần tự quanh toàn bộ worker vì sẽ đưa tác vụ nền về cùng hàng đợi tương tác.
 
 Regression đồng thời canvas/full export/ROI và clearCaches kiểm pixel từ tám lượt, cùng phép đo lifecycle fresh-process trước/sau dùng để đánh giá pool. Cache pixel của actor vẫn giới hạn độc lập; clearCaches không thay nội dung texture đã hoàn tất. Dữ liệu thử context riêng được giữ làm bằng chứng thử nghiệm, không dùng làm số đo sản phẩm cuối.
+
+
+## 06/10/2026 — Bộ đo trình bày native có kiểm điều kiện (P12 runtime)
+
+FPS của hosted MTKView phải chờ ít nhất một full-quality drawable được trình bày. Vẽ lại cùng request không phải thêm một cập nhật input; warmup/settle/pause loại khỏi mẫu tương tác, frame về muộn chỉ ghi latency. Probe opt-in phải FAIL khi không có frame hoặc thiếu cả một lượt. Ghi foreground/key/occlusion; giữ cửa sổ floating trong test để tránh đo một MTKView bị che. Production window policy không đổi. Không dùng scope này chứng nhận chuột thật/continuous FPS/máy chuẩn hoặc so trực tiếp với raw probe cũ thiếu kiểm điều kiện.
+
+Script test giữ đúng exit code XCTest và luôn in đường dẫn bundle chẩn đoán sau khi test chạy, kể cả FAIL. Lỗi setup trước khi tạo bundle không được tuyên bố đã có kết quả test. Đây là quyết định về độ tin cậy bằng chứng; sản phẩm/source83bf7fb/build12 không đổi. [Báo cáo](bao-cao/P12_RUNTIME_2026-10-06.md).

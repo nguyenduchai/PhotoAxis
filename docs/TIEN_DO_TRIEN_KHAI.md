@@ -1,3 +1,16 @@
+# P12 runtime — kiểm chứng bộ đo và lưu/xuất native, 06/10/2026
+
+**DONE phần độc lập local; P12/R02 vẫn BLOCKED_EXTERNAL.** Sửa test có thể báo PASS khi 0 frame: chờ full-quality presented, đếm request unique, loại warmup/settle/duplicate, FAIL nếu thiếu frame/lượt. Floating chỉ dùng trong hosted benchmark opt-in, không đổi cửa sổ sản phẩm. Sửa `check.sh` giữ bundle locator khi FAIL và trả đúng exit code.
+
+- Full Debug **258 ca:251 PASS/1 FAIL Telex đã biết/6 SKIP opt-in**; **3 hồi quy đo frame mới PASS**. Release benchmark **6/6 PASS**,18 release-tooling tests PASS (2 mới), Release/localization678 khóa–547refs/project/codesign PASS.
+- Probe cuối148 mẫu/5 lượt pan mô phỏng24 MP/10 lớp: **51,50–55,55 FPS, p95 request→present39,41 ms** trên M1 Pro32 GiB/macOS 27/Xcode 27/Retina 2×. Lượt visible riêng trước đó144 mẫu/50,80–53,53 FPS/p9547,10 ms được giữ riêng. Không chứng nhận native physical-input/continuous FPS/máy đích, không nhận app tăng tốc từ việc đổi harness.
+- Worker p95 pan12,03/zoom12,91/slider9,99/Perspective17,42 ms; stress40 MP/50layer/120 MP/5 tab/5 vòng PASS, cache decoded=0 khi đóng; Recovery 10,56 s. Cảnh báo Metal/QoS và memory dài hạn còn mở.
+- Native VI: mở 10 lớp/pan/Escape/pasteText/SaveAs/WebJPEG/quit–reopen11 lớp/Saved PASS theo phạm vi. ZIP CRC/10 lớp cũ/byte nguồn/SHA/JPEG2048×1365/ICC+sRGB/144 PPI PASS; hash giữ nguyên sau reopen. Telex/VNI đã enabled nhưng active nguồn Việt trong editor chưa xác nhận; lượt phím vẫn ASCII. Không có physical-input latency trace và chưa rerun toàn bộ VI–EN/A39.
+- Test/tooling commit **4da0a0b** trên `codex/p12-runtime`; production source **83bf7fb**, build 12, Release UUID/executable/Core SHA không đổi so bản đã giao. Không tạo DMG mới từ test-only, chưa push/CI/deploy ở chặng này.
+- [Báo cáo](bao-cao/P12_RUNTIME_2026-10-06.md), [bằng chứng](bao-cao/bang-chung/P12-RUNTIME-20261006/README.md). `releaseReady=false`;19/43 là nghiệm thu build 3 lịch sử. Tiếp theo còn A22/IME/full native acceptance, máy chuẩn/macOS 14/non-Retina/FPS dài hạn, quota/dữ liệu thực và ký/notary/cài sạch.
+
+---
+
 # Công cụ cơ bản — build 12, 06/10/2026
 
 **DONE triển khai và kiểm chứng local:** Tẩy Paint; Levels/histogram; Guides/căn canvas; sao chép/preset chỉnh ảnh; xuất nhanh; vùng chọn chữ nhật/elip. Bổ sung Eyedropper 1/3/5 px, 8 màu gần đây và bố cục Tập trung/Đầy đủ native. Giữ Tối/Sáng/Theo hệ thống. [Phạm vi đã duyệt](DAC_TA_CONG_CU_CO_BAN.md), [hướng dẫn](HUONG_DAN_CONG_CU_CO_BAN.md).
