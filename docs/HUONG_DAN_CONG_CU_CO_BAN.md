@@ -1,6 +1,6 @@
 # Các công cụ cơ bản — build12
 
-**Bố cục:** chọn Tập trung hoặc Đầy đủ ngay dưới bốn mục Chỉnh sửa/OCR/Bảng ảnh/Làm mờ–che ở bảng bên phải. Tập trung cho toàn bộ vùng dưới các tab Thuộc tính/Lớp/Lịch sử; Đầy đủ hiện inspector và danh sách Lớp đồng thời. Cài đặt → Chung vẫn có Tối, Sáng, Theo hệ thống.
+**Workspace từ build 13:** chỉ có một bố cục. Dưới bốn mục Chỉnh sửa/OCR/Bảng ảnh/Làm mờ–che, dùng các tab **Thuộc tính · Lớp · Lịch sử** để mở nội dung cần thao tác. Thuộc tính có màu và thông số của lớp đang chọn; Lớp dùng chọn/sắp xếp/độ mờ; Lịch sử dùng hoàn tác. Nút **Thu gọn các bảng** nằm cạnh mô tả ở đầu bảng và luôn có trong mọi trang; mở lại bằng nút mũi tên ở cạnh phải hoặc menu Xem. Kéo đường chia để đổi độ rộng. Cài đặt → Chung vẫn có Tối, Sáng, Theo hệ thống. Lựa chọn Tập trung/Đầy đủ của build 12 đã bỏ.
 
 **Tẩy (E):** trước tiên vẽ bằng Brush hoặc Clone, chọn lớp vẽ ở tab Lớp. Chọn E, chỉnh cỡ/độ cứng/độ đậm ở options bar và kéo trên ảnh. Thả chuột chốt một lệnh Undo; Escape hủy nét đang kéo. Tẩy xóa độ trong suốt trong lớp vẽ và để lộ lớp bên dưới, giữ nguyên ảnh nguồn. Chỉ tẩy lớp vẽ hiện, không khóa, chưa biến đổi, có kích thước canvas hiện hành. Khi điều kiện không đúng, tooltip ở options bar giải thích. Không tẩy lớp ảnh/text/shape hoặc lớp Paint đã Move/Crop/scale/Perspective.
 

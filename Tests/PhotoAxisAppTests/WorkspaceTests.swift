@@ -200,7 +200,7 @@ final class WorkspaceTests: XCTestCase {
                 XCTAssertTrue(group.flyout!.items.allSatisfy { !$0.isEnabled })
             } else { XCTAssertFalse(button.isEnabled) }
         }
-        root.sidebar.inspectorTabs.selectedSegment = 1; root.sidebar.changeInspector()
+        root.sidebar.inspectorTabs.selectedSegment = 2; root.sidebar.changeInspector()
         XCTAssertEqual(root.sidebar.inspectorMessage.stringValue, "Chưa có lịch sử chỉnh sửa.")
         XCTAssertFalse(root.optionsBar.applyButton.isEnabled)
         XCTAssertFalse(root.optionsBar.cancelButton.isEnabled)

@@ -108,6 +108,7 @@ import PhotoAxisCore
             sidebar.frame = NSRect(x:0,y:0,width:260,height:640); sidebar.layoutSubtreeIfNeeded()
             XCTAssertEqual(sidebar.pageButtons.count,4); XCTAssertTrue(sidebar.pageSelector.isHidden)
             var changes: [Int] = []; sidebar.pageChanged = { changes.append($0) }
+            var collapses = 0; sidebar.collapse = { collapses += 1 }
             for (i,button) in sidebar.pageButtons.enumerated() {
                 XCTAssertFalse(button.isHidden); XCTAssertTrue(sidebar.bounds.contains(button.frame))
                 let textWidth = (button.title as NSString).size(withAttributes:[.font:button.font!]).width
@@ -115,8 +116,12 @@ import PhotoAxisCore
                 button.performClick(nil); XCTAssertEqual(sidebar.selectedPage,i)
                 XCTAssertEqual(button.state,.on)
                 for (j,page) in pages.enumerated() { XCTAssertEqual(page.isHidden,i != j+1) }
+                XCTAssertFalse(sidebar.collapseButton.isHidden)
+                XCTAssertTrue(sidebar.bounds.contains(sidebar.collapseButton.frame))
+                XCTAssertFalse(sidebar.collapseButton.frame.intersects(sidebar.pageHelp.frame))
+                sidebar.collapseButton.performClick(nil)
             }
-            XCTAssertEqual(changes,[1,2,3]); XCTAssertFalse(sidebar.pageHelp.stringValue.isEmpty)
+            XCTAssertEqual(changes,[1,2,3]); XCTAssertEqual(collapses,4); XCTAssertFalse(sidebar.pageHelp.stringValue.isEmpty)
         }
     }
     func testSettingsCategoriesBilingualMinimumLayoutAndLiveWorkspaceControls() {

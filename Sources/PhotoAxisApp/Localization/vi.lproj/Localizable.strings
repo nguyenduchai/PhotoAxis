@@ -63,7 +63,7 @@
 "panel.properties" = "Thuộc tính";
 "panel.history" = "Lịch sử";
 "panel.layers" = "Lớp";
-"panel.inspector" = "Thuộc tính và Lịch sử";
+"panel.inspector" = "Thuộc tính, Lớp và Lịch sử";
 "panel.noLayer" = "Chưa chọn lớp.\nThuộc tính của lớp sẽ hiển thị tại đây.";
 "panel.noLayers" = "Chưa có lớp.\nMở hoặc tạo tài liệu để bắt đầu.";
 "panel.noHistory" = "Chưa có lịch sử chỉnh sửa.";
@@ -687,9 +687,6 @@
 "adjustment.savePreset" = "Lưu thiết lập có tên…";
 "adjustment.deletePreset" = "Xóa thiết lập…";
 "adjustment.presetName" = "Tên duy nhất, tối đa 64 ký tự";
-"workspace.focused" = "Tập trung";
-"workspace.full" = "Đầy đủ";
-"workspace.layoutMode" = "Bố cục workspace";
 "export.quick" = "Xuất nhanh";
 "export.custom" = "Tùy chỉnh";
 "export.preset.webJPEG" = "Web · JPEG ≤2048px · 85%";

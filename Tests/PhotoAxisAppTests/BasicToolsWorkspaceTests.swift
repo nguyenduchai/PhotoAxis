@@ -4,11 +4,13 @@ import PhotoAxisCore
 @testable import PhotoAxis
 
 @MainActor final class BasicToolsWorkspaceTests: XCTestCase {
-    func testFocusedFullBilingualLayoutAndNativeLevelsGesture() async throws {
+    func testUnifiedBilingualLayoutLegacyPreferencesAndNativeLevelsGesture() async throws {
         for language in [InterfaceLanguage.vietnamese,.english] {
             let (d,p) = try await PaintLiveTests().fixture(), c = DocumentCoordinator(localization:L10n(choice:language),pipeline:p)
             try c.add(d)
             let suite = "ToolsLayout-"+UUID().uuidString, defaults = UserDefaults(suiteName:suite)!, prefs = WorkspacePreferences(defaults:defaults)
+            // Old Full-mode settings must no longer reintroduce a second layout.
+            defaults.set(false,forKey:"workspace.focused.v1")
             let host = WorkspaceWindowController(preferences:prefs,localization:L10n(choice:language),restoreFrame:false)
             defer { host.workspaceView.canvas.display(nil,pipeline:p); host.close(); c.remove(d.model.id); defaults.removePersistentDomain(forName:suite) }
             c.changed = { [weak host,weak c] in if let c { host?.workspaceView.refreshDocuments(c) } }
@@ -17,9 +19,28 @@ import PhotoAxisCore
             XCTAssertEqual(sidebar.inspectorTabs.segmentCount,3); XCTAssertFalse(sidebar.adjustmentControls.isHidden); XCTAssertTrue(sidebar.layerList.isHidden)
             sidebar.inspectorTabs.selectedSegment = 1; sidebar.changeInspector(); host.workspaceView.layoutSubtreeIfNeeded()
             XCTAssertFalse(sidebar.layerList.isHidden); XCTAssertTrue(sidebar.adjustmentControls.isHidden)
-            prefs.focusedWorkspace = false; host.reloadLayout()
-            XCTAssertEqual(sidebar.inspectorTabs.segmentCount,2); XCTAssertFalse(sidebar.layerList.isHidden); XCTAssertFalse(sidebar.adjustmentControls.isHidden)
-            prefs.focusedWorkspace = true; host.reloadLayout()
+            let beforeNavigation = d.model, state = d.history.stateID
+            host.reloadLayout()
+            XCTAssertEqual(sidebar.inspectorTabs.selectedSegment,1)
+            XCTAssertEqual(sidebar.inspectorTabs.segmentCount,3); XCTAssertFalse(sidebar.layerList.isHidden)
+            XCTAssertTrue(sidebar.adjustmentControls.isHidden)
+            sidebar.inspectorTabs.selectedSegment = 2; sidebar.changeInspector(); host.reloadLayout()
+            XCTAssertEqual(sidebar.inspectorTabs.selectedSegment,2)
+            XCTAssertFalse(sidebar.historyList.isHidden); XCTAssertTrue(sidebar.layerList.isHidden)
+            XCTAssertTrue(sidebar.colorControls.isHidden); XCTAssertFalse(sidebar.collapseButton.isHidden)
+            sidebar.collapseButton.performClick(nil); XCTAssertTrue(prefs.layout.panelCollapsed)
+            host.togglePanel(); XCTAssertFalse(prefs.layout.panelCollapsed)
+            XCTAssertEqual(sidebar.inspectorTabs.selectedSegment,2)
+            sidebar.inspectorTabs.selectedSegment = 0; sidebar.changeInspector(); host.workspaceView.layoutSubtreeIfNeeded()
+            XCTAssertEqual(d.model,beforeNavigation); XCTAssertEqual(d.history.stateID,state)
+            XCTAssertFalse(sidebar.adjustmentControls.isHidden); XCTAssertTrue(sidebar.layerList.isHidden)
+            for width in [260.0,300,420] {
+                var layout = prefs.layout; layout.panelWidth = width; prefs.layout = layout; host.reloadLayout()
+                XCTAssertTrue(sidebar.bounds.contains(sidebar.collapseButton.frame))
+                XCTAssertFalse(sidebar.collapseButton.frame.intersects(sidebar.pageHelp.frame))
+                XCTAssertTrue(sidebar.colorControls.superview!.bounds.contains(sidebar.colorControls.frame))
+                XCTAssertTrue(sidebar.adjustmentControls.superview!.bounds.contains(sidebar.adjustmentControls.frame))
+            }
             let controls = sidebar.adjustmentControls, slider = controls.sliders[5], window = host.window!
             let original = d.model
             // Scroll the gamma row into view, then use actual AppKit tracking methods.

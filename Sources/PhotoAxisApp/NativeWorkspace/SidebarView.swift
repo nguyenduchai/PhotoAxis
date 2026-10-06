@@ -11,13 +11,10 @@ final class ColorPreviewView: NSView {
 
 @MainActor
 final class SidebarView: SurfaceView {
-    var preferences = WorkspacePreferences()
-    let layoutMode = NSSegmentedControl()
-    private var focused = false
     let pageSelector = NSPopUpButton()
     private(set) var pageButtons: [NSButton] = []
     let pageHelp = NSTextField(wrappingLabelWithString: "")
-    private let headerHeight: CGFloat = 130
+    private let headerHeight: CGFloat = 100
     private let editingBody = SurfaceView()
     private var pages: [NSView] = []
     var pageChanged: ((Int) -> Void)?
@@ -55,7 +52,7 @@ final class SidebarView: SurfaceView {
         colorTitle = WorkspaceStyle.label(localization.text("panel.color"))
         layersTitle = WorkspaceStyle.label(localization.text("panel.layers"))
         collapseButton = WorkspaceButton(title: localization.text("workspace.collapsePanels"), symbol: "chevron.right.2")
-        inspectorTabs = NSSegmentedControl(labels: [localization.text("panel.properties"), localization.text("panel.history")], trackingMode: .selectOne, target: nil, action: nil)
+        inspectorTabs = NSSegmentedControl(labels: ["panel.properties", "panel.layers", "panel.history"].map { localization.text($0) }, trackingMode: .selectOne, target: nil, action: nil)
         inspectorMessage = NSTextField(wrappingLabelWithString: localization.text("panel.noLayer"))
         layersMessage = NSTextField(wrappingLabelWithString: localization.text("panel.noLayers"))
         opacityTitle = WorkspaceStyle.label(localization.text("layer.opacity"), size: 11)
@@ -90,9 +87,7 @@ final class SidebarView: SurfaceView {
         }
         pageHelp.font = .systemFont(ofSize:10); pageHelp.textColor = .secondaryLabelColor
         pageHelp.identifier = .init("workspace.pageHelp"); addSubview(pageHelp)
-        layoutMode.segmentCount = 2
-        for (i,key) in ["workspace.focused","workspace.full"].enumerated() { layoutMode.setLabel(localization.text(key),forSegment:i) }
-        layoutMode.trackingMode = .selectOne; layoutMode.target = self; layoutMode.action = #selector(changeLayoutMode); layoutMode.identifier = .init("workspace.layoutMode"); layoutMode.setAccessibilityLabel(localization.text("workspace.layoutMode")); addSubview(layoutMode)
+        addSubview(collapseButton)
         showPage(0)
         editingBody.addSubview(colorControls);editingBody.addSubview(contentControls);editingBody.addSubview(adjustmentControls)
         layerList.isHidden = true; historyList.isHidden = true
@@ -127,7 +122,7 @@ final class SidebarView: SurfaceView {
         blend.controlSize = .small; blend.setAccessibilityLabel(localization.text("layer.blendMode"))
         opacity.isEnabled = false; opacity.font = .systemFont(ofSize: 11)
         opacity.setAccessibilityLabel(localization.text("layer.opacity"))
-        for child in [colorTitle, collapseButton, colorPreview, inspectorTabs, inspectorMessage,
+        for child in [colorTitle, colorPreview, inspectorTabs, inspectorMessage,
                       layersTitle, layersMessage, layerList, historyList, blend, opacityTitle, opacity, opacitySlider] + colorFields + layerActions { editingBody.addSubview(child) }
     }
     required init?(coder: NSCoder) { fatalError("Use init(localization:)") }
@@ -149,19 +144,8 @@ final class SidebarView: SurfaceView {
         if selectedPage != old { pageChanged?(selectedPage) }
     }
     @objc private func collapsePanels() { collapse?() }
-    func updateLayoutMode() {
-        let next = preferences.focusedWorkspace
-        if next != focused {
-            let history = inspectorTabs.selectedSegment == (focused ? 2:1)
-            focused = next; inspectorTabs.segmentCount = focused ? 3:2
-            for (i,key) in (focused ? ["panel.properties","panel.layers","panel.history"]:["panel.properties","panel.history"]).enumerated() { inspectorTabs.setLabel(localization.text(key),forSegment:i) }
-            inspectorTabs.selectedSegment = history ? (focused ? 2:1):0
-        }
-        layoutMode.selectedSegment = focused ? 0:1; changeInspector(); needsLayout = true
-    }
-    @objc private func changeLayoutMode() { preferences.focusedWorkspace = layoutMode.selectedSegment == 0; updateLayoutMode() }
     @objc func changeInspector() {
-        historyList.isHidden = document == nil || inspectorTabs.selectedSegment != (focused ? 2:1)
+        historyList.isHidden = document == nil || inspectorTabs.selectedSegment != 2
         inspectorMessage.isHidden = !historyList.isHidden
         if let document, inspectorTabs.selectedSegment == 0 {
             inspectorMessage.stringValue = String(format: localization.text("document.properties"), locale: Locale.current, document.model.canvas.width, document.model.canvas.height, document.model.ppi, document.model.layers.count)
@@ -171,13 +155,13 @@ final class SidebarView: SurfaceView {
         adjustmentControls.refresh(document,pipeline:histogramPipeline)
         if inspectorTabs.selectedSegment != 0 || !contentControls.isHidden {adjustmentControls.isHidden=true}
         if !contentControls.isHidden || !adjustmentControls.isHidden{inspectorMessage.isHidden=true}
-        let showLayers = !focused || inspectorTabs.selectedSegment == 1
+        let showLayers = inspectorTabs.selectedSegment == 1
         for view in [layersTitle,blend,opacityTitle,opacity,opacitySlider]+layerActions { view.isHidden = !showLayers }
         layerList.isHidden = !showLayers || document?.model.layers.isEmpty != false
         layersMessage.isHidden = !showLayers || !layerList.isHidden
-        let showColor = !focused || inspectorTabs.selectedSegment == 0
-        colorTitle.isHidden = !showColor; colorControls.isHidden = !showColor; collapseButton.isHidden = !showColor
-        if focused && inspectorTabs.selectedSegment == 1 { inspectorMessage.isHidden = true }
+        let showColor = inspectorTabs.selectedSegment == 0
+        colorTitle.isHidden = !showColor; colorControls.isHidden = !showColor
+        if inspectorTabs.selectedSegment == 1 { inspectorMessage.isHidden = true }
         needsLayout = true
     }
 
@@ -240,19 +224,16 @@ final class SidebarView: SurfaceView {
         for (i,button) in pageButtons.enumerated() {
             button.frame = NSRect(x:8+CGFloat(i%2)*(buttonWidth+6),y:4+CGFloat(i/2)*29,width:buttonWidth,height:26)
         }
-        layoutMode.frame = NSRect(x:8,y:100,width:bounds.width-16,height:26)
-        pageHelp.frame = NSRect(x:10,y:64,width:bounds.width-20,height:32)
+        collapseButton.frame = NSRect(x:bounds.width-30,y:67,width:26,height:25)
+        pageHelp.frame = NSRect(x:10,y:64,width:bounds.width-50,height:32)
         editingBody.frame = NSRect(x:0,y:headerHeight,width:bounds.width,height:bounds.height-headerHeight)
         for page in pages { page.frame = editingBody.frame }
         let width = editingBody.bounds.width, height = editingBody.bounds.height
-        let colorHeight: CGFloat = 168
-        let inspectorHeight = focused ? max(150,height-colorHeight-6) : max(150, (height - colorHeight) * 0.44)
-        let layerY = focused ? CGFloat(34) : colorHeight + inspectorHeight
-        dividerY = [28, colorHeight, layerY, layerY + 28, height - 30]
-        colorTitle.frame = NSRect(x: 12, y: 6, width: width - 52, height: 18)
-        collapseButton.frame = NSRect(x: width - 30, y: 1, width: 26, height: 25)
-        colorControls.frame=NSRect(x:12,y:36,width:width-24,height:126)
-        contentControls.frame=NSRect(x:8,y:colorHeight+34,width:width-16,height:inspectorHeight-40)
+        let layerY: CGFloat = 34
+        dividerY = [34]
+        colorTitle.frame = NSRect(x:12,y:38,width:width-24,height:18)
+        colorControls.frame=NSRect(x:12,y:64,width:width-24,height:126)
+        contentControls.frame=NSRect(x:8,y:200,width:width-16,height:max(0,height-208))
         adjustmentControls.frame=contentControls.frame
         colorPreview.frame = NSRect(x: 12, y: 39, width: width - 24, height: 98)
         for channel in 0..<3 {
@@ -260,9 +241,9 @@ final class SidebarView: SurfaceView {
             colorFields[channel * 2].frame = NSRect(x: x, y: 150, width: 14, height: 18)
             colorFields[channel * 2 + 1].frame = NSRect(x: x + 16, y: 147, width: (width - 24) / 3 - 22, height: 22)
         }
-        inspectorTabs.frame = NSRect(x: 6, y: focused ? 4 : colorHeight + 4, width: width - 12, height: 26)
-        inspectorMessage.frame = NSRect(x: 20, y: colorHeight + 70, width: width - 40, height: 64)
-        historyList.frame = NSRect(x: 8,y: colorHeight + 34,width: width - 16,height: inspectorHeight - 40)
+        inspectorTabs.frame = NSRect(x:6,y:4,width:width-12,height:26)
+        inspectorMessage.frame = NSRect(x:20,y:inspectorTabs.selectedSegment == 0 ? 208:72,width:width-40,height:64)
+        historyList.frame = NSRect(x:8,y:38,width:width-16,height:max(0,height-44))
         layersTitle.frame = NSRect(x: 12, y: layerY + 6, width: width - 24, height: 18)
         let opacityWidth = max(50, opacityTitle.intrinsicContentSize.width)
         blend.frame = NSRect(x: 8, y: layerY + 35, width: width - opacityWidth - 80, height: 24)
@@ -273,14 +254,6 @@ final class SidebarView: SurfaceView {
         layersMessage.frame = NSRect(x: 20, y: layerY + 90, width: width - 40, height: 58)
         for (index, button) in layerActions.enumerated() {
             button.frame = NSRect(x: width - CGFloat(layerActions.count - index) * 32 - 8, y: height - 28, width: 28, height: 26)
-        }
-        if focused {
-            colorTitle.frame.origin.y = 38; collapseButton.frame.origin.y = 34
-            colorControls.frame.origin.y = 64
-            contentControls.frame = NSRect(x:8,y:200,width:width-16,height:max(0,height-208)); adjustmentControls.frame = contentControls.frame
-            if inspectorTabs.selectedSegment == 2 { historyList.frame = NSRect(x:8,y:38,width:width-16,height:max(0,height-44)) }
-            inspectorMessage.frame = NSRect(x:20,y:208,width:width-40,height:64)
-            dividerY = [34]
         }
         needsDisplay = true
     }

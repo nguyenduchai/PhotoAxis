@@ -63,7 +63,7 @@
 "panel.properties" = "Properties";
 "panel.history" = "History";
 "panel.layers" = "Layers";
-"panel.inspector" = "Properties and History";
+"panel.inspector" = "Properties, Layers and History";
 "panel.noLayer" = "No layer selected.\nLayer properties will appear here.";
 "panel.noLayers" = "No layers yet.\nOpen or create a document to begin.";
 "panel.noHistory" = "No editing history yet.";
@@ -687,9 +687,6 @@
 "adjustment.savePreset" = "Save named preset…";
 "adjustment.deletePreset" = "Delete preset…";
 "adjustment.presetName" = "Unique name, up to 64 characters";
-"workspace.focused" = "Focused";
-"workspace.full" = "Full";
-"workspace.layoutMode" = "Workspace layout";
 "export.quick" = "Quick Export";
 "export.custom" = "Custom";
 "export.preset.webJPEG" = "Web · JPEG ≤2048px · 85%";

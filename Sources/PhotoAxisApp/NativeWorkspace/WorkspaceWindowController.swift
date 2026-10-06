@@ -83,7 +83,7 @@ final class WorkspaceView: SurfaceView {
         optionsBar = OptionsBarView(localization: localization)
         tools = ToolsRailView(localization: localization)
         sidebar = SidebarView(localization: localization)
-        sidebar.preferences = preferences; sidebar.adjustmentControls.preferences = preferences; sidebar.colorControls.preferences = preferences
+        sidebar.adjustmentControls.preferences = preferences; sidebar.colorControls.preferences = preferences
         canvas = WelcomeCanvasView(localization: localization)
         tabLabel = WorkspaceStyle.label(localization.text("workspace.empty"), size: 11, secondary: true)
         statusLabel = WorkspaceStyle.label(localization.text("workspace.empty"), size: 11, secondary: true)
@@ -205,7 +205,7 @@ final class WorkspaceView: SurfaceView {
     }
 
     func updatePresentationPreferences() {
-        sidebar.updateLayoutMode()
+        sidebar.changeInspector()
         horizontalRuler.unit = preferences.rulerUnit; verticalRuler.unit = preferences.rulerUnit
         rulerUnitLabel.stringValue = preferences.rulerUnit.rawValue
         rulerUnitLabel.toolTip = localization.text("settings.rulerHelp")

@@ -128,9 +128,5 @@ final class WorkspacePreferences {
     }
     func storedData(_ key: String) -> Data? { defaults.data(forKey:key) }
     func storeData(_ data: Data?, key: String) { defaults.set(data,forKey:key) }
-    var focusedWorkspace: Bool {
-        get { defaults.object(forKey:"workspace.focused.v1") == nil || defaults.bool(forKey:"workspace.focused.v1") }
-        set { defaults.set(newValue,forKey:"workspace.focused.v1") }
-    }
     func resetPresentation() { resetLayout(); rulerUnit = .pixels; canvasAppearance = CanvasAppearance() }
 }
