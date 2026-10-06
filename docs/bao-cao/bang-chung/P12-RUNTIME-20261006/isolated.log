@@ -3,7 +3,7 @@ Command line invocation:
 
 Build settings from command line:
     CODE_SIGN_IDENTITY = -
-    DEVELOPMENT_TEAM = 
+    DEVELOPMENT_TEAM =
     ENABLE_TESTABILITY = YES
     PHOTOAXIS_APP_BUNDLE_ID = local.photoaxis.p12.runtime.tests
 
@@ -234,7 +234,7 @@ PhaseScriptExecution Compile\ Core\ Image\ kernel $BUILD_ROOT/P12-RUNTIME-202610
     export FIXED_FILES_DIR\=$BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/FixedFiles
     export FRAMEWORKS_FOLDER_PATH\=PhotoAxis.app/Contents/Frameworks
     export FRAMEWORK_FLAG_PREFIX\=-framework
-    export FRAMEWORK_SEARCH_PATHS\=$BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release\ 
+    export FRAMEWORK_SEARCH_PATHS\=$BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release\
     export FRAMEWORK_VERSION\=A
     export FULL_PRODUCT_NAME\=PhotoAxis.app
     export FUSE_BUILD_PHASES\=YES
@@ -264,7 +264,7 @@ PhaseScriptExecution Compile\ Core\ Image\ kernel $BUILD_ROOT/P12-RUNTIME-202610
     export HEADERMAP_INCLUDES_PROJECT_HEADERS\=YES
     export HEADERMAP_USES_FRAMEWORK_PREFIX_ENTRIES\=YES
     export HEADERMAP_USES_VFS\=NO
-    export HEADER_SEARCH_PATHS\=$BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release/include\ 
+    export HEADER_SEARCH_PATHS\=$BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release/include\
     export HOME\=$HOME
     export HOST_ARCH\=arm64
     export HOST_PLATFORM\=macosx
@@ -327,7 +327,7 @@ PhaseScriptExecution Compile\ Core\ Image\ kernel $BUILD_ROOT/P12-RUNTIME-202610
     export LIBRARY_FLAG_NOSPACE\=YES
     export LIBRARY_FLAG_PREFIX\=-l
     export LIBRARY_KEXT_INSTALL_PATH\=/Library/Extensions
-    export LIBRARY_SEARCH_PATHS\=$BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release\ 
+    export LIBRARY_SEARCH_PATHS\=$BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release\
     export LINKER_DISPLAYS_MANGLED_NAMES\=NO
     export LINK_FILE_LIST_normal_arm64\=$BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.LinkFileList
     export LINK_OBJC_RUNTIME\=YES
@@ -442,7 +442,7 @@ PhaseScriptExecution Compile\ Core\ Image\ kernel $BUILD_ROOT/P12-RUNTIME-202610
     export RESCHEDULE_INDEPENDENT_HEADERS_PHASES\=YES
     export REZ_COLLECTOR_DIR\=$BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/ResourceManagerResources
     export REZ_OBJECTS_DIR\=$BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/ResourceManagerResources/Objects
-    export REZ_SEARCH_PATHS\=$BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release\ 
+    export REZ_SEARCH_PATHS\=$BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release\
     export RPATH_ORIGIN\=@loader_path
     export RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES\=NO
     export RUNTIME_EXCEPTION_ALLOW_JIT\=NO
@@ -666,9 +666,9 @@ CopySwiftLibs $BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Releas
 
 CodeSign $BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release/PhotoAxis.app (in target 'PhotoAxis' from project 'PhotoAxis')
     cd $HOME/Documents/ChatGPT/Photoshop\ clone
-    
+
     Signing Identity:     "Sign to Run Locally"
-    
+
     /usr/bin/codesign --force --sign - --entitlements $BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/PhotoAxis.app.xcent --timestamp\=none --generate-entitlement-der $BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release/PhotoAxis.app
 $BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release/PhotoAxis.app: replacing existing signature
 

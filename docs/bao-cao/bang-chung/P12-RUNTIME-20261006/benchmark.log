@@ -3,7 +3,7 @@ Command line invocation:
 
 Build settings from command line:
     CODE_SIGN_IDENTITY = -
-    DEVELOPMENT_TEAM = 
+    DEVELOPMENT_TEAM =
     ENABLE_TESTABILITY = YES
     PHOTOAXIS_APP_BUNDLE_ID = local.photoaxis.p12.runtime.tests
 
@@ -43,9 +43,9 @@ ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefaul
 
 CodeSign $BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release/PhotoAxis.app (in target 'PhotoAxis' from project 'PhotoAxis')
     cd $HOME/Documents/ChatGPT/Photoshop\ clone
-    
+
     Signing Identity:     "Sign to Run Locally"
-    
+
     /usr/bin/codesign --force --sign - --entitlements $BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/PhotoAxis.app.xcent --timestamp\=none --generate-entitlement-der $BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release/PhotoAxis.app
 $BUILD_ROOT/P12-RUNTIME-20261006/DerivedData/Build/Products/Release/PhotoAxis.app: replacing existing signature
 
