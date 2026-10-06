@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "build": "11",
+  "build": "12",
   "R01": {
     "status": "BLOCKED_EXTERNAL",
     "evidence": [
@@ -41,9 +41,15 @@
       "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-qa.json",
       "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-output-audit.json",
       "docs/bao-cao/bang-chung/PERFORMANCE-20261005/delivery-receipt.json",
-      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-final-output-audit.json"
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-final-output-audit.json",
+      "docs/bao-cao/CONG_CU_CO_BAN_2026-10-06.md",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/build-manifest.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-qa.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-output-audit.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json"
     ],
-    "reason": "Build11 local three-group performance optimization completed. Full241:234PASS/1knownTelexFAIL/6opt-inSKIP;11new regressionsPASS;separate6ReleasebenchmarksPASS;ReleasePASS. Same-fixture worker p95 reduced61.4-72.8%, recovery14.80to10.61s. NativeVI GPU/pan/Brush/Clone/Privacy/SheetPDFPNG/OCRROI/save-reopen scoped PASS;27interactive presentation samples p95input-to-present87.48ms, synthetic10layer probe148frames/51-54FPS; not physicalinput/referenceM1 qualification. OutputSHA/CRC/originalbytes/opaque covers/PDFbitmap/UTF8 auditsPASS. PeakRSS not reduced. Baseline19/43 is build3 history. Build11 remoteCI not run. Target/IME/fullacceptance/MetalQoS/fullquota/signing/install qualifications remain open."
+    "reason": "Build12 C01-C09 local native implementation and scoped QA complete. Full255:248PASS/1knownTelexFAIL/6opt-inSKIP;14newPASS;6ReleasebenchmarksPASS. Worker p95 9.00-17.26ms; synthetic native64samples p95 55.70ms with3.83-37.78FPS; continuous/native/target qualification remains open. VI/EN project/layout and VI Levels/preset/Brush/Eraser/ROI/export audit PASS. Baseline19/43 is historical build3. Target/IME/fullacceptance/MetalQoS/fullquota/signing/install gates and build12 remoteCI remain open."
   },
   "R03": {
     "status": "CHUA_KIEM_CHUNG",
@@ -70,9 +76,15 @@
       "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-qa.json",
       "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-output-audit.json",
       "docs/bao-cao/bang-chung/PERFORMANCE-20261005/delivery-receipt.json",
-      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-final-output-audit.json"
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-final-output-audit.json",
+      "docs/bao-cao/CONG_CU_CO_BAN_2026-10-06.md",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/build-manifest.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-qa.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-output-audit.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json"
     ],
-    "reason": "Build11 local Release arm64/minOS14/UUID78290373-5F14-3F49-870C-3C38048FDA19/ad-hoc verified; QA UUID/Core and deliverybinary/Core match. App plus corresponding GPL source archive delivered separately; DeveloperID/fullacceptance/notary still missing."
+    "reason": "Build12 arm64/minOS14/UUID3BFD20CD-2FEF-365E-A95E-FDF6CB373AD3/local ad-hoc Release verified; QA UUID/Core and delivery executable/Core match. App/DMG/GPL source corresponding to clean source83bf7fb delivered. DeveloperID/notary/fullacceptance missing."
   },
   "R04": {
     "status": "BLOCKED_EXTERNAL",
@@ -110,9 +122,15 @@
       "docs/bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md",
       "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/delivery-receipt.json",
       "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/distribution-manifest.json",
-      "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/native-final-audit.json"
+      "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/native-final-audit.json",
+      "docs/bao-cao/CONG_CU_CO_BAN_2026-10-06.md",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/build-manifest.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-qa.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-output-audit.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json"
     ],
-    "reason": "Build9 localDMG source-clean 434af6b SHA5954347044c83397ea0183ed2cc9a058598668a9cad6acf3a48d1da1cc8bc5aa;mount/tree/codesign/GPL/source/detach/copyhashPASS;binary/Core/UUID match tested Release. DeveloperID/notary/Gatekeeper clean install missing."
+    "reason": "Build12 localDMG from clean83bf7fb, SHA1eacd024408e6d01e8a880c61d324a67ccccc4b4f9565163aa3b9ce67289433c;mount/tree/codesign/GPL/source/detach/copyhashPASS. DeveloperID/notary/Gatekeeper clean install remains unverified."
   },
   "R07": {
     "status": "BLOCKED_EXTERNAL",
@@ -189,9 +207,15 @@
       "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-qa.json",
       "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-output-audit.json",
       "docs/bao-cao/bang-chung/PERFORMANCE-20261005/delivery-receipt.json",
-      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-final-output-audit.json"
+      "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-final-output-audit.json",
+      "docs/bao-cao/CONG_CU_CO_BAN_2026-10-06.md",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/build-manifest.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-qa.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-output-audit.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json",
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json"
     ],
-    "reason": "Build11 separate local app/source delivery SHA/UUID/Core/codesign PASS; nativeVI currentcanvas/privacy/sheetPDFPNG/OCRROI/save-reopen and independent output audits completed in documented scope. No newDMG or signedinstaller. Build10 localDMG receipt is historical. Clean target/Gatekeeper/offline/install/fullacceptance/fullquota qualification remains open."
+    "reason": "Build12 local delivery binary/Core/SHA/source verified, native VI/EN basic-tools QA and output audit PASS in documented scope. No build12 public signed download/clean target install/fullacceptance qualification. Pages remain build10; branch not pushed in this turn."
   },
   "R12": {
     "status": "CHUA_KIEM_CHUNG",

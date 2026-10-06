@@ -1,13 +1,13 @@
 {
   "version": "1.0.0",
-  "build": "11",
+  "build": "12",
   "specification": "1.0-draft.3",
   "schemaVersion": 1,
-  "sourceCommit": "680726844d4a91cff624907f5296d8b345718494",
-  "sourceFingerprintSHA256": "de85e4d0b306d27ac6d563901ced3821909feaa48ccf5547f13cba6262eabecf",
-  "releaseBinaryUUID": "78290373-5F14-3F49-870C-3C38048FDA19",
-  "binarySHA256": "1a6b45f8e46826e5b6de162eb3d4360eafc1037ab2c6c00942b9ba5250824d6d",
-  "coreFrameworkSHA256": "1a66e4a2028b679ed3e032f96ed752c0c9e2b9d62972120d58d0e99f1cd496d3",
+  "sourceCommit": "83bf7fb2fb83b1d759bda6b2d5cd68549e58e4ee",
+  "sourceFingerprintSHA256": "5dc4bbf86c0da545049ab6d8a39d4ed524ac237558f0dac12468094343474971",
+  "releaseBinaryUUID": "3BFD20CD-2FEF-365E-A95E-FDF6CB373AD3",
+  "binarySHA256": "d8ae5a87491ebf853cc1f6fdd52edcb8832d1842484b864b8b74479d20865d08",
+  "coreFrameworkSHA256": "b7d64238a710aa47a5e9c65720466406313478e1ca5882632acd146ad16d2086",
   "architecture": "arm64",
   "minimumOS": "14.0",
   "signing": "local-ad-hoc",
@@ -15,11 +15,11 @@
   "status": "BLOCKED_EXTERNAL",
   "acceptanceMatrix": "docs/MA_TRAN_NGHIEM_THU.md",
   "blockedGates": [
-    "remaining full native shortcut/layout/background-task acceptance; build11 scoped VI workflows and input-to-present trace available",
+    "Remaining full native shortcut/layout/background-task acceptance; build12 scoped VI/EN basic-tools workflows checked",
     "A22 incomplete: known local simulated Telex FAIL; VNI/EN/full composition and shortcut qualification remain open",
     "macOS14/non-Retina target runtime",
     "M1/16GB benchmark or explicitly approved scope change",
-    "PERF-03: build11 worker p95 8.80-15.57ms; scoped native p95 87.48ms, but synthetic10layer probe51-54FPS available; physicalinput/native settle/reference hardware not qualified",
+    "PERF-03: build12 worker p95 9.00-17.26ms; synthetic64frame presentation p95 55.70ms with active-window3.83-37.78FPS; physicalinput/continuousFPS/referencehardware remain unqualified",
     "Metal MDB_MAP_FULL/QoS warnings and long-run CPU/GPU memory evaluation",
     "runtime Vietnamese OCR availability and cold/warm Vision latency on supported macOS targets; ROI native functional check PASS",
     "final Developer ID/notarized installer, clean Gatekeeper/offline installation",
@@ -27,14 +27,14 @@
     "Paint full-quota/native continuous performance on supported target systems",
     "Photo-sheet 100photos/maximum PDF, privacy full-quota/face-positive/target performance, and full VI/EN workflow qualification"
   ],
-  "evidence": "docs/bao-cao/bang-chung/PERFORMANCE-20261005/build-manifest.json",
+  "evidence": "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/build-manifest.json",
   "nativeAcceptanceEvidence": "docs/bao-cao/P12-native2.md",
   "acceptancePassed": 19,
   "acceptanceOpen": 24,
   "benchmarkEvidence": "docs/bao-cao/bang-chung/P12-native2/manifest.json",
   "latestLocalFullSuite": {
-    "total": 241,
-    "passed": 234,
+    "total": 255,
+    "passed": 248,
     "failed": 1,
     "skipped": 6,
     "knownFailure": "ContentEditingTests.testInstalledVietnameseInputContext (simulated Telex)",
@@ -48,7 +48,7 @@
   "scanSpecification": "Scan 1",
   "scanProjectSchemaVersion": 3,
   "scanEvidence": "docs/bao-cao/SCAN_2026-10-03.md",
-  "baselineAcceptanceScope": "19/43 from build3; full acceptance has not been repeated on build11",
+  "baselineAcceptanceScope": "19/43 from build3; full acceptance has not been repeated on build12",
   "previousCandidateBuild4": {
     "sourceCommit": "4947ff7f821929a4982085a5611442f3ccfe20e8",
     "releaseBinaryUUID": "8A2E6A7C-4058-391B-A8F6-24F1BB32D380",
@@ -56,9 +56,9 @@
   },
   "workspaceIntegrationEvidence": "docs/bao-cao/HOP_NHAT_WORKSPACE_2026-10-03.md",
   "latestNativeCI": {
-    "status": "NOT_RUN_FOR_BUILD11",
-    "sourceCommit": "680726844d4a91cff624907f5296d8b345718494",
-    "reason": "Local optimization branch not pushed; build10 CI retained separately and does not qualify build11"
+    "status": "NOT_RUN_FOR_BUILD12",
+    "sourceCommit": "83bf7fb2fb83b1d759bda6b2d5cd68549e58e4ee",
+    "reason": "Local basic-tools branch not pushed; build10 CI retained as historical only"
   },
   "previousCandidateBuild5": {
     "sourceCommit": "218b788d04fb0bb6abd8bf3516e49409265eb435",
@@ -319,5 +319,48 @@
       "requestToPresentP95MS": 47.7985,
       "scope": "5 syntheticpan runs on24MP/10layers, same developerhost; not physicalmouse/referencehardware"
     }
+  },
+  "previousCandidateBuild11": {
+    "sourceCommit": "680726844d4a91cff624907f5296d8b345718494",
+    "sourceFingerprintSHA256": "de85e4d0b306d27ac6d563901ced3821909feaa48ccf5547f13cba6262eabecf",
+    "releaseBinaryUUID": "78290373-5F14-3F49-870C-3C38048FDA19",
+    "binarySHA256": "1a6b45f8e46826e5b6de162eb3d4360eafc1037ab2c6c00942b9ba5250824d6d",
+    "coreFrameworkSHA256": "1a66e4a2028b679ed3e032f96ed752c0c9e2b9d62972120d58d0e99f1cd496d3",
+    "evidence": "docs/bao-cao/bang-chung/PERFORMANCE-20261005/build-manifest.json",
+    "latestLocalFullSuite": {
+      "total": 241,
+      "passed": 234,
+      "failed": 1,
+      "skipped": 6,
+      "knownFailure": "ContentEditingTests.testInstalledVietnameseInputContext (simulated Telex)",
+      "skipScope": "6 opt-in benchmarks, all passed in separate Release run"
+    }
+  },
+  "basicToolsSpecification": "Approved C01-C09 native basic tools/workspace",
+  "basicToolsProjectSchemaVersion": 5,
+  "basicToolsEvidence": "docs/bao-cao/CONG_CU_CO_BAN_2026-10-06.md",
+  "basicToolsNewTestsPassed": 14,
+  "latestBenchmarkBuild12": {
+    "evidence": "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006",
+    "provenance": "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/benchmark-provenance.json",
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "workerP95MS": {
+      "pan": 10.357666673371568,
+      "perspectiveCorner": 17.255208338610828,
+      "slider": 9.000083329738118,
+      "zoom": 10.159041674342006
+    },
+    "nativeSyntheticProbe": {
+      "samples": 64,
+      "requestToPresentP95MS": 55.70291666663252,
+      "fpsRange": [
+        3.834452926990099,
+        37.777029582092254
+      ]
+    },
+    "nativeContinuousFPSQualified": false,
+    "targetHardwareQualified": false
   }
 }

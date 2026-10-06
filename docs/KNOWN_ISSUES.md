@@ -1,3 +1,15 @@
+# Phạm vi build 12 — công cụ cơ bản, 06/10/2026
+
+Gói C01–C09 đã triển khai và kiểm chứng local. Full suite 255 ca: 248 PASS/1 FAIL Telex đã biết/6 SKIP; 14 ca mới PASS. Sáu benchmark riêng và Release PASS. Native VI/EN/bản giao/DMG có bằng chứng trong [báo cáo](bao-cao/CONG_CU_CO_BAN_2026-10-06.md); phần build 11 bên dưới là lịch sử.
+
+- Tẩy chỉ dùng trên Paint hiện/không khóa/chưa biến đổi/cùng canvas; không hỗ trợ trực tiếp ảnh/text/shape hoặc Paint đã Move/Crop/Perspective/scale. Không tự tạo lớp tẩy khi điều kiện không đúng.
+- Histogram là độ sáng nguồn, không cập nhật theo Levels/không tách RGB. Vùng chọn hiện hành là state tạm từng tab, không lưu/Undo riêng; clip từng nét đã chốt thì lưu được. Căn canvas chỉ một lớp; masks/healing/Curves/lasso/pressure chưa có.
+- Telex simulated test vẫn FAIL; native IME/VNI/composition chưa nghiệm thu đầy đủ. Remote CI build 12 chưa chạy.
+- PERF-03: worker p95 9,00–17,26 ms; probe 64 frame pan mô phỏng p95 request→present 55,70 ms, FPS các khoảng kéo 3,83–37,78, dao động và thấp hơn probe build 11. Chưa xác định nguyên nhân bằng thử nghiệm có kiểm soát; không nhận 60 FPS/native continuous/chuột thật/máy chuẩn. Metal `MDB_MAP_FULL`, hai cảnh báo QoS, RAM/GPU dài hạn và gate target vẫn mở.
+- Schema 5 cần build 12 trở lên khi dùng các tính năng mới. DMG local ad-hoc chưa Developer ID/notary/cài sạch; `releaseReady=false`. Website/CI build 10 không phải bằng chứng của build 12.
+
+---
+
 # Phạm vi build 11 — tối ưu hiệu năng, 05/10/2026
 
 Cả ba nhóm tối ưu đã triển khai và kiểm thử local. Full suite có 241 ca: 234 PASS / 1 FAIL Telex đã biết / 6 SKIP opt-in; 11 hồi quy mới PASS và 6 benchmark Release riêng PASS. Hai lượt native VI đã kiểm GPU/pan/Brush/Clone/Privacy, bảng ảnh PDF/PNG, OCR ROI và lưu/mở lại, có audit độc lập; phạm vi từng source được ghi trong báo cáo. Source cuối `6807268`; chưa chạy CI remote hoặc deploy build 11. Các phần build 10 trở xuống là lịch sử.

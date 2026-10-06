@@ -1,0 +1,18 @@
+{
+  "sourceCommit": "83bf7fb2fb83b1d759bda6b2d5cd68549e58e4ee",
+  "sourceDirtyAtPackaging": false,
+  "deliveryDirectory": "$BUILD_ROOT/Deliverables/2026-10-06-build12-basic-tools",
+  "dmgSHA256": "1eacd024408e6d01e8a880c61d324a67ccccc4b4f9565163aa3b9ce67289433c",
+  "sourceArchiveSHA256": "86d5ac5d1fd38638f0f05dba2a5c8935dae01545809d1903bbe6aa83321e69ea",
+  "releaseBinarySHA256": "d8ae5a87491ebf853cc1f6fdd52edcb8832d1842484b864b8b74479d20865d08",
+  "deliveryBinarySHA256": "d8ae5a87491ebf853cc1f6fdd52edcb8832d1842484b864b8b74479d20865d08",
+  "releaseCoreSHA256": "b7d64238a710aa47a5e9c65720466406313478e1ca5882632acd146ad16d2086",
+  "deliveryCoreSHA256": "b7d64238a710aa47a5e9c65720466406313478e1ca5882632acd146ad16d2086",
+  "appTreeSHA256": "7c5c647a55d836c9c1bbc39c1079986f1527e476eb172e16a1158c00d7e7a2ea",
+  "matchesReleaseBinary": true,
+  "matchesReleaseCore": true,
+  "dmgMountTreeCodesignLicenseSourceDetachVerified": true,
+  "publicReady": false,
+  "build": "12",
+  "signing": "local ad-hoc only"
+}

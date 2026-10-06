@@ -1,0 +1,1382 @@
+PASS: Xcode project matches source inventory
+$REPO/Sources/PhotoAxisApp/Localization/en.lproj/Localizable.strings: OK
+$REPO/Sources/PhotoAxisApp/Localization/vi.lproj/Localizable.strings: OK
+PASS: 678 matching vi/en keys; 547 static/dynamic references resolved
+Config/Info.plist: OK
+PhotoAxis.xcodeproj/project.pbxproj: OK
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project PhotoAxis.xcodeproj -scheme PhotoAxis -configuration Debug -destination platform=macOS,arch=arm64 -derivedDataPath $BUILD_ROOT/DerivedData -resultBundlePath $BUILD_ROOT/test-results/PhotoAxis-20261006-090531-98608.xcresult CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= test
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+    DEVELOPMENT_TEAM =
+
+Writing result bundle at path:
+	$BUILD_ROOT/test-results/PhotoAxis-20261006-090531-98608.xcresult
+
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'PhotoAxisAppTests' in project 'PhotoAxis'
+        ➜ Explicit dependency on target 'PhotoAxisCore' in project 'PhotoAxis'
+        ➜ Explicit dependency on target 'PhotoAxis' in project 'PhotoAxis'
+    Target 'PhotoAxisCoreTests' in project 'PhotoAxis'
+        ➜ Explicit dependency on target 'PhotoAxisCore' in project 'PhotoAxis'
+    Target 'PhotoAxis' in project 'PhotoAxis'
+        ➜ Explicit dependency on target 'PhotoAxisCore' in project 'PhotoAxis'
+    Target 'PhotoAxisCore' in project 'PhotoAxis' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk $BUILD_ROOT/DerivedData/SDKStatCaches.noindex/macosx27.0-26A425-e829b21a6f8c9b70876ba0858053c0447231f6df4def33e022ae2eb8f782df1a.sdkstatcache
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone/PhotoAxis.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -o $BUILD_ROOT/DerivedData/SDKStatCaches.noindex/macosx27.0-26A425-e829b21a6f8c9b70876ba0858053c0447231f6df4def33e022ae2eb8f782df1a.sdkstatcache
+
+SwiftDriver PhotoAxis normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PhotoAxis -Onone @$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos14.0 -g -module-cache-path $BUILD_ROOT/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path $BUILD_ROOT/DerivedData/Index.noindex/DataStore -swift-version 6 -I $BUILD_ROOT/DerivedData/Build/Products/Debug -F $BUILD_ROOT/DerivedData/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc $BUILD_ROOT/DerivedData/SDKStatCaches.noindex/macosx27.0-26A425-e829b21a6f8c9b70876ba0858053c0447231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path $BUILD_ROOT/DerivedData/ModuleCache.noindex -sdk-module-cache-path $BUILD_ROOT/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file $BUILD_ROOT/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis_const_extract_protocols.json -Xcc -iquote -Xcc $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-generated-files.hmap -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-own-target-headers.hmap -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis-9730526f0700b8b20d57e2b47e796b5b-VFS/all-product-headers.yaml -Xcc -iquote -Xcc $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-project-headers.hmap -Xcc -I$BUILD_ROOT/DerivedData/Build/Products/Debug/include -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/DerivedSources-normal/arm64 -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/DerivedSources/arm64 -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/DerivedSources -emit-objc-header -emit-objc-header-path $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis-Swift.h -working-directory $HOME/Documents/ChatGPT/Photoshop\ clone -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ PhotoAxis (in target 'PhotoAxis' from project 'PhotoAxis')
+
+SwiftCompile normal arm64 (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+
+
+SwiftCompile normal arm64 Compiling\ AdjustmentControlsView.swift $HOME/Documents/ChatGPT/Photoshop\ clone/Sources/PhotoAxisApp/NativeWorkspace/AdjustmentControlsView.swift (in target 'PhotoAxis' from project 'PhotoAxis')
+
+SwiftCompile normal arm64 $HOME/Documents/ChatGPT/Photoshop\ clone/Sources/PhotoAxisApp/NativeWorkspace/AdjustmentControlsView.swift (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    builtin-SwiftPerFileCompile AdjustmentControlsView.swift
+
+SwiftCompile normal arm64 Compiling\ ColorControlsView.swift $HOME/Documents/ChatGPT/Photoshop\ clone/Sources/PhotoAxisApp/NativeWorkspace/ColorControlsView.swift (in target 'PhotoAxis' from project 'PhotoAxis')
+
+SwiftCompile normal arm64 $HOME/Documents/ChatGPT/Photoshop\ clone/Sources/PhotoAxisApp/NativeWorkspace/ColorControlsView.swift (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    builtin-SwiftPerFileCompile ColorControlsView.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling ColorControlsView.swift (in target 'PhotoAxis' from project 'PhotoAxis')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AdjustmentControlsView.swift (in target 'PhotoAxis' from project 'PhotoAxis')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for PhotoAxis (in target 'PhotoAxis' from project 'PhotoAxis')
+
+SwiftDriver\ Compilation\ Requirements PhotoAxis normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PhotoAxis -Onone @$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos14.0 -g -module-cache-path $BUILD_ROOT/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path $BUILD_ROOT/DerivedData/Index.noindex/DataStore -swift-version 6 -I $BUILD_ROOT/DerivedData/Build/Products/Debug -F $BUILD_ROOT/DerivedData/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc $BUILD_ROOT/DerivedData/SDKStatCaches.noindex/macosx27.0-26A425-e829b21a6f8c9b70876ba0858053c0447231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path $BUILD_ROOT/DerivedData/ModuleCache.noindex -sdk-module-cache-path $BUILD_ROOT/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file $BUILD_ROOT/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis_const_extract_protocols.json -Xcc -iquote -Xcc $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-generated-files.hmap -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-own-target-headers.hmap -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis-9730526f0700b8b20d57e2b47e796b5b-VFS/all-product-headers.yaml -Xcc -iquote -Xcc $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-project-headers.hmap -Xcc -I$BUILD_ROOT/DerivedData/Build/Products/Debug/include -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/DerivedSources-normal/arm64 -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/DerivedSources/arm64 -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/DerivedSources -emit-objc-header -emit-objc-header-path $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis-Swift.h -working-directory $HOME/Documents/ChatGPT/Photoshop\ clone -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation PhotoAxis normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PhotoAxis -Onone @$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos14.0 -g -module-cache-path $BUILD_ROOT/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path $BUILD_ROOT/DerivedData/Index.noindex/DataStore -swift-version 6 -I $BUILD_ROOT/DerivedData/Build/Products/Debug -F $BUILD_ROOT/DerivedData/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc $BUILD_ROOT/DerivedData/SDKStatCaches.noindex/macosx27.0-26A425-e829b21a6f8c9b70876ba0858053c0447231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path $BUILD_ROOT/DerivedData/ModuleCache.noindex -sdk-module-cache-path $BUILD_ROOT/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file $BUILD_ROOT/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis_const_extract_protocols.json -Xcc -iquote -Xcc $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-generated-files.hmap -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-own-target-headers.hmap -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis-9730526f0700b8b20d57e2b47e796b5b-VFS/all-product-headers.yaml -Xcc -iquote -Xcc $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-project-headers.hmap -Xcc -I$BUILD_ROOT/DerivedData/Build/Products/Debug/include -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/DerivedSources-normal/arm64 -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/DerivedSources/arm64 -Xcc -I$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/DerivedSources -emit-objc-header -emit-objc-header-path $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis-Swift.h -working-directory $HOME/Documents/ChatGPT/Photoshop\ clone -experimental-emit-module-separately -disable-cmo
+
+Copy $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.swiftsourceinfo (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.swiftsourceinfo $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+Copy $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.swiftmodule/arm64-apple-macos.abi.json $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.abi.json (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.abi.json $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.swiftmodule/arm64-apple-macos.abi.json
+
+Ld $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/PhotoAxis.debug.dylib normal (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -Os -Xlinker -no_warn_duplicate_libraries -L$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L$BUILD_ROOT/DerivedData/Build/Products/Debug -F$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F$BUILD_ROOT/DerivedData/Build/Products/Debug -filelist $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.LinkFileList -install_name @rpath/PhotoAxis.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -object_path_lto -Xlinker $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis_lto.o -rdynamic -Xlinker -dependency_info -Xlinker $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -framework PhotoAxisCore -Xlinker -no_adhoc_codesign -o $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/PhotoAxis.debug.dylib
+
+ConstructStubExecutorLinkFileList $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-ExecutorLinkFileList-normal-arm64.txt (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    construct-stub-executor-link-file-list $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/PhotoAxis.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'PhotoAxis' from project 'PhotoAxis')
+
+Ld $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/PhotoAxis normal (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -Os -Xlinker -no_warn_duplicate_libraries -L$BUILD_ROOT/DerivedData/Build/Products/Debug -F$BUILD_ROOT/DerivedData/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -rpath -Xlinker @loader_path/../Frameworks -rdynamic -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis-ExecutorLinkFileList-normal-arm64.txt $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/PhotoAxis.debug.dylib -Xlinker -no_adhoc_codesign -o $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/PhotoAxis
+
+CopySwiftLibs $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/PhotoAxis.debug.dylib --scan-folder $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/Frameworks --scan-folder $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns --scan-folder $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/Library/SystemExtensions --scan-folder $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/Extensions --scan-folder $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxisCore.framework --platform macosx --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.wQaVJ9/Metal.xctoolchain --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+ExtractAppIntentsMetadata (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.wQaVJ9/Metal.xctoolchain --module-name PhotoAxis --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk --xcode-version 27A266a --platform-family macOS --deployment-target 14.0 --bundle-identifier local.photoaxis.development --output $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/Resources --target-triple arm64-apple-macos14.0 --binary-file $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/PhotoAxis --dependency-file $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis_dependency_info.dat --stringsdata-file $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.SwiftFileList --metadata-file-list $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis.DependencyMetadataFileList --static-metadata-file-list $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis.DependencyStaticMetadataFileList --swift-const-vals-list $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-10-06 09:05:39.149 appintentsmetadataprocessor[98680:2323529] Starting appintentsmetadataprocessor export
+2026-10-06 09:05:39.151 appintentsmetadataprocessor[98680:2323529] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+Ld $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest/Contents/MacOS/PhotoAxisAppTests normal (in target 'PhotoAxisAppTests' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos14.0 -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -Os -Xlinker -no_warn_duplicate_libraries -L$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L$BUILD_ROOT/DerivedData/Build/Products/Debug -L/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F$BUILD_ROOT/DerivedData/Build/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxisAppTests.build/Objects-normal/arm64/PhotoAxisAppTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -rpath -Xlinker @executable_path/../Frameworks -bundle_loader $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/PhotoAxis -Xlinker -object_path_lto -Xlinker $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxisAppTests.build/Objects-normal/arm64/PhotoAxisAppTests_lto.o -rdynamic -Xlinker -dependency_info -Xlinker $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxisAppTests.build/Objects-normal/arm64/PhotoAxisAppTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxisAppTests.build/Objects-normal/arm64/PhotoAxisAppTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -framework PhotoAxisCore $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/PhotoAxis.debug.dylib -Xlinker -no_adhoc_codesign -o $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest/Contents/MacOS/PhotoAxisAppTests
+
+CopySwiftLibs $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest (in target 'PhotoAxisAppTests' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest/Contents/MacOS/PhotoAxisAppTests --scan-folder $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest/Contents/Frameworks --scan-folder $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest/Contents/PlugIns --scan-folder $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest/Contents/Library/SystemExtensions --scan-folder $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest/Contents/Extensions --scan-folder $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxisCore.framework --platform macosx --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.wQaVJ9/Metal.xctoolchain --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest/Contents/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxisAppTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+ExtractAppIntentsMetadata (in target 'PhotoAxisAppTests' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.wQaVJ9/Metal.xctoolchain --module-name PhotoAxisAppTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk --xcode-version 27A266a --platform-family macOS --deployment-target 14.0 --bundle-identifier local.photoaxis.apptests --output $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest/Contents/Resources --target-triple arm64-apple-macos14.0 --binary-file $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest/Contents/MacOS/PhotoAxisAppTests --dependency-file $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxisAppTests.build/Objects-normal/arm64/PhotoAxisAppTests_dependency_info.dat --stringsdata-file $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxisAppTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxisAppTests.build/Objects-normal/arm64/PhotoAxisAppTests.SwiftFileList --metadata-file-list $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxisAppTests.build/PhotoAxisAppTests.DependencyMetadataFileList --static-metadata-file-list $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxisAppTests.build/PhotoAxisAppTests.DependencyStaticMetadataFileList --swift-const-vals-list $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxisAppTests.build/Objects-normal/arm64/PhotoAxisAppTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-10-06 09:05:39.497 appintentsmetadataprocessor[98683:2323544] Starting appintentsmetadataprocessor export
+2026-10-06 09:05:39.499 appintentsmetadataprocessor[98683:2323544] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CodeSign $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest (in target 'PhotoAxisAppTests' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+
+    Signing Identity:     "Sign to Run Locally"
+
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest
+
+CodeSign $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/PhotoAxis.debug.dylib (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+
+    Signing Identity:     "Sign to Run Locally"
+
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/PhotoAxis.debug.dylib
+
+CodeSign $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/__preview.dylib (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+
+    Signing Identity:     "Sign to Run Locally"
+
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/__preview.dylib
+$BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app/Contents/MacOS/__preview.dylib: replacing existing signature
+
+CodeSign $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+
+    Signing Identity:     "Sign to Run Locally"
+
+    /usr/bin/codesign --force --sign - --entitlements $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Debug/PhotoAxis.build/PhotoAxis.app.xcent --timestamp\=none --generate-entitlement-der $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app
+
+Validate $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    builtin-validationUtility $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+RegisterWithLaunchServices $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app (in target 'PhotoAxis' from project 'PhotoAxis')
+    cd $HOME/Documents/ChatGPT/Photoshop\ clone
+    builtin-lsregisterurl --record-path $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/XCBuildData/registered-launchservices.txt -- /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted $BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app
+
+PruneExplicitPrecompiledModules $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules $BUILD_ROOT/DerivedData/SDKExplicitPrecompiledModules
+
+2026-10-06 09:05:39.868 xcodebuild[98636:2323293]  DVTAssertions: Warning in IDEFrameworks/IDEFoundation/Execution/LaunchSystem/IDELaunchSession.m:395
+Details:  setRunnablePIDWithDiagnostics:logSection:andCompletionHandler: called without a completion handler - blocking until diagnostics setup completes. Callers should migrate to using a completion handler for better performance.
+Object:   <IDELaunchSession: 0x78737c3600>
+Method:   -setRunnablePIDWithDiagnostics:logSection:andCompletionHandler:
+Thread:   <NSThread: 0x78743d2dc0>{number = 4, name = (null)}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+Test Suite 'All tests' started at 2026-10-06 09:05:40.512.
+Test Suite 'PhotoAxisCoreTests.xctest' started at 2026-10-06 09:05:40.512.
+Test Suite 'BasicToolsTests' started at 2026-10-06 09:05:40.513.
+Test Case '-[PhotoAxisCoreTests.BasicToolsTests testEraseCannotCreateLayerOrEditLockedHiddenTransformedImage]' started.
+Test Case '-[PhotoAxisCoreTests.BasicToolsTests testEraseCannotCreateLayerOrEditLockedHiddenTransformedImage]' passed (0.002 seconds).
+Test Case '-[PhotoAxisCoreTests.BasicToolsTests testGuidesSnapNearestEdgeCenterAndIgnoreBeyondTolerance]' started.
+Test Case '-[PhotoAxisCoreTests.BasicToolsTests testGuidesSnapNearestEdgeCenterAndIgnoreBeyondTolerance]' passed (0.001 seconds).
+Test Case '-[PhotoAxisCoreTests.BasicToolsTests testLevelsBackwardDecodeValidationAndSchemaFive]' started.
+Test Case '-[PhotoAxisCoreTests.BasicToolsTests testLevelsBackwardDecodeValidationAndSchemaFive]' passed (0.002 seconds).
+Test Case '-[PhotoAxisCoreTests.BasicToolsTests testQuickExportDoesNotUpscaleAndPrintKeepsPixels]' started.
+Test Case '-[PhotoAxisCoreTests.BasicToolsTests testQuickExportDoesNotUpscaleAndPrintKeepsPixels]' passed (0.001 seconds).
+Test Case '-[PhotoAxisCoreTests.BasicToolsTests testSelectionGeometryBoundsAndSchemaProtection]' started.
+Test Case '-[PhotoAxisCoreTests.BasicToolsTests testSelectionGeometryBoundsAndSchemaProtection]' passed (0.001 seconds).
+Test Suite 'BasicToolsTests' passed at 2026-10-06 09:05:40.522.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.007 (0.009) seconds
+Test Suite 'ExportOptionsTests' started at 2026-10-06 09:05:40.522.
+Test Case '-[PhotoAxisCoreTests.ExportOptionsTests testExportBoundsQualityPPIAndOpaqueMatte]' started.
+Test Case '-[PhotoAxisCoreTests.ExportOptionsTests testExportBoundsQualityPPIAndOpaqueMatte]' passed (0.001 seconds).
+Test Suite 'ExportOptionsTests' passed at 2026-10-06 09:05:40.523.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'InvestigationTests' started at 2026-10-06 09:05:40.523.
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testAnnotationPiecesRemainTypedSourcesAndClipsArePreserved]' started.
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testAnnotationPiecesRemainTypedSourcesAndClipsArePreserved]' passed (0.005 seconds).
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testCalibratedDistanceAndConcaveAreaWithReversedWinding]' started.
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testCalibratedDistanceAndConcaveAreaWithReversedWinding]' passed (0.002 seconds).
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testCalibrationRequiresKnownScaleAndExplicitGeometryBasis]' started.
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testCalibrationRequiresKnownScaleAndExplicitGeometryBasis]' passed (0.002 seconds).
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testCaseJSONRejectsDeepNestingAndDuplicateKeysBeforeDecode]' started.
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testCaseJSONRejectsDeepNestingAndDuplicateKeysBeforeDecode]' passed (0.001 seconds).
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testCaseLedgerChecksMetadataSequenceAndHashLinks]' started.
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testCaseLedgerChecksMetadataSequenceAndHashLinks]' passed (0.003 seconds).
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testExactMediaTimeAndOffsetNeverReplaceOriginalPTS]' started.
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testExactMediaTimeAndOffsetNeverReplaceOriginalPTS]' passed (0.001 seconds).
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testLegacySchemaAndCaseBoundSchemaAreDistinctAndRoundTrip]' started.
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testLegacySchemaAndCaseBoundSchemaAreDistinctAndRoundTrip]' passed (0.001 seconds).
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testMagnifierUsesSourceCoordinatesAfterCanvasCrop]' started.
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testMagnifierUsesSourceCoordinatesAfterCanvasCrop]' passed (0.003 seconds).
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testMeasurementRejectsSelfIntersectionDegenerateAndNonfinitePoints]' started.
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testMeasurementRejectsSelfIntersectionDegenerateAndNonfinitePoints]' passed (0.002 seconds).
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testRegionBoundsRejectOverflowAndOffCanvas]' started.
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testRegionBoundsRejectOverflowAndOffCanvas]' passed (0.001 seconds).
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testVersionOneDigestSurvivesAndVersionTwoAnalysisIsIntegrityBound]' started.
+Test Case '-[PhotoAxisCoreTests.InvestigationTests testVersionOneDigestSurvivesAndVersionTwoAnalysisIsIntegrityBound]' passed (0.003 seconds).
+Test Suite 'InvestigationTests' passed at 2026-10-06 09:05:40.548.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.022 (0.025) seconds
+Test Suite 'PaintTests' started at 2026-10-06 09:05:40.548.
+Test Case '-[PhotoAxisCoreTests.PaintTests testCloneReferenceSurvivesSharedSourceAndPaintFollowsGeometry]' started.
+Test Case '-[PhotoAxisCoreTests.PaintTests testCloneReferenceSurvivesSharedSourceAndPaintFollowsGeometry]' passed (0.001 seconds).
+Test Case '-[PhotoAxisCoreTests.PaintTests testHistoryAccountsForStrokeMetadataAndSourceRetention]' started.
+Test Case '-[PhotoAxisCoreTests.PaintTests testHistoryAccountsForStrokeMetadataAndSourceRetention]' passed (0.001 seconds).
+Test Case '-[PhotoAxisCoreTests.PaintTests testInterpolatedSpacingDotAndInvalidNumbers]' started.
+Test Case '-[PhotoAxisCoreTests.PaintTests testInterpolatedSpacingDotAndInvalidNumbers]' passed (0.001 seconds).
+Test Case '-[PhotoAxisCoreTests.PaintTests testQuotaFailureIsAtomicAndLockedPaintCannotBeChanged]' started.
+Test Case '-[PhotoAxisCoreTests.PaintTests testQuotaFailureIsAtomicAndLockedPaintCannotBeChanged]' passed (0.001 seconds).
+Test Case '-[PhotoAxisCoreTests.PaintTests testSchemaFourRoundTripAndOldVersionsRejectPaint]' started.
+Test Case '-[PhotoAxisCoreTests.PaintTests testSchemaFourRoundTripAndOldVersionsRejectPaint]' passed (0.001 seconds).
+Test Suite 'PaintTests' passed at 2026-10-06 09:05:40.554.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Suite 'ProjectFormatTests' started at 2026-10-06 09:05:40.555.
+Test Case '-[PhotoAxisCoreTests.ProjectFormatTests testSchemaRejectsInvalidVersionPayloadMatrixReferenceAndQuotas]' started.
+Test Case '-[PhotoAxisCoreTests.ProjectFormatTests testSchemaRejectsInvalidVersionPayloadMatrixReferenceAndQuotas]' passed (0.001 seconds).
+Test Case '-[PhotoAxisCoreTests.ProjectFormatTests testSchemaTypedRoundTripClipsPrecisionAndImageParameters]' started.
+Test Case '-[PhotoAxisCoreTests.ProjectFormatTests testSchemaTypedRoundTripClipsPrecisionAndImageParameters]' passed (0.004 seconds).
+Test Case '-[PhotoAxisCoreTests.ProjectFormatTests testZIPDeclaredAssetsAndSparseArchiveSizeAreBounded]' started.
+Test Case '-[PhotoAxisCoreTests.ProjectFormatTests testZIPDeclaredAssetsAndSparseArchiveSizeAreBounded]' passed (0.003 seconds).
+Test Case '-[PhotoAxisCoreTests.ProjectFormatTests testZIPRejectsCRCTruncationTraversalSymlinkEncryptionOverlapAndBombBeforeInflate]' started.
+Test Case '-[PhotoAxisCoreTests.ProjectFormatTests testZIPRejectsCRCTruncationTraversalSymlinkEncryptionOverlapAndBombBeforeInflate]' passed (0.007 seconds).
+Test Suite 'ProjectFormatTests' passed at 2026-10-06 09:05:40.571.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.016 (0.017) seconds
+Test Suite 'ScanModelTests' started at 2026-10-06 09:05:40.571.
+Test Case '-[PhotoAxisCoreTests.ScanModelTests testDeskewGeometryKeepsSourcesClipsAndNormalizesWithoutStretch]' started.
+Test Case '-[PhotoAxisCoreTests.ScanModelTests testDeskewGeometryKeepsSourcesClipsAndNormalizesWithoutStretch]' passed (0.001 seconds).
+Test Case '-[PhotoAxisCoreTests.ScanModelTests testSettingsValidationAtomicLockAndSchemaCompatibility]' started.
+Test Case '-[PhotoAxisCoreTests.ScanModelTests testSettingsValidationAtomicLockAndSchemaCompatibility]' passed (0.002 seconds).
+Test Suite 'ScanModelTests' passed at 2026-10-06 09:05:40.575.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'PhotoAxisCoreTests.xctest' passed at 2026-10-06 09:05:40.575.
+	 Executed 28 tests, with 0 failures (0 unexpected) in 0.053 (0.062) seconds
+Test Suite 'All tests' passed at 2026-10-06 09:05:40.575.
+	 Executed 28 tests, with 0 failures (0 unexpected) in 0.053 (0.063) seconds
+􀟈 Test run started.
+􀄵 Testing Library Version: 2084
+􀄵 Target Platform: arm64e-apple-macos14.0
+􀟈 Suite ImageAdjustmentTests started.
+􀟈 Test largeTranslationIsNotMistakenForSingularity() started.
+􀟈 Suite LayerHistoryTests started.
+􀟈 Suite ContentTests started.
+􀟈 Suite MultiLayerGeometryTests started.
+􀟈 Test validatesDimensionsBeforeAllocation() started.
+􀟈 Suite DocumentTests started.
+􀟈 Test documentOperationsComposeAfterLayerMapping() started.
+􀟈 Suite PerspectiveGeometryTests started.
+􀟈 Test retinaZoomAndPanRoundTrip() started.
+􀟈 Suite CropGeometryTests started.
+􀟈 Test boundsAndInvalidChangesAreAtomic() started.
+􀟈 Test rejectsSingularityAndNonFiniteInput() started.
+􀟈 Test perspectiveRoundTripPreservesCornerIdentity() started.
+􀟈 Test duplicateAndGeometryPreserveStoredParametersAndSharedSource() started.
+􀟈 Test typedContentValidationAndAtomicLock() started.
+􀟈 Test homogeneousScaleDoesNotChangeTextRouting() started.
+􀟈 Test mixedLayerCropUsesCommonMappingAndIsAtomic() started.
+􀟈 Test quotasAreAtomicAndDeduplicateSources() started.
+􀟈 Test anchoredZoomAndBackingChangePreserveDocumentPoint() started.
+􀟈 Test placementPreservesSourceAndInsertsAboveSelection() started.
+􀟈 Test contentLayerQuotaAndHistoryRestoration() started.
+􀟈 Test backgroundsStayTypedAndLocked() started.
+􀟈 Test shapeColorAndContentKeepTransformsAndClip() started.
+􁁛 Test documentOperationsComposeAfterLayerMapping() passed after 0.001 seconds.
+􀟈 Test rotationsFlipsAndPixelOutput() started.
+􀟈 Test repeatedCropIntersectsAndEmptyLayersAreRetained() started.
+􀟈 Test invalidCropAtomicAndProjectiveClip() started.
+􀟈 Test outputModesLimitsAndSwap() started.
+􀟈 Test layerIdentityClipsHiddenLockedAndRepeatedCrop() started.
+􀟈 Test cropMapsEveryLayerAndKeepsSourceClip() started.
+􀟈 Test geometryComposesWithoutLosingProjectiveMapping() started.
+􀟈 Test historyBranchAndSavedIdentitySurviveTrimming() started.
+􀟈 Test invalidOperationIsAtomicAndViewportIndependent() started.
+􀟈 Test cornerMappingInverseAndProjectedGrid() started.
+􀟈 Test recoversKnownIndependentAnalyticHomography() started.
+􀟈 Test allNineAnchorsAndPPIOnly() started.
+􀟈 Test historyBudgetCountsRedoOnlyAssetsOnce() started.
+􀟈 Test unsafeGeometryIsRejectedAtomically() started.
+XCTestOutputBar􁁛 Test perspectiveRoundTripPreservesCornerIdentity() passed after 0.001 seconds.
+rier􀟈 Test lockedLayerProtectionAndSharedDuplicate() started.
+􁁛 Test retinaZoomAndPanRoundTrip() passed after 0.001 seconds.
+􁁛 Test validatesDimensionsBeforeAllocation() passed after 0.002 seconds.
+􀟈 Test rejectsInvalidPolygonsAndSingularDomains() started.
+􁁛 Test largeTranslationIsNotMistakenForSingularity() passed after 0.002 seconds.
+􁁛 Test anchoredZoomAndBackingChangePreserveDocumentPoint() passed after 0.001 seconds.
+􁁛 Test duplicateAndGeometryPreserveStoredParametersAndSharedSource() passed after 0.001 seconds.
+􁁛 Test homogeneousScaleDoesNotChangeTextRouting() passed after 0.001 seconds.
+􁁛 Test typedContentValidationAndAtomicLock() passed after 0.001 seconds.
+􁁛 Test boundsAndInvalidChangesAreAtomic() passed after 0.002 seconds.
+􁁛 Test rejectsSingularityAndNonFiniteInput() passed after 0.001 seconds.
+􁁛 Test contentLayerQuotaAndHistoryRestoration() passed after 0.002 seconds.
+􁁛 Test quotasAreAtomicAndDeduplicateSources() passed after 0.002 seconds.
+􁁛 Test placementPreservesSourceAndInsertsAboveSelection() passed after 0.002 seconds.
+􁁛 Test backgroundsStayTypedAndLocked() passed after 0.002 seconds.
+􁁛 Test shapeColorAndContentKeepTransformsAndClip() passed after 0.002 seconds.
+􁁛 Test outputModesLimitsAndSwap() passed after 0.002 seconds.
+􁁛 Test historyBranchAndSavedIdentitySurviveTrimming() passed after 0.002 seconds.
+􁁛 Test invalidOperationIsAtomicAndViewportIndependent() passed after 0.002 seconds.
+􁁛 Test invalidCropAtomicAndProjectiveClip() passed after 0.002 seconds.
+􁁛 Test cornerMappingInverseAndProjectedGrid() passed after 0.002 seconds.
+􁁛 Test mixedLayerCropUsesCommonMappingAndIsAtomic() passed after 0.002 seconds.
+􁁛 Test geometryComposesWithoutLosingProjectiveMapping() passed after 0.003 seconds.
+􁁛 Test cropMapsEveryLayerAndKeepsSourceClip() passed after 0.003 seconds.
+􁁛 Test recoversKnownIndependentAnalyticHomography() passed after 0.003 seconds.
+􁁛 Test lockedLayerProtectionAndSharedDuplicate() passed after 0.003 seconds.
+􁁛 Suite DocumentTests passed after 0.004 seconds.
+􁁛 Suite ImageAdjustmentTests passed after 0.004 seconds.
+􁁛 Test rotationsFlipsAndPixelOutput() passed after 0.002 seconds.
+􁁛 Test unsafeGeometryIsRejectedAtomically() passed after 0.003 seconds.
+􁁛 Test layerIdentityClipsHiddenLockedAndRepeatedCrop() passed after 0.003 seconds.
+XCTestOutpu􁁛 Test rejectsInvalidPolygonsAndSingularDomains() passed after 0.003 seconds.
+tBarrier􁁛 Test allNineAnchorsAndPPIOnly() passed after 0.003 seconds.
+􁁛 Test repeatedCropIntersectsAndEmptyLayersAreRetained() passed after 0.003 seconds.
+􁁛 Suite MultiLayerGeometryTests passed after 0.004 seconds.
+􁁛 Suite ContentTests passed after 0.004 seconds.
+􁁛 Suite CropGeometryTests passed after 0.004 seconds.
+􁁛 Suite PerspectiveGeometryTests passed after 0.005 seconds.
+􁁛 Test historyBudgetCountsRedoOnlyAssetsOnce() passed after 0.024 seconds.
+􁁛 Suite LayerHistoryTests passed after 0.026 seconds.
+􁁛 Test run with 33 tests in 7 suites passed after 0.026 seconds.
+2026-10-06 09:05:41.625722+0700 PhotoAxis[98701:2323751] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-06 09:05:41.626540+0700 PhotoAxis[98701:2323749] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-06 09:05:41.628685+0700 PhotoAxis[98701:2323762] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-06 09:05:41.627259+0700 PhotoAxis[98701:2323750] [Connection] Unable to get synchronousRe2026-10-06 09:05:41.629567+0700 PhotoAxis[98701:2323751] [Application] Error registering app with intents framework: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-06 09:05:41.629566+0700 PhotoAxis[98701:2323762] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+moteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-06 09:05:41.627970+0700 PhotoAxis[98701:2323768] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-06 09:05:41.629554+0700 PhotoAxis[98701:2323749] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-06 09:05:41.629642+0700 PhotoAxis[98701:2323750] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-06 09:05:41.629801+0700 PhotoAxis[98701:2323770] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to 2026-10-06 09:05:41.629873+0700 PhotoAxis[98701:2323768] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+service named com.apple.linkd.autoShortcut}
+2026-10-06 09:05:41.630021+0700 PhotoAxis[98701:2323770] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-06 09:05:41.630692+0700 PhotoAxis[98701:2323749] [Connection] Will NOT re-try to establish the connection
+2026-10-06 09:05:41.630728+0700 PhotoAxis[98701:2323751] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-06 09:05:41.630743+0700 PhotoAxis[98701:2323751] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-06 09:05:41.741233+0700 PhotoAxis[98701:2323730] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to <TEMP_PATH>
+2026-10-06 09:05:41.823587+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:41.831352+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:41.875507+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:41.881039+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.034114+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.038678+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.765203+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.769325+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.770859+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.775054+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.776494+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.780435+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.781795+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.785792+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.787213+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.791238+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.792601+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.796578+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.798076+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.802273+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.803680+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.807727+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Suite 'All tests' started at 2026-10-06 09:05:42.815.
+Test Suite 'PhotoAxisAppTests.xctest' started at 2026-10-06 09:05:42.816.
+Test Suite 'AcceptanceWorkflowTests' started at 2026-10-06 09:05:42.816.
+Test Case '-[PhotoAxisAppTests.AcceptanceWorkflowTests testFullMixedWorkflowSaveCloseReopenContinueAndExportBothLanguages]' started.
+2026-10-06 09:05:42.819233+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.823420+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.939211+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:42.943149+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.AcceptanceWorkflowTests testFullMixedWorkflowSaveCloseReopenContinueAndExportBothLanguages]' passed (0.199 seconds).
+Test Suite 'AcceptanceWorkflowTests' passed at 2026-10-06 09:05:43.016.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.199 (0.200) seconds
+Test Suite 'BasicToolsLiveTests' started at 2026-10-06 09:05:43.016.
+Test Case '-[PhotoAxisAppTests.BasicToolsLiveTests testBrushSelectionPersistsAfterDeselectSaveRecoveryAndUndoErase]' started.
+2026-10-06 09:05:43.020497+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.024616+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.BasicToolsLiveTests testBrushSelectionPersistsAfterDeselectSaveRecoveryAndUndoErase]' passed (0.050 seconds).
+Test Case '-[PhotoAxisAppTests.BasicToolsLiveTests testEraserOpacitySelectionAndUntouchedOutsidePixels]' started.
+2026-10-06 09:05:43.069139+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.073279+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.078270+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.082681+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.088479+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.092762+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.BasicToolsLiveTests testEraserOpacitySelectionAndUntouchedOutsidePixels]' passed (0.029 seconds).
+Test Case '-[PhotoAxisAppTests.BasicToolsLiveTests testHistogramBoundsAndAverageEyedropper]' started.
+2026-10-06 09:05:43.099197+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.103291+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.BasicToolsLiveTests testHistogramBoundsAndAverageEyedropper]' passed (0.072 seconds).
+Test Case '-[PhotoAxisAppTests.BasicToolsLiveTests testLevelsEncodedSRGBOracleBypassAndAlpha]' started.
+2026-10-06 09:05:43.171265+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.175265+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.BasicToolsLiveTests testLevelsEncodedSRGBOracleBypassAndAlpha]' passed (0.184 seconds).
+Test Case '-[PhotoAxisAppTests.BasicToolsLiveTests testPresetPersistenceFilteringCopyApplyUndoAndLock]' started.
+2026-10-06 09:05:43.357357+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.361406+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.BasicToolsLiveTests testPresetPersistenceFilteringCopyApplyUndoAndLock]' passed (0.019 seconds).
+Test Case '-[PhotoAxisAppTests.BasicToolsLiveTests testQuickExportControllerPrintMetadataAndDimensions]' started.
+2026-10-06 09:05:43.373981+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.378052+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.BasicToolsLiveTests testQuickExportControllerPrintMetadataAndDimensions]' passed (0.052 seconds).
+Test Suite 'BasicToolsLiveTests' passed at 2026-10-06 09:05:43.424.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.406 (0.407) seconds
+Test Suite 'BasicToolsWorkspaceTests' started at 2026-10-06 09:05:43.424.
+Test Case '-[PhotoAxisAppTests.BasicToolsWorkspaceTests testFocusedFullBilingualLayoutAndNativeLevelsGesture]' started.
+2026-10-06 09:05:43.431545+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.435542+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.502345+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.506696+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.759085+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.763518+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.868211+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:43.872529+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.BasicToolsWorkspaceTests testFocusedFullBilingualLayoutAndNativeLevelsGesture]' passed (0.741 seconds).
+Test Case '-[PhotoAxisAppTests.BasicToolsWorkspaceTests testMarqueeCanvasCoordinatesTabIsolationAndShapeClipAfterDeselect]' started.
+2026-10-06 09:05:44.172431+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:44.176633+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:44.187332+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:44.191791+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.BasicToolsWorkspaceTests testMarqueeCanvasCoordinatesTabIsolationAndShapeClipAfterDeselect]' passed (0.048 seconds).
+Test Case '-[PhotoAxisAppTests.BasicToolsWorkspaceTests testNativeGuidesZoomBackingScaleOptionBypassAndAlignmentUndo]' started.
+2026-10-06 09:05:44.216312+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:44.220560+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:44.235561+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:44.240099+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.BasicToolsWorkspaceTests testNativeGuidesZoomBackingScaleOptionBypassAndAlignmentUndo]' passed (0.047 seconds).
+Test Suite 'BasicToolsWorkspaceTests' passed at 2026-10-06 09:05:44.261.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.836 (0.837) seconds
+Test Suite 'BenchmarkTests' started at 2026-10-06 09:05:44.261.
+Test Case '-[PhotoAxisAppTests.BenchmarkTests testFiveRunMixedTenLayerInteractionWorkerLatency]' started.
+$REPO/Tests/PhotoAxisAppTests/BenchmarkTests.swift:16: -[PhotoAxisAppTests.BenchmarkTests testFiveRunMixedTenLayerInteractionWorkerLatency] : Test skipped - Run scripts/benchmark.sh for the opt-in Release benchmark
+Test Case '-[PhotoAxisAppTests.BenchmarkTests testFiveRunMixedTenLayerInteractionWorkerLatency]' skipped (0.033 seconds).
+Test Case '-[PhotoAxisAppTests.BenchmarkTests testFiveRunOpenAndFullPNGExport24MP]' started.
+$REPO/Tests/PhotoAxisAppTests/BenchmarkTests.swift:16: -[PhotoAxisAppTests.BenchmarkTests testFiveRunOpenAndFullPNGExport24MP] : Test skipped - Run scripts/benchmark.sh for the opt-in Release benchmark
+Test Case '-[PhotoAxisAppTests.BenchmarkTests testFiveRunOpenAndFullPNGExport24MP]' skipped (0.001 seconds).
+Test Case '-[PhotoAxisAppTests.BenchmarkTests testFullQuotaFiveTabsRepeatedLifecycleAndRecovery]' started.
+$REPO/Tests/PhotoAxisAppTests/BenchmarkTests.swift:16: -[PhotoAxisAppTests.BenchmarkTests testFullQuotaFiveTabsRepeatedLifecycleAndRecovery] : Test skipped - Run scripts/benchmark.sh for the opt-in Release benchmark
+Test Case '-[PhotoAxisAppTests.BenchmarkTests testFullQuotaFiveTabsRepeatedLifecycleAndRecovery]' skipped (0.013 seconds).
+Test Case '-[PhotoAxisAppTests.BenchmarkTests testNativePresentationProbe]' started.
+$REPO/Tests/PhotoAxisAppTests/BenchmarkTests.swift:16: -[PhotoAxisAppTests.BenchmarkTests testNativePresentationProbe] : Test skipped - Run scripts/benchmark.sh for the opt-in Release benchmark
+Test Case '-[PhotoAxisAppTests.BenchmarkTests testNativePresentationProbe]' skipped (0.002 seconds).
+Test Case '-[PhotoAxisAppTests.BenchmarkTests testRasterCacheAndDirectTextureComparison]' started.
+$REPO/Tests/PhotoAxisAppTests/BenchmarkTests.swift:16: -[PhotoAxisAppTests.BenchmarkTests testRasterCacheAndDirectTextureComparison] : Test skipped - Run scripts/benchmark.sh for the opt-in Release benchmark
+Test Case '-[PhotoAxisAppTests.BenchmarkTests testRasterCacheAndDirectTextureComparison]' skipped (0.102 seconds).
+Test Case '-[PhotoAxisAppTests.BenchmarkTests testUtilityPreviewAndOCRRegionPreparation]' started.
+$REPO/Tests/PhotoAxisAppTests/BenchmarkTests.swift:16: -[PhotoAxisAppTests.BenchmarkTests testUtilityPreviewAndOCRRegionPreparation] : Test skipped - Run scripts/benchmark.sh for the opt-in Release benchmark
+Test Case '-[PhotoAxisAppTests.BenchmarkTests testUtilityPreviewAndOCRRegionPreparation]' skipped (0.005 seconds).
+Test Suite 'BenchmarkTests' passed at 2026-10-06 09:05:44.419.
+	 Executed 6 tests, with 6 tests skipped and 0 failures (0 unexpected) in 0.156 (0.158) seconds
+Test Suite 'ContentEditingTests' started at 2026-10-06 09:05:44.419.
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testInspectorLayoutColorActionsAndMissingFontNotice]' started.
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testInspectorLayoutColorActionsAndMissingFontNotice]' passed (0.166 seconds).
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testInstalledVietnameseInputContext]' started.
+2026-10-06 09:05:44.605948+0700 PhotoAxis[98701:2323770] [Common] Unable to obtain a task name port right for pid 413: (os/kern) failure (0x5)
+$REPO/Tests/PhotoAxisAppTests/ContentEditingTests.swift:183: error: -[PhotoAxisAppTests.ContentEditingTests testInstalledVietnameseInputContext] : XCTAssertEqual failed: ("tieengs vieetj ") is not equal to ("tiếng việt ")
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testInstalledVietnameseInputContext]' failed (1.447 seconds).
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testNativeCompositionTypingKeysCancelAndApply]' started.
+2026-10-06 09:05:46.037149+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:46.041810+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:46.094569+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:46.103294+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testNativeCompositionTypingKeysCancelAndApply]' passed (0.485 seconds).
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testNativeShapeGesturesAndPropertiesRouting]' started.
+2026-10-06 09:05:46.522878+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:46.526773+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:46.575436+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:46.579406+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testNativeShapeGesturesAndPropertiesRouting]' passed (0.342 seconds).
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testShapeAlphaHitTestingAndCompositeEyedropper]' started.
+2026-10-06 09:05:46.863548+0700 PhotoAxis[98701:2323730] [SafariPlatformSupport] Asked to display OTP completion list, but could not identify a key window. Bailing.
+2026-10-06 09:05:46.870401+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:46.874589+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testShapeAlphaHitTestingAndCompositeEyedropper]' passed (0.035 seconds).
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testTextRenderingAlignmentBoundsAndQuota]' started.
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testTextRenderingAlignmentBoundsAndQuota]' passed (0.012 seconds).
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testTextSessionsUnicodeFontFallbackAndUndo]' started.
+2026-10-06 09:05:46.911019+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:46.915239+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ContentEditingTests testTextSessionsUnicodeFontFallbackAndUndo]' passed (0.019 seconds).
+Test Suite 'ContentEditingTests' failed at 2026-10-06 09:05:46.928.
+	 Executed 7 tests, with 1 failure (0 unexpected) in 2.507 (2.509) seconds
+Test Suite 'CropEditingTests' started at 2026-10-06 09:05:46.928.
+Test Case '-[PhotoAxisAppTests.CropEditingTests testCropHandlesPanCancelAndApplyInNativeWindow]' started.
+2026-10-06 09:05:46.932226+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:46.936286+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:46.994888+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:46.999331+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.CropEditingTests testCropHandlesPanCancelAndApplyInNativeWindow]' passed (0.397 seconds).
+Test Case '-[PhotoAxisAppTests.CropEditingTests testCropRenderUndoAndNoResurrectionAfterCanvasMoveRotate]' started.
+2026-10-06 09:05:47.329833+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.333771+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.CropEditingTests testCropRenderUndoAndNoResurrectionAfterCanvasMoveRotate]' passed (0.030 seconds).
+Test Case '-[PhotoAxisAppTests.CropEditingTests testRatioPixelsCancelAndIndependentTabs]' started.
+2026-10-06 09:05:47.358065+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.362408+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.370003+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.374368+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.CropEditingTests testRatioPixelsCancelAndIndependentTabs]' passed (0.037 seconds).
+Test Case '-[PhotoAxisAppTests.CropEditingTests testSizeDialogValidationPPIAndLockedBackground]' started.
+2026-10-06 09:05:47.395132+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.399177+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.CropEditingTests testSizeDialogValidationPPIAndLockedBackground]' passed (0.039 seconds).
+Test Suite 'CropEditingTests' passed at 2026-10-06 09:05:47.432.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.503 (0.504) seconds
+Test Suite 'DocumentAppTests' started at 2026-10-06 09:05:47.432.
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testBatchPartialFailureAndClosedTargetDiscard]' started.
+2026-10-06 09:05:47.434958+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.439091+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.451677+0700 PhotoAxis[98701:2323749] [PhotoAxis] handle_error:140: PNG read error
+2026-10-06 09:05:47.451733+0700 PhotoAxis[98701:2323749] [PhotoAxis] imagePNG_error_break:256: *** ERROR: imagePNG_error_break
+2026-10-06 09:05:47.451742+0700 PhotoAxis[98701:2323749] [PhotoAxis] makeImagePlus:3915: *** ERROR: 'PNG '-_reader->initImage[0] failed err=-50
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testBatchPartialFailureAndClosedTargetDiscard]' passed (0.026 seconds).
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testClipboardRoutingAndNativeNavigationWithoutDirtyOrUndo]' started.
+2026-10-06 09:05:47.460736+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.464795+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.520771+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.524812+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+sandbox_extension_consume failed: 1 (Operation not permitted)
+2026-10-06 09:05:47.669558+0700 PhotoAxis[98701:2323730] [sandbox] Failed to get a sandbox extension (0)
+2026-10-06 09:05:47.710976+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.715498+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testClipboardRoutingAndNativeNavigationWithoutDirtyOrUndo]' passed (0.318 seconds).
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testHighDepthGrayscaleUnprofiledAndOversizedMetadata]' started.
+2026-10-06 09:05:47.784774+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.789085+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.804229+0700 PhotoAxis[98701:2323750] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.809125+0700 PhotoAxis[98701:2323750] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testHighDepthGrayscaleUnprofiledAndOversizedMetadata]' passed (0.048 seconds).
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testImportUnicodeEXIFAlphaAndImmutableSources]' started.
+2026-10-06 09:05:47.827796+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.832155+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testImportUnicodeEXIFAlphaAndImmutableSources]' passed (0.052 seconds).
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testNewPresetsValidationAndRegionalNumbers]' started.
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testNewPresetsValidationAndRegionalNumbers]' passed (0.025 seconds).
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testP3AndHEICConversion]' started.
+2026-10-06 09:05:47.911136+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.915992+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:47.995767+0700 PhotoAxis[98701:2324125] 106698179740 11 AVE : Compiled AppleAVE2-913.43.1 on Aug 11 2026 20:48:30
+2026-10-06 09:05:47.995905+0700 PhotoAxis[98701:2324125] 106698180058 11 AVE : Temporary Path: <TEMP_PATH>
+2026-10-06 09:05:47.995941+0700 PhotoAxis[98701:2324125] 106698180114 11 AVE INFO: AVE_Plugin_HEVC_CreateInstance Enter 1752589105 0x1fb346f70 0x7ac45f3310 0
+2026-10-06 09:05:47.996016+0700 PhotoAxis[98701:2324125] 106698180184 12 AVE INFO: AVE_Session_HEVC_Create Enter 0x7ac2874020 0x0
+2026-10-06 09:05:47.996430+0700 PhotoAxis[98701:2324125] 106698180599 12 AVE INFO: AVE_Session_HEVC_Create Exit 0x7ac2874020 0x0 280 415 0
+2026-10-06 09:05:47.996467+0700 PhotoAxis[98701:2324125] 106698180639 11 AVE INFO: AVE_Plugin_HEVC_CreateInstance Exit 1752589105 0x1fb346f70 0x7ac45f3310 280 0x7ac2874000 0x7ac2874020 1286 0 0
+2026-10-06 09:05:47.996505+0700 PhotoAxis[98701:2324125] 106698180677 11 AVE INFO: AVE_Plugin_HEVC_StartTileSession Enter 0x7ac2874000 0x7ac45f3300 0x7abfb43320 640 480 0x1fb346f70 0
+2026-10-06 09:05:47.996536+0700 PhotoAxis[98701:2324125] 106698180710 12 AVE INFO: AVE_Session_HEVC_StartTileSession Enter 0x7ac2874020 0x16c491a40
+2026-10-06 09:05:47.996588+0700 PhotoAxis[98701:2324125] 106698180760 12 AVE INFO: AVE_Session_HEVC_StartTileSession Exit 0x7ac2874020 0x16c491a40 0
+2026-10-06 09:05:47.996619+0700 PhotoAxis[98701:2324125] 106698180792 11 AVE INFO: AVE_Plugin_HEVC_StartTileSession Exit 0x7ac2874000 0x7ac45f3300 0x7abfb43320 640 480 0x1fb346f70 280 115 0 0
+2026-10-06 09:05:47.996729+0700 PhotoAxis[98701:2324125] 106698180902 11 AVE INFO: AVE_Plugin_HEVC_PrepareToEncodeTiles Enter 0x7ac2874000 0 0
+2026-10-06 09:05:47.996762+0700 PhotoAxis[98701:2324125] 106698180935 12 AVE INFO: AVE_Session_HEVC_Prepare Enter 0x7ac2874020
+2026-10-06 09:05:47.997230+0700 PhotoAxis[98701:2324125] 106698181402 12 AVE INFO: AVE_Session_HEVC_Prepare Exit 0x7ac2874020 0
+2026-10-06 09:05:47.997261+0700 PhotoAxis[98701:2324125] 106698181435 11 AVE INFO: AVE_Plugin_HEVC_PrepareToEncodeTiles Exit 0x7ac2874000 0 280 533 0 0
+2026-10-06 09:05:48.019552+0700 PhotoAxis[98701:2324125] 106698203680 11 AVE INFO: AVE_Plugin_HEVC_Invalidate Enter 0x7ac2874000 0
+2026-10-06 09:05:48.019610+0700 PhotoAxis[98701:2324125] 106698203782 12 AVE INFO: AVE_Session_HEVC_Stop Enter 0x7ac2874020
+2026-10-06 09:05:48.019852+0700 PhotoAxis[98701:2324125] 106698203996 12 AVE INFO: AVE_Session_HEVC_Stop Exit 0x7ac2874020 0
+2026-10-06 09:05:48.019919+0700 PhotoAxis[98701:2324125] 106698204087 11 AVE INFO: AVE_Plugin_HEVC_Invalidate Exit 0x7ac2874000 280 407 0 0
+2026-10-06 09:05:48.020076+0700 PhotoAxis[98701:2324125] 106698204249 11 AVE INFO: AVE_Plugin_HEVC_Finalize Enter 0x7ac2874000 0
+2026-10-06 09:05:48.020105+0700 PhotoAxis[98701:2324125] 106698204279 12 AVE INFO: AVE_Session_HEVC_Destroy Enter 0x7ac2874020
+2026-10-06 09:05:48.022062+0700 PhotoAxis[98701:2324125] 106698206210 2 AVE : ID: 280 Type: 1 Enc: 2 | Input: 1 Proc: 1 Drop: 0
+2026-10-06 09:05:48.024936+0700 PhotoAxis[98701:2324125] 106698209072 12 AVE INFO: AVE_Session_HEVC_Destroy Exit 0x7ac2874020 0
+2026-10-06 09:05:48.024983+0700 PhotoAxis[98701:2324125] 106698209156 11 AVE INFO: AVE_Plugin_HEVC_Finalize Exit 0x7ac2874000 280 4906 0 0
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testP3AndHEICConversion]' passed (0.360 seconds).
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testQuotaPreflightResizeConsentAndCacheReclamation]' started.
+2026-10-06 09:05:48.265659+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.269895+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testQuotaPreflightResizeConsentAndCacheReclamation]' passed (0.015 seconds).
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testRejectsCorruptUnsupportedAndMultipleImages]' started.
+2026-10-06 09:05:48.279298+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.283364+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.284400+0700 PhotoAxis[98701:2323750] [PhotoAxis] handle_error:140: PNG read error
+2026-10-06 09:05:48.284448+0700 PhotoAxis[98701:2323750] [PhotoAxis] imagePNG_error_break:256: *** ERROR: imagePNG_error_break
+2026-10-06 09:05:48.284459+0700 PhotoAxis[98701:2323750] [PhotoAxis] makeImagePlus:3915: *** ERROR: 'PNG '-_reader->initImage[0] failed err=-50
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testRejectsCorruptUnsupportedAndMultipleImages]' passed (0.023 seconds).
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testRendererCornersAndOverlayCoordinatesAtBothBackingScales]' started.
+2026-10-06 09:05:48.303400+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.308762+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testRendererCornersAndOverlayCoordinatesAtBothBackingScales]' passed (0.050 seconds).
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testTabsKeepNavigationSelectionUndoAndRejectSixth]' started.
+2026-10-06 09:05:48.352919+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.357557+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.DocumentAppTests testTabsKeepNavigationSelectionUndoAndRejectSixth]' passed (0.008 seconds).
+Test Suite 'DocumentAppTests' passed at 2026-10-06 09:05:48.359.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.924 (0.927) seconds
+Test Suite 'ExportTests' started at 2026-10-06 09:05:48.359.
+Test Case '-[PhotoAxisAppTests.ExportTests testActualISOGainMapIsImportedAsSDRAndExportedWithoutHDRMetadata]' started.
+2026-10-06 09:05:48.379716+0700 PhotoAxis[98701:2323730] [PhotoAxis] +[HDRImageConverter computeToneMappingCurveFromLumaGainHistogram:]:389: Failed to fill gaps
+2026-10-06 09:05:48.379747+0700 PhotoAxis[98701:2323730] [PhotoAxis] -[HDRImageConverter generateToneMappingCurveForImage:targetHeadroom:]:179: Failed to compute tone mapping curve from luma gain histogram
+2026-10-06 09:05:48.379754+0700 PhotoAxis[98701:2323730] [PhotoAxis] IIOApplyHDRGainMap:368: *** ERROR: Failed to generate FlexGTC info
+2026-10-06 09:05:48.381852+0700 PhotoAxis[98701:2323730] [PhotoAxis] +[HDRImageConverter computeToneMappingCurveFromLumaGainHistogram:]:389: Failed to fill gaps
+2026-10-06 09:05:48.381872+0700 PhotoAxis[98701:2323730] [PhotoAxis] -[HDRImageConverter generateToneMappingCurveForImage:targetHeadroom:]:179: Failed to compute tone mapping curve from luma gain histogram
+2026-10-06 09:05:48.387184+0700 PhotoAxis[98701:2323730] [PhotoAxis] +[HDRImageConverter computeToneMappingCurveFromLumaGainHistogram:]:389: Failed to fill gaps
+2026-10-06 09:05:48.387205+0700 PhotoAxis[98701:2323730] [PhotoAxis] -[HDRImageConverter generateToneMappingCurveForImage:targetHeadroom:]:179: Failed to compute tone mapping curve from luma gain histogram
+2026-10-06 09:05:48.387211+0700 PhotoAxis[98701:2323730] [PhotoAxis] IIOApplyHDRGainMap:368: *** ERROR: Failed to generate FlexGTC info
+2026-10-06 09:05:48.388889+0700 PhotoAxis[98701:2323730] [PhotoAxis] +[HDRImageConverter computeToneMappingCurveFromLumaGainHistogram:]:389: Failed to fill gaps
+2026-10-06 09:05:48.388905+0700 PhotoAxis[98701:2323730] [PhotoAxis] -[HDRImageConverter generateToneMappingCurveForImage:targetHeadroom:]:179: Failed to compute tone mapping curve from luma gain histogram
+2026-10-06 09:05:48.394080+0700 PhotoAxis[98701:2323730] [PhotoAxis] +[HDRImageConverter computeToneMappingCurveFromLumaGainHistogram:]:389: Failed to fill gaps
+2026-10-06 09:05:48.394106+0700 PhotoAxis[98701:2323730] [PhotoAxis] -[HDRImageConverter generateToneMappingCurveForImage:targetHeadroom:]:179: Failed to compute tone mapping curve from luma gain histogram
+2026-10-06 09:05:48.394112+0700 PhotoAxis[98701:2323730] [PhotoAxis] IIOApplyHDRGainMap:368: *** ERROR: Failed to generate FlexGTC info
+2026-10-06 09:05:48.398365+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.403273+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+$REPO/Tests/PhotoAxisAppTests/ExportTests.swift:121: warning: -[PhotoAxisAppTests.ExportTests testActualISOGainMapIsImportedAsSDRAndExportedWithoutHDRMetadata] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
+2026-10-06 09:05:48.433575+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.439173+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ExportTests testActualISOGainMapIsImportedAsSDRAndExportedWithoutHDRMetadata]' passed (0.108 seconds).
+Test Case '-[PhotoAxisAppTests.ExportTests testAtomicExportFailureCancellationAndConcurrentEditKeepDestinationAndDirtyState]' started.
+2026-10-06 09:05:48.470063+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.474745+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ExportTests testAtomicExportFailureCancellationAndConcurrentEditKeepDestinationAndDirtyState]' passed (0.043 seconds).
+Test Case '-[PhotoAxisAppTests.ExportTests testFreshMetadataDropsGPSKeepsEXIFOrientationAndConvertsP3GrayDepth]' started.
+2026-10-06 09:05:48.516604+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.522462+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.553624+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.558449+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.595281+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.599897+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.612581+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.617289+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ExportTests testFreshMetadataDropsGPSKeepsEXIFOrientationAndConvertsP3GrayDepth]' passed (0.123 seconds).
+Test Case '-[PhotoAxisAppTests.ExportTests testJPEGWhiteAndColoredMattePNGFlattenQualityAndLinearAlphaEdges]' started.
+2026-10-06 09:05:48.636813+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:48.641421+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ExportTests testJPEGWhiteAndColoredMattePNGFlattenQualityAndLinearAlphaEdges]' passed (0.361 seconds).
+Test Case '-[PhotoAxisAppTests.ExportTests testMixedCropSaveCloseOpenEditExportCrossLanguageHiddenLayersAndSnapshot]' started.
+2026-10-06 09:05:48.999479+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:49.006809+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ExportTests testMixedCropSaveCloseOpenEditExportCrossLanguageHiddenLayersAndSnapshot]' passed (0.096 seconds).
+Test Case '-[PhotoAxisAppTests.ExportTests testNativeExportFieldsLinkedDimensionsLocaleValidationAndPreviewForBothLanguages]' started.
+2026-10-06 09:05:49.093329+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:49.097713+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ExportTests testNativeExportFieldsLinkedDimensionsLocaleValidationAndPreviewForBothLanguages]' passed (0.120 seconds).
+Test Case '-[PhotoAxisAppTests.ExportTests testPNGAlphaICCResizePPIAndNoDocumentMutation]' started.
+2026-10-06 09:05:49.218033+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:49.223207+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ExportTests testPNGAlphaICCResizePPIAndNoDocumentMutation]' passed (0.377 seconds).
+Test Suite 'ExportTests' passed at 2026-10-06 09:05:49.589.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1.227 (1.229) seconds
+Test Suite 'ImageAdjustmentTests' started at 2026-10-06 09:05:49.589.
+Test Case '-[PhotoAxisAppTests.ImageAdjustmentTests testAlphaOtherLayerAndPerspectivePreserveLocalAdjustment]' started.
+2026-10-06 09:05:49.591031+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:49.595746+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ImageAdjustmentTests testAlphaOtherLayerAndPerspectivePreserveLocalAdjustment]' passed (0.356 seconds).
+Test Case '-[PhotoAxisAppTests.ImageAdjustmentTests testNativeControlsCommitCancelInvalidLockAndLanguageLayout]' started.
+2026-10-06 09:05:49.947105+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:49.951083+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.001957+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.007468+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.259550+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.264181+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.363719+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.367722+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ImageAdjustmentTests testNativeControlsCommitCancelInvalidLockAndLanguageLayout]' passed (0.755 seconds).
+Test Case '-[PhotoAxisAppTests.ImageAdjustmentTests testNeutralExtremesOrderAndBypassPixelOracle]' started.
+2026-10-06 09:05:50.705801+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.710061+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ImageAdjustmentTests testNeutralExtremesOrderAndBypassPixelOracle]' passed (0.066 seconds).
+Test Case '-[PhotoAxisAppTests.ImageAdjustmentTests testRapidPreviewTabSwitchAndShortResponseMeasurement]' started.
+2026-10-06 09:05:50.769311+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.773879+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.784697+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.788943+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.802724+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.808645+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ImageAdjustmentTests testRapidPreviewTabSwitchAndShortResponseMeasurement]' passed (0.131 seconds).
+Test Case '-[PhotoAxisAppTests.ImageAdjustmentTests testTransactionCancelUndoBranchEnableResetLockAndNoSourceMutation]' started.
+2026-10-06 09:05:50.902316+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.906610+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ImageAdjustmentTests testTransactionCancelUndoBranchEnableResetLockAndNoSourceMutation]' passed (0.018 seconds).
+Test Suite 'ImageAdjustmentTests' passed at 2026-10-06 09:05:50.916.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 1.326 (1.328) seconds
+Test Suite 'InvestigationAnalysisTests' started at 2026-10-06 09:05:50.917.
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testAnalysisTamperingIsRejectedAndExportContainsSeparateRawAndConfirmedText]' started.
+2026-10-06 09:05:50.925108+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.929465+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.982996+0700 PhotoAxis[98701:2324125] [e5rt] Unable to find a valid E5 in provided path /System/Library/PrivateFrameworks/TextRecognition.framework/Resources/cr_tr_model_latincyrillic_v3_e5.mlmodelc.bundle/. Found bundles : { }. Expected : { H13S.bundle H13C.bundle H13G.bundle H13D.bundle H13.bundle H13P.bundle universal.bundle jit.bundle }. @ GetE5PathFromCompositeBundle
+2026-10-06 09:05:50.983227+0700 PhotoAxis[98701:2323827] [e5rt] Unable to find a valid E5 in provided path /System/Library/PrivateFrameworks/TextRecognition.framework/Resources/cr_td_model_v3_e5.mlmodelc.bundle/. Found bundles : { }. Expected : { H13S.bundle H13C.bundle H13G.bundle H13D.bundle H13.bundle H13P.bundle universal.bundle jit.bundle }. @ GetE5PathFromCompositeBundle
+2026-10-06 09:05:50.990643+0700 PhotoAxis[98701:2323751] [e5rt] Unable to find a valid E5 in provided path /System/Library/PrivateFrameworks/TextRecognition.framework/Resources/cr_orientation_model_v1_e5.mlmodelc.bundle/. Found bundles : { }. Expected : { H13S.bundle H13C.bundle H13G.bundle H13D.bundle H13.bundle H13P.bundle universal.bundle jit.bundle }. @ GetE5PathFromCompositeBundle
+2026-10-06 09:05:50.991904+0700 PhotoAxis[98701:2324125] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:50.996616+0700 PhotoAxis[98701:2324125] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testAnalysisTamperingIsRejectedAndExportContainsSeparateRawAndConfirmedText]' passed (0.255 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testCalibrationMeasureStalenessAndReceiptRollbackWithoutChangingPixels]' started.
+2026-10-06 09:05:51.174147+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:51.178174+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testCalibrationMeasureStalenessAndReceiptRollbackWithoutChangingPixels]' passed (0.067 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testCancelledRecognitionNeverMutatesCaseOrAuditLog]' started.
+2026-10-06 09:05:51.243098+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:51.247295+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testCancelledRecognitionNeverMutatesCaseOrAuditLog]' passed (0.061 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testCancellingStalledOCRReturnsImmediatelyRejectsOverlapAndDiscardsLateResult]' started.
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testCancellingStalledOCRReturnsImmediatelyRejectsOverlapAndDiscardsLateResult]' passed (0.052 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testNativeOCRReviewKeepsRawReadOnlyAndSavesExplicitUserEdit]' started.
+2026-10-06 09:05:51.355353+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:51.359512+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testNativeOCRReviewKeepsRawReadOnlyAndSavesExplicitUserEdit]' passed (0.162 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testOCRComputeUsesOnlyRequestSupportedCPUDevices]' started.
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testOCRComputeUsesOnlyRequestSupportedCPUDevices]' passed (0.001 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testOCRReceiptFailureKeepsPreviousConfirmationAndManifest]' started.
+2026-10-06 09:05:51.519254+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:51.524429+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testOCRReceiptFailureKeepsPreviousConfirmationAndManifest]' passed (0.138 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testOriginalVideoBytesAndVariableRateFrameOrdinalExactPTSAndTrackRotation]' started.
+2026-10-06 09:05:51.656891+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:51.661942+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:51.675227+0700 PhotoAxis[98701:2324125] [ClientDonation] (+[PPSClientDonation isRegisteredSubsystem:category:]) Permission denied: CoreMedia / CM-ASSETCREATION
+2026-10-06 09:05:51.711419+0700 PhotoAxis[98701:2324190] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:51.715996+0700 PhotoAxis[98701:2324190] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testOriginalVideoBytesAndVariableRateFrameOrdinalExactPTSAndTrackRotation]' passed (0.224 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testUnsupportedVietnameseOCRHasExplicitFailureAndNeverSubstitutesEnglish]' started.
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testUnsupportedVietnameseOCRHasExplicitFailureAndNeverSubstitutesEnglish]' passed (0.002 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testVideoFailedIntakeCommitRollsBackNewOriginalAndAnalysis]' started.
+2026-10-06 09:05:51.886137+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:51.890425+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testVideoFailedIntakeCommitRollsBackNewOriginalAndAnalysis]' passed (0.023 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testVideoOutOfRangeMissingOffsetReasonAndOriginalMutationRefuseExtraction]' started.
+2026-10-06 09:05:51.908584+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:51.913114+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:51.991134+0700 PhotoAxis[98701:2323828] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4546
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testVideoOutOfRangeMissingOffsetReasonAndOriginalMutationRefuseExtraction]' passed (0.098 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testVietnameseOCRSourceROIRecognitionConfirmationAndPersistentRevisions]' started.
+2026-10-06 09:05:52.007401+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:52.011490+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationAnalysisTests testVietnameseOCRSourceROIRecognitionConfirmationAndPersistentRevisions]' passed (0.243 seconds).
+Test Suite 'InvestigationAnalysisTests' passed at 2026-10-06 09:05:52.248.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 1.326 (1.331) seconds
+Test Suite 'InvestigationWorkflowTests' started at 2026-10-06 09:05:52.248.
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testA4PDFLayoutsAreRasterOnlyAndPaginateOneTwoFour]' started.
+2026-10-06 09:05:52.251996+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:52.256250+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testA4PDFLayoutsAreRasterOnlyAndPaginateOneTwoFour]' passed (0.470 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testCanvasPickingUsesSourcePixelsWithMarginsReverseDragAndClamping]' started.
+2026-10-06 09:05:52.726739+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:52.731776+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testCanvasPickingUsesSourcePixelsWithMarginsReverseDragAndClamping]' passed (0.049 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testCanvasPointsPersistAcrossMouseUpAndEscapeDiscardsPresentation]' started.
+2026-10-06 09:05:52.770379+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:52.774433+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:52.874191+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:52.878164+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testCanvasPointsPersistAcrossMouseUpAndEscapeDiscardsPresentation]' passed (0.383 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testCaseBoundWorkingFileIsLockedWithoutCaseAndCannotBypassSharing]' started.
+2026-10-06 09:05:53.164501+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:53.168911+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:53.203112+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:53.207562+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testCaseBoundWorkingFileIsLockedWithoutCaseAndCannotBypassSharing]' passed (0.062 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testCaseSelectionFollowsActiveTabAcrossTwoCases]' started.
+2026-10-06 09:05:53.218233+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:53.223485+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:53.368741+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:53.372832+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testCaseSelectionFollowsActiveTabAcrossTwoCases]' passed (0.406 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testChangingTabOrModelCancelsDraftWithoutWritingAudit]' started.
+2026-10-06 09:05:53.628998+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:53.633103+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:53.746038+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:53.750117+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testChangingTabOrModelCancelsDraftWithoutWritingAudit]' passed (0.483 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testDeleteSaveUndoThenRestartRestoresIntakeWorkingSource]' started.
+2026-10-06 09:05:54.114827+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:54.119111+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testDeleteSaveUndoThenRestartRestoresIntakeWorkingSource]' passed (0.088 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testFailedAuditRefusesEditAndUndoAndPreservesPreviousManifest]' started.
+2026-10-06 09:05:54.195664+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:54.199785+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testFailedAuditRefusesEditAndUndoAndPreservesPreviousManifest]' passed (0.051 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testFailedSaveReceiptKeepsPreviousArchiveAndRestartableUnsavedEdits]' started.
+2026-10-06 09:05:54.244416+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:54.248122+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testFailedSaveReceiptKeepsPreviousArchiveAndRestartableUnsavedEdits]' passed (0.092 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testFlattenedPNGRedactionsRemovePixelsAndMetadataWhileOriginalIsUnchanged]' started.
+2026-10-06 09:05:54.337269+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:54.341292+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testFlattenedPNGRedactionsRemovePixelsAndMetadataWhileOriginalIsUnchanged]' passed (0.065 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testInlineAnnotationMakesOneUndoAndNeverChangesOriginalBytes]' started.
+2026-10-06 09:05:54.406555+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:54.410772+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:54.507135+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:54.511829+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testInlineAnnotationMakesOneUndoAndNeverChangesOriginalBytes]' passed (0.488 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testInlineCaseEditApplyAndCancelAreTransactionalWithoutAuxiliaryWindow]' started.
+2026-10-06 09:05:54.895556+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:54.900344+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:55.003118+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:55.007212+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testInlineCaseEditApplyAndCancelAreTransactionalWithoutAuxiliaryWindow]' passed (0.466 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testIntakePreservesExactOriginalSeparatesWorkingAndDetectsExternalMutation]' started.
+2026-10-06 09:05:55.359914+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:55.364048+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testIntakePreservesExactOriginalSeparatesWorkingAndDetectsExternalMutation]' passed (0.050 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testInvestigationNativeControlsAndComparisonInBothLanguages]' started.
+2026-10-06 09:05:55.407366+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:55.411626+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:55.509002+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:55.513647+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:55.769292+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:55.773178+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testInvestigationNativeControlsAndComparisonInBothLanguages]' passed (0.680 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testOrphanUnsavedDocumentCannotBeDiscardedWhenOpeningCaseItem]' started.
+2026-10-06 09:05:56.089182+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:56.093415+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testOrphanUnsavedDocumentCannotBeDiscardedWhenOpeningCaseItem]' passed (0.088 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testProcessingUndoRedoSaveAndRestartRetainLogWithoutSessionHistory]' started.
+2026-10-06 09:05:56.175418+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:56.179401+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testProcessingUndoRedoSaveAndRestartRetainLogWithoutSessionHistory]' passed (0.062 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testResizedWorkingImageAndPrivateMetadataKeepReceivedBytesUnchanged]' started.
+2026-10-06 09:05:56.237567+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:56.241546+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:56.264429+0700 PhotoAxis[98701:2323827] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:56.268520+0700 PhotoAxis[98701:2323827] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testResizedWorkingImageAndPrivateMetadataKeepReceivedBytesUnchanged]' passed (0.038 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testScanAuditSaveUndoAndReviewInvalidationPreserveOriginal]' started.
+2026-10-06 09:05:56.275784+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:56.279701+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testScanAuditSaveUndoAndReviewInvalidationPreserveOriginal]' passed (0.077 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testStreamedPDFEnglishAndLongCaptionRefusesSilentTruncation]' started.
+2026-10-06 09:05:56.353007+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:56.356896+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testStreamedPDFEnglishAndLongCaptionRefusesSilentTruncation]' passed (0.124 seconds).
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testTwoTabQuitCancellationPreservesCaseEditsAndFinalDiscardIsRecorded]' started.
+2026-10-06 09:05:56.482261+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:56.486543+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.InvestigationWorkflowTests testTwoTabQuitCancellationPreservesCaseEditsAndFinalDiscardIsRecorded]' passed (0.094 seconds).
+Test Suite 'InvestigationWorkflowTests' passed at 2026-10-06 09:05:56.569.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 4.315 (4.321) seconds
+Test Suite 'LayerEditingTests' started at 2026-10-06 09:05:56.569.
+Test Case '-[PhotoAxisAppTests.LayerEditingTests testNativeHandlesScaleModifiersKeyboardAndOverlay]' started.
+2026-10-06 09:05:56.571638+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:56.575986+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:56.623931+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:56.628291+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.LayerEditingTests testNativeHandlesScaleModifiersKeyboardAndOverlay]' passed (0.711 seconds).
+Test Case '-[PhotoAxisAppTests.LayerEditingTests testNativeOpacityActionAndTransformFieldsAcrossTabs]' started.
+2026-10-06 09:05:57.285572+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:57.289898+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:57.298893+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:57.303097+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.LayerEditingTests testNativeOpacityActionAndTransformFieldsAcrossTabs]' passed (0.105 seconds).
+Test Case '-[PhotoAxisAppTests.LayerEditingTests testNormalLinearCompositeOpacityOrderAndAlphaHitTest]' started.
+2026-10-06 09:05:57.388233+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:57.392653+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.LayerEditingTests testNormalLinearCompositeOpacityOrderAndAlphaHitTest]' passed (0.031 seconds).
+Test Case '-[PhotoAxisAppTests.LayerEditingTests testTabSessionsAndUndoRemainIndependent]' started.
+2026-10-06 09:05:57.419273+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:57.423208+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:57.430864+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:57.435125+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.LayerEditingTests testTabSessionsAndUndoRemainIndependent]' passed (0.028 seconds).
+Test Case '-[PhotoAxisAppTests.LayerEditingTests testTransformPreviewRollbackNumbersFlipAndSingleCommit]' started.
+2026-10-06 09:05:57.447780+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:57.452179+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.LayerEditingTests testTransformPreviewRollbackNumbersFlipAndSingleCommit]' passed (0.014 seconds).
+Test Case '-[PhotoAxisAppTests.LayerEditingTests testUndoBridgeTransactionsBranchSavedMarkerAndSourceSharing]' started.
+2026-10-06 09:05:57.463786+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:57.467897+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.LayerEditingTests testUndoBridgeTransactionsBranchSavedMarkerAndSourceSharing]' passed (0.015 seconds).
+Test Suite 'LayerEditingTests' passed at 2026-10-06 09:05:57.476.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.905 (0.907) seconds
+Test Suite 'MultiLayerPerspectiveTests' started at 2026-10-06 09:05:57.476.
+Test Case '-[PhotoAxisAppTests.MultiLayerPerspectiveTests testFullyDiscardedTypedLayersStayEmptyAfterExpansionAndMove]' started.
+2026-10-06 09:05:57.478552+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:57.483918+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.MultiLayerPerspectiveTests testFullyDiscardedTypedLayersStayEmptyAfterExpansionAndMove]' passed (0.034 seconds).
+Test Case '-[PhotoAxisAppTests.MultiLayerPerspectiveTests testHiddenLockedAndDiscardedContentNeverReappears]' started.
+2026-10-06 09:05:57.512379+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:57.516398+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.MultiLayerPerspectiveTests testHiddenLockedAndDiscardedContentNeverReappears]' passed (0.034 seconds).
+Test Case '-[PhotoAxisAppTests.MultiLayerPerspectiveTests testMixedPreviewCommonMappingPixelOracleAndHistory]' started.
+2026-10-06 09:05:57.546246+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:05:57.550389+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.MultiLayerPerspectiveTests testMixedPreviewCommonMappingPixelOracleAndHistory]' passed (3.646 seconds).
+Test Case '-[PhotoAxisAppTests.MultiLayerPerspectiveTests testOldTextShapeEditsNewLayersAndProjectiveHitMoveTransform]' started.
+2026-10-06 09:06:01.192026+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:01.196107+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.MultiLayerPerspectiveTests testOldTextShapeEditsNewLayersAndProjectiveHitMoveTransform]' passed (0.031 seconds).
+Test Case '-[PhotoAxisAppTests.MultiLayerPerspectiveTests testPropertiesEditorVisibleAndFocusForBothLanguages]' started.
+2026-10-06 09:06:01.223047+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:01.226993+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:01.282235+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:01.287108+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:01.529770+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:01.534330+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+$REPO/Tests/PhotoAxisAppTests/MultiLayerPerspectiveTests.swift:226: warning: -[PhotoAxisAppTests.MultiLayerPerspectiveTests testPropertiesEditorVisibleAndFocusForBothLanguages] : [Internal] Thread running at User-interactive quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
+2026-10-06 09:06:01.633759+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:01.637882+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.MultiLayerPerspectiveTests testPropertiesEditorVisibleAndFocusForBothLanguages]' passed (0.680 seconds).
+Test Case '-[PhotoAxisAppTests.MultiLayerPerspectiveTests testRepeatedCropTransformKeepsResourcesAndTypedSources]' started.
+2026-10-06 09:06:01.904770+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:01.908822+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.MultiLayerPerspectiveTests testRepeatedCropTransformKeepsResourcesAndTypedSources]' passed (0.137 seconds).
+Test Suite 'MultiLayerPerspectiveTests' passed at 2026-10-06 09:06:02.039.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 4.562 (4.563) seconds
+Test Suite 'OpenImageCursorTests' started at 2026-10-06 09:06:02.039.
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testAnalysisTracksActiveTabAndNeverFallsBackToSelectedCaseOrClosedTab]' started.
+2026-10-06 09:06:02.042046+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.046026+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testAnalysisTracksActiveTabAndNeverFallsBackToSelectedCaseOrClosedTab]' passed (0.127 seconds).
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testAsyncCaptureCannotSelectAnOlderTabAfterSwitch]' started.
+2026-10-06 09:06:02.176733+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.181179+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testAsyncCaptureCannotSelectAnOlderTabAfterSwitch]' passed (0.092 seconds).
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testCropTransformResizeHandDragAndSpaceReleaseRestoreCorrectCursor]' started.
+2026-10-06 09:06:02.262992+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.267107+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.272464+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.276811+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testCropTransformResizeHandDragAndSpaceReleaseRestoreCorrectCursor]' passed (0.023 seconds).
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testDirectCaptureUsesCommittedEditedCanvasAndPreservesTabHistoryAssetsAndCheckpoint]' started.
+2026-10-06 09:06:02.284889+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.289635+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testDirectCaptureUsesCommittedEditedCanvasAndPreservesTabHistoryAssetsAndCheckpoint]' passed (0.068 seconds).
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testDirectInlineAnnotationMakesOneUndoAndChangingTabCancelsRedactionDraft]' started.
+2026-10-06 09:06:02.355285+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.363310+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testDirectInlineAnnotationMakesOneUndoAndChangingTabCancelsRedactionDraft]' passed (0.135 seconds).
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testEditingInvalidatesDirectCalibrationAndRedactionsAndCapturesNewCanvas]' started.
+2026-10-06 09:06:02.487433+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.491590+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testEditingInvalidatesDirectCalibrationAndRedactionsAndCapturesNewCanvas]' passed (0.135 seconds).
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testEditingSavedSnapshotCannotReplaceAnalysisOfTheOriginalEditableTab]' started.
+2026-10-06 09:06:02.624592+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.628641+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testEditingSavedSnapshotCannotReplaceAnalysisOfTheOriginalEditableTab]' passed (0.095 seconds).
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testSavingDerivedAnalysisRetainsLedgerAndSnapshotWithoutAttachingOriginalTab]' started.
+2026-10-06 09:06:02.717795+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.721870+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testSavingDerivedAnalysisRetainsLedgerAndSnapshotWithoutAttachingOriginalTab]' passed (0.110 seconds).
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testTemporaryCaptureCleanupAndFailedSaveLeaveNoPartialCase]' started.
+2026-10-06 09:06:02.831941+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.836014+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testTemporaryCaptureCleanupAndFailedSaveLeaveNoPartialCase]' passed (0.080 seconds).
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testToolCursorImagesAreDistinctCachedAndSetActualAppKitHotspots]' started.
+2026-10-06 09:06:02.909501+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.913611+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.918903+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.922987+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.953448+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:02.957302+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.OpenImageCursorTests testToolCursorImagesAreDistinctCachedAndSetActualAppKitHotspots]' passed (0.055 seconds).
+Test Suite 'OpenImageCursorTests' passed at 2026-10-06 09:06:02.962.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.920 (0.923) seconds
+Test Suite 'PaintLiveTests' started at 2026-10-06 09:06:02.962.
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testBilingualContinuousPaintControlsAndNarrowOverflow]' started.
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testBilingualContinuousPaintControlsAndNarrowOverflow]' passed (0.041 seconds).
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testBrushUnionOpacityInterpolationSoftEdgeAndOrientation]' started.
+2026-10-06 09:06:03.005983+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:03.010102+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:03.017283+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:03.022104+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testBrushUnionOpacityInterpolationSoftEdgeAndOrientation]' passed (0.022 seconds).
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testCaseCloneUnsavedRestartAuditRollbackAndTamper]' started.
+2026-10-06 09:06:03.029938+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:03.034260+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testCaseCloneUnsavedRestartAuditRollbackAndTamper]' passed (0.118 seconds).
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testFrozenCompositeCloneIncludesAdjustmentsAndHasNoFeedback]' started.
+2026-10-06 09:06:03.147135+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:03.151351+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testFrozenCompositeCloneIncludesAdjustmentsAndHasNoFeedback]' passed (0.032 seconds).
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testImageAndCanvasSizePreviewIsAutomaticAtomicAndCancelable]' started.
+2026-10-06 09:06:03.179307+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:03.183459+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testImageAndCanvasSizePreviewIsAutomaticAtomicAndCancelable]' passed (0.055 seconds).
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testLiveStrokeOneUndoRedoCancelAndImmutableSource]' started.
+2026-10-06 09:06:03.238901+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:03.242853+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testLiveStrokeOneUndoRedoCancelAndImmutableSource]' passed (0.023 seconds).
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testNativeOptionClickAlignedAndUnalignedCloneAndBrushEscape]' started.
+2026-10-06 09:06:03.258275+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:03.262115+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:03.317326+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:03.321640+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testNativeOptionClickAlignedAndUnalignedCloneAndBrushEscape]' passed (0.467 seconds).
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testPaintMaskStaysTransparentOutsideStrokeAfterDeskewAndPerspective]' started.
+2026-10-06 09:06:03.731048+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:03.735271+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testPaintMaskStaysTransparentOutsideStrokeAfterDeskewAndPerspective]' passed (1.385 seconds).
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testPaintProjectExportRecoveryRoundTripAndDraftExclusion]' started.
+2026-10-06 09:06:05.111706+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:05.115762+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testPaintProjectExportRecoveryRoundTripAndDraftExclusion]' passed (0.064 seconds).
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testPerspectiveInsetAutomaticallyRefreshesAndCancelsWithoutHistory]' started.
+2026-10-06 09:06:05.176816+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:05.180729+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:05.189547+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:05.193900+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testPerspectiveInsetAutomaticallyRefreshesAndCancelsWithoutHistory]' passed (0.315 seconds).
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testScanAutoPreviewLatestValueInvalidInputAndCancelWithoutButton]' started.
+2026-10-06 09:06:05.492249+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:05.496530+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:05.498390+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:05.503497+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PaintLiveTests testScanAutoPreviewLatestValueInvalidInputAndCancelWithoutButton]' passed (0.824 seconds).
+Test Suite 'PaintLiveTests' passed at 2026-10-06 09:06:06.314.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 3.348 (3.352) seconds
+Test Suite 'PerformanceRegressionTests' started at 2026-10-06 09:06:06.314.
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testCachedRasterMatchesUncachedAcrossCropPerspectiveEditAndUndoSnapshots]' started.
+2026-10-06 09:06:06.319767+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:06.325628+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:06.328370+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:06.335677+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testCachedRasterMatchesUncachedAcrossCropPerspectiveEditAndUndoSnapshots]' passed (0.084 seconds).
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testCancelledQueueCannotPublishAnOldEpochAndCanRestart]' started.
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testCancelledQueueCannotPublishAnOldEpochAndCanRestart]' passed (0.002 seconds).
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testCompletedStrokeMasksAreReusedAndLiveStrokeInvalidatesOnlyItself]' started.
+2026-10-06 09:06:06.404623+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:06.409364+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testCompletedStrokeMasksAreReusedAndLiveStrokeInvalidatesOnlyItself]' passed (0.021 seconds).
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testGPUTextureMatchesBitmapIncludingTransparencyAndViewportOrientation]' started.
+2026-10-06 09:06:06.423783+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:06.428084+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:06.448927+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:06.453239+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testGPUTextureMatchesBitmapIncludingTransparencyAndViewportOrientation]' passed (0.137 seconds).
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testLatestQueueKeepsOneRunningAndNewestPendingAndPresentsIntermediateFrame]' started.
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testLatestQueueKeepsOneRunningAndNewestPendingAndPresentsIntermediateFrame]' passed (0.001 seconds).
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testLRUEvictionIsBoundedAndOversizedEntryDoesNotEvictUsefulImage]' started.
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testLRUEvictionIsBoundedAndOversizedEntryDoesNotEvictUsefulImage]' passed (0.001 seconds).
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testOCRRegionIsIdenticalToCroppingFullComposite]' started.
+2026-10-06 09:06:06.563646+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:06.575409+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testOCRRegionIsIdenticalToCroppingFullComposite]' passed (0.028 seconds).
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testPrivacyCacheReusesUnchangedRegionsAndNeverReusesAnotherSource]' started.
+2026-10-06 09:06:06.591281+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:06.595535+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:06.602124+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:06.606215+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testPrivacyCacheReusesUnchangedRegionsAndNeverReusesAnotherSource]' passed (0.132 seconds).
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testSharedRenderResourcesKeepConcurrentWorkersAndCacheClearsPixelCorrect]' started.
+2026-10-06 09:06:06.724911+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:06.731892+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testSharedRenderResourcesKeepConcurrentWorkersAndCacheClearsPixelCorrect]' passed (0.133 seconds).
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testSheetCaptionChangesReuseImagesButExportRemainsFullResolution]' started.
+2026-10-06 09:06:06.857529+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:06.861535+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testSheetCaptionChangesReuseImagesButExportRemainsFullResolution]' passed (0.139 seconds).
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testValidatedAssetCannotBeForgedAndSaveStillRejectsUntrustedBytes]' started.
+2026-10-06 09:06:06.997911+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:07.005281+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerformanceRegressionTests testValidatedAssetCannotBeForgedAndSaveStillRejectsUntrustedBytes]' passed (0.023 seconds).
+Test Suite 'PerformanceRegressionTests' passed at 2026-10-06 09:06:07.017.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.700 (0.703) seconds
+Test Suite 'PerspectiveEditingTests' started at 2026-10-06 09:06:07.018.
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testEXIFRotatedCornersKeepNamedOrder]' started.
+2026-10-06 09:06:07.021879+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:07.029576+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testEXIFRotatedCornersKeepNamedOrder]' passed (0.044 seconds).
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testNativeInitialDragAllHandlesZoomPanPreviewAndReturn]' started.
+2026-10-06 09:06:07.065296+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:07.070807+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:07.124863+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:07.130183+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testNativeInitialDragAllHandlesZoomPanPreviewAndReturn]' passed (0.560 seconds).
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testNativeOptionsCallbacksAndLayoutInBothLanguages]' started.
+2026-10-06 09:06:07.628803+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:07.633131+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:07.689770+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:07.696202+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:08.101069+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:08.105160+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:08.206878+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:08.212997+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testNativeOptionsCallbacksAndLayoutInBothLanguages]' passed (1.034 seconds).
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testOutputModesInvalidInputCancelAndIndependentTabs]' started.
+2026-10-06 09:06:08.662552+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:08.667104+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:08.674970+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:08.679504+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testOutputModesInvalidInputCancelAndIndependentTabs]' passed (0.033 seconds).
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testPoleOutsideRetainedRegionUsesBoundedMetalRender]' started.
+2026-10-06 09:06:08.691874+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:08.699501+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testPoleOutsideRetainedRegionUsesBoundedMetalRender]' passed (0.061 seconds).
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testPreviewApplyCornerOrientationUndoRedoAndSourceBytes]' started.
+2026-10-06 09:06:08.754046+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:08.758357+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testPreviewApplyCornerOrientationUndoRedoAndSourceBytes]' passed (0.039 seconds).
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testReferenceGradientAndAlphaAgainstIndependentMapping]' started.
+2026-10-06 09:06:08.791674+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:08.795609+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:08.832597+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:08.836598+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PerspectiveEditingTests testReferenceGradientAndAlphaAgainstIndependentMapping]' passed (0.083 seconds).
+Test Suite 'PerspectiveEditingTests' passed at 2026-10-06 09:06:08.873.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1.853 (1.855) seconds
+Test Suite 'PreferencesAppearanceTests' started at 2026-10-06 09:06:08.873.
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testAllSettingsPagesFitAtMinimumSizeInBothAppearancesAndLanguages]' started.
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testAllSettingsPagesFitAtMinimumSizeInBothAppearancesAndLanguages]' passed (0.420 seconds).
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testAppearancePersistenceImmediateApplicationAndSystemInheritance]' started.
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testAppearancePersistenceImmediateApplicationAndSystemInheritance]' passed (0.087 seconds).
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testBrushOutlineChangesLiveWithoutChangingDocumentOrToolCursor]' started.
+2026-10-06 09:06:09.430636+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:09.435364+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:09.576457+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:09.580769+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testBrushOutlineChangesLiveWithoutChangingDocumentOrToolCursor]' passed (0.283 seconds).
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testCorruptPreferenceFallbackAndResetsAreScoped]' started.
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testCorruptPreferenceFallbackAndResetsAreScoped]' passed (0.062 seconds).
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testDynamicSurfacesResolveTextBorderAndSelectionWithSufficientContrast]' started.
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testDynamicSurfacesResolveTextBorderAndSelectionWithSufficientContrast]' passed (0.001 seconds).
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testFilesDefaultsPersistValidateAndOnlyAffectNewExportDialogs]' started.
+2026-10-06 09:06:09.730053+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:09.734652+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testFilesDefaultsPersistValidateAndOnlyAffectNewExportDialogs]' passed (0.087 seconds).
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testInvalidJPEGQualityDoesNotBlockIndependentValidFilePreferences]' started.
+Test Case '-[PhotoAxisAppTests.PreferencesAppearanceTests testInvalidJPEGQualityDoesNotBlockIndependentValidFilePreferences]' passed (0.060 seconds).
+Test Suite 'PreferencesAppearanceTests' passed at 2026-10-06 09:06:09.875.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1.000 (1.002) seconds
+Test Suite 'ProjectDocumentTests' started at 2026-10-06 09:06:09.876.
+Test Case '-[PhotoAxisAppTests.ProjectDocumentTests testAtomicNoSpaceDeniedCancellationAndRenameFailurePreservePreviousGoodFile]' started.
+Test Case '-[PhotoAxisAppTests.ProjectDocumentTests testAtomicNoSpaceDeniedCancellationAndRenameFailurePreservePreviousGoodFile]' passed (0.047 seconds).
+Test Case '-[PhotoAxisAppTests.ProjectDocumentTests testCoordinatorSaveAndOpenRouteOwnsDirtyStateWithoutUndoOrSourceURL]' started.
+2026-10-06 09:06:09.924457+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:09.928605+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ProjectDocumentTests testCoordinatorSaveAndOpenRouteOwnsDirtyStateWithoutUndoOrSourceURL]' passed (0.034 seconds).
+Test Case '-[PhotoAxisAppTests.ProjectDocumentTests testEmbeddedHashAndDimensionsAreCheckedWithoutDecodingUnboundedPixels]' started.
+2026-10-06 09:06:09.959228+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:09.964801+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ProjectDocumentTests testEmbeddedHashAndDimensionsAreCheckedWithoutDecodingUnboundedPixels]' passed (0.112 seconds).
+Test Case '-[PhotoAxisAppTests.ProjectDocumentTests testIndependentDeflateZIPAndRealPermissionDeniedSave]' started.
+2026-10-06 09:06:10.072499+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:10.079267+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ProjectDocumentTests testIndependentDeflateZIPAndRealPermissionDeniedSave]' passed (0.018 seconds).
+Test Case '-[PhotoAxisAppTests.ProjectDocumentTests testMixedTwiceCroppedRoundTripImmutableAssetsRenderCrossLanguageAndEditability]' started.
+2026-10-06 09:06:10.091209+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:10.097800+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ProjectDocumentTests testMixedTwiceCroppedRoundTripImmutableAssetsRenderCrossLanguageAndEditability]' passed (0.065 seconds).
+Test Case '-[PhotoAxisAppTests.ProjectDocumentTests testSavedSnapshotDoesNotClearLaterEditsAndUndoReturnsToWrittenState]' started.
+2026-10-06 09:06:10.156180+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:10.161416+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ProjectDocumentTests testSavedSnapshotDoesNotClearLaterEditsAndUndoReturnsToWrittenState]' passed (0.039 seconds).
+Test Suite 'ProjectDocumentTests' passed at 2026-10-06 09:06:10.193.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.315 (0.317) seconds
+Test Suite 'RecoveryTests' started at 2026-10-06 09:06:10.193.
+Test Case '-[PhotoAxisAppTests.RecoveryTests testCommittedSnapshotExcludesDraftReopensUnsavedAndPreservesNewerRecoveryOnSave]' started.
+2026-10-06 09:06:10.195911+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:10.200034+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.RecoveryTests testCommittedSnapshotExcludesDraftReopensUnsavedAndPreservesNewerRecoveryOnSave]' passed (0.054 seconds).
+Test Case '-[PhotoAxisAppTests.RecoveryTests testDiscardDuringSuspendedWriteCannotResurrectRecoveryAndOldArchiveIsAtomic]' started.
+2026-10-06 09:06:10.249501+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:10.255230+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.RecoveryTests testDiscardDuringSuspendedWriteCannotResurrectRecoveryAndOldArchiveIsAtomic]' passed (0.048 seconds).
+Test Case '-[PhotoAxisAppTests.RecoveryTests testMissingFontControlsAndRecoveryListInBothLanguagesPreserveOriginalFont]' started.
+Test Case '-[PhotoAxisAppTests.RecoveryTests testMissingFontControlsAndRecoveryListInBothLanguagesPreserveOriginalFont]' passed (0.080 seconds).
+Test Case '-[PhotoAxisAppTests.RecoveryTests testMultiDocumentCancelKeepsEveryTabAndRecoveryUntilFinalDontSave]' started.
+2026-10-06 09:06:10.379215+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:10.383361+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.RecoveryTests testMultiDocumentCancelKeepsEveryTabAndRecoveryUntilFinalDontSave]' passed (0.030 seconds).
+Test Case '-[PhotoAxisAppTests.RecoveryTests testPeriodicRecoveryCompletesWithinThirtySecondsAndSkipsUnchangedState]' started.
+2026-10-06 09:06:10.408919+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:10.413281+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.RecoveryTests testPeriodicRecoveryCompletesWithinThirtySecondsAndSkipsUnchangedState]' passed (10.185 seconds).
+Test Case '-[PhotoAxisAppTests.RecoveryTests testRealControlledAbnormalChildExitAndRestartReadsLastCommittedRecovery]' started.
+2026-10-06 09:06:20.599094+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:20.610339+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:20.958694+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:20.967032+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.RecoveryTests testRealControlledAbnormalChildExitAndRestartReadsLastCommittedRecovery]' passed (0.391 seconds).
+Test Case '-[PhotoAxisAppTests.RecoveryTests testRecoveryPermissionFailureReportsOnceCorruptRecordIsExplicitAndNoSavedMarkerChanges]' started.
+2026-10-06 09:06:20.989631+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:20.996376+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.RecoveryTests testRecoveryPermissionFailureReportsOnceCorruptRecordIsExplicitAndNoSavedMarkerChanges]' passed (0.032 seconds).
+Test Suite 'RecoveryTests' passed at 2026-10-06 09:06:21.018.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 10.822 (10.825) seconds
+Test Suite 'ScanTests' started at 2026-10-06 09:06:21.018.
+Test Case '-[PhotoAxisAppTests.ScanTests testBatchOutputsPageOrderHashesPDFAndRollback]' started.
+2026-10-06 09:06:21.034741+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:21.040991+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ScanTests testBatchOutputsPageOrderHashesPDFAndRollback]' passed (0.285 seconds).
+Test Case '-[PhotoAxisAppTests.ScanTests testBowChangesPixelsWithoutExposingClippedSource]' started.
+Test Case '-[PhotoAxisAppTests.ScanTests testBowChangesPixelsWithoutExposingClippedSource]' passed (0.044 seconds).
+Test Case '-[PhotoAxisAppTests.ScanTests testBowCorrectionStraightensKnownCurvedBaseline]' started.
+Test Case '-[PhotoAxisAppTests.ScanTests testBowCorrectionStraightensKnownCurvedBaseline]' passed (3.389 seconds).
+Test Case '-[PhotoAxisAppTests.ScanTests testCleanupPreservesAlphaAndDisabledIsExact]' started.
+Test Case '-[PhotoAxisAppTests.ScanTests testCleanupPreservesAlphaAndDisabledIsExact]' passed (0.226 seconds).
+Test Case '-[PhotoAxisAppTests.ScanTests testCleanupWhiteningAdaptiveTextAndSourceRoundTrip]' started.
+Test Case '-[PhotoAxisAppTests.ScanTests testCleanupWhiteningAdaptiveTextAndSourceRoundTrip]' passed (0.164 seconds).
+Test Case '-[PhotoAxisAppTests.ScanTests testNativeBatchOrderAndInvalidSizeCannotApply]' started.
+Test Case '-[PhotoAxisAppTests.ScanTests testNativeBatchOrderAndInvalidSizeCannotApply]' passed (0.338 seconds).
+Test Case '-[PhotoAxisAppTests.ScanTests testNativePreviewCancelSingleUndoAndBilingualControls]' started.
+Test Case '-[PhotoAxisAppTests.ScanTests testNativePreviewCancelSingleUndoAndBilingualControls]' passed (0.557 seconds).
+Test Case '-[PhotoAxisAppTests.ScanTests testPageDetectionAndTextDeskewRefuseBlank]' started.
+Test Case '-[PhotoAxisAppTests.ScanTests testPageDetectionAndTextDeskewRefuseBlank]' passed (0.025 seconds).
+Test Suite 'ScanTests' passed at 2026-10-06 09:06:26.050.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 5.029 (5.032) seconds
+Test Suite 'UtilityPrivacyTests' started at 2026-10-06 09:06:26.050.
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testBlackCoverUsesTopLeftRegionAndDoesNotChangeAnyOutsidePixel]' started.
+2026-10-06 09:06:26.061274+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.065766+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testBlackCoverUsesTopLeftRegionAndDoesNotChangeAnyOutsidePixel]' passed (0.026 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testBlurAndPixelationAreOpaqueAndChangeHighFrequencyContent]' started.
+2026-10-06 09:06:26.082312+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.086469+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testBlurAndPixelationAreOpaqueAndChangeHighFrequencyContent]' passed (0.023 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testBlurProjectRoundTripAndCropRetainImmutableOriginalAndOpaqueExport]' started.
+2026-10-06 09:06:26.110846+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.115185+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.132454+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.136383+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testBlurProjectRoundTripAndCropRetainImmutableOriginalAndOpaqueExport]' passed (0.067 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testCancellingOCRAndChangingTabDiscardsLateResults]' started.
+2026-10-06 09:06:26.168778+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.172836+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.195585+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.199687+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testCancellingOCRAndChangingTabDiscardsLateResults]' passed (0.175 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testCommittedPrivacyExportAndPhotoSheetExcludeOriginalsAndMetadata]' started.
+2026-10-06 09:06:26.348929+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.354437+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testCommittedPrivacyExportAndPhotoSheetExcludeOriginalsAndMetadata]' passed (0.310 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testFaceRectanglesConvertOriginExpandAndClampWithoutIdentification]' started.
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testFaceRectanglesConvertOriginExpandAndClampWithoutIdentification]' passed (0.001 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testLayerQuotaFailureIsAtomicAndDoesNotRetainPartialAssets]' started.
+2026-10-06 09:06:26.659058+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.663133+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testLayerQuotaFailureIsAtomicAndDoesNotRetainPartialAssets]' passed (0.039 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testLegacyProjectOpensAsDetachedEditableCopyAndCannotOverwriteArchive]' started.
+2026-10-06 09:06:26.698461+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.703996+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testLegacyProjectOpensAsDetachedEditableCopyAndCannotOverwriteArchive]' passed (0.046 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testMultipleCoversCommitOneUndoAndPreserveSourceBytes]' started.
+2026-10-06 09:06:26.740587+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.744747+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testMultipleCoversCommitOneUndoAndPreserveSourceBytes]' passed (0.023 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testNoFaceSyntheticImageHasNoSuggestedRegion]' started.
+2026-10-06 09:06:26.764468+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.768499+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testNoFaceSyntheticImageHasNoSuggestedRegion]' passed (0.120 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testOCRReadsCurrentCanvasAndPublishesEditableVietnameseWithoutChangingDocument]' started.
+2026-10-06 09:06:26.884526+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.888726+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.910991+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:26.915239+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testOCRReadsCurrentCanvasAndPublishesEditableVietnameseWithoutChangingDocument]' passed (0.079 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testPhotoSheetAspectRatioAndPaginationForEveryLayout]' started.
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testPhotoSheetAspectRatioAndPaginationForEveryLayout]' passed (0.029 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testPhotoSheetPDFHasA4PagesAndNoSelectableTextOrHiddenOriginal]' started.
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testPhotoSheetPDFHasA4PagesAndNoSelectableTextOrHiddenOriginal]' passed (0.394 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testPhotoSheetRejectsLongCaptionHeaderMismatchAndOversizedDecodeBeforeRendering]' started.
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testPhotoSheetRejectsLongCaptionHeaderMismatchAndOversizedDecodeBeforeRendering]' passed (0.003 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testPhotoSheetReorderingAndCaptionRemainAttachedToTheirPhoto]' started.
+2026-10-06 09:06:27.391544+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:27.396602+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:27.404444+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:27.408601+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testPhotoSheetReorderingAndCaptionRemainAttachedToTheirPhoto]' passed (0.058 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testPrivacyInvalidCoordinatesStrengthAndTooManyRegionsReject]' started.
+2026-10-06 09:06:27.451313+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:27.455592+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testPrivacyInvalidCoordinatesStrengthAndTooManyRegionsReject]' passed (0.011 seconds).
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testProductionSidebarOnlyContainsEditOCRSheetAndPrivacyAndScrollControlsFit]' started.
+2026-10-06 09:06:27.468492+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:27.473767+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:27.526662+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:27.535380+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:27.668780+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:27.672914+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:27.921482+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:27.926044+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:27.973349+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:27.977593+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:28.108332+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:28.113653+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.UtilityPrivacyTests testProductionSidebarOnlyContainsEditOCRSheetAndPrivacyAndScrollControlsFit]' passed (0.815 seconds).
+Test Suite 'UtilityPrivacyTests' passed at 2026-10-06 09:06:28.273.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 2.218 (2.223) seconds
+Test Suite 'ViewportSamplingTests' started at 2026-10-06 09:06:28.273.
+Test Case '-[PhotoAxisAppTests.ViewportSamplingTests testInteractiveSamplingKeepsColorOrientationViewportAndFullQualitySettle]' started.
+2026-10-06 09:06:28.277395+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:28.283223+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:28.301493+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:28.306131+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ViewportSamplingTests testInteractiveSamplingKeepsColorOrientationViewportAndFullQualitySettle]' passed (0.445 seconds).
+Test Case '-[PhotoAxisAppTests.ViewportSamplingTests testOneXSamplingSettlesFullClipAndNeverChangesFinalPixels]' started.
+2026-10-06 09:06:28.722271+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:28.727425+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:28.747560+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:28.753155+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.ViewportSamplingTests testOneXSamplingSettlesFullClipAndNeverChangesFinalPixels]' passed (0.207 seconds).
+Test Suite 'ViewportSamplingTests' passed at 2026-10-06 09:06:28.926.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.652 (0.653) seconds
+Test Suite 'WorkspaceRefinementTests' started at 2026-10-06 09:06:28.926.
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testCanvasAppearanceChangesDisplayAndPreservesExportPixels]' started.
+2026-10-06 09:06:28.930742+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:28.934962+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testCanvasAppearanceChangesDisplayAndPreservesExportPixels]' passed (0.018 seconds).
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testLegacyAndNewPreferencePersistenceAndSectionResetIsolation]' started.
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testLegacyAndNewPreferencePersistenceAndSectionResetIsolation]' passed (0.069 seconds).
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testRulerCornerAlignmentAndHideRestoreDoNotTouchDocument]' started.
+2026-10-06 09:06:29.058762+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:29.064733+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:29.192014+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:29.196761+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testRulerCornerAlignmentAndHideRestoreDoNotTouchDocument]' passed (0.280 seconds).
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testRulerLabelsStayInsideAndTicksMatchViewportAtEveryScale]' started.
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testRulerLabelsStayInsideAndTicksMatchViewportAtEveryScale]' passed (0.012 seconds).
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testSettingsBrushValidationAndDefaultsApplyOnlyToNextDocument]' started.
+2026-10-06 09:06:29.346746+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:29.350616+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testSettingsBrushValidationAndDefaultsApplyOnlyToNextDocument]' passed (0.068 seconds).
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testSettingsCategoriesBilingualMinimumLayoutAndLiveWorkspaceControls]' started.
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testSettingsCategoriesBilingualMinimumLayoutAndLiveWorkspaceControls]' passed (0.285 seconds).
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testVisibleWorkspacePagesInBothLanguagesAtMinimumPanelWidth]' started.
+Test Case '-[PhotoAxisAppTests.WorkspaceRefinementTests testVisibleWorkspacePagesInBothLanguagesAtMinimumPanelWidth]' passed (0.260 seconds).
+Test Suite 'WorkspaceRefinementTests' passed at 2026-10-06 09:06:29.920.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.992 (0.994) seconds
+Test Suite 'WorkspaceTests' started at 2026-10-06 09:06:29.920.
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testDisabledToolsAndInspectorSwitch]' started.
+2026-10-06 09:06:29.970640+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:29.978109+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testDisabledToolsAndInspectorSwitch]' passed (0.234 seconds).
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testLanguageChangeWaitsForNextLaunchAndResetPreservesIt]' started.
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testLanguageChangeWaitsForNextLaunchAndResetPreservesIt]' passed (0.127 seconds).
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testLayoutPersistenceAndCorruptPreferencesRecovery]' started.
+2026-10-06 09:06:30.326192+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:30.330661+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:30.516719+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:30.520894+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testLayoutPersistenceAndCorruptPreferencesRecovery]' passed (0.470 seconds).
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testNativeLayoutsAndSnapshotsInBothLanguages]' started.
+2026-10-06 09:06:30.798626+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:30.802687+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:31.746512+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:31.750919+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testNativeLayoutsAndSnapshotsInBothLanguages]' passed (1.989 seconds).
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testSaveAndExportProgressSurviveRefreshTabSwitchAndViewportChanges]' started.
+2026-10-06 09:06:32.793188+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:32.798214+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:32.940011+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:32.944173+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:33.050382+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:33.054817+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:33.190892+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:33.195079+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testSaveAndExportProgressSurviveRefreshTabSwitchAndViewportChanges]' passed (0.534 seconds).
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testSidebarResizeAndNumericValidation]' started.
+2026-10-06 09:06:33.328001+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:33.333215+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testSidebarResizeAndNumericValidation]' passed (0.540 seconds).
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testSystemLanguageOrderAndEnglishFallback]' started.
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testSystemLanguageOrderAndEnglishFallback]' passed (0.001 seconds).
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testTabIsScopedToCanvasAndDoesNotStealTextEditing]' started.
+2026-10-06 09:06:33.862464+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+2026-10-06 09:06:33.866607+0700 PhotoAxis[98701:2323730] mdb_txn_commit error: MDB_MAP_FULL: Environment mapsize limit reached
+Test Case '-[PhotoAxisAppTests.WorkspaceTests testTabIsScopedToCanvasAndDoesNotStealTextEditing]' passed (0.357 seconds).
+Test Suite 'WorkspaceTests' passed at 2026-10-06 09:06:34.176.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 4.253 (4.255) seconds
+Test Suite 'PhotoAxisAppTests.xctest' failed at 2026-10-06 09:06:34.176.
+	 Executed 194 tests, with 6 tests skipped and 1 failure (0 unexpected) in 51.295 (51.360) seconds
+Test Suite 'All tests' failed at 2026-10-06 09:06:34.176.
+	 Executed 194 tests, with 6 tests skipped and 1 failure (0 unexpected) in 51.295 (51.361) seconds
+2026-10-06 09:06:43.149 xcodebuild[98636:2323237] [MT] IDETestOperationsObserverDebug: 63.324 elapsed -- Testing started completed.
+2026-10-06 09:06:43.149 xcodebuild[98636:2323237] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-10-06 09:06:43.149 xcodebuild[98636:2323237] [MT] IDETestOperationsObserverDebug: 63.324 sec, +63.324 sec -- end
+
+Test session results, code coverage, and logs:
+	$BUILD_ROOT/test-results/PhotoAxis-20261006-090531-98608.xcresult
+
+Failing tests:
+	ContentEditingTests.testInstalledVietnameseInputContext()
+
+** TEST FAILED **
+
+Testing started
+
+Evidence locator from xcodebuild -resultBundlePath (test status above unchanged):
+Test result: $BUILD_ROOT/test-results/PhotoAxis-20261006-090531-98608.xcresult

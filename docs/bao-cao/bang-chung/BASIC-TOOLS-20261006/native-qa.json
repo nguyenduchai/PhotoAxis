@@ -1,0 +1,48 @@
+{
+  "scope": "Physical native CUA interactions on separate ad-hoc Release QA bundles and synthetic colors-srgb fixture. Final VI/EN copies reopen the saved project; not full app acceptance or target-machine qualification.",
+  "sourceCommit": "83bf7fb2fb83b1d759bda6b2d5cd68549e58e4ee",
+  "vi": {
+    "liveLevels": {
+      "blackPoint": 18,
+      "gamma": 1.4,
+      "whitePoint": 255,
+      "ReturnCommits": true
+    },
+    "namedPresetCreated": "Scan sáng",
+    "presetPersistsAfterRestart": true,
+    "rectangleSelectionBrushAcrossBoundary": true,
+    "eraserRestoresCenter": true,
+    "deselectRetainsStrokeClipping": true,
+    "saveProjectAndReopen": true,
+    "quickOriginalPNG": "levels-before-paint.png",
+    "quickPrintPNG": "native-tools-print.png",
+    "undoRedoErase": true,
+    "focusedAndFullLayouts": true,
+    "fullLayoutPersistsAfterRestart": true,
+    "finalHelpRangesCorrect": true
+  },
+  "en": {
+    "projectReopen": true,
+    "layers": 2,
+    "levels": [
+      18,
+      1.4,
+      255
+    ],
+    "focusedAndFullLayouts": true,
+    "finalHelpRangesCorrect": true
+  },
+  "manualNotExercised": [
+    "Ellipse drawing on desktop (covered by native hosted gesture tests)",
+    "Guides/Option bypass on desktop (covered by actual CanvasEditing hosted tests)",
+    "Cross-document copy/paste on desktop (covered by App model tests)",
+    "Quick Web JPEG desktop export (preset/model and existing Export tests cover it)",
+    "Full OCR/photo-sheet/privacy workflow in this build"
+  ],
+  "userInstalledApp": "Existing /Applications/PhotoAxis.app process and documents untouched",
+  "screenshots": [
+    "native-paint-erase-vi.png",
+    "native-levels-focused-vi.png",
+    "native-levels-full-en.png"
+  ]
+}

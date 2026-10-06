@@ -1,6 +1,13 @@
-# Công cụ cơ bản — build12, 06/10/2026
+# Công cụ cơ bản — build 12, 06/10/2026
 
-**IN_PROGRESS — đã triển khai source, đang kiểm thử và sửa lỗi:** Tẩy Paint, Levels/histogram, Guides/căn cạnh, preset chỉnh ảnh, xuất nhanh, vùng chọn chữ nhật/elip; Eyedropper vùng mẫu/màu gần đây và bố cục Tập trung/Đầy đủ. [Phạm vi đã duyệt](DAC_TA_CONG_CU_CO_BAN.md), [hướng dẫn](HUONG_DAN_CONG_CU_CO_BAN.md). Chưa nhận public stable; `releaseReady=false` và các gate trước vẫn mở.
+**DONE triển khai và kiểm chứng local:** Tẩy Paint; Levels/histogram; Guides/căn canvas; sao chép/preset chỉnh ảnh; xuất nhanh; vùng chọn chữ nhật/elip. Bổ sung Eyedropper 1/3/5 px, 8 màu gần đây và bố cục Tập trung/Đầy đủ native. Giữ Tối/Sáng/Theo hệ thống. [Phạm vi đã duyệt](DAC_TA_CONG_CU_CO_BAN.md), [hướng dẫn](HUONG_DAN_CONG_CU_CO_BAN.md).
+
+- Full suite **255 ca: 248 PASS / 1 FAIL Telex đã biết / 6 SKIP opt-in**; **14 ca mới PASS**. Sáu benchmark Release riêng PASS; Release cuối/678 khóa VI–EN/547 tham chiếu/project inventory/16 release-policy tests PASS.
+- Native VI/EN Release cuối kiểm bố cục và mở .paxis schema 5; VI kiểm Levels/preset qua mở lại, Brush/Tẩy theo ROI, bỏ chọn, Undo/Redo, lưu và PNG gốc/in. Audit độc lập: nguồn giữ nguyên byte/ZIP CRC PASS; **0 pixel ngoài vùng chọn thay đổi**, tâm tẩy khôi phục đúng, PNG 640×480/300 PPI.
+- Worker p95 10,36/10,16/9,00/17,26 ms cho pan/zoom/slider/Perspective. Probe native mô phỏng 64 mẫu, p95 55,70 ms, FPS dao động 3,83–37,78: chưa chứng nhận FPS liên tục/máy đích, không nhận mọi chỉ số cải thiện. Cảnh báo Metal/QoS còn.
+- DMG local từ commit sạch **83bf7fb**, mount/tree/codesign/GPL/source/detach/hash PASS; app + source tương ứng đã giao cùng DMG. [Receipt](bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json). Không thay app trong Applications; chưa push/CI remote/deploy website build 12.
+- Tẩy chỉ Paint hiện/không khóa/chưa biến đổi/cùng canvas; histogram nguồn; căn một lớp; vùng chọn hiện hành không lưu/Undo riêng, clip nét có lưu. **`releaseReady=false`**; 19/43 thuộc build 3, các gate nghiệm thu/IME/máy đích/hiệu năng/quota/ký/cài sạch vẫn mở.
+- [Báo cáo đầy đủ](bao-cao/CONG_CU_CO_BAN_2026-10-06.md), [bằng chứng](bao-cao/bang-chung/BASIC-TOOLS-20261006/README.md).
 
 ---
 

@@ -1,3 +1,13 @@
+# PhotoAxis 1.0.0 (12) — công cụ cơ bản, 06/10/2026
+
+Thêm Tẩy trên Paint (E), Levels/histogram nguồn, Smart Guides/căn theo canvas, sao chép và preset chỉnh ảnh, ba preset xuất nhanh, vùng chọn chữ nhật/elip (M/Shift+M). Vùng chọn giới hạn Brush/Clone/Tẩy; clip được lưu trong từng nét. Eyedropper có mẫu 1/3/5 px và 8 màu gần đây. Bố cục Tập trung mặc định dành chung vùng panel cho Thuộc tính/Lớp/Lịch sử; Đầy đủ hiện Inspector và Lớp cùng lúc. Tối/Sáng/Theo hệ thống được giữ.
+
+Dự án dùng tính năng mới cần schema 5/build 12; đọc dự án cũ 1–4. Tẩy chỉ Paint hiện/không khóa/chưa biến đổi/cùng canvas. Full suite 248 PASS/1 FAIL Telex/6 SKIP, 14 ca mới và 6 benchmark riêng PASS. VI/EN scoped native QA, audit pixel/source và DMG ad-hoc local hoàn tất. Chưa chạy remote CI/publish build 12; chưa notarized stable. [Hướng dẫn](HUONG_DAN_CONG_CU_CO_BAN.md), [báo cáo và giới hạn](bao-cao/CONG_CU_CO_BAN_2026-10-06.md).
+
+Build12 adds Paint Eraser, live Levels/source-brightness histogram, canvas guides/alignment, adjustment presets/copy, quick export, rectangular/elliptical stroke clipping, average Eyedropper/recent colors and a native Focused/Full layout. Schema5 is required for new features; older projects remain readable. Local verification and delivery are scoped above; public signing/target qualification remain open.
+
+---
+
 # PhotoAxis1.0.0(10) — tiện ích tài liệu và bảo mật, 05/10/2026
 
 Theo yêu cầu chủdựán đã bỏ mọi chức năng điều tra ngoài OCRtiếngViệt và Bảngảnh khỏigiao diện. OCRdùngcanvasđãchốthoặcROI,cóeditabletext/copy/TXT/cancel. Bảngảnhthiếtkếlạivớiaddcurrent/multifile/reorder/caption/title/note/1-2-4-6A4/orientation/livepreview/PDFallpages/PNGcurrent300PPI. Thêmcoverblack/blur/pixelation vớiROI/strengthlivepreview/optionalofflinefacegợiý;Applythànhlockedordinarylayers,mộtUndo. `.paxis`giữnguồn;shareflattenedimages/PDF. Legacycasearchivegiữnguyên,managedprojectopensordinaryunsavedcopy;writeintoarchiveblocked.
