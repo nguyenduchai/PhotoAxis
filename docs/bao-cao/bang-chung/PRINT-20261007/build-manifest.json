@@ -268,14 +268,22 @@
   "signing": "local ad-hoc only",
   "hardenedRuntime": false,
   "evidenceSHA256": {
+    "README.md": "5e7b87aef6635a22b0e5fa9b758ae31069ced2169d0b9b79823a3cf51e726d92",
+    "SHA256SUMS.txt": "466548424d97a7209e16351c284462b9053e9b0e95f98142c0a8093c2774ea26",
+    "audit-print.py": "c02fa37114d3e50ae45b15257cd80bf9597b5f7f0215f30f5fa38d0e138fc2df",
     "binary-verification.log": "5c18b133af364f101929e074b932c168e79fe610e075bbb6fbf741fa570648c1",
     "check-localization.log": "11db0bfbfe425257ecb9583f34f44cb225f26a2eaa34279f844996d6b701a150",
     "debug-test.log": "84fab0f24b047a93c8af95520596365c641d1c980b64d39dae33e76149eea173",
+    "delivery-receipt.json": "cfb0339a12975b88b912bd3a2bef55551f6255c012001117ddc9d84aff9efd54",
+    "distribution-manifest.json": "76748dd9e42f77e51ee3e9d28881da3102eb596cec5ec483eee86e1ec9e2b97c",
     "generate-project.log": "bf23530b321e2cc864f1860c93b75af3a25195768df4717b112e9fae56e962f5",
+    "installed-3x4-8-marks.pdf": "670dff4fe232ecdbe2c88d71ace9d91824b2521e7fa5be0e40118fc2a0ba4c46",
     "installed-limit-100.ax.txt": "dbfd98dfa6274a442024d5f1aa85fec69a2103e51af08ad7aa556270452b7c53",
+    "installed-native-3x4-8-marks.pdf": "346931725ce61467e99eabc8c02d54f2beada37ad32da24b698eaa5682704dd9",
     "installed-print-vi-8-marks.png": "95c31c96f30910fb3a91e7647bfd3d70e7b28d5c03461c1dd766dd9d4099760d",
-    "local-install-receipt.json": "91d2a536d3b2e2169b9cb2054165ca86da1e2428095f8aca797ddf179230193f",
+    "local-install-receipt.json": "24c4ac62525855716ab5eed25b1a5e5744cb0a0651d51c524692e80ce5196299",
     "native-output-audit.json": "a31656951b64f82868b2f5798a86ecb608eeff27367e05bc5c2532f13ef5f7c0",
+    "native-qa.json": "95244209e090fdd2901f835038fd7c66de84a73ea66b22fdf9c2c094cd4537f3",
     "release-build.log": "23d698b41772bbbdd2cfbcbdd0ca3ea3987b4dbe592d2282982916a940222e77",
     "test-summary.json": "f7069963408f43c6e6119c74be00bd5f128ba52efafac1c8cc8a73bd65388a2f"
   },
@@ -488,5 +496,6 @@
     "scripts/package-website.py",
     "scripts/release-audit.py"
   ],
-  "rawFingerprintScope": "Collector rglob includes ignored Finder/fixture files. Use trackedSourceFingerprintSHA256 to compare clean Git/source archive build inputs."
+  "rawFingerprintScope": "Collector rglob includes ignored Finder/fixture files. Use trackedSourceFingerprintSHA256 to compare clean Git/source archive build inputs.",
+  "packagingSourceCommit": "fef91281d42d122fdf4ad1167ad17c38b36093e6"
 }

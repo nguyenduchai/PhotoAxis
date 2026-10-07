@@ -507,5 +507,7 @@
   },
   "printSpecification": "In 1",
   "printEvidence": "docs/bao-cao/IN_2026-10-07.md",
-  "printNewTestsPassed": 16
+  "printNewTestsPassed": 16,
+  "latestLocalDelivery": "docs/bao-cao/bang-chung/PRINT-20261007/delivery-receipt.json",
+  "latestLocalPackageCommit": "fef91281d42d122fdf4ad1167ad17c38b36093e6"
 }

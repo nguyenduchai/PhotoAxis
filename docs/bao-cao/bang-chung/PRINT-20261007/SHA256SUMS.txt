@@ -1,0 +1,2 @@
+a8a638a98c5e47f05cf8305e49433d96dedb89fe2fbad8526fb4da5df5cbfe02  PhotoAxis-1.0.0-build15-arm64-local.dmg
+54e8c48b3649aa1e4d3266253f150ad83591d1301d8f40e9aac68140e110dc96  PhotoAxis-1.0.0-build15-source.tar.gz
