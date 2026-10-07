@@ -1,3 +1,14 @@
+# Hợp nhất bố cục — build 13, chốt 07/10/2026
+
+**DONE triển khai và kiểm chứng local theo yêu cầu mới.** Bỏ “Tập trung/Đầy đủ”, giữ một workspace với ba tab **Thuộc tính · Lớp · Lịch sử**. Header gọn hơn30pt; thu gọn chung luôn có trên Chỉnh sửa/OCR/Bảng ảnh/Làm mờ–che. Cờ bố cục cũ không còn dùng, không reset cài đặt khác; theme Tối/Sáng/Theo hệ thống giữ nguyên.
+
+- **24/24 ca liên quan PASS**; full258: **251 PASS/1 FAIL Telex đã biết/6 SKIP opt-in**. Release,18policy,675khóaVIEN/544refs/project/codesign PASS. Sáu benchmark không chạy lại; số đo P12 runtime build12 bên dưới là lịch sử, không chứng nhận hiệu năng build13.
+- Native VI tối/EN sáng mở project schema5 hai lớp, đủ ba tab, thu gọn/mở lại giữ tab PASS theo phạm vi; VI chuyển bốn trang, Levels18/1,4/255, nhân bản→History→Undo trả Saved. ZIP/model/asset/project byte giữ nguyên. Chưa full native VIEN/IME/máy đích.
+- Source **40e1fbc**, nhánh `codex/unified-workspace`; DMG local từ checkout sạch, mount/tree/codesign/GPL/source/detach/hash PASS. **DMG và source build13 đã có trong Downloads**. [Receipt](bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/delivery-receipt.json). App Applications không thay tự động; chưa push/CI remote/deploy.
+- [Báo cáo](bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md), [bằng chứng](bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/README.md), [hướng dẫn](HUONG_DAN_CONG_CU_CO_BAN.md). `releaseReady=false`, P12/R02 BLOCKED_EXTERNAL;19/43 thuộc build3 lịch sử. Các gate IME/thiết bị/hiệu năng/full acceptance/quota/ký/cài sạch giữ mở.
+
+---
+
 # P12 runtime — kiểm chứng bộ đo và lưu/xuất native, 06/10/2026
 
 **DONE phần độc lập local; P12/R02 vẫn BLOCKED_EXTERNAL.** Sửa test có thể báo PASS khi 0 frame: chờ full-quality presented, đếm request unique, loại warmup/settle/duplicate, FAIL nếu thiếu frame/lượt. Floating chỉ dùng trong hosted benchmark opt-in, không đổi cửa sổ sản phẩm. Sửa `check.sh` giữ bundle locator khi FAIL và trả đúng exit code.

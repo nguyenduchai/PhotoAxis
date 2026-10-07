@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "build": "12",
+  "build": "13",
   "R01": {
     "status": "BLOCKED_EXTERNAL",
     "evidence": [
@@ -53,9 +53,15 @@
       "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/native-qa.json",
       "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/native-output-audit.json",
       "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/benchmark-provenance.json",
-      "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/release-preflight.json"
+      "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/release-preflight.json",
+      "docs/bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/build-manifest.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-qa.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-project-audit.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/delivery-receipt.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/distribution-manifest.json"
     ],
-    "reason": "Build12 production/source83bf7fb unchanged; P12 runtime tooling4da0a0b fixes zero-frame falsePASS/measurement setup, full258:251PASS/1knownTelexFAIL/6opt-inSKIP;3newregressionsPASS/18toolingPASS/6ReleasebenchmarksPASS. Floating hosted synthetic148samples/51.50-55.55FPS/p9539.41ms; scoped nativeVI Open/pan/cancel/clipboard/SaveAs/WebJPEG/reopen11layers and ZIP/source/ICC/PPI auditPASS. No nativephysicalinput trace/fullA39/IME qualification; ABCselected with Telex/VNIenabled not active-confirmed. Baseline19/43 historicalbuild3. Target/IME/fullacceptance/MetalQoS/fullquota/signing/install/remoteCI gates remain open."
+    "reason": "Build13 source40e1fbc unified native workspace: full258:251PASS/1knownTelexFAIL/6opt-inSKIP;24targetedPASS/18toolingPASS/Release/project/675VIENkeys544refsPASS. Scoped VI dark/EN light3tabs/collapse/project and VIduplicate->History->UndoPASS; source project/model/asset bytes unchanged. No build13 benchmark re-run, fullA39/IME/target qualification; P12 runtime build12 measures are historical. Baseline19/43 historicalbuild3. Target/fullacceptance/MetalQoS/fullquota/signing/install/remoteCI gates remain open."
   },
   "R03": {
     "status": "CHUA_KIEM_CHUNG",
@@ -88,9 +94,15 @@
       "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-qa.json",
       "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-output-audit.json",
       "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json",
-      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json"
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json",
+      "docs/bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/build-manifest.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-qa.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-project-audit.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/delivery-receipt.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/distribution-manifest.json"
     ],
-    "reason": "Build12 arm64/minOS14/UUID3BFD20CD-2FEF-365E-A95E-FDF6CB373AD3/local ad-hoc Release verified; QA UUID/Core and delivery executable/Core match. App/DMG/GPL source corresponding to clean source83bf7fb delivered. DeveloperID/notary/fullacceptance missing."
+    "reason": "Build13 arm64/minOS14/UUIDCBF0414E-F702-335B-86AC-DE33AFEA51CB/local ad-hoc Release verified; QA UUID/Core match. Delivery tree/executable/Core matches Release; sourceGPLv3 exact clean commit40e1fbc archive and DMG delivered. DeveloperID/notary/fullacceptance missing."
   },
   "R04": {
     "status": "BLOCKED_EXTERNAL",
@@ -134,9 +146,15 @@
       "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-qa.json",
       "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-output-audit.json",
       "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json",
-      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json"
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json",
+      "docs/bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/build-manifest.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-qa.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-project-audit.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/delivery-receipt.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/distribution-manifest.json"
     ],
-    "reason": "Build12 localDMG from clean83bf7fb, SHA1eacd024408e6d01e8a880c61d324a67ccccc4b4f9565163aa3b9ce67289433c;mount/tree/codesign/GPL/source/detach/copyhashPASS. DeveloperID/notary/Gatekeeper clean install remains unverified."
+    "reason": "Build13 localDMG clean40e1fbc, SHA256f896c8a1d3feeadce8896c4ff9fb057ffe34ab2872aa4f6ab4aeb62457507042;mount/tree/codesign/GPL/source/detach/copyhashPASS; DMG/source in Downloads. DeveloperID/notary/Gatekeeper clean install remains unverified."
   },
   "R07": {
     "status": "BLOCKED_EXTERNAL",
@@ -154,7 +172,7 @@
       "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/distribution-manifest.json",
       "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/native-final-audit.json"
     ],
-    "reason": "Scoped baseline/Investigation1 history and current Investigation2 synthetic native workflow are checked; signed clean/offline/upgrade installation on supported target systems remains unverified."
+    "reason": "Scoped historical and current local workflows checked; build13 native VI/EN layout/project scope documented separately. Signed clean/offline/upgrade installation on supported target systems remains unverified."
   },
   "R09": {
     "status": "BLOCKED_EXTERNAL",
@@ -219,9 +237,15 @@
       "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-qa.json",
       "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-output-audit.json",
       "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json",
-      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json"
+      "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json",
+      "docs/bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/build-manifest.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-qa.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-project-audit.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/delivery-receipt.json",
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/distribution-manifest.json"
     ],
-    "reason": "Build12 local delivery binary/Core/SHA/source verified, native VI/EN basic-tools QA and output audit PASS in documented scope. No build12 public signed download/clean target install/fullacceptance qualification. Pages remain build10; branch not pushed in this turn."
+    "reason": "Build13 local delivery tree/binary/Core/SHA/exact source archive verified; native VI/EN unified workspace and project integrity PASS in documented scope. No public signed download/clean target install/fullacceptance qualification. Pages remain build10; branch not pushed."
   },
   "R12": {
     "status": "CHUA_KIEM_CHUNG",
@@ -230,5 +254,6 @@
       "docs/bao-cao/GITHUB_PAGES_DMG_2026-10-03.md"
     ],
     "reason": "Owner/admin access, Pages workflow/HTTPS and reproducible payload manifest established; final signed-installer incident/rollback and clean target verification pending."
-  }
+  },
+  "userFacingUpdatedDate": "2026-10-07"
 }

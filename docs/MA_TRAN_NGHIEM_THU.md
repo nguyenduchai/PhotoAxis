@@ -1,10 +1,12 @@
-# Ma trận A01–A43 — cập nhật runtime build 12, 06/10/2026
+# Ma trận A01–A43 — cập nhật workspace build 13, 07/10/2026
 
 **19 PASS/24 ca chưa đóng.** [P12-native2](bao-cao/P12-native2.md) chốt A04/A07/A26 bằng UI VI/EN trên build3 cùng mã nguồn đã kiểm. Nghiệm thu máy/OS/IME/public còn riêng; không nhận toàn ma trận PASS từ benchmark/test xanh.
 
-Baseline 1.0-draft.3; bảng giữ bằng chứng mốc1.0.0(1) và từng chặng. Sản phẩm hiện hành1.0.0(12) có hồi quy258ca:251PASS/1knownTelexFAIL/6SKIP; bản1.0.0(3)/144PASS là lịch sử. [P12 runtime](bao-cao/P12_RUNTIME_2026-10-06.md) cập nhật đo frame/nativeVI theo phạm vi; không tự đóng nghiệm thu native/máy đích thiếu. Đây là kết quả tổng hợp theo phạm vi từng ca, không phải tất cả đã PASS. `CHƯA KIỂM CHỨNG` vẫn có thể chứa phần tự động PASS; phần thiếu nằm ở cột cuối. Các file test ở `Tests/PhotoAxisAppTests` và `Tests/PhotoAxisCoreTests`; đường code app ở `Sources/PhotoAxisApp`, core ở `Sources/PhotoAxisCore`. Bằng chứng Pxx nằm ở `docs/bao-cao/bang-chung/Pxx` và báo cáo chặng tương ứng.
+Baseline 1.0-draft.3; bảng giữ bằng chứng mốc1.0.0(1) và từng chặng. Sản phẩm hiện hành1.0.0(13) có hồi quy258ca:251PASS/1knownTelexFAIL/6SKIP; bản1.0.0(3)/144PASS là lịch sử. [P12 runtime](bao-cao/P12_RUNTIME_2026-10-06.md) cập nhật đo frame/nativeVI theo phạm vi; không tự đóng nghiệm thu native/máy đích thiếu. Đây là kết quả tổng hợp theo phạm vi từng ca, không phải tất cả đã PASS. `CHƯA KIỂM CHỨNG` vẫn có thể chứa phần tự động PASS; phần thiếu nằm ở cột cuối. Các file test ở `Tests/PhotoAxisAppTests` và `Tests/PhotoAxisCoreTests`; đường code app ở `Sources/PhotoAxisApp`, core ở `Sources/PhotoAxisCore`. Bằng chứng Pxx nằm ở `docs/bao-cao/bang-chung/Pxx` và báo cáo chặng tương ứng.
 
 Build/code SHA, source fingerprint và phạm vi binary ở [P12](bao-cao/P12.md). Native cũ chỉ chứng minh phiên bản đã ghi trong manifest chặng đó. Hosted AppKit tests chạy controls thật; chúng không thay CUA pointer, Telex/VNI thực, Gatekeeper, macOS14 hay màn hình non-Retina thật. Bằng chứng mới trên binary D54 ở [P15-native](bao-cao/P15-native.md); những phần đã có native được ghi cụ thể trong từng hàng.
+
+**Build13:** [Workspace hợp nhất](bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md):24hostedcaPASS + nativeVI/EN3tabs/collapse/project + VIduplicate→UndoPASS theo phạm vi. Bổ sung bằng chứng liên quan A01/A02/A39; chưa full minimum/shortcut/workflow/máy đích, không đổi19tick lịch sử.675khóaVIEN/544refs/18policy/ReleasePASS;6benchmarkSKIP không rerun ở build13. P12 runtime build12 ở trên giữ phạm vi lịch sử.
 
 | Ca | F | Implementation thực | Test thực | Bằng chứng | Kết luận | Phạm vi/việc còn thiếu |
 | --- | --- | --- | --- | --- | --- | --- |

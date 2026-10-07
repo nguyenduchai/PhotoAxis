@@ -240,3 +240,8 @@ Regression đồng thời canvas/full export/ROI và clearCaches kiểm pixel t�
 FPS của hosted MTKView phải chờ ít nhất một full-quality drawable được trình bày. Vẽ lại cùng request không phải thêm một cập nhật input; warmup/settle/pause loại khỏi mẫu tương tác, frame về muộn chỉ ghi latency. Probe opt-in phải FAIL khi không có frame hoặc thiếu cả một lượt. Ghi foreground/key/occlusion; giữ cửa sổ floating trong test để tránh đo một MTKView bị che. Production window policy không đổi. Không dùng scope này chứng nhận chuột thật/continuous FPS/máy chuẩn hoặc so trực tiếp với raw probe cũ thiếu kiểm điều kiện.
 
 Script test giữ đúng exit code XCTest và luôn in đường dẫn bundle chẩn đoán sau khi test chạy, kể cả FAIL. Lỗi setup trước khi tạo bundle không được tuyên bố đã có kết quả test. Đây là quyết định về độ tin cậy bằng chứng; sản phẩm/source83bf7fb/build12 không đổi. [Báo cáo](bao-cao/P12_RUNTIME_2026-10-06.md).
+
+
+## 07/10/2026 — Một workspace với ba tab, bỏ lựa chọn bố cục
+
+Yêu cầu mới của người dùng ghi đè C08 hai bố cục trước đây. Sidebar chỉ có Thuộc tính/Lớp/Lịch sử chung một vùng; không thêm cài đặt hoặc lựa chọn chế độ tương đương. Mọi trang dùng chung nút thu gọn ở header, chừa khoảng mô tả để không chồng chữ tại width260pt. Header130→100pt. `workspace.focused.v1` không còn đọc; dữ liệu cũ không cần migration/reset vì không ảnh hưởng model/định dạng .paxis. Chiều rộng/thu gọn/Tools/theme giữ preference hiện có. Reload không reset tab đang chọn. Renderer/Undo/store/schema không đổi; điều hướng không tạo giao dịch. Kiểm hostedVIEN/legacywidth và nativeReleaseVIEN trước đóng gói build13. [Báo cáo](bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md).

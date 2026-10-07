@@ -1,3 +1,14 @@
+# Workspace hợp nhất — cập nhật build 13, 07/10/2026
+
+Đã bỏ chọn Tập trung/Đầy đủ; một vùng Thuộc tính/Lớp/Lịch sử và nút thu gọn chung. 24ca liên quan + native VI/EN scopePASS, project nguồn/model/byte giữ nguyên. [Báo cáo](bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md).
+
+- Full258 vẫn251PASS/1knownTelexFAIL/6opt-inSKIP;18policy/Release/localization675khóa544refsPASS. Hai QoS warnings và Metal MDB_MAP_FULL giữ trong evidence; không nhận toàn app hết bug.
+- Không benchmark lại ở chặng UI; mọi số đo P12 runtime/build12 bên dưới là lịch sử, không qualification FPS/physical-input/currentbuild13. Machine/full acceptance/IME/fullquota/public signing/install còn mở.
+- Native width300pt đã xem; width260–420pt và legacy preference kiểm hosted. Chưa full native minimum/shortcut/A01–A43.19/43 vẫn build3; không tự tick thêm.
+- DMG build13 ký ad-hoc local + sourceGPLv3 đã có Downloads. App trong Applications không thay tự động; người dùng cần mở đúng build13 để thấy bố cục mới. Stable public chưa đủ điều kiện.
+
+---
+
 # P12 runtime — cập nhật 06/10/2026, sản phẩm vẫn build 12
 
 Đã sửa **lỗi test báo PASS khi thiếu frame trình bày**, không thay renderer/app. Full suite hiện hành258 ca:251 PASS/1 FAILTelex/6 SKIP;6 benchmarkRelease và18policy testsPASS. [Báo cáo](bao-cao/P12_RUNTIME_2026-10-06.md).

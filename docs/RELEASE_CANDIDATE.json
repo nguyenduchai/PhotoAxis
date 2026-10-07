@@ -1,13 +1,13 @@
 {
   "version": "1.0.0",
-  "build": "12",
+  "build": "13",
   "specification": "1.0-draft.3",
   "schemaVersion": 1,
-  "sourceCommit": "83bf7fb2fb83b1d759bda6b2d5cd68549e58e4ee",
-  "sourceFingerprintSHA256": "5dc4bbf86c0da545049ab6d8a39d4ed524ac237558f0dac12468094343474971",
-  "releaseBinaryUUID": "3BFD20CD-2FEF-365E-A95E-FDF6CB373AD3",
-  "binarySHA256": "d8ae5a87491ebf853cc1f6fdd52edcb8832d1842484b864b8b74479d20865d08",
-  "coreFrameworkSHA256": "b7d64238a710aa47a5e9c65720466406313478e1ca5882632acd146ad16d2086",
+  "sourceCommit": "40e1fbc9a1de837f4b6e267f86b8d874fc135514",
+  "sourceFingerprintSHA256": "feeeec4706e4917a0a4ab2b7da1552ac2f23fe1dd75ea4dfef517d9ff6c8acbc",
+  "releaseBinaryUUID": "CBF0414E-F702-335B-86AC-DE33AFEA51CB",
+  "binarySHA256": "31ddb37bea7d0576ed99c522b7b34065d28d7a5ce7ca21562d56b5e428e94a47",
+  "coreFrameworkSHA256": "fa5363af8e1378db6dcb4af9da851b4a377ea560ee5a8138e1b69cb96e1d42dd",
   "architecture": "arm64",
   "minimumOS": "14.0",
   "signing": "local-ad-hoc",
@@ -15,11 +15,11 @@
   "status": "BLOCKED_EXTERNAL",
   "acceptanceMatrix": "docs/MA_TRAN_NGHIEM_THU.md",
   "blockedGates": [
-    "Remaining full native shortcut/layout/background-task acceptance; build12 scoped VI/EN basic-tools workflows checked",
+    "Remaining full native shortcut/layout/background-task acceptance; build13 scoped VI/EN unified tabs/collapse/project and VI duplicate/Undo checked",
     "A22 incomplete: known local simulated Telex FAIL; VNI/EN/full composition and shortcut qualification remain open",
     "macOS14/non-Retina target runtime",
     "M1/16GB benchmark or explicitly approved scope change",
-    "PERF-03: runtime worker p95 9.99-17.42ms and floating hosted synthetic148samples p95 39.41ms/51.50-55.55FPS; physicalinput/normal-windowcontinuousFPS/referencehardware/longrun still unqualified. Previous3.83-37.78FPS lacked warmup/occlusion validation; no product regression/speedup conclusion.",
+    "PERF-03: no build13 physical-input/normal-window continuousFPS/referencehardware/longrun qualification or benchmark re-run. Build12 P12 runtime floating-hosted probe/worker measurements are historical only; layout change does not establish speedup.",
     "Metal MDB_MAP_FULL/QoS warnings and long-run CPU/GPU memory evaluation",
     "runtime Vietnamese OCR availability and cold/warm Vision latency on supported macOS targets; ROI native functional check PASS",
     "final Developer ID/notarized installer, clean Gatekeeper/offline installation",
@@ -27,7 +27,7 @@
     "Paint full-quota/native continuous performance on supported target systems",
     "Photo-sheet 100photos/maximum PDF, privacy full-quota/face-positive/target performance, and full VI/EN workflow qualification"
   ],
-  "evidence": "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/build-manifest.json",
+  "evidence": "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/build-manifest.json",
   "nativeAcceptanceEvidence": "docs/bao-cao/P12-native2.md",
   "acceptancePassed": 19,
   "acceptanceOpen": 24,
@@ -38,10 +38,10 @@
     "failed": 1,
     "skipped": 6,
     "knownFailure": "ContentEditingTests.testInstalledVietnameseInputContext (simulated Telex)",
-    "skipScope": "6 opt-in benchmarks, all passed in separate Release run",
-    "toolingSourceCommit": "4da0a0b3fb0dbc1bf5d265a1d82a309254bf73e5",
-    "productionSourceCommit": "83bf7fb2fb83b1d759bda6b2d5cd68549e58e4ee",
-    "evidence": "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/build-manifest.json"
+    "skipScope": "6 opt-in benchmarks; not re-run for build13 UI-only change. Build12 results retained as historical only.",
+    "toolingSourceCommit": "40e1fbc9a1de837f4b6e267f86b8d874fc135514",
+    "productionSourceCommit": "40e1fbc9a1de837f4b6e267f86b8d874fc135514",
+    "evidence": "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/build-manifest.json"
   },
   "previousCandidateBuild3": {
     "sourceCommit": "43a5b9334704f0d957946202ebd8f45b2c553c2f",
@@ -51,7 +51,7 @@
   "scanSpecification": "Scan 1",
   "scanProjectSchemaVersion": 3,
   "scanEvidence": "docs/bao-cao/SCAN_2026-10-03.md",
-  "baselineAcceptanceScope": "19/43 from build3; full acceptance has not been repeated on build12",
+  "baselineAcceptanceScope": "19/43 from build3; full acceptance has not been repeated on build13",
   "previousCandidateBuild4": {
     "sourceCommit": "4947ff7f821929a4982085a5611442f3ccfe20e8",
     "releaseBinaryUUID": "8A2E6A7C-4058-391B-A8F6-24F1BB32D380",
@@ -59,9 +59,9 @@
   },
   "workspaceIntegrationEvidence": "docs/bao-cao/HOP_NHAT_WORKSPACE_2026-10-03.md",
   "latestNativeCI": {
-    "status": "NOT_RUN_FOR_BUILD12",
-    "sourceCommit": "83bf7fb2fb83b1d759bda6b2d5cd68549e58e4ee",
-    "reason": "Local basic-tools branch not pushed; build10 CI retained as historical only"
+    "status": "NOT_RUN_FOR_BUILD13",
+    "sourceCommit": "40e1fbc9a1de837f4b6e267f86b8d874fc135514",
+    "reason": "Local unified-workspace branch not pushed; build10 CI retained as historical only"
   },
   "previousCandidateBuild5": {
     "sourceCommit": "218b788d04fb0bb6abd8bf3516e49409265eb435",
@@ -211,8 +211,8 @@
     "targetHardwareQualified": false,
     "beforeFinalSettingsOnlyValidationFix": true
   },
-  "compiledProductCodeCommit": "680726844d4a91cff624907f5296d8b345718494",
-  "compiledSourceFingerprintSHA256": "de85e4d0b306d27ac6d563901ced3821909feaa48ccf5547f13cba6262eabecf",
+  "compiledProductCodeCommit": "40e1fbc9a1de837f4b6e267f86b8d874fc135514",
+  "compiledSourceFingerprintSHA256": "feeeec4706e4917a0a4ab2b7da1552ac2f23fe1dd75ea4dfef517d9ff6c8acbc",
   "previousCandidateBuild9": {
     "sourceCommit": "b1828300ed9eaf54119bf7e01ec256364867cfff",
     "releaseBinaryUUID": "7071B413-36F3-3955-B896-7BA783D2A75F",
@@ -369,6 +369,49 @@
     "measurementCaveat": "Probe lacked observed drawable warmup/occlusion/zero-frame assertions; do not use as a product regression/speedup baseline; raw preserved"
   },
   "latestRuntimeQualification": {
+    "status": "PASS_SCOPED_UI_ONLY",
+    "aggregateP12Status": "BLOCKED_EXTERNAL",
+    "build": "13",
+    "report": "docs/bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md",
+    "evidence": "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/build-manifest.json",
+    "productionSourceCommit": "40e1fbc9a1de837f4b6e267f86b8d874fc135514",
+    "productionCodeChanged": true,
+    "rendererCodeChanged": false,
+    "targetedTestsPassed": 24,
+    "releaseToolingTestsPassed": 18,
+    "nativeVIEN": {
+      "scope": "VI dark and EN light synthetic project open, unified Properties/Layers/History and collapse/restore; VI four pages, duplicate/History/Undo to Saved; original project/model/asset byte audit",
+      "fullA39Qualified": false,
+      "imeQualified": false,
+      "physicalInputLatencyTraceAvailable": false,
+      "evidence": "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-qa.json"
+    },
+    "benchmarkStatus": "NOT_RERUN_BUILD13",
+    "newDMGCreated": true,
+    "deliveryReceipt": "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/delivery-receipt.json",
+    "remoteCIExecuted": false,
+    "qualificationGatesUnchanged": true
+  },
+  "previousCandidateBuild12": {
+    "sourceCommit": "83bf7fb2fb83b1d759bda6b2d5cd68549e58e4ee",
+    "sourceFingerprintSHA256": "5dc4bbf86c0da545049ab6d8a39d4ed524ac237558f0dac12468094343474971",
+    "releaseBinaryUUID": "3BFD20CD-2FEF-365E-A95E-FDF6CB373AD3",
+    "binarySHA256": "d8ae5a87491ebf853cc1f6fdd52edcb8832d1842484b864b8b74479d20865d08",
+    "coreFrameworkSHA256": "b7d64238a710aa47a5e9c65720466406313478e1ca5882632acd146ad16d2086",
+    "evidence": "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/build-manifest.json",
+    "latestLocalFullSuite": {
+      "total": 258,
+      "passed": 251,
+      "failed": 1,
+      "skipped": 6,
+      "knownFailure": "ContentEditingTests.testInstalledVietnameseInputContext (simulated Telex)",
+      "skipScope": "6 opt-in benchmarks, all passed in separate Release run",
+      "toolingSourceCommit": "4da0a0b3fb0dbc1bf5d265a1d82a309254bf73e5",
+      "productionSourceCommit": "83bf7fb2fb83b1d759bda6b2d5cd68549e58e4ee",
+      "evidence": "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/build-manifest.json"
+    }
+  },
+  "previousRuntimeQualificationBuild12": {
     "status": "DONE_LOCAL_ONLY",
     "aggregateP12Status": "BLOCKED_EXTERNAL",
     "report": "docs/bao-cao/P12_RUNTIME_2026-10-06.md",
@@ -415,6 +458,10 @@
     },
     "newDMGCreated": false,
     "remoteCIExecuted": false,
-    "qualificationGatesUnchanged": true
-  }
+    "qualificationGatesUnchanged": true,
+    "historicalOnly": true
+  },
+  "trackedSourceFingerprintSHA256": "63777ad9a9f324f0e48602a8ffd9681aa6c47413c9bbd3117f741cb8ace7ce1c",
+  "workspaceUnifiedEvidence": "docs/bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md",
+  "userFacingUpdatedDate": "2026-10-07"
 }
