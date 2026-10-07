@@ -186,4 +186,41 @@ import PhotoAxisCore
         try evidence.write(to:outputRoot.appendingPathComponent("native-ime.txt"),atomically:true,encoding:.utf8)
     }
 
+    /// A control experiment, not a substitute for real Telex/VNI acceptance.
+    /// Keep testInstalledVietnameseInputContext's expected Vietnamese result;
+    /// identical failure in AppKit's unmodified editor identifies the harness
+    /// or host input-method boundary rather than just PhotoAxis shortcuts.
+    func testSyntheticTelexAgainstUnmodifiedAppKitEditor() async throws {
+        let native = NativeTextView(frame: NSRect(x: 0, y: 0, width: 500, height: 240))
+        let stock = NSTextView(frame: native.frame)
+        let window = NSWindow(contentRect: native.frame, styleMask: [.titled], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        let original = native.inputContext?.selectedKeyboardInputSource
+        defer { native.inputContext?.selectedKeyboardInputSource = original; stock.inputContext?.selectedKeyboardInputSource = original; window.close() }
+        let keys: [Character: UInt16] = ["t":17,"i":34,"e":14,"n":45,"g":5,"s":1," ":49,"v":9,"j":38]
+        var results: [[String: Any]] = []
+        for (name, editor) in [("PhotoAxis", native as NSTextView), ("AppKit control", stock)] {
+            window.contentView = editor; window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
+            XCTAssertTrue(window.makeFirstResponder(editor))
+            let context = try XCTUnwrap(editor.inputContext); context.activate()
+            let source = (context.keyboardInputSources ?? []).first { $0.contains("Vietnamese") && $0.contains("Telex") }
+            guard let source else { throw XCTSkip("No enabled Telex input source for the AppKit control experiment") }
+            context.selectedKeyboardInputSource = source
+            try await Task.sleep(for: .milliseconds(300))
+            XCTAssertEqual(context.selectedKeyboardInputSource, source)
+            for character in "tieengs vieetj " {
+                let value = String(character)
+                let event = try XCTUnwrap(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber, context: nil, characters: value, charactersIgnoringModifiers: value, isARepeat: false, keyCode: try XCTUnwrap(keys[character])))
+                NSApp.sendEvent(event); try await Task.sleep(for: .milliseconds(30))
+            }
+            editor.unmarkText(); editor.didChangeText()
+            results.append(["editor": name, "selectedSource": context.selectedKeyboardInputSource ?? "nil", "firstResponder": window.firstResponder === editor, "actual": editor.string, "expected": "tiếng việt ", "scope": "In-process synthetic NSEvent; not hardware/WindowServer input"])
+            context.deactivate()
+        }
+        try FileManager.default.createDirectory(at: outputRoot, withIntermediateDirectories: true)
+        try JSONSerialization.data(withJSONObject: results, options: [.prettyPrinted, .sortedKeys]).write(to: outputRoot.appendingPathComponent("ime-appkit-control.json"))
+        XCTAssertEqual(native.string, stock.string, "PhotoAxis must behave like AppKit for the same source and events")
+        XCTAssertFalse(native.string.isEmpty)
+    }
+
 }

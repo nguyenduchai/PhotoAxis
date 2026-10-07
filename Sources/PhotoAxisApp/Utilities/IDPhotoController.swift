@@ -46,6 +46,7 @@ import PhotoAxisCore
     private var task:Task<Void,Never>?, generation = UUID()
     private(set) var ready = false
     private var applying = false
+    var hasUncommittedPreview: Bool { snapshot != nil }
     init(coordinator:DocumentCoordinator,localization:L10n,engine:IDPhotoEngine = IDPhotoEngine()) {
         self.coordinator = coordinator; self.localization = localization; self.engine = engine
         super.init()

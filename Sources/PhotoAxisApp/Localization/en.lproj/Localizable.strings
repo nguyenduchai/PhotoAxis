@@ -759,6 +759,8 @@
 "print.imagesPerPage" = "Images per page";
 "print.marginMM" = "Minimum margin (mm)";
 "print.gapMM" = "Spacing (mm)";
+"print.markGap" = "Actual spacing: %.2f mm to leave room for crop marks.";
+"utility.finishPreviewOutput" = "Apply or cancel the privacy or cutout preview before saving, exporting, or printing. The preview has not been committed to the document.";
 "print.cropMarks" = "Corner crop marks";
 "print.help" = "Keeps aspect ratio, centers images on white paper. Dashed printable guides are preview only. Choose paper copies in the printer dialog.";
 "print.savePDF" = "Save PDF…";

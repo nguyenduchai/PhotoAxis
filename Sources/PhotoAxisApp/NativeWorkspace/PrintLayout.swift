@@ -37,6 +37,7 @@ struct PhotoPrintLayout: Sendable {
     let capacity: Int
     let effectivePPI: Double
     let cropMarks: Bool
+    let gapMM: Double
     @MainActor static func validateNativeSettings(_ info: NSPrintInfo) throws {
         guard info.scalingFactor.isFinite, abs(info.scalingFactor - 1) < 0.000001 else { throw PhotoPrintError.pageTransform }
         for key in [NSPrintInfo.AttributeKey.pagesAcross, .pagesDown] {
@@ -95,7 +96,7 @@ struct PhotoPrintLayout: Sendable {
                                  y: area.midY + blockHeight / 2 - height - Double(row) * (height + gap), width: width, height: height))
         }
         return Self(paper: paper, printable: printable, images: images, capacity: capacity,
-                    effectivePPI: Double(pixels.width) * 72 / width, cropMarks: settings.cropMarks)
+                    effectivePPI: Double(pixels.width) * 72 / width, cropMarks: settings.cropMarks, gapMM: gap / pointsPerMM)
     }
     func draw(_ image: CGImage, in context: CGContext) {
         context.saveGState(); defer { context.restoreGState() }

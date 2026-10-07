@@ -759,6 +759,8 @@
 "print.imagesPerPage" = "Ảnh trên trang";
 "print.marginMM" = "Lề tối thiểu (mm)";
 "print.gapMM" = "Khoảng cách (mm)";
+"print.markGap" = "Khoảng cách thực tế: %.2f mm để chừa chỗ cho dấu cắt.";
+"utility.finishPreviewOutput" = "Hãy áp dụng hoặc hủy bản xem trước làm mờ/che hoặc tách nền trước khi lưu, xuất hay in. Bản xem trước chưa được ghi vào tài liệu.";
 "print.cropMarks" = "Dấu cắt ngoài góc ảnh";
 "print.help" = "Giữ tỷ lệ ảnh, căn giữa và nền giấy trắng. Nét đứt chỉ là vùng in xem trước. Số bản giấy chọn ở hộp thoại máy in.";
 "print.savePDF" = "Lưu PDF…";

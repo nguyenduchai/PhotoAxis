@@ -9,6 +9,17 @@ import PhotoAxisCore
 final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTableViewDelegate, NSTextFieldDelegate, NSTextViewDelegate {
     private var sheetPrinting: PhotoSheetPrinting?
     var canPrintPhotoSheet: Bool { !entries.isEmpty && !sheetBusy && sheetPrinting == nil }
+    /// Utility previews are not yet model layers. Never let Save/Export/Print
+    /// silently use the underlying snapshot while the canvas shows a draft.
+    var hasUncommittedImagePreview: Bool {
+        (workspace?.sidebar.selectedPage == 3 && (!privacyRegions.isEmpty || privacyBusy)) || idPhoto.hasUncommittedPreview
+    }
+    func prepareDocumentOutput() -> Bool {
+        guard hasUncommittedImagePreview else { return true }
+        let panel = idPhoto.hasUncommittedPreview ? idPhoto.panel : privacyPanel
+        panel.status.stringValue = localization.text("utility.finishPreviewOutput")
+        return false
+    }
     let coordinator: DocumentCoordinator
     let localization: L10n
     let idPhoto: IDPhotoController

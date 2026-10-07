@@ -194,4 +194,37 @@ import PhotoAxisCore
         XCTAssertGreaterThan(sheet.printInfo.paperSize.width, sheet.printInfo.paperSize.height)
         XCTAssertEqual(doc.snapshot().model, model)
     }
+    func testInvalidCustomWidthDoesNotTrapInactiveSizingModes() async throws {
+        let doc = PhotoDocument(model: try PhotoDocumentModel(name: "Sizing validation", canvas: CanvasSize(width: 354, height: 472), ppi: 300), localization: L10n(choice: .english))
+        let sheet = PrintController(snapshot: doc.snapshot(), localization: L10n(choice: .english))
+        defer { sheet.cancel(); sheet.close() }
+        for _ in 0..<400 { if sheet.preview.image != nil { break }; try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertNotNil(sheet.preview.image)
+        for invalid in ["", "invalid", "-3", "101"] {
+            sheet.sizing.selectItem(at: 2); sheet.widthField.stringValue = invalid; sheet.layoutChanged()
+            XCTAssertFalse(sheet.pdfButton.isEnabled)
+            for index in [0, 1] {
+                sheet.sizing.selectItem(at: index); sheet.layoutChanged()
+                XCTAssertFalse(sheet.widthField.isEnabled)
+                XCTAssertTrue(sheet.pdfButton.isEnabled, "An inactive width must not block fit/actual: \(invalid)")
+                XCTAssertNotNil(sheet.preview.layout)
+            }
+            sheet.sizing.selectItem(at: 2); sheet.layoutChanged()
+            XCTAssertFalse(sheet.pdfButton.isEnabled, "Custom mode must still validate its own input")
+        }
+    }
+    func testCropMarkSpacingIncreaseIsVisibleInBothLanguages() async throws {
+        for language in [InterfaceLanguage.vietnamese, .english] {
+            let loc = L10n(choice: language)
+            let doc = PhotoDocument(model: try PhotoDocumentModel(name: "Spacing", canvas: CanvasSize(width: 354, height: 472), ppi: 300), localization: loc)
+            let sheet = PrintController(snapshot: doc.snapshot(), localization: loc)
+            defer { sheet.cancel(); sheet.close() }
+            for _ in 0..<400 { if sheet.preview.image != nil { break }; try await Task.sleep(for: .milliseconds(10)) }
+            sheet.countField.stringValue = "8"; sheet.gapField.stringValue = "0"; sheet.marks.state = .on; sheet.layoutChanged()
+            XCTAssertTrue(sheet.pdfButton.isEnabled)
+            XCTAssertTrue(sheet.notice.stringValue.contains("3.53"), "Show the actual enlarged gap instead of silently ignoring 0 mm")
+            sheet.marks.state = .off; sheet.layoutChanged()
+            XCTAssertFalse(sheet.notice.stringValue.contains("3.53"))
+        }
+    }
 }

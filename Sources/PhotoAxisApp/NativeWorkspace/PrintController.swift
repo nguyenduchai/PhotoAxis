@@ -72,9 +72,15 @@ import PhotoAxisCore
     required init?(coder: NSCoder) { fatalError("Use snapshot initializer") }
     func settings() throws -> PhotoPrintSettings {
         guard let mode = PhotoPrintSizing(rawValue: sizing.indexOfSelectedItem), let count = Int(countField.stringValue),
-              let width = DocumentNumber.parse(widthField.stringValue, language: Locale.current.identifier),
               let margin = DocumentNumber.parse(marginField.stringValue, language: Locale.current.identifier),
               let gap = DocumentNumber.parse(gapField.stringValue, language: Locale.current.identifier) else { throw PhotoPrintError.invalid }
+        // Inactive controls must not trap a user after switching away from an
+        // invalid custom width. Keep their text for a return to custom mode.
+        let width: Double
+        if mode == .width {
+            guard let value = DocumentNumber.parse(widthField.stringValue, language: Locale.current.identifier) else { throw PhotoPrintError.invalid }
+            width = value
+        } else { width = 3 }
         let result = PhotoPrintSettings(sizing: mode, widthCM: width, imagesPerPage: count, marginMM: margin, gapMM: gap, cropMarks: marks.state == .on)
         try result.validate(); return result
     }
@@ -103,6 +109,9 @@ import PhotoAxisCore
                 let rect = layout.images[0]
                 notice.stringValue = String(format: localization.text("print.summary"), rect.width / PhotoPrintLayout.pointsPerMM / 10,
                                            rect.height / PhotoPrintLayout.pointsPerMM / 10, layout.images.count, layout.effectivePPI)
+                if let settings = try? settings(), settings.imagesPerPage > 1, settings.cropMarks, settings.gapMM < layout.gapMM {
+                    notice.stringValue += "\n" + String(format: localization.text("print.markGap"), layout.gapMM)
+                }
                 if layout.effectivePPI < 150 { notice.stringValue += "\n" + localization.text("print.lowResolution") }
             }
         } catch {

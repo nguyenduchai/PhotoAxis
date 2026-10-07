@@ -124,8 +124,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         guard !documents.isClosing, sender.attachedSheet == nil else { return false }
         Task { if await documents.requestCloseAll() { sender.orderOut(nil) } }; return false
     }
-    @objc private func saveProject() { guard let document = documents.active else { return }; Task { _ = await documents.save(document,saveAs:false) } }
-    @objc private func saveProjectAs() { guard let document = documents.active else { return }; Task { _ = await documents.save(document,saveAs:true) } }
+    @objc private func saveProject() { guard let document = documents.active, utilities?.prepareDocumentOutput() != false else { return }; Task { _ = await documents.save(document,saveAs:false) } }
+    @objc private func saveProjectAs() { guard let document = documents.active, utilities?.prepareDocumentOutput() != false else { return }; Task { _ = await documents.save(document,saveAs:true) } }
     @objc private func exportImage() { showExport(preset:nil) }
     @objc private func printDocument() {
         if workspace?.workspaceView.sidebar.selectedPage == 2 {
@@ -133,6 +133,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
             utilities?.printPhotoSheet(); return
         }
         guard let document = documents.active, !documents.isSaving, !documents.isImporting, !documents.isClosing,
+              utilities?.prepareDocumentOutput() != false,
               !document.isInteractionLocked, document.resolveSession(), let window = workspace?.window,
               window.attachedSheet == nil, printSheet == nil else { return }
         let sheet = PrintController(snapshot: document.snapshot(), pipeline: documents.backgroundPipeline, localization: localization); printSheet = sheet
@@ -141,7 +142,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         }
     }
     private func showExport(preset:QuickExportPreset?) {
-        guard let document = documents.active, !documents.isSaving, !documents.isImporting,
+        guard let document = documents.active, !documents.isSaving, !documents.isImporting, utilities?.prepareDocumentOutput() != false,
               document.resolveSession(), let window = workspace?.window, exportSheet == nil else { return }
         let sheet = ExportController(snapshot:document.snapshot(),pipeline:documents.pipeline,localization:localization,defaults:preferences.files)
         if let preset { sheet.usePreset(preset) }

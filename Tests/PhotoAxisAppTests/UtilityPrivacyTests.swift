@@ -64,6 +64,53 @@ import PhotoAxisCore
             }
         }
     }
+    func testPrivacyDraftBlocksDocumentOutputUntilCancelOrCommit() async throws {
+        let coordinator = DocumentCoordinator(localization: loc), document = try await fixture(coordinator)
+        let host = WorkspaceWindowController(preferences: WorkspacePreferences(defaults: UserDefaults(suiteName: UUID().uuidString)!), localization: loc, restoreFrame: false)
+        let utilities = DocumentUtilitiesController(coordinator: coordinator, localization: loc), root = host.workspaceView
+        defer { utilities.cancelPrivacy(); root.dismissPresentation(); host.close() }
+        utilities.attach(to: root); root.refreshDocuments(coordinator); host.showWindow(nil)
+        XCTAssertTrue(utilities.prepareDocumentOutput())
+        root.sidebar.pageButtons[3].performClick(nil)
+        try await waitFor { root.presentation is UtilityCanvasView }
+        let picker = try XCTUnwrap(root.presentation as? UtilityCanvasView), before = document.snapshot()
+        let region = EvidenceRegion(x: 7, y: 11, width: 31, height: 17)
+        func selectRegion() { picker.regions = [region]; picker.selectionChanged?([region]) }
+        selectRegion()
+        XCTAssertTrue(utilities.hasUncommittedImagePreview)
+        XCTAssertFalse(utilities.prepareDocumentOutput())
+        XCTAssertEqual(utilities.privacyPanel.status.stringValue, loc.text("utility.finishPreviewOutput"))
+        XCTAssertEqual(document.model, before.model); XCTAssertEqual(document.history.stateID, before.stateID)
+        utilities.cancelPrivacy(); XCTAssertTrue(utilities.prepareDocumentOutput())
+        selectRegion()
+        let apply = try XCTUnwrap(views(utilities.privacyPanel).compactMap { $0 as? NSButton }.first { $0.accessibilityIdentifier() == "privacy.apply" })
+        try await waitFor { apply.isEnabled }
+        utilities.applyPrivacy()
+        XCTAssertFalse(utilities.prepareDocumentOutput(), "Output must also wait for the commit worker")
+        try await waitFor { document.history.stateID != before.stateID }
+        XCTAssertTrue(utilities.prepareDocumentOutput()); XCTAssertEqual(document.history.entries.count, 1)
+        let image = try await coordinator.pipeline.renderDocument(model: document.model, assets: document.assets)
+        let pixels = try rgba(image), offset = (15 * image.width + 15) * 4
+        XCTAssertEqual(Array(pixels[offset..<offset + 4]), [0, 0, 0, 255])
+        XCTAssertEqual(document.assets.mapValues(\.data), before.assets.mapValues(\.data))
+    }
+    func testCutoutPreviewBlocksOutputAndCancelDoesNotChangeDocument() async throws {
+        for language in [InterfaceLanguage.vietnamese, .english] {
+            let loc = L10n(choice: language), coordinator = DocumentCoordinator(localization: loc)
+            let document = try await fixture(coordinator), before = document.snapshot()
+            let host = WorkspaceWindowController(preferences: WorkspacePreferences(defaults: UserDefaults(suiteName: UUID().uuidString)!), localization: loc, restoreFrame: false)
+            let utilities = DocumentUtilitiesController(coordinator: coordinator, localization: loc), root = host.workspaceView
+            defer { utilities.idPhoto.cancel(); root.dismissPresentation(); host.close() }
+            utilities.attach(to: root); root.refreshDocuments(coordinator)
+            utilities.idPhoto.method.selectItem(at: 1); root.sidebar.pageButtons[4].performClick(nil)
+            XCTAssertFalse(utilities.prepareDocumentOutput(), "Loading preview must block output too")
+            try await waitFor { utilities.idPhoto.ready }
+            XCTAssertFalse(utilities.prepareDocumentOutput()); XCTAssertEqual(utilities.idPhoto.panel.status.stringValue, loc.text("utility.finishPreviewOutput"))
+            XCTAssertEqual(document.model, before.model); XCTAssertEqual(document.history.stateID, before.stateID)
+            utilities.idPhoto.cancel(); XCTAssertTrue(utilities.prepareDocumentOutput())
+            XCTAssertEqual(document.model, before.model)
+        }
+    }
     func testBlackCoverUsesTopLeftRegionAndDoesNotChangeAnyOutsidePixel() async throws {
         let size = try CanvasSize(width: 100, height: 80), source = try picture(size), engine = PrivacyEngine()
         let region = EvidenceRegion(x: 7, y: 11, width: 31, height: 17)
@@ -172,6 +219,24 @@ import PhotoAxisCore
         XCTAssertThrowsError(try PhotoSheetEngine.page(entries: [bad], settings: .init(), index: 0, dpi: 90, language: "en"))
         XCTAssertThrowsError(try PhotoSheetEngine.validate(Array(repeating: e, count: 101), settings: .init()))
         XCTAssertThrowsError(try PhotoSheetSettings(perPage: 3).validate())
+    }
+    func testHundredPhotosProduceSeventeenPagesAndEncodedQuotaHasAnExactBoundary() throws {
+        let entries = try (1...100).map { try entry("Synthetic \($0).png", caption: "Ảnh số \($0)", color: $0 % 2 == 0 ? .black : .white) }
+        let settings = PhotoSheetSettings(title: "100 ảnh kiểm thử", perPage: 6)
+        let bytes = try PhotoSheetEngine.pdf(entries: entries, settings: settings, language: "vi")
+        let pdf = try XCTUnwrap(PDFDocument(data: bytes)); XCTAssertEqual(pdf.pageCount, 17)
+        for index in 0..<17 {
+            let page = try XCTUnwrap(pdf.page(at: index))
+            XCTAssertEqual(page.bounds(for: .mediaBox).width, 595.276, accuracy: 0.01)
+            XCTAssertTrue((page.string ?? "").isEmpty)
+        }
+        XCTAssertEqual(entries.last?.caption, "Ảnh số 100")
+        XCTAssertThrowsError(try PhotoSheetEngine.validate(entries + [entries[0]], settings: settings))
+        // Preflight counts encoded bytes before a decoder sees the payload.
+        let payload = Data(repeating: 0, count: 16 * 1024 * 1024)
+        let large = PhotoSheetEntry(name: "Quota payload", pixels: try CanvasSize(width: 1, height: 1), data: payload)
+        XCTAssertNoThrow(try PhotoSheetEngine.validate(Array(repeating: large, count: 8), settings: settings))
+        XCTAssertThrowsError(try PhotoSheetEngine.validate(Array(repeating: large, count: 9), settings: settings))
     }
     func testPhotoSheetReorderingAndCaptionRemainAttachedToTheirPhoto() throws {
         let coordinator = DocumentCoordinator(localization: loc), controller = DocumentUtilitiesController(coordinator: coordinator, localization: loc)
