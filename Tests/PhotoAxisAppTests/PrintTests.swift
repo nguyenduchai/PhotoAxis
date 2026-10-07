@@ -156,6 +156,16 @@ import PhotoAxisCore
     func testMalformedPhotoSheetPDFCannotStartPrinting() throws {
         XCTAssertThrowsError(try PhotoSheetPrinting(data: Data(), settings: PhotoSheetSettings(), title: "Invalid"))
     }
+    func testPhotoSheetCompletionDistinguishesSavedPDFPrinterSubmissionAndCancellation() throws {
+        let bytes = try InvestigationSharing.pngBytes(image(), ppi: 300)
+        let entry = PhotoSheetEntry(name: "Status fixture", pixels: try CanvasSize(width: 60, height: 80), data: bytes)
+        let settings = PhotoSheetSettings()
+        let printing = try PhotoSheetPrinting(data: PhotoSheetEngine.pdf(entries: [entry], settings: settings, language: "en"), settings: settings, title: "Status")
+        XCTAssertEqual(printing.completionMessageKey(success: true), "print.sent")
+        printing.operation.printInfo.jobDisposition = .save
+        XCTAssertEqual(printing.completionMessageKey(success: true), "print.savedNativePDF")
+        XCTAssertEqual(printing.completionMessageKey(success: false), "print.notSent")
+    }
     func testNativeScaleOrMultipleLogicalPagesCannotChangeIDPhotoDimensions() throws {
         let info = NSPrintInfo.shared.copy() as! NSPrintInfo
         info.scalingFactor = 1; info.dictionary()[NSPrintInfo.AttributeKey.pagesAcross] = 1; info.dictionary()[NSPrintInfo.AttributeKey.pagesDown] = 1

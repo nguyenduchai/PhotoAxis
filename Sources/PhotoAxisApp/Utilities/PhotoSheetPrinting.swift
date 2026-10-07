@@ -7,6 +7,9 @@ import PDFKit
     let document: PDFDocument
     let operation: NSPrintOperation
     var completed: ((Bool) -> Void)?
+    func completionMessageKey(success: Bool) -> String {
+        success ? (operation.printInfo.jobDisposition == .save ? "print.savedNativePDF" : "print.sent") : "print.notSent"
+    }
     init(data: Data, settings: PhotoSheetSettings, title: String) throws {
         guard data.count <= PhotoSheetEngine.maximumPDFBytes, let document = PDFDocument(data: data), (1...100).contains(document.pageCount) else { throw PhotoPrintError.output }
         let info = NSPrintInfo.shared.copy() as! NSPrintInfo

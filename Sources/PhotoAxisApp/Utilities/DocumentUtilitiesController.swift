@@ -167,6 +167,9 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
             let key = coordinator.active == nil ? "utility.noImage" : "utility.finishDraft"
             if !ocrBusy { ocrPanel.status.stringValue = localization.text(key) }
             if !privacyBusy { privacyPanel.status.stringValue = localization.text(key) }
+        } else if !ocrBusy, ocrText.string.isEmpty,
+                  [localization.text("utility.noImage"), localization.text("utility.finishDraft")].contains(ocrPanel.status.stringValue) {
+            ocrPanel.status.stringValue = localization.text("ocr.readyImage")
         }
     }
     private func changePage(_ page: Int) {
@@ -465,9 +468,11 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
                 guard window.isVisible, window.attachedSheet == nil else { sheetBusy = false; sheetTask = nil; updateControls(); return }
                 let printing = try PhotoSheetPrinting(data: bytes, settings: settings, title: settings.title)
                 sheetPrinting = printing
-                printing.completed = { [weak self] success in
-                    guard let self else { return }; sheetPrinting = nil; sheetBusy = false; sheetTask = nil; updateControls()
-                    sheetPanel.status.stringValue = localization.text(success ? "print.sent" : "print.notSent")
+                printing.completed = { [weak self, weak printing] success in
+                    guard let self else { return }
+                    let key = printing?.completionMessageKey(success: success) ?? "print.notSent"
+                    sheetPrinting = nil; sheetBusy = false; sheetTask = nil; updateControls()
+                    sheetPanel.status.stringValue = localization.text(key)
                 }
                 printing.run(for: window)
             } catch {

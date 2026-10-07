@@ -257,6 +257,23 @@ import PhotoAxisCore
         XCTAssertTrue(controller.ocrText.isEditable); XCTAssertTrue(controller.ocrText.string.contains("VIỆT NAM"))
         XCTAssertEqual(document.model, before.model); XCTAssertEqual(document.history.stateID, before.stateID); XCTAssertEqual(document.assets.mapValues(\.data), before.assets.mapValues(\.data))
     }
+    func testOCRStatusFollowsOpeningAndResolvingAnImageDraftInBothLanguages() async throws {
+        for language in [InterfaceLanguage.vietnamese, .english] {
+            let loc = L10n(choice: language), coordinator = DocumentCoordinator(localization: loc)
+            let utilities = DocumentUtilitiesController(coordinator: coordinator, localization: loc)
+            XCTAssertEqual(utilities.ocrPanel.status.stringValue, loc.text("utility.noImage"))
+            let document = try await fixture(coordinator); utilities.synchronizeActiveDocument()
+            XCTAssertEqual(utilities.ocrPanel.status.stringValue, loc.text("ocr.readyImage"))
+            try document.startText(at: .init(x: 0, y: 0)); utilities.synchronizeActiveDocument()
+            XCTAssertEqual(utilities.ocrPanel.status.stringValue, loc.text("utility.finishDraft"))
+            document.cancelSession(); utilities.synchronizeActiveDocument()
+            XCTAssertEqual(utilities.ocrPanel.status.stringValue, loc.text("ocr.readyImage"))
+            utilities.ocrPanel.status.stringValue = "Keep recognition error for review"
+            utilities.synchronizeActiveDocument(); XCTAssertEqual(utilities.ocrPanel.status.stringValue, "Keep recognition error for review")
+            coordinator.remove(document.model.id); utilities.synchronizeActiveDocument()
+            XCTAssertEqual(utilities.ocrPanel.status.stringValue, loc.text("utility.noImage"))
+        }
+    }
     func testCancellingOCRAndChangingTabDiscardsLateResults() async throws {
         let coordinator = DocumentCoordinator(localization: loc), document = try await fixture(coordinator), controller = DocumentUtilitiesController(coordinator: coordinator, localization: loc)
         let entered = expectation(description: "OCR started"), ended = expectation(description: "OCR released"), release = DispatchSemaphore(value: 0)
