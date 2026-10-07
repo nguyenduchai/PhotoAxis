@@ -3,12 +3,13 @@ import ImageIO
 import UniformTypeIdentifiers
 import PhotoAxisCore
 
-/// Only OCR and photo sheets replace the former investigation pages. Privacy is
-/// an ordinary image edit, committed through the existing document/Undo pipeline.
+/// OCR and photo sheets replace the former investigation pages. Privacy and
+/// ID photos are ordinary image edits through the existing document/Undo pipeline.
 @MainActor
 final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTableViewDelegate, NSTextFieldDelegate, NSTextViewDelegate {
     let coordinator: DocumentCoordinator
     let localization: L10n
+    let idPhoto: IDPhotoController
     let ocrPanel = UtilityPanel(identifier: "utility.ocr"), sheetPanel = UtilityPanel(identifier: "utility.sheet"), privacyPanel = UtilityPanel(identifier: "utility.privacy")
     let ocrText = NSTextView(), photos = NSTableView()
     let sheetTitle = NSTextField(string: ""), sheetNote = NSTextField(string: ""), caption = NSTextField(string: "")
@@ -36,7 +37,7 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
         try InvestigationAnalysisEngine.recognizeText(image: $0, region: $1, cancellation: $2)
     }
     init(coordinator: DocumentCoordinator, localization: L10n) {
-        self.coordinator = coordinator; self.localization = localization
+        self.coordinator = coordinator; self.localization = localization; idPhoto = IDPhotoController(coordinator:coordinator,localization:localization)
         super.init()
         buildOCR(); buildSheet(); buildPrivacy(); synchronizeActiveDocument()
     }
@@ -106,7 +107,7 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
         privacyPanel.note(localization.text("privacy.sharingHelp")); privacyPanel.append(privacyPanel.status)
     }
     func attach(to workspace: WorkspaceView) {
-        self.workspace = workspace; workspace.sidebar.installPages([ocrPanel, sheetPanel, privacyPanel])
+        self.workspace = workspace; idPhoto.attach(workspace); workspace.sidebar.installPages([ocrPanel, sheetPanel, privacyPanel, idPhoto.panel])
         workspace.sidebar.pageChanged = { [weak self] page in self?.changePage(page) }
         workspace.presentationDismissed = { [weak self] in
             guard let self else { return }; capture = nil; previewOriginal = nil
@@ -118,6 +119,7 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
     private var context: String? { coordinator.active.map { $0.model.id.uuidString + ":" + $0.history.stateID.uuidString } }
     private var canUseImage: Bool { coordinator.active.map { !$0.hasSession && !$0.isInteractionLocked } ?? false }
     func synchronizeActiveDocument() {
+        idPhoto.synchronize()
         if activeContext != context {
             cancelInteractive(); activeContext = context; ocrRegion = nil; privacyRegions = []; ocrText.string = ""
             capture = nil; previewOriginal = nil; renderedPrivacy = false
@@ -157,9 +159,11 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
         cancelInteractive(); transitioning = true; workspace?.dismissPresentation(); transitioning = false
         if page == 2 { scheduleSheetPreview() }
         else if page == 3, canUseImage { prepareCapture(privacy: true) }
+        else if page == 4 { idPhoto.prepare() }
         updateControls()
     }
     private func cancelInteractive() {
+        idPhoto.cancel()
         privacyPreviewQueue.cancel(); Task { await privacyEngine.clearPreview() }
         ocrGeneration = UUID(); ocrTask?.cancel(); ocrTask = nil; ocrBusy = false
         captureGeneration = UUID(); captureTask?.cancel(); captureTask = nil

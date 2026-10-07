@@ -171,6 +171,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         alert.addButton(withTitle: localization.text("action.close")); alert.runModal()
     }
     @objc private func imageSize(){showSize(canvas:false)}
+    @objc private func idPhoto() {
+        guard let root=workspace?.workspaceView else{return}
+        root.revealPanel(4); root.sidebar.pageChanged?(4)
+    }
     @objc private func scanDocument() {
         guard let document = documents.active, let window = workspace?.window, window.attachedSheet == nil, scanSheet == nil else { return }
         do {
@@ -267,6 +271,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
 
     @objc private func editType(){guard let id=documents.active?.selectedLayerID else{return};workspace?.workspaceView.canvas.contentEditing.edit(id)}
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        if menuItem.action == #selector(idPhoto) {
+            guard let doc=documents.active,let layer=doc.selectedLayer,case .image=layer.content else{return false}
+            return layer.isVisible && !layer.isLocked && !doc.hasSession && !doc.isInteractionLocked && workspace?.window?.attachedSheet == nil
+        }
         if menuItem.action == #selector(scanDocument) {
             guard let document = documents.active, let layer = document.selectedLayer, case .image = layer.content else { return false }
             return !layer.isLocked && !document.isInteractionLocked && workspace?.window?.attachedSheet == nil
@@ -344,7 +352,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         item(edit, "action.selectAll", #selector(NSText.selectAll(_:)), "a")
         let image = submenu("menu.image")
         item(image,"image.size",#selector(imageSize),owned:true);item(image,"image.canvasSize",#selector(canvasSize),owned:true)
-        item(image,"scan.title",#selector(scanDocument),owned:true);item(image,"scan.batch",#selector(scanBatch),owned:true)
+        item(image,"idphoto.menu",#selector(idPhoto),owned:true);item(image,"scan.title",#selector(scanDocument),owned:true);item(image,"scan.batch",#selector(scanBatch),owned:true)
         for (tag,key) in ["image.rotate90","image.rotate180","image.rotate270","image.flipH","image.flipV"].enumerated() {
             item(image,key,#selector(geometryAction(_:)),owned:true);image.items.last?.tag=tag
         }

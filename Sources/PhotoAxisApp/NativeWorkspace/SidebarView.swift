@@ -14,7 +14,7 @@ final class SidebarView: SurfaceView {
     let pageSelector = NSPopUpButton()
     private(set) var pageButtons: [NSButton] = []
     let pageHelp = NSTextField(wrappingLabelWithString: "")
-    private let headerHeight: CGFloat = 100
+    private let headerHeight: CGFloat = 129
     private let editingBody = SurfaceView()
     private var pages: [NSView] = []
     var pageChanged: ((Int) -> Void)?
@@ -72,17 +72,17 @@ final class SidebarView: SurfaceView {
         contentControls.editContent={ [weak self] id in self?.editContent?(id) }
         layerList.editContent={ [weak self] id in self?.editContent?(id) }
         addSubview(editingBody)
-        pageSelector.addItems(withTitles: ["workspace.edit", "utility.ocrTitle", "utility.sheetTitle", "utility.privacyTitle"].map { localization.text($0) })
+        pageSelector.addItems(withTitles: ["workspace.edit", "utility.ocrTitle", "utility.sheetTitle", "utility.privacyTitle", "idphoto.title"].map { localization.text($0) })
         pageSelector.target = self; pageSelector.action = #selector(selectPage)
         pageSelector.setAccessibilityIdentifier("workspace.panelPage")
         pageSelector.isHidden = true
-        for (i,key) in ["workspace.edit","utility.ocrTitle","utility.sheetTitle","utility.privacyTitle"].enumerated() {
+        for (i,key) in ["workspace.edit","utility.ocrTitle","utility.sheetTitle","utility.privacyTitle","idphoto.title"].enumerated() {
             let button = NSButton(title:localization.text(key),target:self,action:#selector(selectPageButton(_:)))
             button.tag = i; button.bezelStyle = .regularSquare; button.setButtonType(.pushOnPushOff)
             button.font = .systemFont(ofSize:11,weight:.medium)
-            button.image = NSImage(systemSymbolName:["slider.horizontal.3","text.viewfinder","rectangle.grid.2x2","eye.slash"][i],accessibilityDescription:nil)
+            button.image = NSImage(systemSymbolName:["slider.horizontal.3","text.viewfinder","rectangle.grid.2x2","eye.slash","person.crop.rectangle"][i],accessibilityDescription:nil)
             button.imagePosition = .imageLeading; button.imageScaling = .scaleProportionallyDown
-            button.identifier = .init("workspace.page."+["edit","ocr","sheet","privacy"][i])
+            button.identifier = .init("workspace.page."+["edit","ocr","sheet","privacy","idphoto"][i])
             button.setAccessibilityLabel(localization.text(key)); pageButtons.append(button); addSubview(button)
         }
         pageHelp.font = .systemFont(ofSize:10); pageHelp.textColor = .secondaryLabelColor
@@ -134,7 +134,7 @@ final class SidebarView: SurfaceView {
         guard (0...pages.count).contains(index) else { return }
         pageSelector.selectItem(at: index); editingBody.isHidden = index != 0
         for (i,button) in pageButtons.enumerated() { button.state = i == index ? .on:.off }
-        pageHelp.stringValue = localization.text(["workspace.editHelp","ocr.pageHelp","sheet.pageHelp","privacy.pageHelp"][index])
+        pageHelp.stringValue = localization.text(["workspace.editHelp","ocr.pageHelp","sheet.pageHelp","privacy.pageHelp","idphoto.pageHelp"][index])
         for (i, page) in pages.enumerated() { page.isHidden = index != i + 1 }
         needsLayout = true
     }
@@ -222,10 +222,10 @@ final class SidebarView: SurfaceView {
         guard bounds.width >= 100, bounds.height >= 100 else { return }
         let buttonWidth = (bounds.width-22)/2
         for (i,button) in pageButtons.enumerated() {
-            button.frame = NSRect(x:8+CGFloat(i%2)*(buttonWidth+6),y:4+CGFloat(i/2)*29,width:buttonWidth,height:26)
+            button.frame = NSRect(x:8+CGFloat(i%2)*(buttonWidth+6),y:4+CGFloat(i/2)*29,width:i == 4 ? bounds.width-16:buttonWidth,height:26)
         }
-        collapseButton.frame = NSRect(x:bounds.width-30,y:67,width:26,height:25)
-        pageHelp.frame = NSRect(x:10,y:64,width:bounds.width-50,height:32)
+        collapseButton.frame = NSRect(x:bounds.width-30,y:96,width:26,height:25)
+        pageHelp.frame = NSRect(x:10,y:93,width:bounds.width-50,height:32)
         editingBody.frame = NSRect(x:0,y:headerHeight,width:bounds.width,height:bounds.height-headerHeight)
         for page in pages { page.frame = editingBody.frame }
         let width = editingBody.bounds.width, height = editingBody.bounds.height

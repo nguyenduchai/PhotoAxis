@@ -104,9 +104,9 @@ import PhotoAxisCore
     func testVisibleWorkspacePagesInBothLanguagesAtMinimumPanelWidth() {
         for language in [InterfaceLanguage.vietnamese,.english] {
             let sidebar = SidebarView(localization:L10n(choice:language))
-            let pages = (0..<3).map { _ in SurfaceView() }; sidebar.installPages(pages)
+            let pages = (0..<4).map { _ in SurfaceView() }; sidebar.installPages(pages)
             sidebar.frame = NSRect(x:0,y:0,width:260,height:640); sidebar.layoutSubtreeIfNeeded()
-            XCTAssertEqual(sidebar.pageButtons.count,4); XCTAssertTrue(sidebar.pageSelector.isHidden)
+            XCTAssertEqual(sidebar.pageButtons.count,5); XCTAssertTrue(sidebar.pageSelector.isHidden)
             var changes: [Int] = []; sidebar.pageChanged = { changes.append($0) }
             var collapses = 0; sidebar.collapse = { collapses += 1 }
             for (i,button) in sidebar.pageButtons.enumerated() {
@@ -121,7 +121,7 @@ import PhotoAxisCore
                 XCTAssertFalse(sidebar.collapseButton.frame.intersects(sidebar.pageHelp.frame))
                 sidebar.collapseButton.performClick(nil)
             }
-            XCTAssertEqual(changes,[1,2,3]); XCTAssertEqual(collapses,4); XCTAssertFalse(sidebar.pageHelp.stringValue.isEmpty)
+            XCTAssertEqual(changes,[1,2,3,4]); XCTAssertEqual(collapses,5); XCTAssertFalse(sidebar.pageHelp.stringValue.isEmpty)
         }
     }
     func testSettingsCategoriesBilingualMinimumLayoutAndLiveWorkspaceControls() {

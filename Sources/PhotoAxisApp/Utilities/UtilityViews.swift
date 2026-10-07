@@ -42,6 +42,7 @@ final class UtilityCanvasView: NSView {
     var selectionChanged: (([EvidenceRegion]) -> Void)?
     var selectionLimit: (() -> Void)?
     var cancel: (() -> Void)?
+    var samplePoint: ((Point2D) -> Void)? { didSet { window?.invalidateCursorRects(for: self) } }
     private var start: Point2D?
     private var end: Point2D?
     init(image: CGImage, sourceSize: CanvasSize, selectable: Bool = false, multiple: Bool = false) {
@@ -50,7 +51,7 @@ final class UtilityCanvasView: NSView {
         super.init(frame: .zero); setAccessibilityIdentifier("utility.canvas"); setAccessibilityRole(.image)
     }
     required init?(coder: NSCoder) { fatalError("Use image initializer") }
-    override var acceptsFirstResponder: Bool { selectable }
+    override var acceptsFirstResponder: Bool { selectable || samplePoint != nil }
     var imageRect: CGRect {
         let scale = max(0, min((bounds.width - 24) / Double(sourceSize.width), (bounds.height - 24) / Double(sourceSize.height)))
         return CGRect(x: (bounds.width - Double(sourceSize.width) * scale) / 2, y: (bounds.height - Double(sourceSize.height) * scale) / 2,
@@ -62,7 +63,7 @@ final class UtilityCanvasView: NSView {
         return Point2D(x: min(Double(sourceSize.width), max(0, (point.x - rect.minX) / rect.width * Double(sourceSize.width))),
                        y: min(Double(sourceSize.height), max(0, (point.y - rect.minY) / rect.height * Double(sourceSize.height))))
     }
-    override func resetCursorRects() { if selectable { addCursorRect(imageRect, cursor: .crosshair) } }
+    override func resetCursorRects() { if selectable || samplePoint != nil { addCursorRect(imageRect, cursor: .crosshair) } }
     override func layout() { super.layout(); window?.invalidateCursorRects(for: self) }
     override func draw(_ dirtyRect: NSRect) {
         WorkspaceStyle.canvas.setFill(); bounds.fill()
@@ -80,6 +81,7 @@ final class UtilityCanvasView: NSView {
         }
     }
     override func mouseDown(with event: NSEvent) {
+        if let samplePoint, let point = sourcePoint(convert(event.locationInWindow, from: nil)) { samplePoint(point); return }
         guard selectable else { return }; window?.makeFirstResponder(self)
         start = sourcePoint(convert(event.locationInWindow, from: nil)); end = start; needsDisplay = true
     }

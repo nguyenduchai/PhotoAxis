@@ -43,7 +43,7 @@ import PhotoAxisCore
         c.setFillColor(ContentRasterizer.color(color)); c.fill(CGRect(x: 0, y: 0, width: 80, height: 40))
         return PhotoSheetEntry(name: name, pixels: size, data: try InvestigationSharing.pngBytes(XCTUnwrap(c.makeImage()), ppi: 72), caption: caption)
     }
-    func testProductionSidebarOnlyContainsEditOCRSheetAndPrivacyAndScrollControlsFit() throws {
+    func testProductionSidebarContainsIntegratedUtilitiesAndScrollControlsFit() throws {
         for language in [InterfaceLanguage.vietnamese, .english] {
             let coordinator = DocumentCoordinator(localization: L10n(choice: language), opensLegacyProjectsAsCopies: true)
             let preferences = WorkspacePreferences(defaults: UserDefaults(suiteName: "PhotoAxis.UtilityLayout." + UUID().uuidString)!)
@@ -52,9 +52,9 @@ import PhotoAxisCore
             let utilities = DocumentUtilitiesController(coordinator: coordinator, localization: L10n(choice: language)); utilities.attach(to: window.workspaceView)
             window.showWindow(nil); window.workspaceView.sidebar.frame.size = CGSize(width: 260, height: 620)
             window.workspaceView.sidebar.layoutSubtreeIfNeeded()
-            XCTAssertEqual(window.workspaceView.sidebar.pageButtons.map { $0.identifier!.rawValue }, ["workspace.page.edit", "workspace.page.ocr", "workspace.page.sheet", "workspace.page.privacy"])
+            XCTAssertEqual(window.workspaceView.sidebar.pageButtons.map { $0.identifier!.rawValue }, ["workspace.page.edit", "workspace.page.ocr", "workspace.page.sheet", "workspace.page.privacy", "workspace.page.idphoto"])
             XCTAssertFalse(views(window.workspaceView.sidebar).contains { ($0.accessibilityIdentifier() ?? "").hasPrefix("investigation.") })
-            for page in 1...3 {
+            for page in 1...4 {
                 window.workspaceView.sidebar.pageButtons[page].performClick(nil); window.workspaceView.sidebar.layoutSubtreeIfNeeded()
                 for view in views(window.workspaceView.sidebar) where !view.isHidden && view is NSControl && view.superview is NSStackView {
                     let rect = view.alignmentRect(forFrame: view.frame)
