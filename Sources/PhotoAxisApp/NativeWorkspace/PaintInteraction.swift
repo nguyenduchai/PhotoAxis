@@ -135,7 +135,8 @@ import PhotoAxisCore
             sliders[i].doubleValue = values[i]; fields[i].isEnabled = !d.isInteractionLocked; sliders[i].isEnabled = !d.isInteractionLocked
         }
         aligned.isHidden = d.activeTool != .cloneStamp; aligned.state = d.brushSettings.aligned ? .on:.off
-        let key = d.activeTool == .cloneStamp && d.paintMessageKey == "paint.help" ? "paint.cloneHelp":d.paintMessageKey
+        let defaultHelp = d.activeTool == .cloneStamp ? "paint.cloneHelp" : d.activeTool == .eraser ? "paint.eraseHelp" : "paint.help"
+        let key = d.paintMessageKey == "paint.help" ? defaultHelp : d.paintMessageKey
         help.stringValue = localization.text(d.canPaint ? key : d.activeTool == .eraser ? "paint.eraseUnavailable":"paint.unavailable"); help.toolTip = help.stringValue
     }
     private func change(_ i: Int, value: Double) {

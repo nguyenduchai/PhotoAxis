@@ -496,6 +496,7 @@
 "paint.opacity" = "Opacity";
 "paint.aligned" = "Aligned";
 "paint.help" = "Drag to paint on a separate stroke layer; release for one Undo. Escape cancels the active stroke. [ and ] resize the brush.";
+"paint.eraseHelp" = "Drag to erase on the selected paint layer; release for one Undo. Image, text and shape layers cannot be erased directly. Escape cancels the active stroke. [ and ] resize the eraser.";
 "paint.cloneHelp" = "Option-click to sample the visible composite, then drag to stamp. Alternatively click a source position and press Option-Return. Sampling stays frozen until the next source pick.";
 "paint.needSource" = "Pick a source using Option-click or click then Option-Return before stamping.";
 "paint.sampling" = "Sampling the image…";
