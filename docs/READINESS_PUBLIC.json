@@ -170,9 +170,12 @@
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-qa.json",
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-project-audit.json",
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/delivery-receipt.json",
-      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/distribution-manifest.json"
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/distribution-manifest.json",
+      "docs/bao-cao/bang-chung/TESTER-20261007/delivery-receipt.json",
+      "docs/bao-cao/bang-chung/TESTER-20261007/distribution-manifest.json",
+      "docs/bao-cao/bang-chung/TESTER-20261007/SHA256SUMS.txt"
     ],
-    "reason": "Build13 localDMG clean40e1fbc, SHA256f896c8a1d3feeadce8896c4ff9fb057ffe34ab2872aa4f6ab4aeb62457507042;mount/tree/codesign/GPL/source/detach/copyhashPASS; DMG/source in Downloads. DeveloperID/notary/Gatekeeper clean install remains unverified."
+    "reason": "Build18 local ad-hoc DMG and corresponding GPLv3 source delivered; clean packagecommit ad0cf6b,203inputs match tested product e91fd0d; mount/payload/license/source/codesign/tree/detach/download checksums PASS. Signed/notarized public installer and clean Gatekeeper/offline installation not verified."
   },
   "R07": {
     "status": "BLOCKED_EXTERNAL",

@@ -4,6 +4,13 @@ PhotoAxis **1.0.0 (18)**, arm64/macOS14+, GPL-3.0-only, local ad-hoc. Source s�
 
 Full295:288PASS/1TelexFAIL/6opt-inSKIP;6benchmark riêngPASS;18policyPASS. Native cuối VI guard/OCR/Print/PDF/sheet và TẩyVIEN đã kiểm theo scope; 19/43 không tự tăng. `releaseReady=false`: DeveloperID/notary/Gatekeeper/cài sạch/máyđích/IME/fullacceptance còn mở. Không push/CIremote/deploy.
 
+| Tệp trong Downloads | Byte | SHA256 |
+| --- | --- | --- |
+| `PhotoAxis-1.0.0-build18-arm64-local.dmg` | 2945036 | `3bcaaa0e01eca9d6eecb33b2b21698674146c4b2371b6e19ff7242b0097a5656` |
+| `PhotoAxis-1.0.0-build18-source.tar.gz` | 70514650 | `2022b3b0a8c99a8ff4307b390fde15a406a52d784c8d2d838e05264cd524ec81` |
+
+Có `PhotoAxis-1.0.0-build18-SHA256SUMS.txt`. Package/source checkout sạch `ad0cf6b963a7f88070ebb82510d4569c5d3f7ece`; 203 tracked build inputs khớp source sản phẩm `e91fd0d`. Mount read-only/license/SOURCE/Applications symlink/codesign/detach/copyhash/source archive PASS. DMG/Release/Applications cùng tree hash `3972f84dafa81419ed93580a51b2fd803685f025d98312873746fdd28884b09e` theo thuật toán distribution (symlink payload `LINK` + NUL + target); install receipt cũ dùng `LINK` + target nên mã hash khác, đã đối chiếu lại với cùng thuật toán. [Receipt bàn giao](bao-cao/bang-chung/TESTER-20261007/delivery-receipt.json).
+
 [Receipt cài](bao-cao/bang-chung/TESTER-20261007/local-install-receipt.json), [báo cáo](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-07.md), [bằng chứng](bao-cao/bang-chung/TESTER-20261007/README.md).
 
 ---

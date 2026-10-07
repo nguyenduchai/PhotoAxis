@@ -1,0 +1,21 @@
+{
+  "status": "LOCAL_UNSIGNED",
+  "publicReady": false,
+  "sourceCommit": "ad0cf6b963a7f88070ebb82510d4569c5d3f7ece",
+  "sourceDirty": false,
+  "version": "1.0.0",
+  "build": "18",
+  "appBundleID": "local.photoaxis.development",
+  "appTreeSHA256": "3972f84dafa81419ed93580a51b2fd803685f025d98312873746fdd28884b09e",
+  "artifact": "PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+  "sha256": "3bcaaa0e01eca9d6eecb33b2b21698674146c4b2371b6e19ff7242b0097a5656",
+  "architecture": "arm64",
+  "minimumOS": "14.0",
+  "notarization": {},
+  "teamID": null,
+  "developerIDIdentity": null,
+  "candidateCommit": null,
+  "cleanInstallVerified": false,
+  "offlineWorkflowVerified": false,
+  "toolchain": "Xcode 27.0\nBuild version 27A266a"
+}

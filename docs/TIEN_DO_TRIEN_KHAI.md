@@ -8,6 +8,8 @@
 - Benchmark cuối: open24MP max0,094s; PNG24MP max0,357s; recovery5tab10,62s; PNG40MP1,33s; worker p95 khoảng9,12–16,22ms; floating hosted147samples/49,21–56,15FPS/p9539,11ms. Cache decoded về0 sau5vòng; RSS đỉnh khoảng2685,81MiB, không chứng nhận leak-free hoặc M1-16GB/native60FPS.
 - App/Release version/build/UUID/executable/Core/tree/strictsignature khớp, backup build17 giữ ngoài repo. [Receipt cài](bao-cao/bang-chung/TESTER-20261007/local-install-receipt.json). Source sản phẩm `e91fd0d`, nhánh `codex/full-app-qa`. Không push/CI remote/deploy; `releaseReady=false`, 19/43 vẫn mốc build3 lịch sử. Fullnative/macOS14/non-Retina/M1-16GB/quota/ảnh thực/IME/printer/kýnotary/cài sạch còn mở.
 
+- DMG build18/source GPLv3/checksum đã giao Downloads; mount/payload/license/SOURCE/detach/hash/source203inputs PASS. [Receipt bàn giao](bao-cao/bang-chung/TESTER-20261007/delivery-receipt.json).
+
 [Báo cáo đầy đủ](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-07.md), [inventory 295 ca](bao-cao/bang-chung/TESTER-20261007/test-case-inventory.json), [bằng chứng](bao-cao/bang-chung/TESTER-20261007/README.md). Các mục bên dưới là lịch sử theo build, không mô tả bản hiện tại.
 
 ---

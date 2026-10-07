@@ -58,4 +58,6 @@ Sáu Release benchmark build18 đã thực thi; raw JSON/provenance ghi scope v�
 
 Release cuối được cài vào `/Applications/PhotoAxis.app`, bản cũ giữ để phục hồi; receipt ghi version/build/UUID/executable/Core/tree/signature. Bộ đo Release bật testability có UUID riêng, không giao nhầm app benchmark. UUID cuối `DC942D3B-4555-34D0-B945-C3C028E0430B`; cây app khớp Release. Các bước cài/native cuối nằm trong receipt/bằng chứng. Không giao app benchmark.
 
+**Bản giao:** `~/Downloads/PhotoAxis-1.0.0-build18-arm64-local.dmg`, source tar.gz và SHA256SUMS cùng thư mục. Package/source checkout `ad0cf6b` sạch; 203 tracked build inputs khớp commit sản phẩm `e91fd0d`. Mount/payload/GPL/source notice/tree/codesign/detach/checksum và archive inputs PASS. DMG ký ad-hoc local, chưa public stable. [Receipt bàn giao](bang-chung/TESTER-20261007/delivery-receipt.json).
+
 [Bằng chứng](bang-chung/TESTER-20261007/README.md), [tiến độ](../TIEN_DO_TRIEN_KHAI.md), [known issues](../KNOWN_ISSUES.md), [ma trận](../MA_TRAN_NGHIEM_THU.md).

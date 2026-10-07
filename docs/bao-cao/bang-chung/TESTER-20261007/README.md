@@ -11,6 +11,8 @@ Bản cuối 1.0.0 (18). Full Debug: **295 = 288 PASS / 1 FAIL / 6 benchmark SKI
 - `ime-appkit-control.json`: PhotoAxis và NSTextView nguyên bản cùng không chuyển dấu với in-process synthetic NSEvent; original Telex test giữ FAIL. Không thay ca Telex/VNI/hardware bằng paste Unicode.
 - `local-install-receipt.json`: cài an toàn, backup, Release/Applications tree/binary/Core/version/build/signature.
 
+- `delivery-receipt.json`, `distribution-manifest.json`, `packaging.log`, `SHA256SUMS.txt`: clean source archive/203 inputs/GPL/DMG mount/tree/codesign/hash và bản giao Downloads. Cùng thuật toán distribution, DMG/Release/Applications có tree hash bằng nhau; install receipt dùng cách mã hóa symlink khác, không so trực tiếp hai mã hash khác thuật toán.
+
 Tất cả ảnh/tài liệu là fixture synthetic hoặc ảnh NASA có provenance từ gói ID Photo; không dùng hồ sơ cá nhân. Native OCR whole exact; ROI phạm vi đạt nhưng sai một dấu, ghi PARTIAL. Máy in ngoại tuyến; không gửi job giấy. `releaseReady=false`, chưa đủ Developer ID/notary/Gatekeeper/máy đích/full native acceptance.
 
 [Báo cáo đầy đủ](../../KIEM_THU_TOAN_UNG_DUNG_2026-10-07.md).

@@ -255,7 +255,8 @@
   "signing": "local ad-hoc only",
   "hardenedRuntime": false,
   "evidenceSHA256": {
-    "README.md": "64e776b8f6a21c209562f1e60c7ac815f2aa19ea8332ba90924f51f9d0e17e02",
+    "README.md": "ca5acaa2ec72436ff6f4b6a4b455051ca1a16ef1970e3d898fef311239f39d8d",
+    "SHA256SUMS.txt": "6faa0784ca2317bb4a923f8dd24a33ca72acd292a520fa6b44db2121a8438f12",
     "audit-outputs.py": "cf08a35d98cb327d2127ce6171d5d6ba14c77803b9b10101ca3bd5301e8a893f",
     "benchmark-highlights.json": "11a3c117d78767e18f6807c2a7698e66295f40bfab447d6c87092eff1627bcaa",
     "benchmark-provenance.json": "271b79153ae7fd058db96c2de0a1d4a94500b6a82e2a01bf432f551cc499ad63",
@@ -303,6 +304,8 @@
     "cache-texture.json": "af7a303bc2cb2919af22376475d5706bb11dbd7c76d65b965bae06132e987e9f",
     "check-localization.log": "5150cd40b29e139ef4e0df6e4c825de447a9945754b29ad673571bd8708a9534",
     "debug-test.log": "c5573e6eafd180ee2252a1b34bc1f567e58f1379bf3e3a9b46f0129058195cf7",
+    "delivery-receipt.json": "f37646d7e8b801d92cb3c212ab04626685b18ff4b6e89ad987da7211de095cbb",
+    "distribution-manifest.json": "bf9d5a6fd219143c79ac25038e10bdcf7ac7922a3359c003e1a2ac828967e432",
     "generate-project.log": "bf23530b321e2cc864f1860c93b75af3a25195768df4717b112e9fae56e962f5",
     "ime-appkit-control.json": "4e2afb1a2275b42a2aae814debb6b9bcd14c3ee9b4d1f6ca28761bcc994a1a11",
     "interactions.json": "6df0aaf716b1fe65dc7c0355745c7daee18bd88350db0b5ecc34e0704ddf3fa2",
@@ -313,6 +316,7 @@
     "native-presentation.json": "f20db793cc48a88e7cb2777d8c17bb244d5e84c972e1263a91e0a1c08dc2dc42",
     "native-qa.json": "2c3d69cdf7edc10d5d1472bd0fccc4344ed2de4313c1704d2c708bb8fa839fb5",
     "open-export.json": "82d1effd266fdd4e7897ed4cc5f5a008027a84bf15dd568b437631a2c9bdeb90",
+    "packaging.log": "00eabde4c21f839c775677260f93de3fd7fc6091da831afb8a484084481ef181",
     "release-build.log": "39449efff7e52a0eb97f4b4afc6f027998abd2fab80bb1955c2f959c7147a028",
     "release-policy.log": "8bf83f3b259c969ce27ae4f3bd5817947122b66eb5d4bd18be893eda6a084829",
     "stress.json": "42acf014e97ebb8284d5f03009f87ac613b984b4a958fba432341937e621a4da",
@@ -330,5 +334,6 @@
   "testsUniqueExecutedPassed": 294,
   "testsUniqueExecutedFailed": 1,
   "benchmarkPassed": 6,
-  "publicReady": false
+  "publicReady": false,
+  "distributionTreeSHA256": "3972f84dafa81419ed93580a51b2fd803685f025d98312873746fdd28884b09e"
 }
