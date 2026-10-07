@@ -64,9 +64,14 @@
       "docs/bao-cao/bang-chung/ID-PHOTO-20261007/build-manifest.json",
       "docs/bao-cao/bang-chung/ID-PHOTO-20261007/native-output-audit.json",
       "docs/bao-cao/bang-chung/ID-PHOTO-20261007/local-install-receipt.json",
-      "docs/bao-cao/bang-chung/ID-PHOTO-20261007/delivery-receipt.json"
+      "docs/bao-cao/bang-chung/ID-PHOTO-20261007/delivery-receipt.json",
+      "docs/bao-cao/IN_2026-10-07.md",
+      "docs/bao-cao/bang-chung/PRINT-20261007/build-manifest.json",
+      "docs/bao-cao/bang-chung/PRINT-20261007/native-qa.json",
+      "docs/bao-cao/bang-chung/PRINT-20261007/native-output-audit.json",
+      "docs/bao-cao/bang-chung/PRINT-20261007/local-install-receipt.json"
     ],
-    "reason": "Build14 source11f6aaf adds native ID photos: full271=264PASS/1knownTelexFAIL/6opt-inSKIP; 13 new tests including real Vision PASS, 24 related regressions PASS, 18 policy/Release/inventory/716VIENkeys560refs PASS. Scoped VI/EN preview/green-key/Undo/save/export/presets checked before a tooltip-only refinement; exact installed final binary checked for reopen/Vision/create/save3x4. Public acceptance19/43 remains historical build3. macOS14/M1-16GB/non-Retina/IME/full-quota/performance/MetalQoS/signing/Gatekeeper and ID-photo diversity qualification remain open; no remote CI/deploy for build14."
+    "reason": "Build15 In1 full287=280PASS/1knownTelexFAIL/6opt-inSKIP;16newprintPASS,18policy/Release/inventory/751VIENkeys577refsPASS. NativeVI initialinstalled preview/3x4/8copies/100reject/marks/SavePDF/nativeSavePDF checked with separateUUID. Finalguard+PDFstatus tested/Release/tree/codesign installed, but finalmanualVIEN/sheetUI blocked byMaclock. Native3pagePDFKit verified by finalhostedtest; physicalprinteroffline. All previous IME/macOS14/M1-16GB/non-Retina/fullquota/performance/MetalQoS/Scan/Paint/IDPhoto/signing/Gatekeeper gates retained;19/43 historicalbuild3. No remoteCI/deploy forbuild15."
   },
   "R03": {
     "status": "CHUA_KIEM_CHUNG",

@@ -1,13 +1,13 @@
 {
   "version": "1.0.0",
-  "build": "14",
+  "build": "15",
   "specification": "1.0-draft.3",
   "schemaVersion": 1,
   "sourceCommit": "11f6aafef40c177f90ae3521a12c94289d4d72c2",
-  "sourceFingerprintSHA256": "c8a8fca2e2beaa9aa23a6dad61d36193a03452eaf534eefd394daf487df5ed35",
-  "releaseBinaryUUID": "4160D0E7-EC52-3ABB-B647-99DCEF2DAFE5",
-  "binarySHA256": "221d880400226b07b4e74c6a242c5b77ade2f3991d6a2db632c5e6a9f250f9b5",
-  "coreFrameworkSHA256": "6245baf8cf7f145b48030ce709506bbc17404c0220ff03fa10d1adf2a862baf0",
+  "sourceFingerprintSHA256": "44a85d7568f38993f450979be7da785a0592a3b460e9109ad7b0600ec63d18c7",
+  "releaseBinaryUUID": "DC5D2926-0756-3663-A59A-8355C3C437A3",
+  "binarySHA256": "02dea597452385f1a98590d9353a9061ae0f5ef256db13834231a8b0c3010d83",
+  "coreFrameworkSHA256": "33070b48cd1483bd1d15512680af8726a5f46aa92038b901c433a256a9fc72ee",
   "architecture": "arm64",
   "minimumOS": "14.0",
   "signing": "local-ad-hoc",
@@ -26,23 +26,23 @@
     "Scan real camera/book/thin-stroke and maximum50page batch/supported-target qualification",
     "Paint full-quota/native continuous performance on supported target systems",
     "Photo-sheet 100photos/maximum PDF, privacy full-quota/face-positive/target performance, and full VI/EN workflow qualification",
-    "ID Photo 1: macOS14/M1-16GB/non-Retina, diverse personal portraits/hair/glasses/complex backgrounds and real green-screen/full40MP qualification; no manual mask brush/automatic eye positioning/skin retouch."
+    "ID Photo 1: macOS14/M1-16GB/non-Retina, diverse personal portraits/hair/glasses/complex backgrounds and real green-screen/full40MP qualification; no manual mask brush/automatic eye positioning/skin retouch.",
+    "In1: final manual VI/EN/PhotoSheet UI blocked by Mac lock; physical printer offline, diverse drivers/media/color/40MP/RAM qualification open. Scoped nativeVI before final secondaryscale guard recorded separately;16finalprinttestsPASS."
   ],
-  "evidence": "docs/bao-cao/bang-chung/ID-PHOTO-20261007/build-manifest.json",
-  "nativeAcceptanceEvidence": "docs/bao-cao/P12-native2.md",
+  "evidence": "docs/bao-cao/bang-chung/PRINT-20261007/build-manifest.json",
+  "nativeAcceptanceEvidence": "docs/bao-cao/bang-chung/PRINT-20261007/native-qa.json",
   "acceptancePassed": 19,
   "acceptanceOpen": 24,
   "benchmarkEvidence": "docs/bao-cao/bang-chung/P12-native2/manifest.json",
   "latestLocalFullSuite": {
-    "total": 271,
-    "passed": 264,
+    "total": 287,
+    "passed": 280,
     "failed": 1,
     "skipped": 6,
-    "knownFailure": "ContentEditingTests.testInstalledVietnameseInputContext (simulated Telex)",
-    "skipScope": "6 opt-in benchmarks, not re-run for build14; licensed real Vision fixture was executed in this full suite.",
-    "toolingSourceCommit": "11f6aafef40c177f90ae3521a12c94289d4d72c2",
-    "productionSourceCommit": "11f6aafef40c177f90ae3521a12c94289d4d72c2",
-    "evidence": "docs/bao-cao/bang-chung/ID-PHOTO-20261007/build-manifest.json"
+    "newPrintTestsPassed": 16,
+    "knownFailure": "ContentEditingTests.testInstalledVietnameseInputContext simulated Telex",
+    "skipScope": "6 opt-in benchmarks; licensed positiveVision regression executed",
+    "evidence": "docs/bao-cao/bang-chung/PRINT-20261007/test-summary.json"
   },
   "previousCandidateBuild3": {
     "sourceCommit": "43a5b9334704f0d957946202ebd8f45b2c553c2f",
@@ -52,7 +52,7 @@
   "scanSpecification": "Scan 1",
   "scanProjectSchemaVersion": 3,
   "scanEvidence": "docs/bao-cao/SCAN_2026-10-03.md",
-  "baselineAcceptanceScope": "19/43 from build3; full acceptance has not been repeated on build14",
+  "baselineAcceptanceScope": "19/43 from build3; full native acceptance has not been repeated on build15",
   "previousCandidateBuild4": {
     "sourceCommit": "4947ff7f821929a4982085a5611442f3ccfe20e8",
     "releaseBinaryUUID": "8A2E6A7C-4058-391B-A8F6-24F1BB32D380",
@@ -60,9 +60,8 @@
   },
   "workspaceIntegrationEvidence": "docs/bao-cao/HOP_NHAT_WORKSPACE_2026-10-03.md",
   "latestNativeCI": {
-    "status": "NOT_RUN_FOR_BUILD13",
-    "sourceCommit": "40e1fbc9a1de837f4b6e267f86b8d874fc135514",
-    "reason": "Local unified-workspace branch not pushed; build10 CI retained as historical only"
+    "status": "NOT_RUN_FOR_BUILD15",
+    "reason": "Local print branch not pushed; prior CI retained as historical only"
   },
   "previousCandidateBuild5": {
     "sourceCommit": "218b788d04fb0bb6abd8bf3516e49409265eb435",
@@ -213,7 +212,7 @@
     "beforeFinalSettingsOnlyValidationFix": true
   },
   "compiledProductCodeCommit": "11f6aafef40c177f90ae3521a12c94289d4d72c2",
-  "compiledSourceFingerprintSHA256": "c8a8fca2e2beaa9aa23a6dad61d36193a03452eaf534eefd394daf487df5ed35",
+  "compiledSourceFingerprintSHA256": "44a85d7568f38993f450979be7da785a0592a3b460e9109ad7b0600ec63d18c7",
   "previousCandidateBuild9": {
     "sourceCommit": "b1828300ed9eaf54119bf7e01ec256364867cfff",
     "releaseBinaryUUID": "7071B413-36F3-3955-B896-7BA783D2A75F",
@@ -465,16 +464,7 @@
   "trackedSourceFingerprintSHA256": "dd6481aad7a494075d8dc783ec511aec1a14843133131b340f9376f57ae1e878",
   "workspaceUnifiedEvidence": "docs/bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md",
   "userFacingUpdatedDate": "2026-10-07",
-  "latestLocalInstallation": {
-    "build": "14",
-    "date": "2026-10-07",
-    "path": "/Applications/PhotoAxis.app",
-    "evidence": "docs/bao-cao/bang-chung/ID-PHOTO-20261007/local-install-receipt.json",
-    "releaseBinaryUUID": "4160D0E7-EC52-3ABB-B647-99DCEF2DAFE5",
-    "matchesRelease": true,
-    "nativeLaunchAndIDPhotoCreateVerified": true,
-    "cleanGatekeeperInstallVerified": false
-  },
+  "latestLocalInstallation": "docs/bao-cao/bang-chung/PRINT-20261007/local-install-receipt.json",
   "previousCandidateBuild13": {
     "sourceCommit": "40e1fbc9a1de837f4b6e267f86b8d874fc135514",
     "releaseBinaryUUID": "CBF0414E-F702-335B-86AC-DE33AFEA51CB",
@@ -495,5 +485,27 @@
   },
   "idPhotoSpecification": "ID Photo 1",
   "idPhotoEvidence": "docs/bao-cao/ANH_THE_2026-10-07.md",
-  "idPhotoNewTestsPassed": 13
+  "idPhotoNewTestsPassed": 13,
+  "previousCandidateBuild14": {
+    "build": "14",
+    "sourceCommit": "11f6aafef40c177f90ae3521a12c94289d4d72c2",
+    "releaseBinaryUUID": "4160D0E7-EC52-3ABB-B647-99DCEF2DAFE5",
+    "binarySHA256": "221d880400226b07b4e74c6a242c5b77ade2f3991d6a2db632c5e6a9f250f9b5",
+    "coreFrameworkSHA256": "6245baf8cf7f145b48030ce709506bbc17404c0220ff03fa10d1adf2a862baf0",
+    "evidence": "docs/bao-cao/bang-chung/ID-PHOTO-20261007/build-manifest.json",
+    "latestLocalFullSuite": {
+      "total": 271,
+      "passed": 264,
+      "failed": 1,
+      "skipped": 6,
+      "knownFailure": "ContentEditingTests.testInstalledVietnameseInputContext (simulated Telex)",
+      "skipScope": "6 opt-in benchmarks, not re-run for build14; licensed real Vision fixture was executed in this full suite.",
+      "toolingSourceCommit": "11f6aafef40c177f90ae3521a12c94289d4d72c2",
+      "productionSourceCommit": "11f6aafef40c177f90ae3521a12c94289d4d72c2",
+      "evidence": "docs/bao-cao/bang-chung/ID-PHOTO-20261007/build-manifest.json"
+    }
+  },
+  "printSpecification": "In 1",
+  "printEvidence": "docs/bao-cao/IN_2026-10-07.md",
+  "printNewTestsPassed": 16
 }

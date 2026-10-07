@@ -12,6 +12,8 @@ Các phần mở rộng sau baseline đã được người dùng yêu cầu ri�
 
 Ngày 07/10/2026, người dùng yêu cầu [Ảnh thẻ 1](../DAC_TA_ANH_THE.md): tách nền, xử lý phông xanh và tạo ảnh thẻ. Ngoại lệ được ủy quyền cho Vision nhận diện mask trên máy; không sinh ảnh, không vẽ lại khuôn mặt, không có dịch vụ AI/cloud. Kết quả là lớp raster thông thường, giữ ảnh gốc ẩn/Undo; không thêm menu điều tra riêng hoặc chế độ bố cục thứ hai. [Hướng dẫn](../HUONG_DAN_ANH_THE.md). Build14; không thay gate nghiệm thu baseline/public.
 
+Ngày07/10/2026, người dùng yêu cầu [In1](../DAC_TA_IN.md): in tài liệu đang mở/ảnh thẻ với preview bố trí và PDF/nativeprinter; Bảng ảnh có lệnh In theo ngữ cảnh. Giữ nguồn và History, full-resolution composite chỉ gồm lớp nhìn thấy; không tự thu nhỏ kích thước thực. [Hướng dẫn](../HUONG_DAN_IN.md). Build15; gate public không thay.
+
 ## Build và cài local theo yêu cầu 07/10/2026
 
 Người dùng yêu cầu “ghi nhớ: build và tự cài đặt vào Application bản mới nhất”. Sau khi hoàn tất thay đổi và kiểm tra phù hợp, build Release rồi tự cài/cập nhật `/Applications/PhotoAxis.app`, xác minh version/build, chữ ký và binary/cây file khớp bản đã kiểm; mở và kiểm tra app nếu phiên hiện hành cho phép. Đây là ủy quyền cài/cập nhật local thường xuyên, không cần hỏi lại chỉ vì thay app. Giữ bản cũ phục hồi khi thay thế; không force quit hoặc bỏ tài liệu chưa lưu. Khi tài liệu chưa lưu cản cập nhật, bảo toàn phiên và chờ đóng an toàn. Đây là quy trình làm việc của trợ lý, không phải updater tự động trong sản phẩm, không thay quyền push/public hoặc gate Developer ID/notarization.

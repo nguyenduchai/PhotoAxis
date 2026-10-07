@@ -12,6 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
     private var sizeSheet:DocumentSizeController?
     private var scanSheet: ScanController?
     private var exportSheet:ExportController?
+    private var printSheet: PrintController?
     private var newSheet: NewDocumentController?
     private var recoverySheet: RecoveryController?
     private var reviewingRecovery = false
@@ -126,6 +127,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
     @objc private func saveProject() { guard let document = documents.active else { return }; Task { _ = await documents.save(document,saveAs:false) } }
     @objc private func saveProjectAs() { guard let document = documents.active else { return }; Task { _ = await documents.save(document,saveAs:true) } }
     @objc private func exportImage() { showExport(preset:nil) }
+    @objc private func printDocument() {
+        if workspace?.workspaceView.sidebar.selectedPage == 2 {
+            guard !documents.isSaving, !documents.isImporting, !documents.isClosing else { return }
+            utilities?.printPhotoSheet(); return
+        }
+        guard let document = documents.active, !documents.isSaving, !documents.isImporting, !documents.isClosing,
+              !document.isInteractionLocked, document.resolveSession(), let window = workspace?.window,
+              window.attachedSheet == nil, printSheet == nil else { return }
+        let sheet = PrintController(snapshot: document.snapshot(), pipeline: documents.backgroundPipeline, localization: localization); printSheet = sheet
+        window.beginSheet(sheet.window!) { [weak self] _ in
+            self?.printSheet = nil; self?.workspace?.window?.makeFirstResponder(self?.workspace?.workspaceView.canvas)
+        }
+    }
     private func showExport(preset:QuickExportPreset?) {
         guard let document = documents.active, !documents.isSaving, !documents.isImporting,
               document.resolveSession(), let window = workspace?.window, exportSheet == nil else { return }
@@ -282,6 +296,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         if menuItem.action == #selector(scanBatch) { return !documents.isImporting && workspace?.window?.attachedSheet == nil }
         if documents.isClosing || workspace?.window?.attachedSheet != nil { return false }
         switch menuItem.action {
+        case #selector(printDocument):
+            if workspace?.workspaceView.sidebar.selectedPage == 2 { return utilities?.canPrintPhotoSheet == true && !documents.isImporting && !documents.isSaving }
+            return documents.active != nil && !documents.isImporting && !documents.isSaving && documents.active?.isInteractionLocked == false && printSheet == nil
         case #selector(saveProject), #selector(saveProjectAs), #selector(exportImage): return documents.active != nil && !documents.isImporting && !documents.isSaving && !documents.isClosing && exportSheet == nil
         case #selector(undoAction):
             let manager = editingText ? NSApp.keyWindow?.firstResponder?.undoManager : documents.active?.undoManager
@@ -341,6 +358,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         item(file, "action.saveAs", #selector(saveProjectAs), "s", modifiers: [.command, .shift], owned:true)
         item(file, "action.export", #selector(exportImage), "s", modifiers: [.command, .shift, .option], owned:true)
         item(file, "action.recovery", nil)
+        file.addItem(.separator())
+        item(file, "print.title", #selector(printDocument), "p", owned: true)
         file.addItem(.separator())
         item(file, "menu.close", #selector(closeDocument), "w", owned: true)
         let edit = submenu("menu.edit")

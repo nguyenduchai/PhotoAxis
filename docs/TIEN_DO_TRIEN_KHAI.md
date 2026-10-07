@@ -1,3 +1,14 @@
+# In ảnh và bảng ảnh — build15, 07/10/2026
+
+**DONE triển khai/kiểm thử/cài local; final manual native đang BLOCKED_EXTERNAL do Mac khóa.** Tệp→In…/⌘P in snapshot tài liệu, preview tự cập nhật, khổ/chiều giấy, fit/kích thước thực/customcm, 1–100ảnh/trang, lề/khoảng cách/dấu cắt; nativeprinter và SavePDF. Bảng ảnh có nút In/⌘P theo ngữ cảnh, nativePDFKit preview/range/copies. Không sửa model/History/nguồn; lớp ẩn không vào output.
+
+- Full cuối **287ca:280PASS/1knownTelexFAIL/6opt-inSKIP**; **16ca In mới PASS**, có nativeprinter→PDF3cm và PDFKit3trang; positiveVision hồi quy PASS. Release/18policy/project/751khóaVIEN–577refs/strictsignaturearm64minOS14 PASS. MetalMDB_MAP_FULL/2QoSwarnings vẫn ghi nhận.
+- NativeVI trên Applications trước guard cuối đã kiểm3×4/PPI/⌘P/live8ảnh/100reject/marks/SavePDF/nativeprinter/nativeSavePDF/giữSaved/cancel/quit. Poppler300DPI/pypdf/NumPy PASS2PDF8ảnhA4, đúng raster354×472/ink cóantialias≤2px/khônglớpẩn; nguồn ZIP/SHA giữ nguyên. Sau đó thêmguardN-up/scale vàthôngbáoPDF; renderer/preview không đổi. **Chưa finalmanualVIEN/UIBảngảnh vìMaclock**, đã yêu cầu chủ máy mở khóa. Printerngoại tuyến, không gửi jobgiấy.
+- **Đã tự cài1.0.0(15) vào `/Applications/PhotoAxis.app`**, finalUUID`DC5D2926-0756-3663-A59A-8355C3C437A3`, câyfile khớpRelease/strictcodesign. Build14 backup, build15preview cũng giữ riêng; khôngforcequit/bỏdocuser. Khởi chạy lại finalnative chưa kiểm doMaclock. [Receipt cài](bao-cao/bang-chung/PRINT-20261007/local-install-receipt.json).
+- [Hướng dẫn](HUONG_DAN_IN.md), [đặc tả](DAC_TA_IN.md), [báo cáo](bao-cao/IN_2026-10-07.md), [bằng chứng](bao-cao/bang-chung/PRINT-20261007/README.md). DMG/sourceGPL local được ghi ởreceipt bàn giao. Khôngpush/deploy/public; `releaseReady=false`;19/43 làbuild3lịch sử, gateIME/máyđích/fullacceptance/quota/driver/printervật lý/ký/cài sạch vẫn mở.
+
+---
+
 # Tách nền, phông xanh và ảnh thẻ — build 14, 07/10/2026
 
 **DONE: đã triển khai, kiểm thử và cài local.** Trang **Ảnh thẻ** dùng lớp ảnh đang chọn, với Vision tự động trên máy hoặc lọc phông xanh lá, xanh dương và lấy mẫu màu. Có nền trong suốt, xanh, trắng hoặc tùy chọn; preview trực tiếp. Chốt một lớp raster mới, giữ ảnh gốc ẩn và một lần Undo. Tạo tài liệu 3×4 hoặc 4×6 cm, 300 PPI, giữ đúng tỷ lệ; dùng Di chuyển để căn đầu/vai. Không vẽ lại khuôn mặt hay gửi ảnh qua cloud. [Hướng dẫn](HUONG_DAN_ANH_THE.md), [đặc tả](DAC_TA_ANH_THE.md).

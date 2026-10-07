@@ -1,3 +1,9 @@
+# Ma trận A01–A43 — cập nhật In1 build15, 07/10/2026
+
+16caIn mớiPASS,full287=280PASS/1knownTelexFAIL/6opt-inSKIP,Release/policy/inventory/localizationPASS. In ảnh/PPI/PDF/native3page/quota/modelHistoryđã kiểmtheo phạm vi;VI trướcguard cóbằng chứngUUID riêng. FinalmanualVIEN/Sheet UI bịMaclockchặn; máyin vật lýngoại tuyến. CàiApplications/strict/tree verified, khôngcoi làfullnative/GatekeeperPASS. [Báo cáo](bao-cao/IN_2026-10-07.md), [evidence](bao-cao/bang-chung/PRINT-20261007/README.md). **19/43 vẫn là nghiệmthu build3 lịch sử**, không tăng theo sốunit tests/chức năngmới;publicmachine/IME/performance/40MP/ký/cài sạch cònmở.
+
+---
+
 # Ma trận A01–A43 — cập nhật build14, 07/10/2026
 
 **Build14 — Ảnh thẻ:** [Báo cáo](bao-cao/ANH_THE_2026-10-07.md). Tách nền/phông xanh/preset native, 13 ca mới PASS có Vision thật, full271=264PASS/1knownTelexFAIL/6opt-inSKIP. Source/clip/quota/Undo/save/PPI/native outputs đã kiểm theo phạm vi; đã cài bản cuối vào Applications và kiểm preview/tạo/lưu3×4. QA VI/EN ban đầu trước sửa tooltip lưu riêng UUID; không coi là full native acceptance binary cuối. Mở rộng không tự đóng A01–A43 hay machine/full-quota/IME/public gates; **19/43 vẫn nghiệm thu build3 lịch sử**.

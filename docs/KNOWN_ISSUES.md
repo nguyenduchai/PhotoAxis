@@ -1,3 +1,14 @@
+# In1 — build15, 07/10/2026
+
+287ca:280PASS/1knownTelexFAIL/6opt-inSKIP;16caInPASS/Release/18policy/751VIENkeys–577refsPASS. [Báo cáo](bao-cao/IN_2026-10-07.md).
+
+- FinalmanualVIEN/InBảngảnh bịMaclock chặn; nativeVI trướcguard đã kiểm và lưu riêngUUID. Không đồng nhất screenshot cũ với toàn bộfinalbinary. Bảnfinal đã cài/strict/tree verified, khởi chạymanualfinalchưa kiểm.
+- Printerngoại tuyến, chưa đo giấy thật/kích thước/màu/driver đa dạng. NativePDFoperation và3pagePDFKit đã kiểm bằng phần mềm. Appchặn secondaryscale/N-up/khôngvừa; driver/CMYK/profile/overspray vẫn cần đánh giáthật. PDF/PPI đúng khôngchứngnhận máyin thực.
+- Print1chỉ bố trí một trang choảnh hiện tại; nhiều bản cùng ảnh trên trang rồi số bản giấy ởmacOS. Khôngposter/CMYK/softproof/địnhchuẩn hộchiếu. Bảng ảnh cómultipage, tối đa256MiB PDF cùngquotaexport.
+- TelexFAIL,MetalMDB_MAP_FULL/2QoSwarnings vàmọi publicgate giữ nguyên. Build15ad-hoclocal đãcài, chưaDeveloperID/notary/Gatekeeper/cài sạch.19/43làbuild3lịch sử.
+
+---
+
 # Ảnh thẻ — cập nhật build14, 07/10/2026
 
 Đã tách nền/phông xanh/nativepreset và càiApplications. Full271=264PASS/1knownTelexFAIL/6opt-inSKIP;13ca mới cóVisionthậtPASS. Source/quota/stale/Undo/clip/save/PPI/nativeoutputsPASS theo phạm vi. [Báo cáo](bao-cao/ANH_THE_2026-10-07.md).

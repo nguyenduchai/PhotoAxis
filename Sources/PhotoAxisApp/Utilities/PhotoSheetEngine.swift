@@ -27,6 +27,7 @@ struct PhotoSheetSettings: Equatable, Sendable {
 
 enum PhotoSheetEngine {
     static let maximumBytes = 128 * 1024 * 1024
+    static let maximumPDFBytes = 256 * 1024 * 1024
     static let maximumPhotos = 100
     static func validate(_ entries: [PhotoSheetEntry], settings: PhotoSheetSettings) throws {
         try settings.validate()
@@ -117,10 +118,10 @@ enum PhotoSheetEngine {
             try Task.checkCancellation()
             let image = try page(entries: entries, settings: settings, index: index, dpi: 300, language: language)
             pdf.beginPDFPage(nil); pdf.draw(image, in: box); pdf.endPDFPage()
-            guard buffer.length <= 256 * 1024 * 1024 else { throw DocumentError.resourceLimit }
+            guard buffer.length <= maximumPDFBytes else { throw DocumentError.resourceLimit }
         }
         pdf.closePDF(); closed = true
-        guard buffer.length <= 256 * 1024 * 1024 else { throw DocumentError.resourceLimit }
+        guard buffer.length <= maximumPDFBytes else { throw DocumentError.resourceLimit }
         return buffer as Data
     }
 }

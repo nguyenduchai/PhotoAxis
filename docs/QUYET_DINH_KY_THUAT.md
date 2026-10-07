@@ -245,3 +245,14 @@ Script test giữ đúng exit code XCTest và luôn in đường dẫn bundle ch
 ## 07/10/2026 — Một workspace với ba tab, bỏ lựa chọn bố cục
 
 Yêu cầu mới của người dùng ghi đè C08 hai bố cục trước đây. Sidebar chỉ có Thuộc tính/Lớp/Lịch sử chung một vùng; không thêm cài đặt hoặc lựa chọn chế độ tương đương. Mọi trang dùng chung nút thu gọn ở header, chừa khoảng mô tả để không chồng chữ tại width260pt. Header130→100pt. `workspace.focused.v1` không còn đọc; dữ liệu cũ không cần migration/reset vì không ảnh hưởng model/định dạng .paxis. Chiều rộng/thu gọn/Tools/theme giữ preference hiện có. Reload không reset tab đang chọn. Renderer/Undo/store/schema không đổi; điều hướng không tạo giao dịch. Kiểm hostedVIEN/legacywidth và nativeReleaseVIEN trước đóng gói build13. [Báo cáo](bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md).
+
+
+## ADR-029 — In theo snapshot, đơn vị vật lý và kiểm lề printer (07/10/2026)
+
+Yêu cầu mới cho In1. Dùng NSPrintPanel/NSPrintOperation của AppKit; sheet riêng giúp ảnh thẻ có bố trí cm, xếp ảnh và preview trực tiếp mà không phải thêm công cụ chỉnh tài liệu. NSPrintInfo copy theo job, không sửa shared defaults. Kiểm bố trí lại sau panel native vì printer/paper có thể thay `imageablePageBounds`; đây là vùng phần cứng, được intersect với giấy và lề tối thiểu. Không có scale thứ hai; kích thước thực quá lớn bị chặn.
+
+Một geometry theo PDF points dùng cho preview, PDF và NSView print. Preview dựng cạnh1024px một lần, thao tác bố trí chỉ redraw; full composite dùng backgroundPipeline có resources/cache giới hạn và giữ trong sheet, PDF encoding/atomic write trên actor riêng. Snapshot/modal giữ nguồn/model/History, lớp ẩn và overlay không vào renderer in. Crop marks ngoài ảnh, có vùng dự trữ ink; đường guide vùng in chỉ là chrome.
+
+⌘P chuyển theo trang Bảng ảnh; phần này reuse PDF raster hiện có và PDFKit print operation để có page range/multipage preview. PDF printer-save job được kiểm bằng phần mềm, gồm đo ink/3×4/4×6/8 ảnh/A4 và multipage. Chưa có bằng chứng máy in vật lý hay CMYK/profile printer. Native printer PDF quantize media box đến0,1pt; test cho phép0,11pt ở media box, không nới kiểm tỷ lệ/kích thước ảnh.
+
+Tham chiếu chính: [AppKit Printing API](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Printing/osxp_printingapi/osxp_printingapi.html), [NSPrintInfo.imageablePageBounds](https://developer.apple.com/documentation/appkit/nsprintinfo/imageablepagebounds), header SDK AppKit/PDFKit được đối chiếu tại Xcode27. Không nâng gate baseline/public từ build local.

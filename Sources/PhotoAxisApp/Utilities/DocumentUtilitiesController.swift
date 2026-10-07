@@ -7,6 +7,8 @@ import PhotoAxisCore
 /// ID photos are ordinary image edits through the existing document/Undo pipeline.
 @MainActor
 final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTableViewDelegate, NSTextFieldDelegate, NSTextViewDelegate {
+    private var sheetPrinting: PhotoSheetPrinting?
+    var canPrintPhotoSheet: Bool { !entries.isEmpty && !sheetBusy && sheetPrinting == nil }
     let coordinator: DocumentCoordinator
     let localization: L10n
     let idPhoto: IDPhotoController
@@ -93,6 +95,7 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
         fileNames.setAccessibilityIdentifier("sheet.fileNames"); sheetPanel.append(fileNames)
         option(sheetPanel, "sheet.page", pageChoice, values: [], action: #selector(changeSheetPage))
         sheetPanel.append(button("sheet.exportPDF", #selector(exportSheetPDF))); sheetPanel.append(button("sheet.exportPNG", #selector(exportSheetPNG)))
+        sheetPanel.append(button("sheet.print", #selector(printPhotoSheet)))
         sheetPanel.note(localization.text("sheet.exportHelp")); sheetPanel.append(sheetPanel.status)
     }
     private func buildPrivacy() {
@@ -144,7 +147,7 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
         for key in ["sheet.up", "sheet.down", "sheet.remove"] { controls[key]?.isEnabled = selection && !sheetBusy }
         controls["sheet.up"]?.isEnabled = selection && photos.selectedRow > 0 && !sheetBusy
         controls["sheet.down"]?.isEnabled = selection && photos.selectedRow + 1 < entries.count && !sheetBusy
-        for key in ["sheet.exportPDF", "sheet.exportPNG"] { controls[key]?.isEnabled = !entries.isEmpty && !sheetBusy }
+        for key in ["sheet.exportPDF", "sheet.exportPNG", "sheet.print"] { controls[key]?.isEnabled = canPrintPhotoSheet }
         caption.isEnabled = selection && !sheetBusy
         for control in [sheetTitle, sheetNote] { control.isEnabled = !sheetBusy }
         for control in [perPage, orientation, pageChoice] { control.isEnabled = !sheetBusy }
@@ -437,6 +440,30 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
     @objc private func exportSheetPDF() {
         guard !sheetBusy, !entries.isEmpty, let url = destination("Bang-anh.pdf", type: .pdf) else { return }
         exportSheet(to: url, png: false)
+    }
+    @objc func printPhotoSheet() {
+        guard canPrintPhotoSheet, let window = workspace?.window, window.attachedSheet == nil else { return }
+        let entries = entries, settings = sheetSettings, language = localization.language
+        sheetBusy = true; updateControls(); sheetPanel.status.stringValue = localization.text("utility.preparing")
+        sheetTask = Task { [weak self] in
+            guard let self else { return }
+            do {
+                let job = Task.detached(priority: .userInitiated) { try PhotoSheetEngine.pdf(entries: entries, settings: settings, language: language) }
+                let bytes = try await withTaskCancellationHandler(operation: { try await job.value }, onCancel: { job.cancel() })
+                try Task.checkCancellation()
+                guard window.isVisible, window.attachedSheet == nil else { sheetBusy = false; sheetTask = nil; updateControls(); return }
+                let printing = try PhotoSheetPrinting(data: bytes, settings: settings, title: settings.title)
+                sheetPrinting = printing
+                printing.completed = { [weak self] success in
+                    guard let self else { return }; sheetPrinting = nil; sheetBusy = false; sheetTask = nil; updateControls()
+                    sheetPanel.status.stringValue = localization.text(success ? "print.sent" : "print.notSent")
+                }
+                printing.run(for: window)
+            } catch {
+                sheetBusy = false; sheetTask = nil; updateControls()
+                if !(error is CancellationError) { failure(error, panel: sheetPanel) }
+            }
+        }
     }
     @objc private func exportSheetPNG() {
         guard !sheetBusy, !entries.isEmpty, let url = destination("Bang-anh-\(sheetPage + 1).png", type: .png) else { return }
