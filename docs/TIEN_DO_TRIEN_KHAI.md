@@ -1,4 +1,16 @@
-# Build và tự cài vào Applications — 07/10/2026
+# Tách nền, phông xanh và ảnh thẻ — build 14, 07/10/2026
+
+**DONE: đã triển khai, kiểm thử và cài local.** Trang **Ảnh thẻ** dùng lớp ảnh đang chọn, với Vision tự động trên máy hoặc lọc phông xanh lá, xanh dương và lấy mẫu màu. Có nền trong suốt, xanh, trắng hoặc tùy chọn; preview trực tiếp. Chốt một lớp raster mới, giữ ảnh gốc ẩn và một lần Undo. Tạo tài liệu 3×4 hoặc 4×6 cm, 300 PPI, giữ đúng tỷ lệ; dùng Di chuyển để căn đầu/vai. Không vẽ lại khuôn mặt hay gửi ảnh qua cloud. [Hướng dẫn](HUONG_DAN_ANH_THE.md), [đặc tả](DAC_TA_ANH_THE.md).
+
+- Source sạch `11f6aaf`, nhánh `codex/id-photo-cutout`. Bộ cuối **271 ca: 264 PASS / 1 FAIL Telex đã biết / 6 SKIP opt-in**. **13 ca mới PASS**, có Vision thật; 24 ca Utility/Workspace liên quan PASS. 18 policy tests, Release/ad-hoc/arm64/minOS14, project và 716 khóa VI/EN/560 tham chiếu PASS. Metal `MDB_MAP_FULL` và 2 QoS warnings còn trong evidence.
+- Native VI đã kiểm preview xanh/trắng/trong suốt, chốt, Undo/Redo, lưu/xuất, slider/lấy mẫu phông và 3×4. EN đã kiểm mở lại/menu/tạo/lưu/xuất 4×6. Audit byte/SHA/CRC và PNG toàn bộ RGBA khớp lớp đã chốt; preset 354×472/472×709, PPI và tỷ lệ đúng. QA copy trước sửa tooltip có UUID khác, được ghi riêng; bản cuối trong Applications đã kiểm Vision/tạo/lưu 3×4 và về Welcome.
+- **Đã tự cài 1.0.0 (14) vào `/Applications/PhotoAxis.app`**, UUID `4160D0E7-EC52-3ABB-B647-99DCEF2DAFE5`; tree khớp Release/DMG. Build 13 được sao lưu và quit bình thường khi không có tài liệu mở. DMG local và source GPL đúng commit đã có trong Downloads. [Biên nhận cài](bao-cao/bang-chung/ID-PHOTO-20261007/local-install-receipt.json).
+- Chưa có cọ sửa mask, tự canh mắt hoặc làm đẹp da; cần kiểm tra tóc/kính/quần áo. `releaseReady=false`; 19/43 vẫn là nghiệm thu build 3 lịch sử. Máy đích/IME/full acceptance/hiệu năng/full quota/ký/cài sạch và qualification ảnh thẻ còn mở. Chưa push/CI remote/deploy website build 14.
+- [Báo cáo](bao-cao/ANH_THE_2026-10-07.md), [bằng chứng](bao-cao/bang-chung/ID-PHOTO-20261007/README.md).
+
+---
+
+# Build và tự cài vào Applications — 07/10/2026 (build13, lịch sử)
 
 **DONE local:** Theo ủy quyền mới, đã build Release và tự cài **PhotoAxis1.0.0(13)** tại `/Applications/PhotoAxis.app`, kiểm strictcodesign/câyfile/executable/Core khớp Release đã kiểm. App đã mở, process đúng đường dẫn, ba tab hợp nhất và cài đặt EN/cm hiện có giữ nguyên. Trước khi cài không có app tại đích hoặc phiên chạy; không bỏ tài liệu người dùng. [Receipt và bằng chứng](bao-cao/bang-chung/LOCAL-INSTALL-20261007/README.md).
 

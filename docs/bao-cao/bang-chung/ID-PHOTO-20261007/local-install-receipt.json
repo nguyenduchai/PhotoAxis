@@ -1,0 +1,29 @@
+{
+  "build": "14",
+  "sourceCommit": "11f6aafef40c177f90ae3521a12c94289d4d72c2",
+  "installedPath": "/Applications/PhotoAxis.app",
+  "backupPath": "$BUILD_ROOT/InstalledBackups/2026-10-07-build13-before14-17055148/PhotoAxis.app",
+  "previousBuild": "13",
+  "appTreeSHA256": "1b363c7ac9d92c66181ca88144aa794f8869b3df5cc2cbb0e98aa24ed45527b9",
+  "previousAppTreeSHA256": "83db37e564248393a72e9198964282d256bfe530e1da3c982d7e4d40550bb018",
+  "installedBinarySHA256": "221d880400226b07b4e74c6a242c5b77ade2f3991d6a2db632c5e6a9f250f9b5",
+  "installedCoreSHA256": "6245baf8cf7f145b48030ce709506bbc17404c0220ff03fa10d1adf2a862baf0",
+  "releaseUUID": "4160D0E7-EC52-3ABB-B647-99DCEF2DAFE5",
+  "releaseAppTreeMatch": true,
+  "backupOriginalTreeMatch": true,
+  "strictCodesignVerified": true,
+  "previousAppHadNoOpenDocuments": true,
+  "quitMethod": "Native normal Cmd-Q; no force quit or discarded user documents",
+  "signing": "local ad-hoc; not Developer ID/notarized",
+  "publicReady": false,
+  "nativeLaunchVerified": true,
+  "nativeAutomaticPreviewVerified": true,
+  "nativeCreate3x4AndSaveVerified": true,
+  "returnsToWelcomeWithoutUnsavedDocuments": true,
+  "nativeEvidence": [
+    "installed-build14-preview.png",
+    "installed-build14-id-3x4.ax.txt",
+    "installed-build14-id-3x4.paxis",
+    "installed-build14-welcome.ax.txt"
+  ]
+}

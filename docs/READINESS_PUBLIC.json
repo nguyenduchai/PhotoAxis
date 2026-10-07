@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "build": "13",
+  "build": "14",
   "R01": {
     "status": "BLOCKED_EXTERNAL",
     "evidence": [
@@ -59,9 +59,14 @@
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-qa.json",
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-project-audit.json",
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/delivery-receipt.json",
-      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/distribution-manifest.json"
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/distribution-manifest.json",
+      "docs/bao-cao/ANH_THE_2026-10-07.md",
+      "docs/bao-cao/bang-chung/ID-PHOTO-20261007/build-manifest.json",
+      "docs/bao-cao/bang-chung/ID-PHOTO-20261007/native-output-audit.json",
+      "docs/bao-cao/bang-chung/ID-PHOTO-20261007/local-install-receipt.json",
+      "docs/bao-cao/bang-chung/ID-PHOTO-20261007/delivery-receipt.json"
     ],
-    "reason": "Build13 source40e1fbc unified native workspace: full258:251PASS/1knownTelexFAIL/6opt-inSKIP;24targetedPASS/18toolingPASS/Release/project/675VIENkeys544refsPASS. Scoped VI dark/EN light3tabs/collapse/project and VIduplicate->History->UndoPASS; source project/model/asset bytes unchanged. No build13 benchmark re-run, fullA39/IME/target qualification; P12 runtime build12 measures are historical. Baseline19/43 historicalbuild3. Target/fullacceptance/MetalQoS/fullquota/signing/install/remoteCI gates remain open."
+    "reason": "Build14 source11f6aaf adds native ID photos: full271=264PASS/1knownTelexFAIL/6opt-inSKIP; 13 new tests including real Vision PASS, 24 related regressions PASS, 18 policy/Release/inventory/716VIENkeys560refs PASS. Scoped VI/EN preview/green-key/Undo/save/export/presets checked before a tooltip-only refinement; exact installed final binary checked for reopen/Vision/create/save3x4. Public acceptance19/43 remains historical build3. macOS14/M1-16GB/non-Retina/IME/full-quota/performance/MetalQoS/signing/Gatekeeper and ID-photo diversity qualification remain open; no remote CI/deploy for build14."
   },
   "R03": {
     "status": "CHUA_KIEM_CHUNG",
@@ -172,7 +177,7 @@
       "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/distribution-manifest.json",
       "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/native-final-audit.json"
     ],
-    "reason": "Scoped historical and current local workflows checked; build13 native VI/EN layout/project scope documented separately. Signed clean/offline/upgrade installation on supported target systems remains unverified."
+    "reason": "Scoped local workflows and build14 installation are documented separately. Build14 payload/backup/native create verified; signed clean/offline/upgrade installation on supported target systems remains unverified."
   },
   "R09": {
     "status": "BLOCKED_EXTERNAL",
@@ -256,5 +261,20 @@
     ],
     "reason": "Owner/admin access, Pages workflow/HTTPS and reproducible payload manifest established; final signed-installer incident/rollback and clean target verification pending."
   },
-  "userFacingUpdatedDate": "2026-10-07"
+  "userFacingUpdatedDate": "2026-10-07",
+  "idPhotoExtension": {
+    "implementedLocal": true,
+    "newTestsPassed": 13,
+    "realVisionFixtureAndNativeVerified": true,
+    "targetAndFullQuotaQualificationComplete": false,
+    "evidence": "docs/bao-cao/ANH_THE_2026-10-07.md"
+  },
+  "latestLocalInstallation": {
+    "build": "14",
+    "path": "/Applications/PhotoAxis.app",
+    "releasePayloadVerified": true,
+    "nativeAutomaticPreviewAndCreate3x4": true,
+    "cleanGatekeeperInstallVerified": false,
+    "evidence": "docs/bao-cao/bang-chung/ID-PHOTO-20261007/local-install-receipt.json"
+  }
 }

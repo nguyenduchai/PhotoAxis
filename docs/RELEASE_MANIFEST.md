@@ -1,4 +1,17 @@
-# Bản giao local build10 — 05/10/2026
+# Bản giao hiện hành build14 — 07/10/2026
+
+PhotoAxis **1.0.0 (14)**, arm64, macOS14+, GPL-3.0-only, ký ad-hoc local. Source đóng gói sạch `11f6aafef40c177f90ae3521a12c94289d4d72c2`; UUID `4160D0E7-EC52-3ABB-B647-99DCEF2DAFE5`. App đã cài vào `/Applications/PhotoAxis.app` và kiểm chứng preview Vision/tạo/lưu ảnh thẻ native. Build13 được sao lưu; payload cài, Release và DMG cùng tree/Core/UUID.
+
+| Tệp trong Downloads | SHA256 |
+| --- | --- |
+| `PhotoAxis-1.0.0-build14-arm64-local.dmg` (2.905.106 byte) | `f66d35f386ba7c72b9bcd0c4fca3b3c7f25a77fb819ca136024eb063f276616c` |
+| `PhotoAxis-1.0.0-build14-source.tar.gz` | `0cb5d4e1da9cc6997026eb8c5fba2dc166f67d629fb9c0463f356a4677b33fb1` |
+
+Mount/tree/codesign/GPL/source notice/detach/hash và source archive199build inputs PASS. Full271=264PASS/1knownTelexFAIL/6opt-inSKIP;13ca ảnh thẻ mớiPASS;18policyPASS. [Báo cáo](bao-cao/ANH_THE_2026-10-07.md), [receipt bộ cài/source](bao-cao/bang-chung/ID-PHOTO-20261007/delivery-receipt.json), [receipt cài](bao-cao/bang-chung/ID-PHOTO-20261007/local-install-receipt.json). Chưa Developer ID/notary/Gatekeeper cài sạch; `releaseReady=false`. Không dùng checksum local làm checksum bản public được ký sau này. Chưa push/CI remote/deploy website build14.
+
+---
+
+# Bản giao local build10 — 05/10/2026 (lịch sử)
 
 PhotoAxis1.0.0(10),arm64/macOS14+,localad-hoc,khôngDeveloperID/notarized,`publicReady=false`. Từ checkout sạch `ccef7e9c43b0c7e1a55b840438b18af5ee85ef99`; source/test cuối5d89d7a. ReleaseUUID `F06440F4-1139-3943-ABB3-CB217C673086`, executableSHA `ab2aa2d22ad73fe803c321969058e84c9633eae6eb3b10350c04f29e927e40fb`, CoreSHA `702dbdbc314f3cb85401d3f0426d0049b117b84dbdad15d604dc69536a8639df`. Các thay đổi sau CI source5d89d7a là tài liệu/bằng chứng, không đổi mã sản phẩm.
 

@@ -1,4 +1,15 @@
-# Workspace hợp nhất — cập nhật build 13, 07/10/2026
+# Ảnh thẻ — cập nhật build14, 07/10/2026
+
+Đã tách nền/phông xanh/nativepreset và càiApplications. Full271=264PASS/1knownTelexFAIL/6opt-inSKIP;13ca mới cóVisionthậtPASS. Source/quota/stale/Undo/clip/save/PPI/nativeoutputsPASS theo phạm vi. [Báo cáo](bao-cao/ANH_THE_2026-10-07.md).
+
+- Tóc/kính/bóng/nền phức tạp/nhiều người và quần áo cùng màu có thể cần sửa mask; chưa có cọ sửa mask, tự canh mắt hoặc retouch da. Tự động lấy tất cả chủ thể, chưa chọn riêng từng người.
+- Green fixture native được chuẩn bị từ ảnh NASA đãsegmentation, không chứng nhận phông xanh thực đa dạng. Một positiveVision trên hostmacOS27 không chứng nhận macOS14/M1-16GB, full40MP/latency/RAM hay mọi chân dung cá nhân.
+- TelexFAIL, MetalMDB_MAP_FULL và2QoSwarnings giữ nguyên; không gọi cả ứng dụng hếtbug.19/43làbuild3, fullacceptance/máyđích/performance/fullquota/Scan/Paint/OCR/Sheet/Privacy/kýnotary/càisạch cònmở. Bộcài14ad-hoc local, chưapublicstable.
+- Build14 đã tự cài và xác nhận native từApplications, build13 backup; lịch sử bên dưới không mô tả bản hiện tại.
+
+---
+
+# Workspace hợp nhất — cập nhật build 13, 07/10/2026 (lịch sử)
 
 Đã bỏ chọn Tập trung/Đầy đủ; một vùng Thuộc tính/Lớp/Lịch sử và nút thu gọn chung. 24ca liên quan + native VI/EN scopePASS, project nguồn/model/byte giữ nguyên. [Báo cáo](bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md).
 
