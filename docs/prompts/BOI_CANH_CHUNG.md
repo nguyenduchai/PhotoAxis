@@ -10,6 +10,10 @@ Mỗi lần thực hiện một prompt: đọc hướng dẫn repository nếu c
 
 Các phần mở rộng sau baseline đã được người dùng yêu cầu riêng: [Investigation](../DAC_TA_GOI_DIEU_TRA.md), [mở rộng điều tra](../DAC_TA_MO_RONG_DIEU_TRA.md), [Scan1](../DAC_TA_SCAN.md) và [Paint1/preview tự động](../DAC_TA_PAINT.md). Ngày03/10/2026, yêu cầu thêm Brush/Clone Stamp ghi đè ngoại lệ “không tự thêm brush” bên dưới trong đúng phạm vi Paint1. Build6 dùng schema4 khi có paint,3 khi Scan,2 khi working điều tra và1 cho baseline; reader1–4. Luôn đọc tiến độ/binary/checkout hiện tại, không suy schema/build hiện tại chỉ từ baseline lịch sử.
 
+## Build và cài local theo yêu cầu 07/10/2026
+
+Người dùng yêu cầu “ghi nhớ: build và tự cài đặt vào Application bản mới nhất”. Sau khi hoàn tất thay đổi và kiểm tra phù hợp, build Release rồi tự cài/cập nhật `/Applications/PhotoAxis.app`, xác minh version/build, chữ ký và binary/cây file khớp bản đã kiểm; mở và kiểm tra app nếu phiên hiện hành cho phép. Đây là ủy quyền cài/cập nhật local thường xuyên, không cần hỏi lại chỉ vì thay app. Giữ bản cũ phục hồi khi thay thế; không force quit hoặc bỏ tài liệu chưa lưu. Khi tài liệu chưa lưu cản cập nhật, bảo toàn phiên và chờ đóng an toàn. Đây là quy trình làm việc của trợ lý, không phải updater tự động trong sản phẩm, không thay quyền push/public hoặc gate Developer ID/notarization.
+
 ## Các ràng buộc đã duyệt
 
 - macOS 14+, Apple Silicon; Swift/AppKit, MetalKit/Core Image; SwiftUI chỉ bổ trợ khi phù hợp. Không thay ứng dụng native bằng Electron, webview hay mockup chạy trong trình duyệt.

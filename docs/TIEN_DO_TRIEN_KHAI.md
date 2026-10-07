@@ -1,3 +1,11 @@
+# Build và tự cài vào Applications — 07/10/2026
+
+**DONE local:** Theo ủy quyền mới, đã build Release và tự cài **PhotoAxis1.0.0(13)** tại `/Applications/PhotoAxis.app`, kiểm strictcodesign/câyfile/executable/Core khớp Release đã kiểm. App đã mở, process đúng đường dẫn, ba tab hợp nhất và cài đặt EN/cm hiện có giữ nguyên. Trước khi cài không có app tại đích hoặc phiên chạy; không bỏ tài liệu người dùng. [Receipt và bằng chứng](bao-cao/bang-chung/LOCAL-INSTALL-20261007/README.md).
+
+Quy trình các lần sau: build/kiểm tra→tự cập nhật Applications→xác minh version/chữ ký/app chạy; bảo toàn tài liệu chưa lưu và giữ bản cũ phục hồi khi thay thế. Đã ghi nhớ theo yêu cầu trực tiếp; không cần yêu cầu người dùng tự kéo app sau mỗi chặng. Không thêm updater vào sản phẩm hoặc tự push/deploy. Ký ad-hoc local; nghiệm thu public/Gatekeeper/máy đích và mọi gate chưa đóng vẫn giữ nguyên.
+
+---
+
 # Hợp nhất bố cục — build 13, chốt 07/10/2026
 
 **DONE triển khai và kiểm chứng local theo yêu cầu mới.** Bỏ “Tập trung/Đầy đủ”, giữ một workspace với ba tab **Thuộc tính · Lớp · Lịch sử**. Header gọn hơn30pt; thu gọn chung luôn có trên Chỉnh sửa/OCR/Bảng ảnh/Làm mờ–che. Cờ bố cục cũ không còn dùng, không reset cài đặt khác; theme Tối/Sáng/Theo hệ thống giữ nguyên.

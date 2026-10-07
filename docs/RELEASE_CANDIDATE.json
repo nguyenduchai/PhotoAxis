@@ -463,5 +463,15 @@
   },
   "trackedSourceFingerprintSHA256": "63777ad9a9f324f0e48602a8ffd9681aa6c47413c9bbd3117f741cb8ace7ce1c",
   "workspaceUnifiedEvidence": "docs/bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md",
-  "userFacingUpdatedDate": "2026-10-07"
+  "userFacingUpdatedDate": "2026-10-07",
+  "latestLocalInstallation": {
+    "build": "13",
+    "installedPath": "/Applications/PhotoAxis.app",
+    "status": "PASS_LOCAL_BUILD_INSTALL_LAUNCH",
+    "sourceCommit": "40e1fbc9a1de837f4b6e267f86b8d874fc135514",
+    "evidence": "docs/bao-cao/bang-chung/LOCAL-INSTALL-20261007/local-install-receipt.json",
+    "fullTreeMatchesVerifiedRelease": true,
+    "signing": "local-ad-hoc",
+    "publicCleanInstallQualified": false
+  }
 }

@@ -243,9 +243,10 @@
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-qa.json",
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-project-audit.json",
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/delivery-receipt.json",
-      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/distribution-manifest.json"
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/distribution-manifest.json",
+      "docs/bao-cao/bang-chung/LOCAL-INSTALL-20261007/local-install-receipt.json"
     ],
-    "reason": "Build13 local delivery tree/binary/Core/SHA/exact source archive verified; native VI/EN unified workspace and project integrity PASS in documented scope. No public signed download/clean target install/fullacceptance qualification. Pages remain build10; branch not pushed."
+    "reason": "Build13 local delivery tree/binary/Core/SHA/exact source archive verified; native VI/EN unified workspace and project integrity PASS in documented scope. No public signed download/clean target install/fullacceptance qualification. Pages remain build10; branch not pushed. Build13 was rebuilt, installed to Applications and launched with matching verified Release bytes; local ad-hoc install only, not signed target clean-install acceptance."
   },
   "R12": {
     "status": "CHUA_KIEM_CHUNG",
