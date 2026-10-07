@@ -1,3 +1,13 @@
+# Bản giao hiện hành build 18 — tester/debug, 07/10/2026
+
+PhotoAxis **1.0.0 (18)**, arm64/macOS14+, GPL-3.0-only, local ad-hoc. Source sản phẩm `e91fd0d`; UUID `DC942D3B-4555-34D0-B945-C3C028E0430B`. Đã tự cài `/Applications/PhotoAxis.app`, backup build17 giữ nguyên. Release/installed cùng executable/Core/tree; strictsignature PASS. Tree SHA256 `592cc7d442cacc7434ce384011687b14f1f1d73aa457c5f2039a8ef719bced40`.
+
+Full295:288PASS/1TelexFAIL/6opt-inSKIP;6benchmark riêngPASS;18policyPASS. Native cuối VI guard/OCR/Print/PDF/sheet và TẩyVIEN đã kiểm theo scope; 19/43 không tự tăng. `releaseReady=false`: DeveloperID/notary/Gatekeeper/cài sạch/máyđích/IME/fullacceptance còn mở. Không push/CIremote/deploy.
+
+[Receipt cài](bao-cao/bang-chung/TESTER-20261007/local-install-receipt.json), [báo cáo](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-07.md), [bằng chứng](bao-cao/bang-chung/TESTER-20261007/README.md).
+
+---
+
 # Bản giao hiện hành build15 — In1, 07/10/2026
 
 PhotoAxis **1.0.0(15)**, arm64/macOS14+, GPL-3.0-only, ad-hoclocal. Source sản phẩm `40fa11ec20bee594e00083fec8c6ef0f29a7690b`; packagecommit sạch `fef91281d42d122fdf4ad1167ad17c38b36093e6` chỉ bổ sung tài liệu và khớp203buildinputs. UUID `DC5D2926-0756-3663-A59A-8355C3C437A3`. App đã tự cài vào `/Applications/PhotoAxis.app`; build14 cóbackup. Appfinal/Release/DMG cùngtreehash`55e56a9322c37099f44b7c18c5aaa95f67cb83dd2e03fb5a7987ca62cd969e0b`, codesignstrictverified. Finalnative VI/EN đang chờMacunlock, khôngcoi làfullnativePASS.

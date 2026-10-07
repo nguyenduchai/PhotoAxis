@@ -1,3 +1,17 @@
+# Kiểm thử toàn ứng dụng và debug — build 18, 07/10/2026
+
+**Đã chạy toàn bộ 295 ca tự động hiện có, sửa 6 lỗi và cài Release 1.0.0 (18) vào Applications.** Full Debug: **288 PASS / 1 FAIL Telex / 6 SKIP benchmark opt-in**; sáu benchmark Release chạy riêng **6 PASS**, hợp identifier duy nhất **294 PASS / 1 FAIL**. Không bỏ lỗi hoặc cộng hai lần benchmark. 8 ca mới PASS; 19 ca In và 18 release-policy PASS. Project/plist/755 khóa VI–EN/581 references/Release PASS.
+
+- Sửa đầu ra Save/Export/Print khi preview che/tách nền chưa chốt; chiều rộng sai làm kẹt Fit/Actual; giải thích gap dấu cắt thực; trạng thái PDF bảng ảnh; trạng thái OCR sau mở ảnh; hướng dẫn Tẩy. Native regression/workflow build16/17 và kiểm cuối build18 được ghi riêng UUID.
+- Native cuối trên app cài: mở lại dự án 5 lớp/Saved, Tẩy VI/EN, OCR ready, Print Fit/Actual/gap/PDF 4×6 sáu bản, bảng ảnh native PDF hai trang/thông báo đúng, guard ba shortcut rồi Cancel/Saved. Build17 còn kiểm Sáng/Tối/Theo hệ thống, Brush→Undo/Redo, Clone Option-Return, Eraser→SaveAs. Audit Poppler/pypdf/NumPy/ZIP/SHA đạt theo scope; nguồn mẫu không đổi.
+- OCR toàn fixture đúng bốn dòng; ROI loại dòng ngoài vùng nhưng sai một dấu (**PARTIAL**). Đối chứng AppKit nguyên bản cũng không chuyển Telex với synthetic NSEvent; ca gốc vẫn FAIL, hardware Telex/VNI chưa chứng nhận. Metal `MDB_MAP_FULL` và một QoS warning ở full cuối còn. Máy in ngoại tuyến; không gửi job giấy.
+- Benchmark cuối: open24MP max0,094s; PNG24MP max0,357s; recovery5tab10,62s; PNG40MP1,33s; worker p95 khoảng9,12–16,22ms; floating hosted147samples/49,21–56,15FPS/p9539,11ms. Cache decoded về0 sau5vòng; RSS đỉnh khoảng2685,81MiB, không chứng nhận leak-free hoặc M1-16GB/native60FPS.
+- App/Release version/build/UUID/executable/Core/tree/strictsignature khớp, backup build17 giữ ngoài repo. [Receipt cài](bao-cao/bang-chung/TESTER-20261007/local-install-receipt.json). Source sản phẩm `e91fd0d`, nhánh `codex/full-app-qa`. Không push/CI remote/deploy; `releaseReady=false`, 19/43 vẫn mốc build3 lịch sử. Fullnative/macOS14/non-Retina/M1-16GB/quota/ảnh thực/IME/printer/kýnotary/cài sạch còn mở.
+
+[Báo cáo đầy đủ](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-07.md), [inventory 295 ca](bao-cao/bang-chung/TESTER-20261007/test-case-inventory.json), [bằng chứng](bao-cao/bang-chung/TESTER-20261007/README.md). Các mục bên dưới là lịch sử theo build, không mô tả bản hiện tại.
+
+---
+
 # In ảnh và bảng ảnh — build15, 07/10/2026
 
 **DONE triển khai/kiểm thử/cài local; final manual native đang BLOCKED_EXTERNAL do Mac khóa.** Tệp→In…/⌘P in snapshot tài liệu, preview tự cập nhật, khổ/chiều giấy, fit/kích thước thực/customcm, 1–100ảnh/trang, lề/khoảng cách/dấu cắt; nativeprinter và SavePDF. Bảng ảnh có nút In/⌘P theo ngữ cảnh, nativePDFKit preview/range/copies. Không sửa model/History/nguồn; lớp ẩn không vào output.

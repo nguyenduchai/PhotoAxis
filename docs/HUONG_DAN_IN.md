@@ -5,7 +5,7 @@
 1. Mở ảnh hoặc `.paxis`, chốt các chỉnh sửa muốn đưa lên giấy. Chọn **Tệp → In…** hoặc **⌘P**. Ngoài trang Bảng ảnh, lệnh này lấy toàn bộ canvas và các lớp đang nhìn thấy.
 2. Chọn **Khổ giấy**, **Chiều giấy**. Preview tự đổi theo các tùy chọn; nền trong suốt lên giấy trắng. Nét đứt chỉ chỉ vùng in và không xuất lên giấy/PDF.
 3. Dùng **Vừa vùng in** để in ảnh thông thường; hoặc **Kích thước thực (PPI)** để giữ kích thước cm từ pixel/PPI. **Chiều rộng tùy chọn** cho nhập cm; chiều cao đi theo tỷ lệ, không bóp méo ảnh.
-4. **Ảnh trên trang** xếp nhiều bản của cùng ảnh; **Lề tối thiểu**, **Khoảng cách** và **Dấu cắt ngoài góc ảnh** giúp cắt ảnh thẻ. Nếu không vừa, ứng dụng báo lỗi và khóa xuất/in; giảm số ảnh, lề hoặc đổi giấy. Kích thước thực không bị tự thu nhỏ.
+4. **Ảnh trên trang** xếp nhiều bản của cùng ảnh; **Lề tối thiểu**, **Khoảng cách** và **Dấu cắt ngoài góc ảnh** giúp cắt ảnh thẻ. Nếu bật dấu cắt cho nhiều ảnh và nhập khoảng cách nhỏ, ứng dụng chừa tối thiểu khoảng 3,53 mm để dấu không chồng nhau; summary hiển thị khoảng cách thực. Nếu không vừa, ứng dụng báo lỗi và khóa xuất/in; giảm số ảnh, lề hoặc đổi giấy. Kích thước thực không bị tự thu nhỏ.
 5. **Lưu PDF…** để kiểm tra/chia sẻ bản in; hoặc **Chọn máy in…**, chọn printer và **số bản giấy** trong hộp thoại macOS rồi In. Số bản giấy nhân toàn bộ trang bố trí. Khổ và lề máy in cuối được kiểm lại trước gửi job. Giữ **1 trang/tờ** và **100%** trong phần Bố cục/Xử lý giấy của macOS, vì PhotoAxis đã xếp nhiều ảnh; app sẽ báo và chưa gửi job nếu có N-up/scale thêm.
 
 ## Ảnh thẻ 3×4 / 4×6
@@ -20,6 +20,8 @@ Vào **Bảng ảnh**, thêm ảnh, sắp xếp, viết chú thích và chọn s
 
 ## Chất lượng và trạng thái
 
-Ứng dụng giữ tỷ lệ và cảnh báo khi PPI hiệu dụng dưới150. Bản in chỉ gồm nội dung nhìn thấy; lớp gốc đang ẩn sau tách nền/che vẫn nằm trong `.paxis` nhưng không nằm trong PDF in. Muốn bảo mật, cần chốt thao tác che trước khi in và kiểm preview.
+Ứng dụng giữ tỷ lệ và cảnh báo khi PPI hiệu dụng dưới150. Bản in chỉ gồm nội dung nhìn thấy; lớp gốc đang ẩn sau tách nền/che vẫn nằm trong `.paxis` nhưng không nằm trong PDF in. Khi vùng che hoặc tách nền còn ở preview, PhotoAxis yêu cầu **Áp dụng hoặc Hủy** trước Save/Export/Print; kiểm preview đầu ra sau khi chốt.
+
+Chọn **Lưu thành PDF…** trong hộp thoại macOS của ảnh hoặc bảng ảnh sẽ báo **“Đã lưu PDF qua macOS.”** Hủy hộp thoại không được báo như đã gửi lệnh in.
 
 Thông báo “Đã chuyển lệnh in cho macOS” không có nghĩa printer đã ra giấy: xem hàng đợi, giấy/mực và driver của máy in. Hỗ trợ khổ tùy chọn/hai mặt/chất lượng phụ thuộc driver. Luồng local/PDF được kiểm bằng phần mềm; kết quả máy in vật lý và quản lý màu chuyên nghiệp cần kiểm riêng.

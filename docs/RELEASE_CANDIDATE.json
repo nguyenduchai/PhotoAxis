@@ -1,13 +1,13 @@
 {
   "version": "1.0.0",
-  "build": "15",
+  "build": "18",
   "specification": "1.0-draft.3",
   "schemaVersion": 1,
-  "sourceCommit": "40fa11ec20bee594e00083fec8c6ef0f29a7690b",
-  "sourceFingerprintSHA256": "44a85d7568f38993f450979be7da785a0592a3b460e9109ad7b0600ec63d18c7",
-  "releaseBinaryUUID": "DC5D2926-0756-3663-A59A-8355C3C437A3",
-  "binarySHA256": "02dea597452385f1a98590d9353a9061ae0f5ef256db13834231a8b0c3010d83",
-  "coreFrameworkSHA256": "33070b48cd1483bd1d15512680af8726a5f46aa92038b901c433a256a9fc72ee",
+  "sourceCommit": "e91fd0d978fe1875ccac009c1ae8704c970ef859",
+  "sourceFingerprintSHA256": "21ba42604257d0f691bfb735ec90754bbe8fe2f2f73b4064762e7984197981e6",
+  "releaseBinaryUUID": "DC942D3B-4555-34D0-B945-C3C028E0430B",
+  "binarySHA256": "277b9e87d5cac7dd10a0b7ad80eaac3dc87022cd3a07d264109dced29fb3ca6f",
+  "coreFrameworkSHA256": "e68b8cc7229799ed5387137d557f427ccb8d32b13e327d139199f42966a8f1d5",
   "architecture": "arm64",
   "minimumOS": "14.0",
   "signing": "local-ad-hoc",
@@ -15,34 +15,41 @@
   "status": "BLOCKED_EXTERNAL",
   "acceptanceMatrix": "docs/MA_TRAN_NGHIEM_THU.md",
   "blockedGates": [
-    "Remaining full native shortcut/layout/background-task acceptance; build14 scoped VI/EN ID photo workflows and exact final installed preview/create3x4 checked; not whole-app acceptance.",
+    "Remaining full native shortcut/layout/background-task/device acceptance; scoped native final18 and prior16/17 workflows completed; not whole A01-A43 acceptance.",
     "A22 incomplete: known local simulated Telex FAIL; VNI/EN/full composition and shortcut qualification remain open",
     "macOS14/non-Retina target runtime",
     "M1/16GB benchmark or explicitly approved scope change",
-    "PERF-03: build14 full-quota subject segmentation/preview latency/RAM and physical-input/continuous-FPS/reference-hardware/longrun qualification remain open; earlier P12 numbers are historical.",
+    "PERF-03: build18 full-quota subject segmentation/preview latency/RAM and physical-input/continuous-FPS/reference-hardware/longrun qualification remain open; earlier P12 numbers are historical.",
     "Metal MDB_MAP_FULL/QoS warnings and long-run CPU/GPU memory evaluation",
     "runtime Vietnamese OCR availability and cold/warm Vision latency on supported macOS targets; ROI native functional check PASS",
     "final Developer ID/notarized installer, clean Gatekeeper/offline installation",
     "Scan real camera/book/thin-stroke and maximum50page batch/supported-target qualification",
     "Paint full-quota/native continuous performance on supported target systems",
-    "Photo-sheet 100photos/maximum PDF, privacy full-quota/face-positive/target performance, and full VI/EN workflow qualification",
+    "Photo-sheet 100photos at4MPeach/maximum PDF, privacy full-quota/face-positive/target performance, and full VI/EN workflow qualification",
     "ID Photo 1: macOS14/M1-16GB/non-Retina, diverse personal portraits/hair/glasses/complex backgrounds and real green-screen/full40MP qualification; no manual mask brush/automatic eye positioning/skin retouch.",
-    "In1: final manual VI/EN/PhotoSheet UI blocked by Mac lock; physical printer offline, diverse drivers/media/color/40MP/RAM qualification open. Scoped nativeVI before final secondaryscale guard recorded separately;16finalprinttestsPASS."
+    "In1: native final18 VI image/sheet/PDF/status/preview guard and scoped EN17 print workflow checked; physical printer offline, diverse drivers/media/color/40MP/RAM/target qualification open."
   ],
-  "evidence": "docs/bao-cao/bang-chung/PRINT-20261007/build-manifest.json",
-  "nativeAcceptanceEvidence": "docs/bao-cao/bang-chung/PRINT-20261007/native-qa.json",
+  "evidence": "docs/bao-cao/bang-chung/TESTER-20261007/build-manifest.json",
+  "nativeAcceptanceEvidence": "docs/bao-cao/bang-chung/TESTER-20261007/native-qa.json",
   "acceptancePassed": 19,
   "acceptanceOpen": 24,
-  "benchmarkEvidence": "docs/bao-cao/bang-chung/P12-native2/manifest.json",
+  "benchmarkEvidence": "docs/bao-cao/bang-chung/TESTER-20261007/benchmark-provenance.json",
   "latestLocalFullSuite": {
-    "total": 287,
-    "passed": 280,
+    "total": 295,
+    "passed": 288,
     "failed": 1,
     "skipped": 6,
-    "newPrintTestsPassed": 16,
-    "knownFailure": "ContentEditingTests.testInstalledVietnameseInputContext simulated Telex",
-    "skipScope": "6 opt-in benchmarks; licensed positiveVision regression executed",
-    "evidence": "docs/bao-cao/bang-chung/PRINT-20261007/test-summary.json"
+    "printTestsPassed": 19,
+    "newTesterTestsPassed": 8,
+    "knownFailure": "ContentEditingTests.testInstalledVietnameseInputContext synthetic Telex; stockAppKit control also fails conversion",
+    "skipScope": "6 opt-in benchmarks separately executed6PASS; licensed positiveVision regression executed",
+    "uniqueExecutedAcrossDebugAndBenchmark": {
+      "passed": 294,
+      "failed": 1,
+      "skipped": 0
+    },
+    "evidence": "docs/bao-cao/bang-chung/TESTER-20261007/test-summary.json",
+    "inventory": "docs/bao-cao/bang-chung/TESTER-20261007/test-case-inventory.json"
   },
   "previousCandidateBuild3": {
     "sourceCommit": "43a5b9334704f0d957946202ebd8f45b2c553c2f",
@@ -52,7 +59,7 @@
   "scanSpecification": "Scan 1",
   "scanProjectSchemaVersion": 3,
   "scanEvidence": "docs/bao-cao/SCAN_2026-10-03.md",
-  "baselineAcceptanceScope": "19/43 from build3; full native acceptance has not been repeated on build15",
+  "baselineAcceptanceScope": "19/43 historical build3; 295 automated cases plus scoped native builds16/17/18 do not qualify whole current build",
   "previousCandidateBuild4": {
     "sourceCommit": "4947ff7f821929a4982085a5611442f3ccfe20e8",
     "releaseBinaryUUID": "8A2E6A7C-4058-391B-A8F6-24F1BB32D380",
@@ -60,8 +67,8 @@
   },
   "workspaceIntegrationEvidence": "docs/bao-cao/HOP_NHAT_WORKSPACE_2026-10-03.md",
   "latestNativeCI": {
-    "status": "NOT_RUN_FOR_BUILD15",
-    "reason": "Local print branch not pushed; prior CI retained as historical only"
+    "status": "NOT_RUN_FOR_BUILD18",
+    "reason": "Local tester branch not pushed; previous CI evidence historical only"
   },
   "previousCandidateBuild5": {
     "sourceCommit": "218b788d04fb0bb6abd8bf3516e49409265eb435",
@@ -461,7 +468,7 @@
     "qualificationGatesUnchanged": true,
     "historicalOnly": true
   },
-  "trackedSourceFingerprintSHA256": "06fd4f31ab83f60aa4a261d46034d1680962720b87f060c0076f0c6610c5e443",
+  "trackedSourceFingerprintSHA256": "7a5ed5deddb8f561775c0f582424b1ad4a349dff7cdd46b758112e6590eeae6a",
   "workspaceUnifiedEvidence": "docs/bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md",
   "userFacingUpdatedDate": "2026-10-07",
   "latestLocalInstallation": "docs/bao-cao/bang-chung/PRINT-20261007/local-install-receipt.json",
@@ -509,5 +516,11 @@
   "printEvidence": "docs/bao-cao/IN_2026-10-07.md",
   "printNewTestsPassed": 16,
   "latestLocalDelivery": "docs/bao-cao/bang-chung/PRINT-20261007/delivery-receipt.json",
-  "latestLocalPackageCommit": "fef91281d42d122fdf4ad1167ad17c38b36093e6"
+  "latestLocalPackageCommit": "fef91281d42d122fdf4ad1167ad17c38b36093e6",
+  "previousCandidateBuild15": {
+    "sourceCommit": "40fa11ec20bee594e00083fec8c6ef0f29a7690b",
+    "releaseBinaryUUID": "DC5D2926-0756-3663-A59A-8355C3C437A3",
+    "evidence": "docs/bao-cao/bang-chung/PRINT-20261007/build-manifest.json"
+  },
+  "testerEvidence": "docs/bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-07.md"
 }

@@ -1,0 +1,91 @@
+Window: "Unknown", App: PhotoAxis.
+0 tờ ID: PDPrintPanel, Secondary Actions: Raise
+	1 nút chia tách
+		2 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+			3 bộ sưu tập (disabled)
+				4 phần (disabled)
+					5 container
+						6 hình ảnh
+						7 hình ảnh đã chọn
+						8 text Trang 1 / 2
+					9 container
+						10 hình ảnh
+						11 hình ảnh đã chọn
+						12 text Trang 2 / 2
+			13 thanh cuộn (settable, float) 0
+				14 chỉ báo giá trị (settable, float) 0
+				15 nút mũi tên tăng dần
+				16 nút mũi tên giảm dần
+				17 nút trang tăng dần
+				18 nút trang giảm dần
+		19 bộ chia tách (disabled, settable, float) 247
+		20 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+			21 container
+				22 trường văn bản (settable) Description: Bản sao, Value: 1, ID: CopiesTF
+				23 text Bản sao
+				24 máy tập đi bộ Description: bản sao, Value: 1, ID: CopiesStepper, Secondary Actions: Increment, Decrement
+					25 nút mũi tên tăng dần
+					26 nút mũi tên giảm dần
+				27 text Trang
+				28 trường văn bản (settable) Value: 1, ID: PRStart
+				29 text đến
+				30 trường văn bản (settable) Value: 1, ID: PREnd
+				31 text Chọn các trang từ thanh bên
+				32 nút radio Tất cả 2 trang, Value: 1, ID: PRAll
+				33 nút radio Phạm vi từ, Value: 0, ID: PR
+				34 nút radio Lựa chọn, Value: 0, ID: PRSelection
+				35 text Hai mặt
+				36 nút bật lên Value: Bật, ID: DuplexMenu
+				37 text Khổ giấy
+				38 nút bật lên Value: A4  210 nhân 297 mm, ID: PaperSizeMenu, Help: A4: 210 nhân 297 mm
+  Trên 4,20 mm  Dưới 4,20 mm
+  Trái 4,20 mm  Phải 4,20 mm
+				39 text Hướng
+				40 nút radio  Dọc, Value: 1, ID: PortraitButton
+				41 nút radio  Ngang, Value: 0, ID: LandscapeButton
+			42 container
+				43 text ID: M&QLabel, Value: Phương tiện & Chất lượng  Nguồn nạp: Tự động Chọn • Loại Phương tiện: Tự động Chọn • Chất lượng: Bình thường
+				44 tam giác hiển thị 0
+				45 text Value: Bố cục 1 trang/tờ, ID: LayoutLabel
+				46 tam giác hiển thị 0
+				47 text Value: Xử lý Giấy In chia bộ tờ • Tất cả các tờ, ID: PaperHandlingLabel
+				48 tam giác hiển thị 0
+				49 text Value: Hình mờ Tắt, ID: WatermarkLabel
+				50 tam giác hiển thị 0
+				51 text Value: Tùy chọn hoàn thiện Không có, ID: FinishingOptionsLabel
+				52 tam giác hiển thị 0
+				53 text Value: Thông tin máy in, ID: PrinterInfoLabel
+				54 tam giác hiển thị 0
+			55 thanh cuộn (settable, float) 0
+				56 chỉ báo giá trị (settable, float) 0
+				57 nút mũi tên tăng dần
+				58 nút mũi tên giảm dần
+				59 nút trang tăng dần
+				60 nút trang giảm dần
+		61 container
+			62 text Value: Máy in, ID: PDPrinterST
+			63 nút bật lên Value: RICOH IM 2500 (Macbook), ID: PDPrintersPopup
+			64 text Máy in đang ngoại tuyến. Đặt trước
+			65 nút bật lên Value: Cài đặt Mặc định, ID: PDPresetsPopup
+		66 nút Hủy, ID: PDCancel
+		67 nút Description: Trợ giúp, ID: PDHelp
+		68 container
+			69 nút PDF
+			70 nút menu PDF
+		71 nút In, ID: PDPrint
+72 menu bar
+	73 PhotoAxis
+	74 Tệp
+	75 Chỉnh sửa
+	76 Ảnh
+	77 Lớp
+	78 Văn bản
+	79 Xem
+	80 Cửa sổ
+	81 Trợ giúp
+
+Selected text: ```
+1
+```
+
+Note: Pay special attention to the content selected by the user. If the user asks a question or refers to the content they are looking at on-screen, they might be referring to the selected content (but they might be referring to something else that's visible, too).

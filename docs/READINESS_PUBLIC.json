@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "build": "14",
+  "build": "18",
   "R01": {
     "status": "BLOCKED_EXTERNAL",
     "evidence": [
@@ -69,9 +69,15 @@
       "docs/bao-cao/bang-chung/PRINT-20261007/build-manifest.json",
       "docs/bao-cao/bang-chung/PRINT-20261007/native-qa.json",
       "docs/bao-cao/bang-chung/PRINT-20261007/native-output-audit.json",
-      "docs/bao-cao/bang-chung/PRINT-20261007/local-install-receipt.json"
+      "docs/bao-cao/bang-chung/PRINT-20261007/local-install-receipt.json",
+      "docs/bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-07.md",
+      "docs/bao-cao/bang-chung/TESTER-20261007/build-manifest.json",
+      "docs/bao-cao/bang-chung/TESTER-20261007/native-qa.json",
+      "docs/bao-cao/bang-chung/TESTER-20261007/native-build18-output-audit.json",
+      "docs/bao-cao/bang-chung/TESTER-20261007/local-install-receipt.json",
+      "docs/bao-cao/bang-chung/TESTER-20261007/benchmark-provenance.json"
     ],
-    "reason": "Build15 In1 full287=280PASS/1knownTelexFAIL/6opt-inSKIP;16newprintPASS,18policy/Release/inventory/751VIENkeys577refsPASS. NativeVI initialinstalled preview/3x4/8copies/100reject/marks/SavePDF/nativeSavePDF checked with separateUUID. Finalguard+PDFstatus tested/Release/tree/codesign installed, but finalmanualVIEN/sheetUI blocked byMaclock. Native3pagePDFKit verified by finalhostedtest; physicalprinteroffline. All previous IME/macOS14/M1-16GB/non-Retina/fullquota/performance/MetalQoS/Scan/Paint/IDPhoto/signing/Gatekeeper gates retained;19/43 historicalbuild3. No remoteCI/deploy forbuild15."
+    "reason": "Build18 tester:295Debug288PASS/1knownTelexFAIL/6opt-inSKIP;6Release benchmarks separatelyPASS;unique294PASS/1FAIL. Six actual UI/output bugs corrected,8 new testsPASS;19Print/18policy/Release/755VIENkeys581refsPASS. Scoped native builds16/17/18 and independent output audits recorded perUUID; finalinstalled verified. OCR ROI one diacritic PARTIAL, hardwareIME/target/fullnative/fullquota/physicalprinter/longrun/MetalQoS/signing/Gatekeeper open.19/43 historicalbuild3; no remoteCI/deploy."
   },
   "R03": {
     "status": "CHUA_KIEM_CHUNG",
@@ -110,9 +116,11 @@
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-qa.json",
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/native-project-audit.json",
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/delivery-receipt.json",
-      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/distribution-manifest.json"
+      "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/distribution-manifest.json",
+      "docs/bao-cao/bang-chung/TESTER-20261007/build-manifest.json",
+      "docs/bao-cao/bang-chung/TESTER-20261007/local-install-receipt.json"
     ],
-    "reason": "Build13 arm64/minOS14/UUIDCBF0414E-F702-335B-86AC-DE33AFEA51CB/local ad-hoc Release verified; QA UUID/Core match. Delivery tree/executable/Core matches Release; sourceGPLv3 exact clean commit40e1fbc archive and DMG delivered. DeveloperID/notary/fullacceptance missing."
+    "reason": "Build18 arm64/minOS14/Release UUID DC942D3B-4555-34D0-B945-C3C028E0430B verified; installed version/executable/Core/tree/strict signature match. Local ad-hoc; DeveloperID/notary/fullacceptance missing."
   },
   "R04": {
     "status": "BLOCKED_EXTERNAL",

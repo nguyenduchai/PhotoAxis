@@ -1,0 +1,285 @@
+{
+  "method": "Poppler300DPI + pypdf resources/text + NumPy pixels + project ZIP/SHA",
+  "pdfs": [
+    {
+      "file": "vi-3x4-8-marks.pdf",
+      "sha256": "f1d5071bda17b149de3b80dc00d6534c5a89e6ee6547655cb3e8a857d1d6daee",
+      "pages": 1,
+      "pageChecks": [
+        {
+          "mediaBoxPoints": [
+            0.0,
+            0.0,
+            595.2756,
+            841.8898
+          ],
+          "imageDimensions": [
+            [
+              354,
+              472
+            ]
+          ]
+        }
+      ],
+      "selectableTextAbsent": true,
+      "embeddedFilesAbsent": true,
+      "rectangles300DPIPixels": [
+        [
+          271,
+          1261,
+          355,
+          473
+        ],
+        [
+          667,
+          1261,
+          355,
+          473
+        ],
+        [
+          1063,
+          1261,
+          355,
+          473
+        ],
+        [
+          1458,
+          1261,
+          355,
+          473
+        ],
+        [
+          1854,
+          1261,
+          355,
+          473
+        ],
+        [
+          667,
+          1774,
+          355,
+          473
+        ],
+        [
+          1063,
+          1774,
+          355,
+          473
+        ],
+        [
+          1458,
+          1774,
+          355,
+          473
+        ]
+      ]
+    },
+    {
+      "file": "vi-native-3x4-8-marks.pdf",
+      "sha256": "46b1d25870a96b02c78d8dff5c42b4d76943aba3708a2ce0b7513b620adfacb9",
+      "pages": 1,
+      "pageChecks": [
+        {
+          "mediaBoxPoints": [
+            0.0,
+            0.0,
+            595.2756,
+            841.8898
+          ],
+          "imageDimensions": [
+            [
+              354,
+              472
+            ]
+          ]
+        }
+      ],
+      "selectableTextAbsent": true,
+      "embeddedFilesAbsent": true,
+      "rectangles300DPIPixels": [
+        [
+          271,
+          1261,
+          355,
+          473
+        ],
+        [
+          667,
+          1261,
+          355,
+          473
+        ],
+        [
+          1063,
+          1261,
+          355,
+          473
+        ],
+        [
+          1458,
+          1261,
+          355,
+          473
+        ],
+        [
+          1854,
+          1261,
+          355,
+          473
+        ],
+        [
+          667,
+          1774,
+          355,
+          473
+        ],
+        [
+          1063,
+          1774,
+          355,
+          473
+        ],
+        [
+          1458,
+          1774,
+          355,
+          473
+        ]
+      ]
+    },
+    {
+      "file": "vi-privacy-print.pdf",
+      "sha256": "3a16fcc8b93446bcad4dcfbb7a8b97127524330ccaf29223f7fa7057290a2cce",
+      "pages": 1,
+      "pageChecks": [
+        {
+          "mediaBoxPoints": [
+            0.0,
+            0.0,
+            595.2756,
+            841.8898
+          ],
+          "imageDimensions": [
+            [
+              354,
+              472
+            ]
+          ]
+        }
+      ],
+      "selectableTextAbsent": true,
+      "embeddedFilesAbsent": true
+    },
+    {
+      "file": "vi-sheet-export.pdf",
+      "sha256": "55cd087c492a3e6eec35646ee40c7a9650754c33deba412dcea45bac977887a5",
+      "pages": 2,
+      "pageChecks": [
+        {
+          "mediaBoxPoints": [
+            0.0,
+            0.0,
+            595.276,
+            841.89
+          ],
+          "imageDimensions": [
+            [
+              2480,
+              3508
+            ]
+          ]
+        },
+        {
+          "mediaBoxPoints": [
+            0.0,
+            0.0,
+            595.276,
+            841.89
+          ],
+          "imageDimensions": [
+            [
+              2480,
+              3508
+            ]
+          ]
+        }
+      ],
+      "selectableTextAbsent": true,
+      "embeddedFilesAbsent": true
+    },
+    {
+      "file": "vi-sheet-native.pdf",
+      "sha256": "32481e7077b7b2532635a4eed577b61f1f8954689184bb541809d0be0ab0d688",
+      "pages": 2,
+      "pageChecks": [
+        {
+          "mediaBoxPoints": [
+            0.0,
+            0.0,
+            595.2756,
+            841.8898
+          ],
+          "imageDimensions": [
+            [
+              2480,
+              3508
+            ]
+          ]
+        },
+        {
+          "mediaBoxPoints": [
+            0.0,
+            0.0,
+            595.2756,
+            841.8898
+          ],
+          "imageDimensions": [
+            [
+              2480,
+              3508
+            ]
+          ]
+        }
+      ],
+      "selectableTextAbsent": true,
+      "embeddedFilesAbsent": true
+    }
+  ],
+  "privacy": {
+    "coverXYWH": [
+      181,
+      82,
+      85,
+      111
+    ],
+    "outsidePixelsUnchanged": true,
+    "coverOpaqueBlack": true,
+    "projectRetainsOriginalSources": true,
+    "flattenedPNGSize": [
+      354,
+      472
+    ],
+    "sha256": "310441b4a608b7a5f28fe02d044fbe6ee9606da76db37f23294d12b02e7700bc"
+  },
+  "sourceProjectsUnchanged": {
+    "native-id-3x4.paxis": "f59ddcaea5e70bb6e652ef4e1c4253bed89fe96546abbc211ab04c03d96ba275",
+    "native-id-4x6.paxis": "2c938f4c0bbae5c8e9bf63a735f24b9d4ba570aa712d03fdfc47842c6ef0d613"
+  },
+  "ocr": {
+    "wholeExact": true,
+    "roiExcludesFourthLine": true,
+    "roiExact": false,
+    "expectedROI": [
+      "HỒ SƠ ĐIỀU TRA",
+      "Tài liệu kiểm thử tiếng Việt",
+      "Không suy đoán phần không đọc được"
+    ],
+    "actualROI": [
+      "HÒ SƠ ĐIỀU TRA",
+      "Tài liệu kiểm thử tiếng Việt",
+      "Không suy đoán phần không đọc được"
+    ],
+    "manualReviewRequired": true
+  },
+  "rejectedNupOutputAbsent": true
+}

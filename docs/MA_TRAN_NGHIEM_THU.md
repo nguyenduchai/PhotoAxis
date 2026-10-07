@@ -1,3 +1,11 @@
+# Ma trận A01–A43 — cập nhật tester build 18, 07/10/2026
+
+Toàn bộ295 ca tự động hiện có đã chạy:288PASS/1TelexFAIL/6opt-inSKIP; sáu benchmark Release riêngPASS (unique294PASS/1FAIL). 6 lỗi được sửa/8ca mớiPASS;19Print/18policy/Release/localizationPASS. Native build16/17 và bản18 cài Applications có scope/UUID riêng, output audit độc lập. Maclock không còn chặn native Print/Sheet. OCR ROI một dấu sai/PARTIAL, hardwareIME/máyđích/fullquota/longrun/printer/signing/Gatekeeper vẫn mở. **19/43 vẫn là build3 lịch sử, chưa nâng nghiệm thu toàn bộ bản18.**
+
+[Báo cáo](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-07.md), [inventory từng ca](bao-cao/bang-chung/TESTER-20261007/test-case-inventory.json), [native scope](bao-cao/bang-chung/TESTER-20261007/native-qa.json). Các phần dưới là lịch sử và bảng nghiệm thu tổng hợp chưa đóng.
+
+---
+
 # Ma trận A01–A43 — cập nhật In1 build15, 07/10/2026
 
 16caIn mớiPASS,full287=280PASS/1knownTelexFAIL/6opt-inSKIP,Release/policy/inventory/localizationPASS. In ảnh/PPI/PDF/native3page/quota/modelHistoryđã kiểmtheo phạm vi;VI trướcguard cóbằng chứngUUID riêng. FinalmanualVIEN/Sheet UI bịMaclockchặn; máyin vật lýngoại tuyến. CàiApplications/strict/tree verified, khôngcoi làfullnative/GatekeeperPASS. [Báo cáo](bao-cao/IN_2026-10-07.md), [evidence](bao-cao/bang-chung/PRINT-20261007/README.md). **19/43 vẫn là nghiệmthu build3 lịch sử**, không tăng theo sốunit tests/chức năngmới;publicmachine/IME/performance/40MP/ký/cài sạch cònmở.

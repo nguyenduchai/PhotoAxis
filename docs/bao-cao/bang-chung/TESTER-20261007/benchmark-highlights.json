@@ -1,0 +1,27 @@
+{
+  "build": 18,
+  "open24MPMaxSeconds": 0.09400495834415779,
+  "export24MPPNGMaxSeconds": 0.3568386666593142,
+  "interactionWorkerP95Milliseconds": {
+    "pan": 11.589083354920149,
+    "perspectiveCorner": 16.219791665207595,
+    "slider": 9.12487501045689,
+    "zoom": 9.832166688283905
+  },
+  "recoveryFiveTabsSeconds": 10.619263833359582,
+  "export40MPSeconds": 1.3267412083223462,
+  "rssHighWaterBytes": 2816278528,
+  "decodedCacheEmptyAfterEveryCycle": true,
+  "presentationCount": 147,
+  "presentationP95Milliseconds": 39.10550000728108,
+  "hostedFPS": [
+    49.211411734773,
+    54.844629328048306,
+    56.14880207034406,
+    53.96324717486736,
+    54.26279033305368
+  ],
+  "applicationActive": true,
+  "windowKey": true,
+  "scope": "Visible floating hosted-test MTKView, after an observed full-quality drawable; unique synthetic pan requests only. Foreground/occlusion recorded separately; NOT normal-window physical mouse latency or M1/16GB qualification"
+}

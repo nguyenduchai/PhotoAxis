@@ -1,3 +1,17 @@
+# Kiểm thử toàn ứng dụng — build 18, 07/10/2026
+
+Đã sửa 6 lỗi UI/đầu ra, 8 ca mới PASS; full295=288PASS/1TelexFAIL/6benchmarkSKIP, sáu benchmark Release riêngPASS. Bản18 đã cài và kiểm native theo scope. [Báo cáo](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-07.md).
+
+- **A22/IME:** synthetic Telex vẫn FAIL; đối chứng NSTextView nguyên bản cũng nhận chuỗi ASCII không dấu. Chưa chứng nhận hardware/WindowServer Telex/VNI/composition; không coi paste là nghiệm thu bộ gõ.
+- **OCR:** whole fixture đúng; ROI sai HÒ thay HỒ dù phạm vi đúng. Người dùng kiểm/sửa kết quả; chưa chứng nhận mọi dữ liệu và cold/warm latency trên mọi macOS đích.
+- **PERF-01/02/03:** `MDB_MAP_FULL`, một QoS warning ExportTests, hosted49,21–56,15FPS/p9539,11ms; không nhận native60FPS/physical-input/long-run/leak-free/máyM1-16GB. Quota lifecycle5vòng/cache=0 chỉ scope đã đo.
+- **Quota/data:** 100 ảnh nhỏ/17 trang và byte128MiB boundary đã kiểm; 100×4MP/PDF256MiB, full50pageScan/paint/privacy/face-positive và chân dung/phông xanh/giấy thực đa dạng trên máy đích còn mở.
+- **Print/public:** final native VI image/PhotoSheet/PDF/guard/status không còn bị Maclock chặn. Physical printer offline; driver/giấy/màu/full40MP vẫn chưa kiểm. DeveloperID/notary/Gatekeeper cài sạch/macOS14/non-Retina/full A01–A43 còn thiếu;19/43 làbuild3 lịch sử, `releaseReady=false`. Không CI remote/deploy build18.
+
+Các mục dưới giữ làm lịch sử theo phiên bản; không dùng trạng thái Maclock/build cũ cho bản hiện tại.
+
+---
+
 # In1 — build15, 07/10/2026
 
 287ca:280PASS/1knownTelexFAIL/6opt-inSKIP;16caInPASS/Release/18policy/751VIENkeys–577refsPASS. [Báo cáo](bao-cao/IN_2026-10-07.md).

@@ -1,0 +1,66 @@
+Window: "Ảnh thẻ cá nhân — PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường Ảnh thẻ cá nhân — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên Description: Xuất nhanh, ID: export.quick
+	2 text Bàn tay
+	3 nút Vừa màn hình
+	4 nút 100%
+	5 text Kéo hoặc cuộn để di chuyển canvas
+	6 nút (disabled) Hủy, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.cancel
+	7 nút (disabled) Áp dụng, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.apply
+	8 nút Description: Đổi công cụ giữa một và hai cột, ID: tools.columns
+	9 nút Description: Di chuyển (V), ID: tool.move
+	10 nút Description: Vùng chọn, Help: Kéo chọn · Shift: hình cân đối · ⌘D: bỏ chọn, ID: tool.marqueeRectangle
+	11 nút Description: Nhóm cắt xén, Help: Cắt xén (C). Kéo góc/cạnh hoặc di chuyển khung; Return áp dụng, Escape hủy., ID: tool.crop
+	12 nút Description: Cọ vẽ (B), ID: tool.brush
+	13 nút Description: Tẩy (E), ID: tool.eraser
+	14 nút Description: Đóng dấu sao chép (S), ID: tool.cloneStamp
+	15 nút Description: Lấy mẫu màu (I), ID: tool.eyedropper
+	16 nút Description: Văn bản (T), ID: tool.type
+	17 nút Description: Nhóm hình dạng, Help: Kéo để vẽ; Shift ràng buộc. Sửa màu/viền trong Thuộc tính. Return áp dụng., ID: tool.rectangle
+	18 nút Description: Bàn tay (H), ID: tool.hand
+	19 nút Description: Thu phóng (Z), ID: tool.zoom
+	20 bảng màu Description: Màu nền, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	21 bảng màu Description: Màu tiền cảnh, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	22 nút chuyển đổi Ảnh thẻ cá nhân, Value: on
+	23 nút Đóng tab
+	24 trường văn bản (settable) Description: Thu phóng, Value: 301,69 %
+	25 text Value: 354 × 472 px · 300,00 PPI · Đã lưu sRGB cm, ID: workspace.taskStatus
+	26 nút chuyển đổi Chỉnh sửa, Value: off, ID: workspace.page.edit
+	27 nút chuyển đổi OCR tiếng Việt, Value: off, ID: workspace.page.ocr
+	28 nút chuyển đổi Bảng ảnh, Value: off, ID: workspace.page.sheet
+	29 nút chuyển đổi Làm mờ/che, Value: on, ID: workspace.page.privacy
+	30 nút chuyển đổi Ảnh thẻ, Value: off, ID: workspace.page.idphoto
+	31 text Value: Kéo chọn vùng; xem trước làm mờ hoặc che trực tiếp., ID: workspace.pageHelp
+	32 nút Description: Thu gọn các bảng, ID: sidebar.collapse
+	33 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+		34 text Làm mờ/che Kéo trên ảnh để thêm vùng cần bảo mật. Có thể chọn nhiều vùng và thay đổi chế độ để xem trực tiếp trước khi chốt. Cách bảo mật
+		35 nút bật lên Description: Cách bảo mật, Value: Che đen — nội dung nhạy cảm, ID: privacy.mode
+		36 text Mức độ làm mờ / khảm
+		37 thanh trượt (disabled) Description: Mức độ làm mờ / khảm, Value: 50, ID: privacy.strength, Secondary Actions: Increment, Decrement
+			38 chỉ báo giá trị 50
+		39 nút Chọn vùng trên ảnh, ID: privacy.select
+		40 nút Gợi ý vùng gương mặt, ID: privacy.findFaces
+		41 nút Bỏ vùng cuối, ID: privacy.removeLast
+		42 nút Bỏ tất cả vùng, ID: privacy.clear
+		43 nút Chốt làm mờ/che, ID: privacy.apply
+		44 nút Hủy vùng đang chọn, ID: privacy.cancel
+		45 text Che đen phù hợp cho chữ cần giữ kín; làm mờ có thể còn nhận ra nội dung. Gợi ý gương mặt cần kiểm tra thủ công. Sau khi chốt, vùng bảo mật là lớp khóa. Chia sẻ bằng ảnh PNG/JPEG hoặc PDF đã gộp; tệp .paxis vẫn giữ ảnh gốc. Kiểm tra lại nếu di chuyển nội dung bên dưới. Hãy áp dụng hoặc hủy bản xem trước làm mờ/che hoặc tách nền trước khi lưu, xuất hay in. Bản xem trước chưa được ghi vào tài liệu.
+		46 thanh cuộn (disabled, settable, float) 0
+	47 bộ chia tách Description: Độ rộng bảng, Help: Kéo để đổi độ rộng bảng. Dùng phím mũi tên khi có focus., Value: 300, Secondary Actions: Increment, Decrement
+	48 nút Quay lại chỉnh sửa, ID: workspace.returnEditor
+	49 nút đóng
+	50 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	51 nút thu nhỏ
+	52 text Ảnh thẻ cá nhân — PhotoAxis
+53 menu bar
+	54 PhotoAxis
+	55 Tệp
+	56 Chỉnh sửa
+	57 Ảnh
+	58 Lớp
+	59 Văn bản
+	60 Xem
+	61 Cửa sổ
+	62 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường Ảnh thẻ cá nhân — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

@@ -1,0 +1,91 @@
+Window: "Ảnh thẻ cá nhân — PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường Ảnh thẻ cá nhân — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên Description: Xuất nhanh, ID: export.quick
+	2 text Bàn tay
+	3 nút Vừa màn hình
+	4 nút 100%
+	5 text Kéo hoặc cuộn để di chuyển canvas
+	6 nút (disabled) Hủy, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.cancel
+	7 nút (disabled) Áp dụng, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.apply
+	8 nút Description: Đổi công cụ giữa một và hai cột, ID: tools.columns
+	9 nút Description: Di chuyển (V), ID: tool.move
+	10 nút Description: Vùng chọn, Help: Kéo chọn · Shift: hình cân đối · ⌘D: bỏ chọn, ID: tool.marqueeRectangle
+	11 nút Description: Nhóm cắt xén, Help: Cắt xén (C). Kéo góc/cạnh hoặc di chuyển khung; Return áp dụng, Escape hủy., ID: tool.crop
+	12 nút Description: Cọ vẽ (B), ID: tool.brush
+	13 nút Description: Tẩy (E), ID: tool.eraser
+	14 nút Description: Đóng dấu sao chép (S), ID: tool.cloneStamp
+	15 nút Description: Lấy mẫu màu (I), ID: tool.eyedropper
+	16 nút Description: Văn bản (T), ID: tool.type
+	17 nút Description: Nhóm hình dạng, Help: Kéo để vẽ; Shift ràng buộc. Sửa màu/viền trong Thuộc tính. Return áp dụng., ID: tool.rectangle
+	18 nút Description: Bàn tay (H), ID: tool.hand
+	19 nút Description: Thu phóng (Z), ID: tool.zoom
+	20 bảng màu Description: Màu nền, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	21 bảng màu Description: Màu tiền cảnh, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	22 nút chuyển đổi Ảnh thẻ cá nhân, Value: on
+	23 nút Đóng tab
+	24 trường văn bản (settable) Description: Thu phóng, Value: 301,69 %
+	25 text Value: 354 × 472 px · 300,00 PPI · Đã lưu sRGB cm, ID: workspace.taskStatus
+	26 nút chuyển đổi Chỉnh sửa, Value: off, ID: workspace.page.edit
+	27 nút chuyển đổi OCR tiếng Việt, Value: off, ID: workspace.page.ocr
+	28 nút chuyển đổi Bảng ảnh, Value: on, ID: workspace.page.sheet
+	29 nút chuyển đổi Làm mờ/che, Value: off, ID: workspace.page.privacy
+	30 nút chuyển đổi Ảnh thẻ, Value: off, ID: workspace.page.idphoto
+	31 text Value: Thêm ảnh, viết chú thích và xuất bảng ảnh A4., ID: workspace.pageHelp
+	32 nút Description: Thu gọn các bảng, ID: sidebar.collapse
+	33 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+		34 text Bảng ảnh Thêm ảnh đang mở hoặc nhiều tệp. Chọn từng ảnh để ghi chú thích, đổi thứ tự; bản xem trước A4 cập nhật tự động.
+		35 nút Thêm ảnh đang mở, ID: sheet.addCurrent
+		36 nút Thêm tệp ảnh…, ID: sheet.addFiles
+		37 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+			38 bảng sheet.photos
+				39 row (selectable)
+					40 ô 1. Ảnh thẻ cá nhân
+				41 row (selected)
+					42 ô (selected) 2. Ảnh thẻ cá nhân
+				43 row (selectable)
+					44 ô 3. Ảnh thẻ cá nhân
+			45 thanh cuộn (disabled, settable, float) 0
+		46 nút Lên, ID: sheet.up
+		47 nút Xuống, ID: sheet.down
+		48 nút Bỏ ảnh, ID: sheet.remove
+		49 text Chú thích ảnh được chọn
+		50 trường văn bản (settable) Description: Chú thích ảnh được chọn, Value: Vùng che đã chốt — fixture QA, ID: sheet.caption
+		51 text Tiêu đề bảng ảnh
+		52 trường văn bản (settable) Description: Tiêu đề bảng ảnh, Value: BẢNG ẢNH, ID: sheet.title
+		53 text Ghi chú chung
+		54 trường văn bản (settable) Description: Ghi chú chung, ID: sheet.note
+		55 text Số ảnh mỗi trang
+		56 nút bật lên Description: Số ảnh mỗi trang, Value: 2, ID: sheet.perPage
+		57 text Hướng giấy A4
+		58 nút bật lên Description: Hướng giấy A4, Value: Dọc, ID: sheet.orientation
+		59 hộp kiểm In tên tệp dưới ảnh, Value: 0, ID: sheet.fileNames
+		60 text Trang xem trước
+		61 nút bật lên Description: Trang xem trước, Value: Trang 1 / 2, ID: sheet.page
+		62 nút Xuất toàn bộ PDF…, ID: sheet.exportPDF
+		63 nút Xuất trang này PNG…, ID: sheet.exportPNG
+		64 nút In bảng ảnh…, ID: sheet.print
+		65 text PDF: tất cả trang. PNG: trang đang xem. Ảnh giữ đúng tỷ lệ, không cắt; xuất 300 PPI. Bản nháp chỉ giữ trong phiên làm việc. Đã chuyển lệnh in cho macOS. Kiểm tra hàng đợi của máy in để biết kết quả.
+		66 thanh cuộn (settable, float) 0
+			67 chỉ báo giá trị (settable, float) 0
+			68 nút mũi tên tăng dần
+			69 nút mũi tên giảm dần
+			70 nút trang tăng dần
+			71 nút trang giảm dần
+	72 bộ chia tách Description: Độ rộng bảng, Help: Kéo để đổi độ rộng bảng. Dùng phím mũi tên khi có focus., Value: 300, Secondary Actions: Increment, Decrement
+	73 nút Quay lại chỉnh sửa, ID: workspace.returnEditor
+	74 nút đóng
+	75 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	76 nút thu nhỏ
+	77 text Ảnh thẻ cá nhân — PhotoAxis
+78 menu bar
+	79 PhotoAxis
+	80 Tệp
+	81 Chỉnh sửa
+	82 Ảnh
+	83 Lớp
+	84 Văn bản
+	85 Xem
+	86 Cửa sổ
+	87 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường Ảnh thẻ cá nhân — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
