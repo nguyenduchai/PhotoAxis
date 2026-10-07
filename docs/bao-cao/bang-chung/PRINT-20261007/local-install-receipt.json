@@ -16,5 +16,9 @@
   "quitMethod": "Native normal Cmd-Q; no force quit or discarded user documents",
   "signing": "local ad-hoc; not Developer ID/notarized",
   "publicReady": false,
-  "intermediateBuild15Backup": "$BUILD_ROOT/InstalledBackups/2026-10-07-build15-preview-before-final-c34e9adc/PhotoAxis.app"
+  "intermediateBuild15Backup": "$BUILD_ROOT/InstalledBackups/2026-10-07-build15-preview-before-final-c34e9adc/PhotoAxis.app",
+  "sourceCommit": "40fa11ec20bee594e00083fec8c6ef0f29a7690b",
+  "nativeLaunchVerified": false,
+  "nativeLaunchStatus": "CHUA_KIEM_CHUNG: final CUA launch blocked by Mac lock",
+  "priorNativeVIUUID": "1BB10799-38AA-3879-A861-18ADBB125CF7"
 }

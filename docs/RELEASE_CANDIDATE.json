@@ -3,7 +3,7 @@
   "build": "15",
   "specification": "1.0-draft.3",
   "schemaVersion": 1,
-  "sourceCommit": "11f6aafef40c177f90ae3521a12c94289d4d72c2",
+  "sourceCommit": "40fa11ec20bee594e00083fec8c6ef0f29a7690b",
   "sourceFingerprintSHA256": "44a85d7568f38993f450979be7da785a0592a3b460e9109ad7b0600ec63d18c7",
   "releaseBinaryUUID": "DC5D2926-0756-3663-A59A-8355C3C437A3",
   "binarySHA256": "02dea597452385f1a98590d9353a9061ae0f5ef256db13834231a8b0c3010d83",
@@ -211,7 +211,7 @@
     "targetHardwareQualified": false,
     "beforeFinalSettingsOnlyValidationFix": true
   },
-  "compiledProductCodeCommit": "11f6aafef40c177f90ae3521a12c94289d4d72c2",
+  "compiledProductCodeCommit": "40fa11ec20bee594e00083fec8c6ef0f29a7690b",
   "compiledSourceFingerprintSHA256": "44a85d7568f38993f450979be7da785a0592a3b460e9109ad7b0600ec63d18c7",
   "previousCandidateBuild9": {
     "sourceCommit": "b1828300ed9eaf54119bf7e01ec256364867cfff",
@@ -461,7 +461,7 @@
     "qualificationGatesUnchanged": true,
     "historicalOnly": true
   },
-  "trackedSourceFingerprintSHA256": "dd6481aad7a494075d8dc783ec511aec1a14843133131b340f9376f57ae1e878",
+  "trackedSourceFingerprintSHA256": "06fd4f31ab83f60aa4a261d46034d1680962720b87f060c0076f0c6610c5e443",
   "workspaceUnifiedEvidence": "docs/bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md",
   "userFacingUpdatedDate": "2026-10-07",
   "latestLocalInstallation": "docs/bao-cao/bang-chung/PRINT-20261007/local-install-receipt.json",
