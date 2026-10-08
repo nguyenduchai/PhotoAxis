@@ -1,0 +1,183 @@
+<div id="pa-settings-preview" class="viz-dotted-background">
+  <div class="pa-window" aria-label="Thiết kế Cài đặt PhotoAxis">
+    <div class="pa-titlebar"><span class="pa-brand">PhotoAxis</span><span>Cài đặt</span><span class="pa-preview">Bản đề xuất</span></div>
+    <div class="pa-layout">
+      <aside class="pa-sidebar">
+        <label class="pa-search"><i data-lucide="search" aria-hidden="true"></i><input id="pa-settings-search" type="search" placeholder="Tìm cài đặt…" aria-label="Tìm cài đặt"></label>
+        <nav class="pa-navigation" aria-label="Nhóm cài đặt"></nav>
+        <div class="pa-version">1.0.0 (18)<span>Native macOS · Offline</span></div>
+      </aside>
+      <main class="pa-main">
+        <header class="pa-heading"><i data-lucide="palette" aria-hidden="true"></i><div><h2 id="pa-section-title">Giao diện</h2><p id="pa-section-help">Diện mạo và ngôn ngữ của PhotoAxis.</p></div></header>
+        <div id="pa-settings-content"></div>
+      </main>
+    </div>
+    <footer class="pa-footer"><span id="pa-preview-status" role="status" aria-live="polite">Bản xem trước · Chưa áp dụng vào ứng dụng</span><button class="pa-reset cursor-interaction" type="button">Khôi phục mục này</button></footer>
+  </div>
+</div>
+<style>
+#pa-settings-preview{padding:18px 8px; background-color:transparent}
+#pa-settings-preview .pa-window{--pa-bg:light-dark(#fafafa,#252525);--pa-side:light-dark(#f0f0f2,#202020);--pa-line:light-dark(#dddde1,#3f3f43);--pa-text:light-dark(#242426,#efeff1);--pa-secondary:light-dark(#606067,#b1b1b8);--pa-control:light-dark(#ffffff,#353537);--pa-accent:light-dark(#1766ce,#88b6ff);--pa-selected:light-dark(#e0eafa,#344357);--pa-selected-text:light-dark(#1555ac,#c0d8ff);color-scheme:light dark;background:var(--pa-bg);color:var(--pa-text);border:1px solid var(--pa-line);border-radius:12px;overflow:hidden;font:400 13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 8px 30px light-dark(#00000012,#00000030)}
+#pa-settings-preview .pa-titlebar{display:flex;gap:20px;align-items:center;padding:14px 18px;background:var(--pa-side);border-bottom:1px solid var(--pa-line);padding-right:100px;flex-wrap:wrap}
+#pa-settings-preview .pa-brand{font-weight:500}
+#pa-settings-preview .pa-preview{font-size:11px;color:var(--pa-secondary);border-left:1px solid var(--pa-line);padding-left:14px}
+#pa-settings-preview .pa-layout{display:grid;grid-template-columns:180px minmax(0,1fr);min-height:475px}
+#pa-settings-preview .pa-sidebar{background:var(--pa-side);padding:18px 12px 14px;border-right:1px solid var(--pa-line);display:flex;flex-direction:column;gap:18px;min-width:0}
+#pa-settings-preview .pa-search{display:flex;align-items:center;gap:7px;background:var(--pa-control);border:1px solid var(--pa-line);border-radius:6px;padding:7px 8px}
+#pa-settings-preview .pa-search svg{width:14px;height:14px;flex-shrink:0;color:var(--pa-secondary)}
+#pa-settings-preview .pa-search input{font:inherit;color:var(--pa-text);border:0;background:transparent;padding:0;min-width:0;width:100%}
+#pa-settings-preview .pa-search input::placeholder{color:var(--pa-secondary)}
+#pa-settings-preview .pa-navigation{display:flex;flex-direction:column;gap:4px}
+#pa-settings-preview .pa-nav{border:0;background:transparent;color:var(--pa-text);font:inherit;text-align:left;display:flex;align-items:center;gap:9px;padding:10px 9px;border-radius:6px;min-width:0}
+#pa-settings-preview .pa-nav[aria-current="page"]{background:var(--pa-selected);color:var(--pa-selected-text);font-weight:500}
+#pa-settings-preview .pa-nav svg{width:16px;height:16px;flex-shrink:0}
+#pa-settings-preview .pa-version{margin-top:auto;font-size:11px;color:var(--pa-secondary);padding:8px 9px 0}
+#pa-settings-preview .pa-version span{display:block;margin-top:3px}
+#pa-settings-preview .pa-main{padding:24px 24px 18px;min-width:0}
+#pa-settings-preview .pa-heading{display:flex;gap:12px;align-items:center;margin-bottom:24px}
+#pa-settings-preview .pa-heading>svg{width:24px;height:24px;color:var(--pa-secondary);flex-shrink:0}
+#pa-settings-preview h2{font-size:20px;font-weight:500;line-height:1.2;margin:0}
+#pa-settings-preview .pa-heading p{font-size:12px;color:var(--pa-secondary);margin:6px 0 0}
+#pa-settings-preview .pa-group{margin-bottom:24px}
+#pa-settings-preview .pa-group h3{font-size:12px;font-weight:500;margin:0 0 5px;color:var(--pa-secondary)}
+#pa-settings-preview .pa-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,150px);gap:16px;padding:var(--pa-row-space,14px) 0;border-bottom:1px solid var(--pa-line);align-items:center}
+#pa-settings-preview .pa-row:last-child{border-bottom:0}
+#pa-settings-preview .pa-row-label{display:block;font-weight:500;overflow-wrap:anywhere}
+#pa-settings-preview .pa-description{font-size:11px;color:var(--pa-secondary);margin:4px 0 0;overflow-wrap:anywhere}
+#pa-settings-preview .pa-new{display:inline-block;font-size:11px;font-weight:400;margin-left:6px;border:1px solid var(--pa-line);border-radius:4px;padding:0 4px;color:var(--pa-secondary)}
+#pa-settings-preview select,#pa-settings-preview input[type="number"]{font:inherit;border:1px solid var(--pa-line);color:var(--pa-text);background:var(--pa-control);border-radius:6px;padding:6px 8px;width:100%;box-sizing:border-box;min-width:0}
+#pa-settings-preview input[type="checkbox"]{width:17px;height:17px;margin:0;accent-color:var(--pa-accent);justify-self:end}
+#pa-settings-preview .pa-checkbox-control{display:flex;justify-content:flex-end}
+#pa-settings-preview input[type="range"]{width:100%;margin:0;accent-color:var(--pa-accent)}
+#pa-settings-preview .pa-value{font-variant-numeric:tabular-nums;display:block;text-align:right;font-size:11px;color:var(--pa-secondary);margin-top:3px}
+#pa-settings-preview .pa-effect{font-size:11px;color:var(--pa-secondary);border-top:1px solid var(--pa-line);padding-top:14px;margin:4px 0 0}
+#pa-settings-preview .pa-theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+#pa-settings-preview .pa-theme{font:inherit;color:var(--pa-text);background:var(--pa-control);border:1px solid var(--pa-line);border-radius:8px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0;font-size:12px}
+#pa-settings-preview .pa-theme svg{width:20px;height:20px}
+#pa-settings-preview .pa-theme[aria-pressed="true"]{border-color:var(--pa-accent);background:var(--pa-selected);color:var(--pa-selected-text)}
+#pa-settings-preview .pa-theme-caption{font-size:11px;color:var(--pa-secondary);margin:0}
+#pa-settings-preview .pa-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 18px;border-top:1px solid var(--pa-line);background:var(--pa-side);flex-wrap:wrap}
+#pa-settings-preview .pa-footer span{font-size:11px;color:var(--pa-secondary)}
+#pa-settings-preview .pa-reset{font:inherit;color:var(--pa-text);background:var(--pa-control);border:1px solid var(--pa-line);border-radius:6px;padding:6px 10px}
+#pa-settings-preview .pa-shortcut{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid var(--pa-line)}
+#pa-settings-preview kbd{font:400 12px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--pa-secondary);white-space:nowrap}
+#pa-settings-preview .pa-empty{color:var(--pa-secondary);padding:20px 0}
+#pa-settings-preview [hidden]{display:none!important}
+@media(max-width:620px){#pa-settings-preview .pa-layout{grid-template-columns:1fr}#pa-settings-preview .pa-sidebar{border-right:0;border-bottom:1px solid var(--pa-line);gap:10px}#pa-settings-preview .pa-navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}#pa-settings-preview .pa-version{display:none}#pa-settings-preview .pa-main{padding:20px 18px}#pa-settings-preview .pa-layout{min-height:0}#pa-settings-preview .pa-heading{margin-bottom:20px}}
+@media(max-width:390px){#pa-settings-preview .pa-row{grid-template-columns:1fr;gap:10px}#pa-settings-preview .pa-row.pa-toggle-row{grid-template-columns:minmax(0,1fr) 24px}#pa-settings-preview .pa-titlebar{gap:12px;padding-right:80px}#pa-settings-preview .pa-preview{border-left:0;padding-left:0}#pa-settings-preview .pa-theme-options{gap:5px}#pa-settings-preview .pa-theme{font-size:11px}#pa-settings-preview .pa-footer{padding:12px}}
+@media(pointer:coarse){#pa-settings-preview .pa-nav,#pa-settings-preview .pa-reset{min-height:44px}#pa-settings-preview select,#pa-settings-preview input[type="number"],#pa-settings-preview .pa-search input{font-size:16px}#pa-settings-preview .pa-checkbox-control{min-height:44px;align-items:center}}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('pa-settings-preview');
+  const win = root.querySelector('.pa-window');
+  const groups = [
+    {id:'interface',label:'Giao diện',icon:'palette',help:'Diện mạo và ngôn ngữ của PhotoAxis.',sections:[
+      {title:'Diện mạo',rows:[]},
+      {title:'Ngôn ngữ & hướng dẫn',rows:[
+        {id:'language',label:'Ngôn ngữ',help:'Áp dụng khi mở lại ứng dụng.',type:'select',values:['Theo hệ thống','Tiếng Việt','English'],value:'Theo hệ thống'},
+        {id:'tooltips',label:'Gợi ý công cụ',help:'Hiện tên công cụ và phím tắt khi rê chuột.',type:'toggle',value:true,new:true}
+      ]}]},
+    {id:'workspace',label:'Không gian',icon:'panels-top-left',help:'Sắp xếp bảng công cụ và nền vùng ảnh.',sections:[
+      {title:'Bảng điều khiển',rows:[
+        {id:'panelWidth',label:'Chiều rộng bảng',help:'Từ 260 đến 420 pt.',type:'number',value:300,min:260,max:420,unit:'pt'},
+        {id:'columns',label:'Thanh công cụ',type:'select',values:['Một cột','Hai cột'],value:'Một cột'},
+        {id:'panelVisible',label:'Hiện bảng điều khiển',type:'toggle',value:true}
+      ]},
+      {title:'Thước & nền vùng ảnh',rows:[
+        {id:'rulers',label:'Hiện thước',type:'toggle',value:true},
+        {id:'units',label:'Đơn vị thước',type:'select',values:['Pixel (px)','Milimét (mm)','Centimét (cm)','Inch (in)'],value:'Pixel (px)'},
+        {id:'canvasBackground',label:'Nền vùng ảnh',type:'select',values:['Xám tối','Xám trung tính','Xám sáng'],value:'Xám tối'},
+        {id:'transparency',label:'Lưới trong suốt',type:'toggle',value:true},
+        {id:'gridSize',label:'Kích thước ô lưới',type:'select',values:['Nhỏ','Vừa','Lớn'],value:'Vừa'}
+      ]}]},
+    {id:'tools',label:'Công cụ',icon:'paintbrush',help:'Mặc định cho cọ và phản hồi con trỏ.',sections:[
+      {title:'Con trỏ',rows:[{id:'brushOutline',label:'Hiện vòng kích thước cọ',help:'Dùng cho Cọ, Tẩy và Clone Stamp.',type:'toggle',value:true}]},
+      {title:'Cọ mặc định',rows:[
+        {id:'brushSize',label:'Kích thước',type:'range',value:40,min:1,max:1000,unit:'px'},
+        {id:'brushHardness',label:'Độ cứng',type:'range',value:80,min:0,max:100,unit:'%'},
+        {id:'brushOpacity',label:'Độ đậm',type:'range',value:100,min:0,max:100,unit:'%'},
+        {id:'aligned',label:'Clone Stamp liên tục',help:'Giữ độ lệch điểm mẫu giữa các nét.',type:'toggle',value:true}
+      ]}]},
+    {id:'files',label:'Tệp & Phục hồi',icon:'folder-open',help:'Bảo vệ phiên làm việc và cách mở ảnh.',sections:[
+      {title:'Phục hồi phiên làm việc',rows:[
+        {id:'recovery',label:'Chu kỳ bản phục hồi',help:'Bản phục hồi riêng; không thay lệnh Lưu dự án.',type:'select',values:['10 giây','30 giây','60 giây'],value:'10 giây'}
+      ]},
+      {title:'Khi mở ảnh',rows:[
+        {id:'openZoom',label:'Mức zoom ban đầu',help:'Chỉ áp dụng cho ảnh hoặc dự án vừa mở.',type:'select',values:['Vừa cửa sổ','100%'],value:'Vừa cửa sổ',new:true}
+      ]}]},
+    {id:'output',label:'Xuất & In',icon:'printer',help:'Mặc định cho các hộp thoại xuất và in mới.',sections:[
+      {title:'Xuất ảnh',rows:[
+        {id:'exportFormat',label:'Định dạng',type:'select',values:['PNG','JPEG'],value:'PNG'},
+        {id:'jpegQuality',label:'Chất lượng JPEG',help:'Chỉ dùng khi xuất JPEG.',type:'range',value:90,min:1,max:100,unit:'%'},
+        {id:'linked',label:'Giữ tỷ lệ kích thước',type:'toggle',value:true}
+      ]},
+      {title:'In · đề xuất bổ sung mặc định',rows:[
+        {id:'paper',label:'Khổ giấy',type:'select',values:['A4','Letter','10 × 15 cm'],value:'A4',new:true},
+        {id:'orientation',label:'Chiều giấy',type:'select',values:['Dọc','Ngang'],value:'Dọc',new:true},
+        {id:'printMargin',label:'Lề trang',type:'number',value:10,min:0,max:50,unit:'mm',new:true},
+        {id:'printGap',label:'Khoảng cách ảnh',type:'number',value:3,min:0,max:20,unit:'mm',new:true}
+      ]}]},
+    {id:'performance',label:'Hiệu năng',icon:'gauge',help:'Cân bằng độ mượt và độ nét khi chỉnh ảnh.',sections:[
+      {title:'Preview khi thao tác',rows:[
+        {id:'previewProfile',label:'Ưu tiên preview',help:'Chỉ ảnh hưởng lúc kéo hoặc chỉnh; khi dừng vẫn hoàn thiện ảnh.',type:'select',values:['Tự động (khuyến nghị)','Ưu tiên độ mượt'],value:'Tự động (khuyến nghị)',new:true}
+      ]}]},
+    {id:'shortcuts',label:'Phím tắt',icon:'keyboard',help:'Tra cứu thao tác thường dùng.',sections:[]}
+  ];
+  const shortcutRows = [['Mở ảnh / dự án','⌘ O'],['Lưu dự án','⌘ S'],['Lưu thành…','⇧ ⌘ S'],['Xuất ảnh…','⌥ ⇧ ⌘ S'],['In…','⌘ P'],['Hoàn tác','⌘ Z'],['Làm lại','⇧ ⌘ Z'],['Mở Cài đặt','⌘ ,']];
+  const defaults = Object.fromEntries(groups.flatMap(g=>g.sections.flatMap(s=>s.rows.map(r=>[r.id,r.value]))));
+  const state = {section:'interface',theme:'system',values:{...defaults}};
+  const design = {spacing:14};
+  const content = root.querySelector('#pa-settings-content');
+  const search = root.querySelector('#pa-settings-search');
+  const status = root.querySelector('#pa-preview-status');
+  const normalize = s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
+  const el = (tag,cls,text)=>{const v=document.createElement(tag);if(cls)v.className=cls;if(text!==undefined)v.textContent=text;return v;};
+  const announce = text=>{status.textContent=text+' · Bản xem trước';};
+  function remember(){if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{proposal:'PhotoAxis settings redesign 2026-10-08',theme:state.theme,choices:state.values},privateContent:{section:state.section}}).catch(()=>{});}
+  function restore(saved){const m=saved?.modelContent;const p=saved?.privateContent;if(m?.proposal==='PhotoAxis settings redesign 2026-10-08'){if(['system','dark','light'].includes(m.theme))state.theme=m.theme;for(const [key,value]of Object.entries(m.choices||{})){if(!(key in defaults))continue;const row=groups.flatMap(g=>g.sections.flatMap(s=>s.rows)).find(r=>r.id===key);if(row.type==='toggle'&&typeof value==='boolean'||row.type==='select'&&row.values.includes(value)||['range','number'].includes(row.type)&&Number.isFinite(value)&&value>=row.min&&value<=row.max)state.values[key]=value;}}if(groups.some(g=>g.id===p?.section))state.section=p.section;}
+  function applyTheme(){win.style.colorScheme=state.theme==='system'?'light dark':state.theme;win.style.setProperty('--pa-row-space',design.spacing+'px');}
+  function icons(){if(globalThis.lucide)lucide.createIcons({attrs:{width:16,height:16}});}
+  function themeBlock(){
+    const box=el('section','pa-group');box.append(el('h3','','Diện mạo'));
+    const choices=el('div','pa-theme-options');choices.setAttribute('role','group');choices.setAttribute('aria-label','Giao diện sáng tối');
+    for(const [value,label,icon]of [['system','Theo hệ thống','monitor'],['dark','Tối','moon'],['light','Sáng','sun']]){
+      const b=el('button','pa-theme cursor-interaction');b.type='button';b.setAttribute('aria-pressed',String(state.theme===value));b.dataset.theme=value;const i=el('i');i.dataset.lucide=icon;i.setAttribute('aria-hidden','true');b.append(i,el('span','',label));b.addEventListener('click',()=>{state.theme=value;applyTheme();choices.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.theme===value)));announce('Đang xem giao diện '+label.toLowerCase());remember();});choices.append(b);
+    }
+    box.append(choices,el('p','pa-theme-caption','Áp dụng ngay cho cửa sổ và bảng công cụ. Giữ nguyên màu ảnh.'));return box;
+  }
+  function setting(row){
+    const box=el('div','pa-row'+(row.type==='toggle'?' pa-toggle-row':''));
+    const info=el('div');const label=el('label','pa-row-label',row.label);label.htmlFor='pa-pref-'+row.id;
+    if(row.new)label.append(el('span','pa-new','Mới'));info.append(label);if(row.help)info.append(el('p','pa-description',row.help));box.append(info);
+    let control,wrapper;
+    if(row.type==='select'){control=el('select','cursor-interaction');for(const text of row.values){const option=el('option','',text);option.value=text;control.append(option);}control.value=state.values[row.id];}
+    else {control=el('input',row.type==='toggle'?'cursor-interaction':'');control.type=row.type==='toggle'?'checkbox':row.type==='range'?'range':'number';if(row.type==='toggle')control.checked=state.values[row.id];else{control.min=row.min;control.max=row.max;control.step=1;control.value=state.values[row.id];}}
+    control.id='pa-pref-'+row.id;control.setAttribute('aria-label',row.label+(row.unit?' ('+row.unit+')':''));
+    wrapper=el('div',row.type==='toggle'?'pa-checkbox-control':'');wrapper.append(control);
+    if(row.unit){const value=el('span','pa-value',state.values[row.id]+' '+row.unit);wrapper.append(value);control.addEventListener('input',()=>{value.textContent=control.value+' '+row.unit;});}
+    control.addEventListener('input',()=>{if(!control.checkValidity()||control.value===''&&row.type==='number'){announce(row.label+' cần từ '+row.min+' đến '+row.max+(row.unit?' '+row.unit:''));return;}state.values[row.id]=row.type==='toggle'?control.checked:row.type==='select'?control.value:Number(control.value);if(['transparency','exportFormat'].includes(row.id))syncControls();announce('Đã xem thử: '+row.label);remember();});
+    box.append(wrapper);return box;
+  }
+  function syncControls(){const grid=root.querySelector('#pa-pref-gridSize');if(grid)grid.disabled=!state.values.transparency;const quality=root.querySelector('#pa-pref-jpegQuality');if(quality)quality.disabled=state.values.exportFormat!=='JPEG';}
+  function sectionBlock(section,rows=section.rows){const box=el('section','pa-group');box.append(el('h3','',section.title));for(const r of rows)box.append(setting(r));return box;}
+  function render(){
+    applyTheme();content.replaceChildren();const group=groups.find(g=>g.id===state.section);const query=normalize(search.value.trim());
+    root.querySelectorAll('.pa-nav').forEach(b=>{if(!query&&b.dataset.section===state.section)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+    root.querySelector('#pa-section-title').textContent=query?'Kết quả tìm kiếm':group.label;
+    root.querySelector('#pa-section-help').textContent=query?'Các tùy chọn khớp với “'+search.value.trim()+'”.':group.help;
+    const heading=root.querySelector('.pa-heading');const oldIcon=heading.querySelector('svg,i');if(oldIcon)oldIcon.remove();const icon=el('i');icon.dataset.lucide=query?'search':group.icon;icon.setAttribute('aria-hidden','true');heading.prepend(icon);
+    if(query){let matches=0;if(normalize('giao diện sáng tối theo hệ thống màu chủ đề').includes(query)){content.append(themeBlock());matches++;}for(const g of groups){for(const section of g.sections){const rows=section.rows.filter(r=>normalize([g.label,section.title,r.label,r.help||'',...(r.values||[])].join(' ')).includes(query));if(rows.length){content.append(sectionBlock({title:g.label+' · '+section.title},rows));matches+=rows.length;}}}if(normalize('phím tắt keyboard shortcut').includes(query)){showShortcuts();matches++;}if(!matches)content.append(el('p','pa-empty','Không tìm thấy cài đặt phù hợp.'));}
+    else{if(group.id==='interface')content.append(themeBlock());for(const section of group.sections){if(section.rows.length)content.append(sectionBlock(section));}if(group.id==='shortcuts')showShortcuts();}
+    if(!query){const effects={interface:'Ngôn ngữ cần mở lại ứng dụng. Các tùy chọn khác áp dụng ngay.',workspace:'Áp dụng ngay cho không gian làm việc; không thay đổi nội dung ảnh.',tools:'Vòng cọ áp dụng ngay. Mặc định cọ dùng khi tạo hoặc mở tài liệu tiếp theo.',files:'Chu kỳ dùng cho lần phục hồi kế tiếp. Zoom dùng khi mở ảnh tiếp theo.',output:'Dùng cho hộp thoại Xuất/In mới; vẫn chỉnh được trước khi xuất.',performance:'Đề xuất cần kiểm chứng hiệu năng. Xuất và in vẫn dùng độ phân giải đầy đủ.',shortcuts:'Đề xuất trang tra cứu; giai đoạn đầu giữ phím tắt cố định.'};content.append(el('p','pa-effect',effects[group.id]));}
+    root.querySelector('.pa-reset').hidden=Boolean(query)||group.id==='shortcuts';syncControls();icons();
+  }
+  function showShortcuts(){const box=el('section','pa-group');box.append(el('h3','','Thao tác thường dùng · Mới'));for(const [name,key]of shortcutRows){const row=el('div','pa-shortcut');row.append(el('span','',name),el('kbd','',key));box.append(row);}content.append(box);}
+  for(const g of groups){const b=el('button','pa-nav cursor-interaction');b.type='button';b.dataset.section=g.id;const icon=el('i');icon.dataset.lucide=g.icon;icon.setAttribute('aria-hidden','true');b.append(icon,el('span','',g.label));b.addEventListener('click',()=>{state.section=g.id;search.value='';render();announce('Đang xem '+g.label);remember();});root.querySelector('.pa-navigation').append(b);}
+  search.addEventListener('input',render);
+  root.querySelector('.pa-reset').addEventListener('click',()=>{const g=groups.find(g=>g.id===state.section);for(const section of g.sections)for(const r of section.rows)state.values[r.id]=defaults[r.id];if(g.id==='interface')state.theme='system';render();announce('Đã khôi phục '+g.label+' trong bản xem trước');remember();});
+  restore(window.openai?.widgetState);render();
+  window.addEventListener('openai:set_globals',event=>{const s=event.detail?.globals?.widgetState;if(s){restore(s);render();}});
+  if(globalThis.Tweak){const tweak=new Tweak({container:win,onChange:applyTheme});tweak.addSlider(design,'spacing',{label:'Khoảng cách hàng',min:10,max:20,step:2,unit:'px',reference:'settings.rowSpacing'});}
+})();
+</script>

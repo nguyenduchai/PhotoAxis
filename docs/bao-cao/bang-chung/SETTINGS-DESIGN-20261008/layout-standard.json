@@ -1,0 +1,44 @@
+[
+  {
+    "outside": 0,
+    "overflow": false,
+    "section": "Giao diện",
+    "width": 736
+  },
+  {
+    "outside": 0,
+    "overflow": false,
+    "section": "Không gian",
+    "width": 736
+  },
+  {
+    "outside": 0,
+    "overflow": false,
+    "section": "Công cụ",
+    "width": 736
+  },
+  {
+    "outside": 0,
+    "overflow": false,
+    "section": "Tệp & Phục hồi",
+    "width": 736
+  },
+  {
+    "outside": 0,
+    "overflow": false,
+    "section": "Xuất & In",
+    "width": 736
+  },
+  {
+    "outside": 0,
+    "overflow": false,
+    "section": "Hiệu năng",
+    "width": 736
+  },
+  {
+    "outside": 0,
+    "overflow": false,
+    "section": "Phím tắt",
+    "width": 736
+  }
+]

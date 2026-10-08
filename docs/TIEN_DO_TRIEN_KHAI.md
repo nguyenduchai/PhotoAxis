@@ -1,3 +1,13 @@
+# Thiết kế lại Cài đặt — 08/10/2026
+
+**DONE bản đề xuất và kiểm tra bản xem trước; chưa triển khai vào ứng dụng.** Đề nghị bảy nhóm theo hành vi, sidebar/tìm kiếm, hàng tùy chọn thẳng cột, Sáng/Tối/Theo hệ thống, phạm vi áp dụng rõ và khôi phục từng nhóm. P1 mới: tìm kiếm, công tắc gợi ý công cụ, zoom khi mở ảnh, mặc định In và tra cứu phím tắt; P2 preview cần đo tác động trước khi triển khai.
+
+- Bản tương tác kiểm bảy nhóm ở DOM 736 px và 301–320 px, không overflow/control ra ngoài root; theme, tìm kiếm không dấu, phụ thuộc PNG/JPEG/lưới và reset đúng nhóm PASS. Cú pháp/dung lượng/console PASS theo phạm vi. Đây là kiểm tra thiết kế; native VI/EN/VoiceOver/UserDefaults/In/Xuất mới **CHƯA KIỂM CHỨNG**.
+- Không sửa source ứng dụng/build/schema hoặc cài lại Applications. Build18 và gate public bên dưới giữ nguyên. Sau khi chốt sẽ triển khai native, kiểm tra và tự cập nhật Applications theo ủy quyền.
+- [Phương án chi tiết](DE_XUAT_CAI_DAT_2026-10-08.md) · [Báo cáo](bao-cao/THIET_KE_CAI_DAT_2026-10-08.md) · [Bằng chứng](bao-cao/bang-chung/SETTINGS-DESIGN-20261008/README.md).
+
+---
+
 # Kiểm thử toàn ứng dụng và debug — build 18, 07/10/2026
 
 **Đã chạy toàn bộ 295 ca tự động hiện có, sửa 6 lỗi và cài Release 1.0.0 (18) vào Applications.** Full Debug: **288 PASS / 1 FAIL Telex / 6 SKIP benchmark opt-in**; sáu benchmark Release chạy riêng **6 PASS**, hợp identifier duy nhất **294 PASS / 1 FAIL**. Không bỏ lỗi hoặc cộng hai lần benchmark. 8 ca mới PASS; 19 ca In và 18 release-policy PASS. Project/plist/755 khóa VI–EN/581 references/Release PASS.
