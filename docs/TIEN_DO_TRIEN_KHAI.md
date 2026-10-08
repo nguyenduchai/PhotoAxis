@@ -1,3 +1,19 @@
+# Cài đặt và nền mở đầu — build 19, 08/10/2026
+
+**DONE triển khai native, kiểm thử và tự cài PhotoAxis 1.0.0 (19) vào Applications.** Phương án Cài đặt đã được người dùng chốt: bảy nhóm, sidebar/tìm kiếm VI/EN không dấu, hàng tùy chọn thẳng cột, Sáng/Tối/Theo hệ thống, tự lưu và reset từng nhóm. Thêm gợi ý công cụ, zoom ban đầu, mặc định In, preview ưu tiên độ mượt và tra cứu phím tắt từ menu. Nền mở đầu native tông than xanh đổi theo theme, chỉ hiện khi chưa mở tài liệu.
+
+- Full Debug **303 ca:295 PASS/1 known Telex FAIL/7 SKIP** (bao gồm 33 Swift Testing Core PASS; 6 benchmark và 1 portrait Vision opt-in skip). **8 ca mới PASS**, **29/29 hồi quy cuối PASS**, **18/18 release tooling PASS**. Release/project/plist/803 khóa VI–EN/598 references/strictsignature PASS. Không gọi full suite xanh hoàn toàn.
+- Preview tương tác trên fixture nhỏ giảm **43,75% pixel** (960.000→540.000); median worker full-run **1,611→1,490 ms**, preview sau dừng khớp byte fullquality. Chưa chứng nhận FPS native/máy đích hay RAM.
+- Native Release VI kiểm bảy nhóm/theme/tìm không dấu/lề In validation→⌘P/artwork; EN kiểm Interface sáng/tìm recovery. Bản cài mở lại thành công, Settings hiện (19), theme Theo hệ thống và đơn vị cm cũ vẫn đọc đúng. Không đổi model/nguồn/History/schema; print defaults không tự gửi job giấy.
+- Source **`0323f00`**, nhánh `codex/full-app-qa`; installed UUID **`C14CC4A2-42B8-31BC-982A-68B2BD6AF47E`**. Version/build/executable/Core/câyfile/mode/symlink/signature khớp Release. Backup build18 được giữ ngoài repo; không có tài liệu người dùng mở trước Quit/cập nhật.
+- Không push/CI remote/deploy/DMG19 trong chặng này; **`releaseReady=false`**. Telex/VNI thật/VoiceOver thật/máyđích/benchmark opt-in/printer/kýnotary/cài sạch và nghiệmthu đầyđủ vẫn mở; 19/43 là mốc build3 lịch sử. Mẫu Bảng ảnh đặt tên và nhập/xuất cài đặt vẫn là ý tưởng sau này.
+
+[Hướng dẫn](HUONG_DAN_CAI_DAT.md) · [Báo cáo triển khai](bao-cao/CAI_DAT_NEN_MO_DAU_2026-10-08.md) · [Bằng chứng](bao-cao/bang-chung/SETTINGS-20261008/README.md) · [Receipt cài](bao-cao/bang-chung/SETTINGS-20261008/local-install-receipt.json).
+
+Các mục bên dưới là lịch sử theo chặng, bao gồm bản đề xuất trước khi được chốt.
+
+---
+
 # Thiết kế lại Cài đặt — 08/10/2026
 
 **DONE bản đề xuất và kiểm tra bản xem trước; chưa triển khai vào ứng dụng.** Đề nghị bảy nhóm theo hành vi, sidebar/tìm kiếm, hàng tùy chọn thẳng cột, Sáng/Tối/Theo hệ thống, phạm vi áp dụng rõ và khôi phục từng nhóm. P1 mới: tìm kiếm, công tắc gợi ý công cụ, zoom khi mở ảnh, mặc định In và tra cứu phím tắt; P2 preview cần đo tác động trước khi triển khai.

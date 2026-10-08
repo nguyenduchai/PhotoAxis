@@ -1,6 +1,8 @@
 # Thiết kế lại Cài đặt PhotoAxis — 08/10/2026
 
-**Trạng thái: phương án thiết kế để duyệt. Chưa triển khai vào ứng dụng.**
+**Trạng thái: đã được người dùng chốt và đã triển khai native trong build 19.**
+
+Phần dưới giữ nội dung phương án tại thời điểm đề xuất (baseline build 18). Kết quả thực hiện, đo preview, kiểm thử và cài Applications được ghi ở [báo cáo triển khai](bao-cao/CAI_DAT_NEN_MO_DAU_2026-10-08.md). Các mục P1 và preview có đo tác động đã hoàn tất; mẫu Bảng ảnh đặt tên và xuất/nhập cài đặt vẫn là ý tưởng sau này.
 
 Yêu cầu: thiết kế chuyên nghiệp, hiện đại, khoa học và đề xuất các tùy chọn cần bổ sung. Phương án dựa trên mã nguồn build 18 và bằng chứng giao diện build 17, không dùng bản xem trước làm bằng chứng nghiệm thu native. Không thay build, ứng dụng trong Applications hoặc gate public trong chặng thiết kế này.
 
