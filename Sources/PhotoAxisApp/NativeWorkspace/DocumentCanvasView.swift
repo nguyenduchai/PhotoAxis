@@ -122,6 +122,7 @@ final class WelcomeCanvasView: SurfaceView {
     lazy var perspectiveEditing = PerspectiveInteraction(canvas:self)
     lazy var cropping = CropInteraction(canvas:self)
     private let welcome = NSStackView(frame: NSRect(x: 0, y: 0, width: 430, height: 180))
+    let welcomeArtwork = WelcomeArtworkView()
     private struct FrameRequest {
         let key: RenderKey
         let assets: [String: EmbeddedImage]
@@ -154,10 +155,13 @@ final class WelcomeCanvasView: SurfaceView {
         let appearance: CanvasAppearance
     }
     var showsBrushOutline = true { didSet { updatePaintCursorVisibility() } }
+    var previewPreference: PreviewPreference = .automatic {
+        didSet { if previewPreference != oldValue { requestRender(interactive: document?.hasSession == true) } }
+    }
     private func updatePaintCursorVisibility() {
         paintCursor.isHidden = !showsBrushOutline || spaceHeld || (document.map { !$0.activeTool.isPaint } ?? true)
     }
-    var canvasAppearance = CanvasAppearance() { didSet { if canvasAppearance != oldValue { surfaceColor = NSColor(white:canvasAppearance.background.gray,alpha:1); requestRender() } } }
+    var canvasAppearance = CanvasAppearance() { didSet { if canvasAppearance != oldValue { surfaceColor = document == nil ? WorkspaceStyle.settings : NSColor(white:canvasAppearance.background.gray,alpha:1); requestRender() } } }
     private var requestedKey: RenderKey?
     private var panStart: NSPoint?
     private var lastPointer: NSPoint?
@@ -175,7 +179,10 @@ final class WelcomeCanvasView: SurfaceView {
         self.localization = localization
         super.init(color: WorkspaceStyle.canvas)
         identifier = .init("workspace.canvas"); setAccessibilityLabel(localization.text("workspace.canvas"))
-        let brand = WorkspaceStyle.label("PhotoAxis", size: 26); brand.font = .systemFont(ofSize: 26, weight: .semibold)
+        let brand = WorkspaceStyle.label("PhotoAxis", size: 32); brand.font = .systemFont(ofSize: 32, weight: .medium)
+        let mark = NSImageView(); mark.image = NSImage(systemSymbolName: "photo.stack", accessibilityDescription: nil)?.withSymbolConfiguration(.init(pointSize: 38, weight: .light))
+        mark.contentTintColor = .secondaryLabelColor; mark.setAccessibilityElement(false)
+        mark.heightAnchor.constraint(equalToConstant: 46).isActive = true
         let subtitle = NSTextField(wrappingLabelWithString: localization.text("welcome.subtitle"))
         subtitle.font = .systemFont(ofSize: 12); subtitle.textColor = .secondaryLabelColor; subtitle.alignment = .center
         let actions = NSStackView()
@@ -187,8 +194,10 @@ final class WelcomeCanvasView: SurfaceView {
         let notice = NSTextField(wrappingLabelWithString: localization.text("document.welcome"))
         notice.font = .systemFont(ofSize: 11); notice.textColor = .secondaryLabelColor; notice.alignment = .center
         welcome.orientation = .vertical; welcome.alignment = .centerX; welcome.spacing = 18
-        for child in [brand, subtitle, actions, notice] { welcome.addArrangedSubview(child) }
-        for child in [welcome, metal, overlay, cropOverlay, perspectiveOverlay, livePerspective, paintCursor] { addSubview(child) }
+        for child in [mark, brand, subtitle, actions, notice] { welcome.addArrangedSubview(child) }
+        subtitle.widthAnchor.constraint(equalTo: welcome.widthAnchor, constant: -24).isActive = true
+        notice.widthAnchor.constraint(equalTo: welcome.widthAnchor, constant: -24).isActive = true
+        for child in [welcomeArtwork, welcome, metal, overlay, cropOverlay, perspectiveOverlay, livePerspective, paintCursor] { addSubview(child) }
         // A transformed layer may extend beyond the viewport; its overlay must
         // never paint over the options bar, tabs or surrounding panels.
         overlay.wantsLayer = true; overlay.layer?.masksToBounds = true
@@ -204,6 +213,8 @@ final class WelcomeCanvasView: SurfaceView {
         let switched = self.document !== document || self.pipeline !== pipeline
         self.document = document; self.pipeline = pipeline
         welcome.isHidden = document != nil
+        welcomeArtwork.isHidden = document != nil
+        surfaceColor = document == nil ? WorkspaceStyle.settings : NSColor(white: canvasAppearance.background.gray, alpha: 1)
         if switched { renderQueue.cancel(); selecting.cancel(); painting.reset(); livePerspectiveTask?.cancel(); livePerspectiveKey = nil; requestedKey = nil; settleTask?.cancel(); contentEditing.reset(); perspectiveEditing.reset(); cropping.reset(); editing.resetPointer(); spaceHeld = false; panStart = nil; lastPointer = nil; dragCursor = nil; cursorPoint = nil; metal.image = nil; metal.texture = nil; metal.isHidden = true; overlay.isHidden = true; presentedViewport = nil; presentedModel = nil; presentedIsInteractive = false }
         resizeViewport(); updateCropOverlay(); updatePerspectiveOverlay(); updateLivePerspective(); updatePaintCursorVisibility(); contentEditing.refresh(); requestRender(interactive:document?.hasSession == true)
         window?.invalidateCursorRects(for: self)
@@ -211,7 +222,8 @@ final class WelcomeCanvasView: SurfaceView {
     override func layout() {
         super.layout()
         let width = min(430, max(0, bounds.width - 48))
-        welcome.frame = NSRect(x: (bounds.width - width) / 2, y: max(24, bounds.midY - 90), width: width, height: 180)
+        welcome.frame = NSRect(x: (bounds.width - width) / 2, y: max(24, bounds.midY - 125), width: width, height: 250)
+        welcomeArtwork.frame = bounds
         metal.frame = bounds; paintCursor.frame = bounds; livePerspective.frame = NSRect(x:max(8,bounds.width-252),y:8,width:244,height:190); overlay.frame = bounds; cropOverlay.frame = bounds; perspectiveOverlay.frame = bounds
         resizeViewport();contentEditing.refresh()
     }
@@ -221,6 +233,10 @@ final class WelcomeCanvasView: SurfaceView {
         let scale = window?.backingScaleFactor ?? 1
         if document.viewport.width != bounds.width || document.viewport.height != bounds.height || document.viewport.backingScale != scale {
             document.viewport.resize(width: bounds.width, height: bounds.height, backingScale: scale, canvas: document.presentedModel.canvas)
+            if let initial = document.initialZoom {
+                if initial == .actual { document.viewport.setZoom(1) }
+                document.initialZoom = nil
+            }
             viewportChanged?(); requestRender()
         }
     }
@@ -331,7 +347,7 @@ final class WelcomeCanvasView: SurfaceView {
         let handles = document.canEditSelection && (document.toolSession?.command == .transform || (document.activeTool == .move && document.showTransformControls))
         // At Retina scale, continuous interaction evaluates one pixel per point.
         // Geometry/overlays stay in the original viewport; only sampling changes.
-        let samplingScale = interactive ? max(0.25,min(1,1/viewport.backingScale)) : 1
+        let samplingScale = interactive ? previewPreference.samplingScale(backingScale: viewport.backingScale) : 1
         let key = RenderKey(model:model,viewport:viewport,selectedID:selectedID,handles:handles,samplingScale:samplingScale,lightweightClip:interactive,appearance:canvasAppearance)
         guard requestedKey != key else { return }
         requestedKey = key; settleTask?.cancel()

@@ -63,8 +63,8 @@ import PhotoAxisCore
         XCTAssertEqual(restored.rulerUnit,.centimeters); XCTAssertEqual(restored.canvasAppearance.background,.light)
         XCTAssertEqual(restored.brushDefaults.diameter,90)
         let settings = SettingsWindowController(preferences:restored,localization:L10n(choice:.english)); defer { settings.close() }
-        settings.selectCategory(2); settings.resetSection()
-        XCTAssertEqual(restored.canvasAppearance,CanvasAppearance()); XCTAssertEqual(restored.rulerUnit,.centimeters)
+        settings.selectCategory(SettingsCategory.workspace.rawValue); settings.resetSection()
+        XCTAssertEqual(restored.canvasAppearance,CanvasAppearance()); XCTAssertEqual(restored.rulerUnit,.pixels)
         XCTAssertEqual(restored.brushDefaults.diameter,90); XCTAssertEqual(restored.language,.english)
         settings.selectCategory(1); settings.resetSection()
         XCTAssertEqual(restored.layout,WorkspaceLayout()); XCTAssertEqual(restored.rulerUnit,.pixels)
@@ -130,8 +130,8 @@ import PhotoAxisCore
             let settings = SettingsWindowController(preferences:preferences,localization:L10n(choice:language)); defer { settings.close() }
             var changes = 0; settings.layoutChanged = { changes += 1 }
             settings.showWindow(nil); settings.window!.setContentSize(NSSize(width:880,height:540)); settings.window!.contentView!.layoutSubtreeIfNeeded()
-            XCTAssertEqual(settings.categoryButtons.count,6)
-            for i in 0..<6 { settings.selectCategory(i); settings.window!.contentView!.layoutSubtreeIfNeeded() }
+            XCTAssertEqual(settings.categoryButtons.count,SettingsCategory.allCases.count)
+            for i in 0..<SettingsCategory.allCases.count { settings.selectCategory(i); settings.window!.contentView!.layoutSubtreeIfNeeded() }
             settings.rulers.state = .off; settings.rulerUnits.selectItem(at:3); settings.changeWorkspace()
             XCTAssertFalse(preferences.layout.rulersVisible); XCTAssertEqual(preferences.rulerUnit,.inches)
             settings.canvasBackground.selectItem(at:2); settings.transparency.state = .off; settings.changeCanvas()

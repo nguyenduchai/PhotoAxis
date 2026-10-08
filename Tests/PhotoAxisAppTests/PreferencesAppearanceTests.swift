@@ -20,7 +20,7 @@ import PhotoAxisCore
             XCTAssertEqual(WorkspacePreferences(defaults:UserDefaults(suiteName:name)!).interfaceAppearance,choice)
             XCTAssertEqual(NSApp.appearance?.name,choice.nativeAppearance?.name)
         }
-        settings.selectCategory(4); settings.resetSection(); XCTAssertNil(NSApp.appearance)
+        settings.selectCategory(SettingsCategory.interface.rawValue); settings.resetSection(); XCTAssertNil(NSApp.appearance)
     }
     func testDynamicSurfacesResolveTextBorderAndSelectionWithSufficientContrast() throws {
         let host = SurfaceView(color:WorkspaceStyle.panel); host.surfaceBorderColor = WorkspaceStyle.divider
@@ -72,7 +72,7 @@ import PhotoAxisCore
         let settings = SettingsWindowController(preferences:preferences,localization:L10n(choice:.english)); defer { settings.close() }
         let original = NSApp.appearance; defer { NSApp.appearance = original }
         preferences.interfaceAppearance = .dark; preferences.brushDefaults = BrushSettings(diameter:75); preferences.language = .vietnamese
-        settings.selectCategory(5); settings.resetSection()
+        settings.selectCategory(SettingsCategory.output.rawValue); settings.resetSection()
         XCTAssertEqual(preferences.files,FilePreferences()); XCTAssertEqual(preferences.interfaceAppearance,.dark)
         XCTAssertEqual(preferences.brushDefaults.diameter,75); XCTAssertEqual(preferences.language,.vietnamese)
     }
@@ -94,10 +94,10 @@ import PhotoAxisCore
         for language in [InterfaceLanguage.vietnamese,.english] {
             let (preferences,defaults,name) = fixture(); defer { defaults.removePersistentDomain(forName:name) }
             let settings = SettingsWindowController(preferences:preferences,localization:L10n(choice:language)); defer { settings.close() }
-            settings.showWindow(nil); settings.window!.setContentSize(NSSize(width:880,height:538))
+            settings.showWindow(nil); settings.window!.setContentSize(NSSize(width:800,height:538))
             for appearance in [NSAppearance.Name.darkAqua,.aqua] {
                 settings.window!.appearance = NSAppearance(named:appearance)
-                for index in 0..<6 {
+                for index in 0..<SettingsCategory.allCases.count {
                     settings.selectCategory(index); settings.window!.contentView!.layoutSubtreeIfNeeded()
                     for button in settings.categoryButtons { XCTAssertTrue(button.superview!.bounds.contains(button.frame)); XCTAssertEqual(button.state,button.tag == index ? .on:.off) }
                     func inspect(_ view:NSView) {

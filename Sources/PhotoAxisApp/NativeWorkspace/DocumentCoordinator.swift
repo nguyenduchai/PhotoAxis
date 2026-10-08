@@ -80,7 +80,7 @@ final class DocumentCoordinator {
     func add(_ document: PhotoDocument) throws {
         guard documents.count < DocumentLimits.maximumDocuments else { throw CocoaError(.validationMultipleErrors) }
         if !opensLegacyProjectsAsCopies { document.retainAnalysisBaseline() }
-        if let preferences { document.brushSettings = preferences.brushDefaults }
+        if let preferences { document.brushSettings = preferences.brushDefaults; document.initialZoom = preferences.initialZoom }
         document.changed = { [weak self] in self?.changed?() }
         document.auditFailed = { [weak self] in self?.report?($0) }
         documents.append(document)

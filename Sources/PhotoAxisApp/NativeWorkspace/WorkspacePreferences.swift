@@ -8,6 +8,30 @@ enum InterfaceAppearance: String, CaseIterable, Sendable {
     @MainActor func apply() { NSApp.appearance = nativeAppearance }
 }
 
+enum InitialZoom: String, CaseIterable, Sendable { case fit, actual }
+
+enum PreviewPreference: String, CaseIterable, Sendable {
+    case automatic, smooth
+    func samplingScale(backingScale: Double) -> Double {
+        let scale = backingScale.isFinite && backingScale > 0 ? backingScale : 1
+        return max(0.25, min(1, (self == .smooth ? 0.75 : 1) / scale))
+    }
+}
+
+struct PrintDefaults: Codable, Equatable, Sendable {
+    var paper = 0
+    var landscape = false
+    var marginMM = 10.0
+    var gapMM = 3.0
+    func validated() -> Self {
+        var value = self
+        if !(0...2).contains(value.paper) { value.paper = 0 }
+        if !value.marginMM.isFinite || !(0...50).contains(value.marginMM) { value.marginMM = 10 }
+        if !value.gapMM.isFinite || !(0...20).contains(value.gapMM) { value.gapMM = 3 }
+        return value
+    }
+}
+
 struct FilePreferences: Codable, Equatable, Sendable {
     var recoverySeconds = 10
     var exportJPEG = false
@@ -80,9 +104,30 @@ final class WorkspacePreferences {
     static let filesKey = "files.defaults.v1"
     static let outlineKey = "tools.brushOutline.v1"
     static let rulerKey = "workspace.rulerUnit.v1"
+    static let tooltipsKey = "tools.tooltips.v1"
+    static let zoomKey = "workspace.initialZoom.v1"
+    static let printKey = "print.defaults.v1"
+    static let previewKey = "canvas.previewPreference.v1"
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) { self.defaults = defaults }
+
+    var showsTooltips: Bool {
+        get { defaults.object(forKey: Self.tooltipsKey) == nil || defaults.bool(forKey: Self.tooltipsKey) }
+        set { defaults.set(newValue, forKey: Self.tooltipsKey) }
+    }
+    var initialZoom: InitialZoom {
+        get { InitialZoom(rawValue: defaults.string(forKey: Self.zoomKey) ?? "fit") ?? .fit }
+        set { defaults.set(newValue.rawValue, forKey: Self.zoomKey) }
+    }
+    var previewPreference: PreviewPreference {
+        get { PreviewPreference(rawValue: defaults.string(forKey: Self.previewKey) ?? "automatic") ?? .automatic }
+        set { defaults.set(newValue.rawValue, forKey: Self.previewKey) }
+    }
+    var printDefaults: PrintDefaults {
+        get { (defaults.data(forKey: Self.printKey).flatMap { try? JSONDecoder().decode(PrintDefaults.self, from: $0) } ?? PrintDefaults()).validated() }
+        set { if let data = try? JSONEncoder().encode(newValue.validated()) { defaults.set(data, forKey: Self.printKey) } }
+    }
 
     var language: InterfaceLanguage {
         get { InterfaceLanguage(rawValue: defaults.string(forKey: Self.languageKey) ?? "system") ?? .system }

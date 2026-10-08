@@ -18,7 +18,7 @@ import PhotoAxisCore
     private var fullImage: CGImage?, operation: NSPrintOperation?, printerPanel: NSPrintPanel?
     private var cancelled = false
     private var customPaper: CGSize?
-    init(snapshot: ProjectSnapshot, pipeline: ImagePipeline = ImagePipeline(), localization: L10n) {
+    init(snapshot: ProjectSnapshot, pipeline: ImagePipeline = ImagePipeline(), localization: L10n, defaults: PrintDefaults = PrintDefaults()) {
         self.snapshot = snapshot; self.pipeline = pipeline; self.localization = localization
         printInfo = NSPrintInfo.shared.copy() as! NSPrintInfo
         printInfo.jobDisposition = .spool; printInfo.scalingFactor = 1
@@ -26,20 +26,25 @@ import PhotoAxisCore
         printInfo.isHorizontallyCentered = false; printInfo.isVerticallyCentered = false
         printInfo.horizontalPagination = .clip; printInfo.verticalPagination = .clip
         printInfo.leftMargin = 0; printInfo.rightMargin = 0; printInfo.topMargin = 0; printInfo.bottomMargin = 0
-        printInfo.orientation = .portrait; printInfo.paperSize = PhotoPrintPaper.a4.size
+        let defaults = defaults.validated()
+        printInfo.orientation = .portrait; printInfo.paperSize = PhotoPrintPaper(rawValue: defaults.paper)!.size
+        if defaults.landscape { printInfo.orientation = .landscape }
         let panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 740, height: 535), styleMask: [.titled], backing: .buffered, defer: false)
         panel.title = localization.text("print.title"); panel.isReleasedWhenClosed = false
         let root = SurfaceView(); panel.contentView = root; super.init(window: panel)
         preview.frame = NSRect(x: 20, y: 22, width: 320, height: 402); preview.setAccessibilityLabel(localization.text("print.preview")); root.addSubview(preview)
         paper.addItems(withTitles: ["A4 · 210 × 297 mm", "Letter · 8.5 × 11 in", localization.text("print.paperPhoto")])
         orientation.addItems(withTitles: [localization.text("print.portrait"), localization.text("print.landscape")])
+        paper.selectItem(at: defaults.paper); orientation.selectItem(at: defaults.landscape ? 1 : 0)
         sizing.addItems(withTitles: [localization.text("print.fit"), localization.text("print.actual"), localization.text("print.widthMode")])
         let width = Double(snapshot.model.canvas.width) * 2.54 / snapshot.model.ppi
         let height = Double(snapshot.model.canvas.height) * 2.54 / snapshot.model.ppi
         // Small, high-resolution documents (including 3×4/4×6) start at real size.
         if snapshot.model.ppi >= 150, width <= 10, height <= 15 { sizing.selectItem(at: 1) }
         widthField.stringValue = DocumentNumber.format(min(100, max(0.5, width)), language: Locale.current.identifier)
-        countField.stringValue = "1"; marginField.stringValue = "10"; gapField.stringValue = "3"
+        countField.stringValue = "1"
+        marginField.stringValue = DocumentNumber.format(defaults.marginMM, language: Locale.current.identifier)
+        gapField.stringValue = DocumentNumber.format(defaults.gapMM, language: Locale.current.identifier)
         let controls: [(String, NSControl)] = [("print.paper", paper), ("print.orientation", orientation), ("print.sizing", sizing), ("print.widthCM", widthField),
                                                ("print.imagesPerPage", countField), ("print.marginMM", marginField), ("print.gapMM", gapField)]
         for (index, pair) in controls.enumerated() {

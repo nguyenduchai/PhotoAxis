@@ -7,6 +7,7 @@ final class ToolsRailView: SurfaceView {
     var selectTool: ((ToolKind) -> Void)?
     var changeColumns: (() -> Void)?
     var columnCount = 1 { didSet { needsLayout = true } }
+    var showsTooltips = true { didSet { updateNavigationTools(document?.activeTool); displayColors(document) } }
     private let localization: L10n
     private let slots: [NSButton]
     private weak var document:PhotoDocument?
@@ -58,7 +59,7 @@ final class ToolsRailView: SurfaceView {
     required init?(coder: NSCoder) { fatalError("Use init(localization:)") }
     @objc private func toggleColumns() { changeColumns?() }
 
-    func displayColors(_ document:PhotoDocument?){self.document=document;foreground.color=document?.foreground.nsColor ?? .black;background.color=document?.background.nsColor ?? .white;foreground.isEnabled=document != nil;background.isEnabled=document != nil;foreground.toolTip=localization.text("color.foreground");background.toolTip=localization.text("color.background")}
+    func displayColors(_ document:PhotoDocument?){self.document=document;foreground.color=document?.foreground.nsColor ?? .black;background.color=document?.background.nsColor ?? .white;foreground.isEnabled=document != nil;background.isEnabled=document != nil;foreground.toolTip=showsTooltips ? localization.text("color.foreground") : nil;background.toolTip=showsTooltips ? localization.text("color.background") : nil}
     @objc private func changeColor(_ sender:NSColorWell){guard let color=RGBAColor(sender.color) else{return};if sender===foreground{document?.setForeground(color)}else{document?.background=color;document?.changed?()}}
     func updateNavigationTools(_ selected: ToolKind?) {
         for button in slots {
@@ -85,6 +86,13 @@ final class ToolsRailView: SurfaceView {
             button.isEnabled = selected != nil; button.state = selected == tool ? .on : .off
             button.target = self; button.action = #selector(activateNavigationTool(_:))
             if selected != nil { button.toolTip = button.accessibilityLabel() }
+        }
+        columnsButton.toolTip = showsTooltips ? localization.text("tools.toggleColumns") : nil
+        if !showsTooltips {
+            for button in slots {
+                button.toolTip = nil
+                for item in (button as? ToolGroupButton)?.flyout?.items ?? [] { item.toolTip = nil }
+            }
         }
     }
     @objc private func activateGroup(_ sender:NSMenuItem) {if let raw=sender.representedObject as? String,let tool=ToolKind(rawValue:raw){selectTool?(tool)}}

@@ -136,7 +136,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
               utilities?.prepareDocumentOutput() != false,
               !document.isInteractionLocked, document.resolveSession(), let window = workspace?.window,
               window.attachedSheet == nil, printSheet == nil else { return }
-        let sheet = PrintController(snapshot: document.snapshot(), pipeline: documents.backgroundPipeline, localization: localization); printSheet = sheet
+        let sheet = PrintController(snapshot: document.snapshot(), pipeline: documents.backgroundPipeline, localization: localization, defaults: preferences.printDefaults); printSheet = sheet
         window.beginSheet(sheet.window!) { [weak self] _ in
             self?.printSheet = nil; self?.workspace?.window?.makeFirstResponder(self?.workspace?.workspaceView.canvas)
         }

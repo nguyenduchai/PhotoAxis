@@ -211,6 +211,8 @@ final class WorkspaceView: SurfaceView {
         rulerUnitLabel.toolTip = localization.text("settings.rulerHelp")
         canvas.canvasAppearance = preferences.canvasAppearance
         canvas.showsBrushOutline = preferences.showsBrushOutline
+        canvas.previewPreference = preferences.previewPreference
+        tools.showsTooltips = preferences.showsTooltips
     }
 
     override func layout() {

@@ -13,6 +13,8 @@ enum WorkspaceStyle {
     static let selected = gray("selected",dark:0.20,light:0.75)
     static let divider = gray("divider",dark:69/255,light:0.68)
     static let text = gray("text",dark:217/255,light:0.12)
+    static let settings = gray("settings", dark: 37/255, light: 0.98)
+    static let settingsSidebar = gray("settingsSidebar", dark: 32/255, light: 0.94)
 
     @MainActor static func label(_ text: String, size: CGFloat = 12, secondary: Bool = false) -> NSTextField {
         let label = NSTextField(labelWithString: text)

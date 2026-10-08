@@ -9,6 +9,7 @@ final class PhotoDocument: NSDocument {
     private(set) var assets: [String: EmbeddedImage] = [:]
     private(set) var history: DocumentHistory
     var viewport = ViewportState()
+    var initialZoom: InitialZoom?
     var selectedLayerID: UUID?
     var activeTool: ToolKind = .hand
     var autoSelect = true
