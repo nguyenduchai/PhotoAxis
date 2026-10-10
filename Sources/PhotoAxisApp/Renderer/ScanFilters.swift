@@ -24,7 +24,7 @@ final class ScanFilters {
         let mode = settings.mode == .color ? 0.0 : settings.mode == .gray ? 1.0 : 2.0
         guard var output = clean.apply(extent: extent, arguments: [image, smooth, background, settings.paper, settings.threshold, mode]) else { throw ImageImportError.unreadable }
         if settings.sharpness > 0, settings.mode != .blackWhite {
-            output = output.clampedToExtent().applyingFilter("CIUnsharpMask", parameters: ["inputRadius": 1.0, "inputIntensity": settings.sharpness]).cropped(to: extent)
+            output = SharpenFilters.apply(output, amount: settings.sharpness, radius: 1)
         }
         if settings.curveX != 0 || settings.curveY != 0 {
             guard let warped = curve.apply(extent: extent, roiCallback: { _, _ in extent }, image: output,

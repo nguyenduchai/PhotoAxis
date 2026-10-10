@@ -62,7 +62,7 @@ public struct PaintContent: Codable, Equatable, Sendable {
     public init(size: CanvasSize, strokes: [PaintStroke] = []) { self.size = size; self.strokes = strokes }
     public var sourceIDs: Set<String> { Set(strokes.compactMap(\.sourceID)) }
     public var workPixels: Int { strokes.reduce(0) { result,stroke in let b = stroke.bounds(in:size); return result + Int(b.width)*Int(b.height) } }
-    public var metadataBytes: Int { 128 + strokes.reduce(0) { $0 + 256 + $1.points.count * 16 } }
+    public var metadataBytes: Int { 128 + strokes.reduce(0) { $0 + 256 + $1.points.count * 16 + ($1.selection?.metadataBytes ?? 0) } }
     public func validate() throws {
         guard strokes.count <= 512, strokes.reduce(0,{ $0+$1.points.count }) <= 32_768 else { throw DocumentError.resourceLimit }
         for stroke in strokes { try stroke.validate(in:size) }

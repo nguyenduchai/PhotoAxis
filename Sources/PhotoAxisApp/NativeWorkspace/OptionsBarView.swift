@@ -21,6 +21,7 @@ final class OptionsBarView: SurfaceView {
     private var mode = ""
     private var sampleSize: NSPopUpButton?
     private var paintControls: PaintControlsView?
+    private var selectionControls:SelectionControlsView?
     private var cropControls:CropOptionsView?
     private var perspectiveControls:PerspectiveOptionsView?
     private var transformControls: TransformOptionsView?
@@ -55,7 +56,7 @@ final class OptionsBarView: SurfaceView {
     required init?(coder: NSCoder) { fatalError("Use init(localization:)") }
 
     func configure(for tool: ToolKind) {
-        mode = ""; sampleSize = nil; paintControls = nil; transformControls = nil;cropControls=nil;perspectiveControls=nil
+        mode = ""; selectionControls=nil; sampleSize = nil; paintControls = nil; transformControls = nil;cropControls=nil;perspectiveControls=nil
         toolLabel.stringValue = localization.text(tool.key)
         options.arrangedSubviews.forEach { options.removeArrangedSubview($0); $0.removeFromSuperview() }
         if tool == .hand || tool == .zoom {
@@ -71,11 +72,9 @@ final class OptionsBarView: SurfaceView {
             let controls = PaintControlsView(localization:localization); controls.settingsChanged = { [weak self] in self?.paintSettingsChanged?() }; controls.alignmentChanged = { [weak self] in self?.paintAlignmentChanged?() }; paintControls = controls; options.addArrangedSubview(controls)
             let menu = NSMenu(); let item = menu.addItem(withTitle:localization.text("options.more"),action:#selector(showPaintPopover),keyEquivalent:""); item.target = self; overflowButton.flyout = menu; needsLayout = true; return
         }
-        if tool == .marqueeRectangle || tool == .marqueeEllipse {
-            options.addArrangedSubview(WorkspaceStyle.label(localization.text("selection.help"),size:11,secondary:true))
-            let clear = NSButton(title:localization.text("selection.clear"),target:self,action:#selector(clearSelection))
-            clear.bezelStyle = .rounded; clear.controlSize = .small; options.addArrangedSubview(clear)
-            overflowButton.flyout = nil; needsLayout = true; return
+        if tool.isMarquee {
+            let controls=SelectionControlsView(localization:localization);controls.focusCanvas={ [weak self] in self?.focusCanvas?() };selectionControls=controls;options.addArrangedSubview(controls)
+            let menu=NSMenu();let item=menu.addItem(withTitle:localization.text("options.more"),action:#selector(showSelectionPopover),keyEquivalent:"");item.target=self;overflowButton.flyout=menu;needsLayout=true;return
         }
         if tool == .eyedropper {
             options.addArrangedSubview(WorkspaceStyle.label(localization.text("color.sampleSize"),size:11))
@@ -173,6 +172,8 @@ final class OptionsBarView: SurfaceView {
             }
         }
         sampleSize?.selectItem(at:[1,3,5].firstIndex(of:document?.eyedropperSize ?? 1) ?? 0)
+        selectionControls?.refresh(document)
+        (popover.contentViewController?.view as? SelectionControlsView)?.refresh(document)
         paintControls?.refresh(document)
         (popover.contentViewController?.view as? PaintControlsView)?.refresh(document)
         perspectiveControls?.refresh(document)
@@ -193,7 +194,6 @@ final class OptionsBarView: SurfaceView {
     @objc private func toggleAuto(_ sender:NSButton) { document?.autoSelect = sender.state == .on }
     @objc private func toggleControls(_ sender:NSButton) { document?.showTransformControls = sender.state == .on; document?.changed?() }
     @objc private func changeSampleSize(_ sender:NSPopUpButton) { document?.eyedropperSize = [1,3,5][sender.indexOfSelectedItem] }
-    @objc private func clearSelection() { document?.pixelSelection = nil; document?.changed?(); focusCanvas?() }
     @objc private func toggleGuides(_ sender:NSButton) { document?.smartGuides = sender.state == .on; document?.activeGuides = nil; document?.changed?() }
     @objc private func alignLayer(_ sender:NSPopUpButton) { let index = sender.indexOfSelectedItem; sender.selectItem(at:0); if index > 0 { do { try document?.alignSelected(["left","right","top","bottom"][index-1]) } catch { NSSound.beep() } } }
     @objc private func alignMenu(_ sender:NSMenuItem) { if let edge = sender.representedObject as? String { do { try document?.alignSelected(edge) } catch { NSSound.beep() } } }
@@ -206,6 +206,11 @@ final class OptionsBarView: SurfaceView {
         }; document?.changed?()
     }
     @objc private func centerLayer() { do { try document?.centerSelected() } catch { NSSound.beep() } }
+    @objc private func showSelectionPopover() {
+        let controls=SelectionControlsView(localization:localization);controls.refresh(document);controls.focusCanvas={ [weak self] in self?.popover.close();self?.focusCanvas?() }
+        let controller=NSViewController();controller.view=controls;popover.contentViewController=controller;popover.contentSize=NSSize(width:520,height:40);popover.behavior = .transient
+        popover.show(relativeTo:overflowButton.bounds,of:overflowButton,preferredEdge:.maxY)
+    }
     @objc private func showPaintPopover() {
         let controls = PaintControlsView(localization:localization); controls.refresh(document)
         controls.settingsChanged = { [weak self] in self?.paintSettingsChanged?() }

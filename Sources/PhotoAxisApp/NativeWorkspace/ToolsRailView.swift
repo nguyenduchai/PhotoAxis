@@ -19,7 +19,7 @@ final class ToolsRailView: SurfaceView {
         columnsButton = WorkspaceButton(title: localization.text("tools.toggleColumns"), symbol: "chevron.right.2")
         let tools: [ToolKind] = [.move, .marqueeRectangle, .crop, .brush, .eraser, .cloneStamp, .eyedropper, .type, .rectangle, .hand, .zoom]
         slots = tools.map { tool in
-            let group: [ToolKind] = tool == .marqueeRectangle ? [.marqueeRectangle, .marqueeEllipse] : tool == .crop ? [.crop, .perspectiveCrop] : tool == .rectangle ? [.rectangle, .ellipse, .line] : []
+            let group: [ToolKind] = tool == .marqueeRectangle ? [.marqueeRectangle, .marqueeEllipse, .polygonSelection] : tool == .crop ? [.crop, .perspectiveCrop] : tool == .rectangle ? [.rectangle, .ellipse, .line] : []
             let label = localization.text(tool.key) + " (" + tool.shortcut + ")"
             let button: WorkspaceButton
             if !group.isEmpty {
@@ -64,7 +64,7 @@ final class ToolsRailView: SurfaceView {
     func updateNavigationTools(_ selected: ToolKind?) {
         for button in slots {
             if let group = button as? ToolGroupButton, button.identifier?.rawValue == "tool.marqueeRectangle" {
-                let active = selected == .marqueeRectangle || selected == .marqueeEllipse
+                let active = selected?.isMarquee == true
                 button.state = active ? .on:.off; button.image = (active ? selected!:.marqueeRectangle).icon()
                 for item in group.flyout?.items ?? [] { item.isEnabled = selected != nil; item.target = self; item.action = #selector(activateGroup(_:)) }
                 button.toolTip = localization.text("selection.help")

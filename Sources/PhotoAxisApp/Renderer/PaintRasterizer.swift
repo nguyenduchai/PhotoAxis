@@ -33,10 +33,6 @@ enum PaintRasterizer {
                 mask.scaleBy(x:Double(w)/box.width,y:Double(h)/box.height)
                 mask.setBlendMode(.lighten); mask.setFillColor(gray:1,alpha:1)
                 let gradient = CGGradient(colorsSpace:CGColorSpace(name:CGColorSpace.linearGray)!,colors:[CGColor(gray:1,alpha:1),CGColor(gray:0,alpha:1)] as CFArray,locations:[0,1])!
-                if let s = stroke.selection {
-                    let rect = CGRect(x:s.x-box.x,y:box.height-(s.y-box.y)-s.height,width:s.width,height:s.height)
-                    if s.kind == .ellipse { mask.addEllipse(in:rect); mask.clip() } else { mask.clip(to:rect) }
-                }
                 let radius = stroke.diameter/2
                 for (index,p) in stroke.samples().enumerated() {
                     if index % 128 == 0 { try Task.checkCancellation() }
@@ -51,8 +47,12 @@ enum PaintRasterizer {
                 guard let made = mask.makeImage() else { throw ImageImportError.unreadable }
                 bitmap = made; maskCache.insert(bitmap, for: key)
             }
-            let regionMask = CIImage(cgImage:bitmap).transformed(by:CGAffineTransform(scaleX:box.width/Double(w),y:box.height/Double(h)))
+            var regionMask = CIImage(cgImage:bitmap).transformed(by:CGAffineTransform(scaleX:box.width/Double(w),y:box.height/Double(h)))
                 .transformed(by:CGAffineTransform(translationX:box.x,y:Double(paint.size.height)-box.y-box.height))
+            if let selection=stroke.selection {
+                let clip=try SelectionRasterizer.image(selection,size:paint.size,box:box,scale:scale)
+                regionMask=regionMask.applyingFilter("CIMultiplyCompositing",parameters:["inputBackgroundImage":clip]).cropped(to:regionMask.extent)
+            }
             if stroke.kind == .erase {
                 let weighted = regionMask.applyingFilter("CIColorMatrix",parameters:[
                     "inputRVector":CIVector(x:stroke.opacity,y:0,z:0,w:0),

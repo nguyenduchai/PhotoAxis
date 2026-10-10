@@ -51,10 +51,16 @@ import PhotoAxisCore
             do{try d.startShape(kind:kind,at:p);shapeStart=p}catch{NSSound.beep()}
         case .eyedropper:
             guard !d.hasSession else{return}
-            pickTask?.cancel();let token=UUID();pickToken=token;let model=d.model,assets=d.assets
+            pickTask?.cancel();let token=UUID();pickToken=token;let original=d.model,assets=d.assets,neutral=d.neutralSampleArmed
+            var model=original
+            if neutral,let id=d.selectedLayerID,var settings=model.layer(id)?.adjustments {
+                settings.enabled=false;try? model.setAdjustments(id,settings)
+                for layer in model.layers where layer.id != id { try? model.setVisibility(layer.id,false) }
+            }
+            let sampledModel=model
             pickTask=Task { [weak self,weak d] in
                 guard let self,let d,let pipeline=c.imagePipeline else{return}
-                if let color=try? await pipeline.sample(model:model,assets:assets,point:p,sampleSize:d.eyedropperSize),!Task.isCancelled,pickToken==token,c.document===d,d.model==model{d.setForeground(color)}
+                if let color=try? await pipeline.sample(model:sampledModel,assets:assets,point:p,sampleSize:neutral ? 5:d.eyedropperSize),!Task.isCancelled,pickToken==token,c.document===d,d.model==original{ if neutral { do { try d.applyNeutralSample(color) } catch { NSSound.beep() } } else { d.setForeground(color) } }
             }
         default:break
         }

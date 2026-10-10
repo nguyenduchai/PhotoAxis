@@ -4,24 +4,28 @@ import PhotoAxisCore
 @MainActor
 private final class LayerRowView: NSTableCellView {
     let eye = WorkspaceButton(symbol: "eye"), lock = WorkspaceButton(symbol: "lock.open")
-    let thumbnail = NSImageView(), name = WorkspaceStyle.label("", size: 11), kind = WorkspaceStyle.label("", size: 9, secondary: true)
-    var toggleVisibility: (() -> Void)?, toggleLock: (() -> Void)?
+    let maskThumbnail=NSButton(), thumbnail = NSImageView(), name = WorkspaceStyle.label("", size: 11), kind = WorkspaceStyle.label("", size: 9, secondary: true)
+    var toggleVisibility: (() -> Void)?, toggleLock: (() -> Void)?, selectMask:(()->Void)?
     override init(frame: NSRect) {
         super.init(frame: frame)
-        for view in [eye,thumbnail,name,kind,lock] { addSubview(view) }
+        for view in [eye,thumbnail,maskThumbnail,name,kind,lock] { addSubview(view) }
         eye.target = self; eye.action = #selector(visibility)
         lock.target = self; lock.action = #selector(locking)
+        maskThumbnail.target=self;maskThumbnail.action=#selector(masking);maskThumbnail.isBordered=false;maskThumbnail.imageScaling = .scaleProportionallyUpOrDown
         thumbnail.imageScaling = .scaleProportionallyUpOrDown
     }
     required init?(coder: NSCoder) { fatalError("Use init(frame:)") }
     @objc private func visibility() { toggleVisibility?() }
+    @objc private func masking() { selectMask?() }
     @objc private func locking() { toggleLock?() }
     override func layout() {
         super.layout()
         eye.frame = NSRect(x: 0,y: 8,width: 22,height: 26)
         thumbnail.frame = NSRect(x: 25,y: 4,width: 36,height: 36)
-        name.frame = NSRect(x: 67,y: 23,width: max(10,bounds.width-94),height: 18)
-        kind.frame = NSRect(x: 67,y: 6,width: max(10,bounds.width-94),height: 14)
+        maskThumbnail.frame=NSRect(x:63,y:7,width:30,height:30)
+        let offset:CGFloat=maskThumbnail.isHidden ? 67:99
+        name.frame = NSRect(x: offset,y: 23,width: max(10,bounds.width-offset-27),height: 18)
+        kind.frame = NSRect(x: offset,y: 6,width: max(10,bounds.width-offset-27),height: 14)
         lock.frame = NSRect(x: bounds.width-24,y: 8,width: 24,height: 26)
     }
 }
@@ -32,10 +36,11 @@ final class LayerSelectionList: NSScrollView, NSTableViewDataSource, NSTableView
     private weak var document: PhotoDocument?
     private var localization = L10n(choice: .system)
     private var displayed: [PhotoLayer] = []
-    private struct RowKey: Equatable { let id: UUID; let name: String; let visible: Bool; let locked: Bool; let kind: Int; let interactionLocked: Bool }
+    private struct RowKey: Equatable { let id: UUID; let name: String; let visible: Bool; let locked: Bool; let kind: Int; let maskFlags:Int;let editing:Bool;let interactionLocked: Bool }
     private var rowKeys: [RowKey] = []
     private var refreshing = false
-    private var thumbnails: [UUID: (LayerContent, ImageAdjustments, ScanSettings?, NSImage)] = [:]
+    private var thumbnails: [UUID: (LayerContent, ImageAdjustments, ScanSettings?, NSImage, ImageLayerMask?)] = [:]
+    private var maskThumbnails:[UUID:NSImage]=[:]
     private var thumbnailTask: Task<Void,Never>?
     private var generation = UUID()
     private static let dragType = NSPasteboard.PasteboardType("local.photoaxis.layer")
@@ -56,16 +61,19 @@ final class LayerSelectionList: NSScrollView, NSTableViewDataSource, NSTableView
         let languageChanged = localization.map { $0.language != self.localization.language } ?? false
         if let localization { self.localization = localization }
         let switched = self.document !== document
-        if switched { thumbnails = [:]; thumbnailTask?.cancel(); generation = UUID() }
+        if switched { thumbnails = [:];maskThumbnails=[:]; thumbnailTask?.cancel(); generation = UUID() }
         self.document = document; displayed = document.map { Array($0.presentedModel.layers.reversed()) } ?? []
-        let keys = displayed.map { layer in RowKey(id: layer.id, name: layer.name, visible: layer.isVisible, locked: layer.isLocked, kind: { switch layer.content { case .image: return 0; case .text: return 1; case .shape: return 2; case .paint: return 3 } }(), interactionLocked: document?.isInteractionLocked ?? true) }
+        let keys = displayed.map { layer in RowKey(id: layer.id, name: layer.name, visible: layer.isVisible, locked: layer.isLocked, kind: { switch layer.content { case .image: return 0; case .text: return 1; case .shape: return 2; case .paint: return 3 } }(), maskFlags:layer.mask.map { 1+($0.enabled ? 2:0)+($0.inverted ? 4:0) } ?? 0,editing:document?.maskEditingLayerID == layer.id,interactionLocked: document?.isInteractionLocked ?? true) }
         refreshing = true
-        if switched || rowKeys != keys || languageChanged { table.reloadData(); rowKeys = keys }
+        if switched || rowKeys != keys || languageChanged {
+            let ids=Set(displayed.map(\.id));thumbnails=thumbnails.filter { ids.contains($0.key) };maskThumbnails=maskThumbnails.filter { ids.contains($0.key) }
+            table.reloadData(); rowKeys = keys
+        }
         if let row = displayed.firstIndex(where: { $0.id == document?.selectedLayerID }) { table.selectRowIndexes(IndexSet(integer:row), byExtendingSelection:false) }
         else { table.deselectAll(nil) }
         refreshing = false
         guard let document, let pipeline else { return }
-        let missing = displayed.filter { thumbnails[$0.id]?.0 != $0.content || thumbnails[$0.id]?.1 != $0.adjustments || thumbnails[$0.id]?.2 != $0.scan }
+        let missing = displayed.filter { thumbnails[$0.id]?.0 != $0.content || thumbnails[$0.id]?.1 != $0.adjustments || thumbnails[$0.id]?.2 != $0.scan || thumbnails[$0.id]?.4 != $0.mask }
         thumbnailTask?.cancel(); generation = UUID()
         guard !missing.isEmpty else { return }
         let token = generation, assets = document.assets
@@ -75,10 +83,13 @@ final class LayerSelectionList: NSScrollView, NSTableViewDataSource, NSTableView
             for layer in missing {
                 guard !Task.isCancelled else { return }
                 let image = try? await pipeline.thumbnail(layer:layer,assets:assets)
+                let maskImage=layer.mask == nil ? nil:try? await pipeline.maskThumbnail(layer.mask!)
                 guard let self, !Task.isCancelled, generation == token else { return }
-                if let image { thumbnails[layer.id] = (layer.content, layer.adjustments, layer.scan, NSImage(cgImage:image,size:NSSize(width:image.width,height:image.height))) }
+                if let image { thumbnails[layer.id] = (layer.content, layer.adjustments, layer.scan, NSImage(cgImage:image,size:NSSize(width:image.width,height:image.height)),layer.mask) }
+                if let maskImage { maskThumbnails[layer.id]=NSImage(cgImage:maskImage,size:NSSize(width:36,height:36)) }
                 if let row = displayed.firstIndex(where: { $0.id == layer.id }) {
                     (table.view(atColumn:0,row:row,makeIfNecessary:false) as? LayerRowView)?.thumbnail.image = thumbnails[layer.id]?.3
+                    (table.view(atColumn:0,row:row,makeIfNecessary:false) as? LayerRowView)?.maskThumbnail.image=maskThumbnails[layer.id]
                 }
             }
         }
@@ -92,6 +103,12 @@ final class LayerSelectionList: NSScrollView, NSTableViewDataSource, NSTableView
         switch layer.content { case .paint: typeKey="layer.paintKind"; case .image: typeKey="layer.imageKind"; case .shape: typeKey="layer.shapeKind"; case .text: typeKey="layer.textKind" }
         cell.kind.stringValue = localization.text(typeKey)
         cell.thumbnail.image = thumbnails[layer.id]?.3
+        cell.maskThumbnail.isHidden=layer.mask == nil;cell.maskThumbnail.image=maskThumbnails[layer.id] ?? NSImage(systemSymbolName:"square.dashed",accessibilityDescription:nil)
+        cell.maskThumbnail.setAccessibilityLabel(localization.text("mask.edit")+": "+layer.name);cell.maskThumbnail.toolTip=localization.text("mask.paintHelp")
+        cell.maskThumbnail.isEnabled = !layer.isLocked && !document.isInteractionLocked && layer.mask?.enabled == true
+        cell.maskThumbnail.contentTintColor=document.maskEditingLayerID == layer.id ? .controlAccentColor:nil
+        cell.selectMask={ [weak document] in guard let document,document.resolveSession() else { return };document.selectLayer(layer.id);document.selectMaskForPainting() }
+
         cell.eye.image = NSImage(systemSymbolName:layer.isVisible ? "eye" : "eye.slash",accessibilityDescription:localization.text("layer.visible"))
         cell.lock.image = NSImage(systemSymbolName:layer.isLocked ? "lock.fill" : "lock.open",accessibilityDescription:localization.text("layer.locked"))
         cell.eye.setAccessibilityLabel(localization.text("layer.visible") + ": " + layer.name)

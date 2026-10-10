@@ -11,7 +11,7 @@ final class PhotoDocument: NSDocument {
     var viewport = ViewportState()
     var initialZoom: InitialZoom?
     var selectedLayerID: UUID?
-    var activeTool: ToolKind = .hand
+    var activeTool: ToolKind = .hand { didSet { if activeTool != .eyedropper { neutralSampleArmed=false };if activeTool == .cloneStamp { maskEditingLayerID=nil } } }
     var autoSelect = true
     var showTransformControls = true
     var linkedProportions = true
@@ -31,6 +31,12 @@ final class PhotoDocument: NSDocument {
     var textDefaults=TextContent(text:"",fontName:"Helvetica",fontSize:48,color:.black)
     var shapeDefaults=ShapeContent(kind:.rectangle,size:try! CanvasSize(width:1,height:1),fill:.black)
     var pixelSelection: PixelSelection?
+    var selectionOperation: PixelSelection.Operation = .replace
+    var selectionFeather = 0.0
+    var polygonDraft: [Point2D] = []
+    var maskEditingLayerID: UUID?
+    var showsBeforeAdjustments = false
+    var neutralSampleArmed = false
     var smartGuides = true
     var activeGuides: GuideSnap?
     var eyedropperSize = 1
@@ -55,12 +61,17 @@ final class PhotoDocument: NSDocument {
     private var rebuildingUndo = false
     let localization: L10n
     var presentedModel: PhotoDocumentModel {
+        var result = editingModel
+        if showsBeforeAdjustments, let index=result.layers.firstIndex(where:{$0.id==selectedLayerID}) { result.previewBypassingAdjustments(at:index) }
+        return result
+    }
+    private var editingModel: PhotoDocumentModel {
         if let geometrySession { return geometrySession.candidate ?? geometrySession.original }
         if let paintSession { return paintSession.candidate }
         if let state=perspectiveSession,state.showsPreview,let candidate=state.candidate {return candidate}
         return contentSession?.candidate ?? toolSession?.preview ?? model
     }
-    var selectedLayer: PhotoLayer? { selectedLayerID.flatMap { presentedModel.layer($0) } }
+    var selectedLayer: PhotoLayer? { selectedLayerID.flatMap { editingModel.layer($0) } }
     var canEditSelection: Bool { !isInteractionLocked && selectedLayer.map { !$0.isLocked } == true }
 
     init(model: PhotoDocumentModel, localization: L10n = L10n(choice: .system)) {
@@ -83,6 +94,7 @@ final class PhotoDocument: NSDocument {
     }
     func selectLayer(_ id: UUID) {
         guard model.layer(id) != nil, id == selectedLayerID || resolveSession() else { return }
+        if selectedLayerID != id { maskEditingLayerID=nil;showsBeforeAdjustments=false;neutralSampleArmed=false }
         selectedLayerID = id; changed?()
     }
     func perform(_ command: DocumentCommand, _ operation: (inout PhotoDocumentModel) throws -> Void) throws {

@@ -52,7 +52,7 @@ final class MetalPresentationView: MTKView, MTKViewDelegate {
 
 @MainActor
 final class CanvasBorderOverlay: NSView {
-    var pixelSelection: (NSRect, Bool)? { didSet { needsDisplay = true } }
+    var pixelSelection: [NSBezierPath] = [] { didSet { needsDisplay = true } }
     var guideX: CGFloat?, guideY: CGFloat?
     var rectangle: NSRect = .zero { didSet { needsDisplay = true } }
     var selectedCorners: [NSPoint] = [] { didSet { needsDisplay = true } }
@@ -69,8 +69,7 @@ final class CanvasBorderOverlay: NSView {
     override func draw(_ dirtyRect: NSRect) {
         NSColor(white: 0.85, alpha: 0.8).setStroke()
         let path = NSBezierPath(rect: rectangle); path.lineWidth = 1; path.stroke()
-        if let (r,ellipse) = pixelSelection {
-            let p = ellipse ? NSBezierPath(ovalIn:r):NSBezierPath(rect:r)
+        for p in pixelSelection {
             NSColor.black.setStroke(); p.lineWidth = 2; p.stroke()
             NSColor.white.setStroke(); p.lineWidth = 1; p.setLineDash([4,4],count:2,phase:0); p.stroke()
         }
@@ -331,9 +330,14 @@ final class WelcomeCanvasView: SurfaceView {
     }
     lazy var selecting = PixelSelectionInteraction(canvas:self)
     func updateSelectionOverlay() {
-        guard let d = document else { overlay.pixelSelection = nil; overlay.guideX = nil; overlay.guideY = nil; return }
-        let t = d.viewport.transform, factor = d.viewport.zoom/d.viewport.backingScale
-        overlay.pixelSelection = d.pixelSelection.map { s in let p = t.viewPoint(fromDocument:.init(x:s.x,y:s.y)); return (NSRect(x:p.x,y:p.y,width:s.width*factor,height:s.height*factor),s.kind == .ellipse) }
+        guard let d = document else { overlay.pixelSelection = []; overlay.guideX = nil; overlay.guideY = nil; return }
+        let t = d.viewport.transform
+        func path(_ points:[Point2D],closed:Bool) -> NSBezierPath {
+            let p=NSBezierPath();for (i,point) in points.enumerated() { let a=t.viewPoint(fromDocument:point);if i == 0 { p.move(to:.init(x:a.x,y:a.y)) } else { p.line(to:.init(x:a.x,y:a.y)) } };if closed { p.close() };return p
+        }
+        overlay.pixelSelection=d.pixelSelection?.allRegions.map { path($0.outline(),closed:true) } ?? []
+        if d.pixelSelection?.inverted == true { overlay.pixelSelection.append(NSBezierPath(rect:overlay.rectangle)) }
+        if !d.polygonDraft.isEmpty { overlay.pixelSelection.append(path(d.polygonDraft,closed:false)) }
         if let x = d.activeGuides?.vertical { overlay.guideX = CGFloat(t.viewPoint(fromDocument:.init(x:x,y:0)).x) } else { overlay.guideX = nil }
         if let y = d.activeGuides?.horizontal { overlay.guideY = CGFloat(t.viewPoint(fromDocument:.init(x:0,y:y)).y) } else { overlay.guideY = nil }
         overlay.needsDisplay = true
@@ -469,7 +473,10 @@ final class WelcomeCanvasView: SurfaceView {
         zoom(to: document.viewport.zoom * (1 + event.magnification), anchor: convert(event.locationInWindow, from: nil))
     }
     override func keyDown(with event: NSEvent) {
-        if event.modifierFlags.contains(.command), event.charactersIgnoringModifiers?.lowercased() == "d" { document?.pixelSelection = nil; document?.changed?(); return }
+        if event.keyCode == 53,document?.neutralSampleArmed == true { document?.neutralSampleArmed=false;document?.changed?();return }
+        if document?.activeTool == .polygonSelection,[36,76].contains(event.keyCode) { selecting.closePolygon();return }
+        if event.charactersIgnoringModifiers?.lowercased() == "l",!event.modifierFlags.contains(.command) { selectTool(.polygonSelection);return }
+        if event.modifierFlags.contains(.command), event.charactersIgnoringModifiers?.lowercased() == "d" { document?.pixelSelection = nil;document?.polygonDraft=[]; document?.changed?(); return }
         if document?.activeTool.isMarquee == true, event.keyCode == 53 { selecting.cancel(); document?.pixelSelection = nil; document?.changed?(); return }
         if document?.activeTool == .cloneStamp, event.modifierFlags.contains(.option), [36,76].contains(event.keyCode) { painting.chooseSourceAtCursor(); return }
         if document?.paintSession != nil, event.keyCode == 53 { painting.cancel(); return }

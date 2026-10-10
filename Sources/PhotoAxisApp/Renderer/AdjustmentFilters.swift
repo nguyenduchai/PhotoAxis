@@ -21,6 +21,16 @@ enum AdjustmentFilters {
                 .applyingFilter("CIGammaAdjust",parameters:["inputPower":1/adjustments.gamma])
                 .applyingFilter("CISRGBToneCurveToLinear")
         }
+        if adjustments.temperature != 0 || adjustments.tint != 0 {
+            let r=pow(2,adjustments.temperature/100),b=pow(2,-adjustments.temperature/100),g=pow(2,-adjustments.tint/100),n=3/(r+g+b)
+            image=image.applyingFilter("CIColorMatrix",parameters:["inputRVector":CIVector(x:r*n,y:0,z:0,w:0),"inputGVector":CIVector(x:0,y:g*n,z:0,w:0),"inputBVector":CIVector(x:0,y:0,z:b*n,w:0)])
+        }
+        if adjustments.curve != [0,0.25,0.5,0.75,1] {
+            var parameters:[String:Any]=[:]
+            for i in 0..<5 { parameters["inputPoint"+String(i)]=CIVector(x:Double(i)/4,y:adjustments.curve[i]) }
+            image=image.applyingFilter("CIToneCurve",parameters:parameters)
+        }
+        image=SharpenFilters.apply(image,amount:adjustments.sharpenAmount/100,radius:adjustments.sharpenRadius,threshold:adjustments.sharpenThreshold)
         return image.cropped(to:source.extent)
     }
 }

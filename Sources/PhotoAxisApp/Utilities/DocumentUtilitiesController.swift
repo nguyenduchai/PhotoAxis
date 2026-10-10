@@ -27,6 +27,9 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
     let ocrText = NSTextView(), photos = NSTableView()
     let sheetTitle = NSTextField(string: ""), sheetNote = NSTextField(string: ""), caption = NSTextField(string: "")
     let perPage = NSPopUpButton(), orientation = NSPopUpButton(), pageChoice = NSPopUpButton()
+    let layoutPresets=NSPopUpButton()
+    let sheetPreferences:WorkspacePreferences
+    private var selectedSheetPresetID:UUID?
     let fileNames = NSButton(checkboxWithTitle: "", target: nil, action: nil)
     let privacyMode = NSPopUpButton(), strength = NSSlider(value: 50, minValue: 1, maxValue: 100, target: nil, action: nil)
     let regionInfo = NSTextField(wrappingLabelWithString: "")
@@ -49,7 +52,8 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
     var recognition: @Sendable (CGImage, EvidenceRegion, OCRCancellation) throws -> InvestigationAnalysisEngine.RecognizedText = {
         try InvestigationAnalysisEngine.recognizeText(image: $0, region: $1, cancellation: $2)
     }
-    init(coordinator: DocumentCoordinator, localization: L10n) {
+    init(coordinator: DocumentCoordinator, localization: L10n, preferences:WorkspacePreferences = WorkspacePreferences()) {
+        sheetPreferences=preferences
         self.coordinator = coordinator; self.localization = localization; idPhoto = IDPhotoController(coordinator:coordinator,localization:localization)
         super.init()
         buildOCR(); buildSheet(); buildPrivacy(); synchronizeActiveDocument()
@@ -97,6 +101,10 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
         let list = NSScrollView(); list.hasVerticalScroller = true; list.documentView = photos; list.borderType = .bezelBorder
         list.heightAnchor.constraint(equalToConstant: 170).isActive = true; sheetPanel.append(list)
         sheetPanel.append(row([button("sheet.up", #selector(movePhotoUp)), button("sheet.down", #selector(movePhotoDown)), button("sheet.remove", #selector(removePhoto))]))
+        option(sheetPanel,"sheet.presets",layoutPresets,values:[],action:#selector(selectSheetPreset));refreshSheetPresets()
+        sheetPanel.append(button("sheet.savePreset",#selector(saveSheetPreset)))
+        sheetPanel.append(row([button("sheet.renamePreset",#selector(renameSheetPreset)),button("sheet.deletePreset",#selector(deleteSheetPreset))]))
+        sheetPanel.note(localization.text("sheet.presetHelp"))
         field(sheetPanel, "sheet.caption", caption)
         field(sheetPanel, "sheet.title", sheetTitle); sheetTitle.stringValue = localization.text("sheet.defaultTitle")
         field(sheetPanel, "sheet.note", sheetNote)
@@ -161,7 +169,9 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
         for key in ["sheet.exportPDF", "sheet.exportPNG", "sheet.print"] { controls[key]?.isEnabled = canPrintPhotoSheet }
         caption.isEnabled = selection && !sheetBusy
         for control in [sheetTitle, sheetNote] { control.isEnabled = !sheetBusy }
-        for control in [perPage, orientation, pageChoice] { control.isEnabled = !sheetBusy }
+        for control in [perPage, orientation, pageChoice,layoutPresets] { control.isEnabled = !sheetBusy }
+        controls["sheet.savePreset"]?.isEnabled = !sheetBusy && sheetPreferences.sheetPresets.count < 20
+        for key in ["sheet.renamePreset","sheet.deletePreset"] { controls[key]?.isEnabled = !sheetBusy && selectedSheetPresetID != nil }
         fileNames.isEnabled = !sheetBusy; photos.isEnabled = !sheetBusy
         if !canUseImage {
             let key = coordinator.active == nil ? "utility.noImage" : "utility.finishDraft"
@@ -413,7 +423,49 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
         let row = photos.selectedRow; guard !sheetBusy, entries.indices.contains(row) else { return }
         entries.remove(at: row); refreshPhotos(selected: row)
     }
-    @objc private func sheetOptionsChanged() { sheetPage = 0; scheduleSheetPreview() }
+    private var defaultSheetLayouts:[PhotoSheetLayout] { [.init(perPage:2),.init(perPage:4),.init(perPage:6),.init(perPage:2,landscape:true)] }
+    private func refreshSheetPresets() {
+        let values=sheetPreferences.sheetPresets
+        layoutPresets.removeAllItems();layoutPresets.addItem(withTitle:localization.text("sheet.customLayout"))
+        for key in ["sheet.preset.two","sheet.preset.four","sheet.preset.six","sheet.preset.landscape"] { layoutPresets.addItem(withTitle:localization.text(key)) }
+        layoutPresets.addItems(withTitles:values.map(\.name))
+        if let id=selectedSheetPresetID,let i=values.firstIndex(where:{$0.id==id}) { layoutPresets.selectItem(at:i+5) }
+        else { selectedSheetPresetID=nil;layoutPresets.selectItem(at:0) }
+    }
+    func applySheetLayout(_ layout:PhotoSheetLayout) throws {
+        guard !sheetBusy else { throw DocumentError.activeSession }
+        let next=try layout.applying(to:sheetSettings)
+        perPage.selectItem(at:[1,2,4,6].firstIndex(of:next.perPage)!);orientation.selectItem(at:next.landscape ? 1:0);fileNames.state=next.showsFileNames ? .on:.off
+        sheetPage=0;scheduleSheetPreview();updateControls()
+    }
+    @objc private func selectSheetPreset() {
+        let index=layoutPresets.indexOfSelectedItem
+        guard !sheetBusy,index > 0 else { selectedSheetPresetID=nil;updateControls();return }
+        do {
+            if index <= 4 { selectedSheetPresetID=nil;try applySheetLayout(defaultSheetLayouts[index-1]) }
+            else { let values=sheetPreferences.sheetPresets;guard values.indices.contains(index-5) else { return };selectedSheetPresetID=values[index-5].id;try applySheetLayout(values[index-5].layout) }
+        } catch { failure(error,panel:sheetPanel) }
+    }
+    private func presetName(_ current:String) -> String? {
+        let alert=NSAlert();alert.messageText=localization.text("sheet.presetName")
+        let field=NSTextField(string:current);field.frame=NSRect(x:0,y:0,width:260,height:24);alert.accessoryView=field
+        alert.addButton(withTitle:localization.text("action.save"));alert.addButton(withTitle:localization.text("action.cancel"));alert.window.initialFirstResponder=field
+        guard alert.runModal() == .alertFirstButtonReturn else { return nil };return field.stringValue.trimmingCharacters(in:.whitespacesAndNewlines)
+    }
+    @objc private func saveSheetPreset() {
+        guard !sheetBusy,let name=presetName("") else { return }
+        do { var values=sheetPreferences.sheetPresets;let preset=PhotoSheetPreset(name:name,layout:PhotoSheetLayout(sheetSettings));values.append(preset);try sheetPreferences.saveSheetPresets(values);selectedSheetPresetID=preset.id;refreshSheetPresets();updateControls() } catch { failure(error,panel:sheetPanel) }
+    }
+    @objc private func renameSheetPreset() {
+        var values=sheetPreferences.sheetPresets
+        guard !sheetBusy,let i=values.firstIndex(where:{$0.id==selectedSheetPresetID}),let name=presetName(values[i].name) else { return }
+        do { values[i].name=name;try sheetPreferences.saveSheetPresets(values);refreshSheetPresets();updateControls() } catch { failure(error,panel:sheetPanel) }
+    }
+    @objc private func deleteSheetPreset() {
+        guard !sheetBusy,let id=selectedSheetPresetID else { return }
+        do { try sheetPreferences.saveSheetPresets(sheetPreferences.sheetPresets.filter { $0.id != id });selectedSheetPresetID=nil;refreshSheetPresets();updateControls() } catch { failure(error,panel:sheetPanel) }
+    }
+    @objc private func sheetOptionsChanged() { selectedSheetPresetID=nil;layoutPresets.selectItem(at:0);updateControls();sheetPage = 0; scheduleSheetPreview() }
     @objc private func changeSheetPage() { sheetPage = max(0, pageChoice.indexOfSelectedItem); scheduleSheetPreview() }
     private func scheduleSheetPreview() {
         sheetPreviewTask?.cancel(); let token = UUID(); sheetGeneration = token

@@ -20,7 +20,7 @@ import PhotoAxisCore
     private var customPaper: CGSize?
     init(snapshot: ProjectSnapshot, pipeline: ImagePipeline = ImagePipeline(), localization: L10n, defaults: PrintDefaults = PrintDefaults()) {
         self.snapshot = snapshot; self.pipeline = pipeline; self.localization = localization
-        printInfo = NSPrintInfo.shared.copy() as! NSPrintInfo
+        printInfo = NSPrintInfo(dictionary: [:])
         printInfo.jobDisposition = .spool; printInfo.scalingFactor = 1
         printInfo.dictionary()[NSPrintInfo.AttributeKey.pagesAcross] = 1; printInfo.dictionary()[NSPrintInfo.AttributeKey.pagesDown] = 1
         printInfo.isHorizontallyCentered = false; printInfo.isVerticallyCentered = false

@@ -9,6 +9,9 @@ import PhotoAxisCore
     let fields=ImageAdjustmentField.allCases.map { _ in NSTextField(string:"0") }
     let histogram = HistogramView()
     let histogramLabel = WorkspaceStyle.label("",size:10,secondary:true)
+    let curve=CurveControlView(),curvePreset=NSPopUpButton(),maskActions=NSPopUpButton()
+    let before=NSButton(checkboxWithTitle:"",target:nil,action:nil),editMask=NSButton(checkboxWithTitle:"",target:nil,action:nil),neutral=NSButton()
+    let curveLabel=WorkspaceStyle.label("",size:11),curveHelp=WorkspaceStyle.label("",size:10,secondary:true)
     let presets = NSPopUpButton(), copySettings = NSButton(), pasteSettings = NSButton()
     var preferences = WorkspacePreferences()
     private var histogramTask: Task<Void,Never>?, histogramToken = UUID(), histogramSource: String?
@@ -34,6 +37,17 @@ import PhotoAxisCore
             button.title = localization.text(key); button.target = self; button.action = action; button.bezelStyle = .rounded; button.controlSize = .small; button.setAccessibilityLabel(button.title); button.identifier = .init(key)
         }
         [histogram,histogramLabel,presets,copySettings,pasteSettings].forEach { body.addSubview($0) }
+        before.title=localization.text("adjustment.before");before.target=self;before.action=#selector(compareBefore);before.identifier = .init("adjustment.before")
+        before.setAccessibilityLabel(before.title)
+        editMask.title=localization.text("mask.edit");editMask.target=self;editMask.action=#selector(toggleMaskEdit);editMask.identifier = .init("mask.edit");editMask.setAccessibilityLabel(editMask.title)
+        maskActions.addItems(withTitles:["mask.title","mask.create","mask.invert","mask.toggle","mask.delete"].map { localization.text($0) });maskActions.target=self;maskActions.action=#selector(maskAction);maskActions.identifier = .init("mask.actions");maskActions.setAccessibilityLabel(localization.text("mask.title"))
+        curveLabel.stringValue=localization.text("adjustment.curve")
+        curvePreset.addItems(withTitles:["curve.custom","curve.reset","curve.contrast","curve.brighten"].map { localization.text($0) });curvePreset.target=self;curvePreset.action=#selector(curvePresetAction);curvePreset.identifier = .init("adjustment.curvePreset");curvePreset.setAccessibilityLabel(curveLabel.stringValue)
+        curve.setAccessibilityLabel(curveLabel.stringValue);curve.identifier = .init("adjustment.curve")
+        curveHelp.stringValue=localization.text("curve.help");curveHelp.lineBreakMode = .byTruncatingTail;curveHelp.toolTip=curveHelp.stringValue
+        curve.begin={ [weak self] in self?.beginGesture() };curve.change={ [weak self] values in do { try self?.document?.previewCurve(values) } catch { NSSound.beep() } };curve.end={ [weak self] in self?.endGesture() }
+        neutral.title=localization.text("adjustment.neutralSample");neutral.target=self;neutral.action=#selector(armNeutralSample);neutral.bezelStyle = .rounded;neutral.identifier = .init("adjustment.neutralSample");neutral.setAccessibilityLabel(neutral.title)
+        [before,editMask,maskActions,curve,curveLabel,curvePreset,curveHelp,neutral].forEach { body.addSubview($0) }
         message.font = .systemFont(ofSize:11);message.textColor = .secondaryLabelColor
         for (index,parameter) in ImageAdjustmentField.allCases.enumerated() {
             let label=localization.text(parameter.localizationKey),slider=sliders[index],field=fields[index]
@@ -43,7 +57,7 @@ import PhotoAxisCore
             slider.begin={ [weak self] in self?.beginGesture() };slider.end={ [weak self] in self?.endGesture() }
             field.tag=index;field.target=self;field.action=#selector(commitNumber(_:));field.delegate=self;field.cell?.sendsActionOnEndEditing=false
             field.font = .systemFont(ofSize:11);field.identifier = .init(parameter.localizationKey);field.setAccessibilityLabel(label)
-            let row=AdjustmentRow(label:WorkspaceStyle.label(label,size:11),field:field,slider:slider,unit:WorkspaceStyle.label(parameter == .exposure ? "EV" : parameter == .gamma ? "γ" : [.blackPoint,.whitePoint].contains(parameter) ? "":"%",size:11,secondary:true))
+            let row=AdjustmentRow(label:WorkspaceStyle.label(label,size:11),field:field,slider:slider,unit:WorkspaceStyle.label(parameter == .exposure ? "EV" : parameter == .gamma ? "γ" : parameter == .sharpenRadius ? "px" : [.blackPoint,.whitePoint,.sharpenThreshold].contains(parameter) ? "":"%",size:11,secondary:true))
             rows.append(row);body.addSubview(row)
         }
     }
@@ -69,6 +83,14 @@ import PhotoAxisCore
                 histogram.bins = bins ?? []; histogramTask = nil
             }
         }
+        before.isEnabled=editable && layer.adjustments.enabled;before.state=d.showsBeforeAdjustments ? .on:.off
+        maskActions.isEnabled=editable && !d.hasSession
+        maskActions.item(at:1)?.isEnabled=layer.mask == nil
+        for i in 2...4 { maskActions.item(at:i)?.isEnabled=layer.mask != nil }
+        editMask.isEnabled=editable && layer.mask?.enabled == true && !d.hasSession
+        editMask.state=d.maskEditingLayerID == layer.id ? .on:.off
+        curve.values=layer.adjustments.curve;curve.editable=editable;curvePreset.isEnabled=editable
+        neutral.isEnabled=editable && !d.hasSession
         enable.state=layer.adjustments.enabled ? .on:.off
         for (index,parameter) in ImageAdjustmentField.allCases.enumerated() {
             let value=layer.adjustments[parameter]
@@ -130,6 +152,24 @@ import PhotoAxisCore
         if commandSelector == #selector(NSResponder.insertNewline(_:)),let field=control as? NSTextField {commitNumber(field);return true}
         return false
     }
+    @objc private func compareBefore() { document?.showsBeforeAdjustments=before.state == .on;document?.changed?() }
+    @objc private func toggleMaskEdit() {
+        if editMask.state == .on { document?.selectMaskForPainting() } else { document?.maskEditingLayerID=nil;document?.changed?() }
+    }
+    @objc private func maskAction() {
+        defer { maskActions.selectItem(at:0) }
+        do { if maskActions.indexOfSelectedItem == 1 { try document?.createMask() } else if maskActions.indexOfSelectedItem > 1 { try document?.changeMask(maskActions.indexOfSelectedItem-2) } } catch { NSSound.beep() }
+    }
+    @objc private func curvePresetAction() {
+        defer { curvePreset.selectItem(at:0) }
+        guard let d=document,var settings=d.selectedLayer?.adjustments,curvePreset.indexOfSelectedItem > 0 else { return }
+        settings.curve=curvePreset.indexOfSelectedItem == 2 ? [0,0.18,0.5,0.82,1] : curvePreset.indexOfSelectedItem == 3 ? [0,0.34,0.62,0.84,1] : [0,0.25,0.5,0.75,1]
+        do { try d.applyAdjustments(settings) } catch { NSSound.beep() }
+    }
+    @objc private func armNeutralSample() {
+        guard let d=document,!d.hasSession else { return };d.neutralSampleArmed=true;d.showsBeforeAdjustments=false;d.activeTool = .eyedropper;d.changed?()
+        neutral.toolTip=localization.text("adjustment.neutralHelp")
+    }
     @objc private func toggleEnabled() {
         guard let d=document else {return}
         do {try d.setAdjustmentsEnabled(enable.state == .on)} catch {NSSound.beep()}
@@ -169,13 +209,18 @@ import PhotoAxisCore
         super.layout();guard contentSize.width>=100 else {return}
         let width=contentSize.width-8
         enable.frame=NSRect(x:4,y:2,width:width-72,height:24);reset.frame=NSRect(x:width-64,y:0,width:68,height:26)
-        // Levels remain visible first; tags retain the stable adjustment-field order.
-        for (position,index) in [4,5,6,0,1,2,3].enumerated() { rows[index].frame = NSRect(x:4,y:CGFloat(146+position*54),width:width,height:50) }
-        presets.frame = NSRect(x:4,y:30,width:width,height:26)
-        copySettings.frame = NSRect(x:4,y:60,width:width/2-4,height:24); pasteSettings.frame = NSRect(x:width/2+4,y:60,width:width/2-4,height:24)
-        histogramLabel.frame = NSRect(x:4,y:87,width:width,height:16); histogram.frame = NSRect(x:4,y:106,width:width,height:34)
-        message.frame=NSRect(x:4,y:CGFloat(146+rows.count*54),width:width,height:64)
-        body.frame=NSRect(x:0,y:0,width:contentSize.width,height:max(contentSize.height,CGFloat(214+rows.count*54)))
+        before.frame=NSRect(x:4,y:28,width:width,height:24)
+        editMask.frame=NSRect(x:4,y:56,width:width,height:24)
+        maskActions.frame=NSRect(x:4,y:82,width:width,height:26)
+        presets.frame=NSRect(x:4,y:114,width:width,height:26)
+        copySettings.frame=NSRect(x:4,y:144,width:width/2-4,height:24);pasteSettings.frame=NSRect(x:width/2+4,y:144,width:width/2-4,height:24)
+        histogramLabel.frame=NSRect(x:4,y:174,width:width,height:16);histogram.frame=NSRect(x:4,y:192,width:width,height:34)
+        curveLabel.frame=NSRect(x:4,y:234,width:width,height:18);curvePreset.frame=NSRect(x:4,y:255,width:width,height:26)
+        curve.frame=NSRect(x:4,y:287,width:width,height:130);curveHelp.frame=NSRect(x:4,y:421,width:width,height:18)
+        neutral.frame=NSRect(x:4,y:444,width:width,height:26)
+        for (position,index) in [4,5,6,0,1,2,3,7,8,9,10,11].enumerated() { rows[index].frame=NSRect(x:4,y:CGFloat(480+position*54),width:width,height:50) }
+        message.frame=NSRect(x:4,y:CGFloat(480+rows.count*54),width:width,height:64)
+        body.frame=NSRect(x:0,y:0,width:contentSize.width,height:max(contentSize.height,CGFloat(548+rows.count*54)))
     }
 }
 

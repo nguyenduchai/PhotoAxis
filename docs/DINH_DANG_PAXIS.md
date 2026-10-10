@@ -1,3 +1,17 @@
+# Format hiện tại — build 20, 10/10/2026
+
+Reader đọc schema **1–6**. Writer chọn version phù hợp với nội dung: mask lớp ảnh, curve/temperature/tint/sharpen mở rộng hoặc vùng chọn polygon/cộng-trừ-đảo/mềm mép được ghi trong nét cọ cần schema 6; các tài liệu cũ không dùng những trường này giữ quy tắc schema trước. Reader từ chối version >6 và nội dung mới khai version thấp hơn.
+
+Schema 6 thêm `mask` tùy chọn trên image layer: `size`, `enabled`, `inverted`, `strokes`. Kích thước phải khớp local size của nguồn; chỉ nét brush xám/opaque, không clone hoặc asset mặt nạ mới. Tổng mask size/work ≤120 MP, tổng điểm ≤262.144; từng mặt nạ dùng giới hạn paint hiện hành. Paint+mask metadata ≤8 MiB trước đóng gói. Không gắn mask lên text/shape/paint.
+
+Điều chỉnh ảnh giữ `curve` năm output 0…1 cho input cố định 0/0,25/0,5/0,75/1; `temperature`/`tint` −100…100; `sharpenAmount` 0…200, `sharpenRadius` 0,1…10 px, `sharpenThreshold` 0…100. File cũ thiếu các trường này nhận mặc định identity/0/0/0/1/0. Giữ toàn bộ giá trị khi disabled.
+
+Vùng chọn trong stroke giữ component phẳng và phép trừ, `inverted`, `feather` cùng mapping canvas→mask local khi cần. Các giới hạn 32 thành phần/256 điểm mỗi polygon/1.024 điểm tổng kiểm trước raster. Trạng thái vùng chọn chưa vẽ không phải payload độc lập của project. Nguồn/ma trận/clip/alpha giữ nguyên hợp đồng; Save/Open/recovery/PNG/JPEG/In có kiểm pixel và nguồn trong [báo cáo build 20](bao-cao/CONG_CU_THIET_YEU_2026-10-10.md).
+
+Các phần dưới mô tả lịch sử format theo chặng; profile điều tra đã bị loại khỏi UI hiện tại theo yêu cầu người dùng.
+
+---
+
 # PhotoAxis Document — schema 1 và profile điều tra schema 2
 
 Triển khai P09 theo baseline 1.0-draft.3; app mở rộng hiện tại PhotoAxis 1.0.0 (2). Tài liệu thông thường tiếp tục schema 1; riêng bản làm việc gắn hồ sơ Investigation 1 dùng schema 2. `.paxis` là **một file ZIP32 thông thường**, không phải thư mục package. Reader không thực thi nội dung và không giải nén đường dẫn ra filesystem. Đây là hợp đồng format cho reader/writer hiện tại; phiên bản sau phải tăng `formatVersion` khi đổi ngữ nghĩa không tương thích.

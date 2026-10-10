@@ -12,7 +12,7 @@ import PDFKit
     }
     init(data: Data, settings: PhotoSheetSettings, title: String) throws {
         guard data.count <= PhotoSheetEngine.maximumPDFBytes, let document = PDFDocument(data: data), (1...100).contains(document.pageCount) else { throw PhotoPrintError.output }
-        let info = NSPrintInfo.shared.copy() as! NSPrintInfo
+        let info = NSPrintInfo(dictionary: [:])
         info.jobDisposition = .spool; info.orientation = .portrait; info.paperSize = PhotoPrintPaper.a4.size
         if settings.landscape { info.orientation = .landscape }
         info.scalingFactor = 1

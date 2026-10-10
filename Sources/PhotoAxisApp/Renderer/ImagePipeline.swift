@@ -95,10 +95,12 @@ actor ImagePipeline {
     }
     private var typedCache = BoundedRasterCache<TypedKey>(limit: 64 * 1024 * 1024)
     private var clipCache = BoundedRasterCache<ClipKey>(limit: 32 * 1024 * 1024)
-    private var paintMasks = BoundedRasterCache<PaintMaskKey>(limit: 32 * 1024 * 1024)
+    private struct ImageMaskKey:Equatable { let mask:ImageLayerMask;let scale:Double }
+    private var imageMasks=BoundedRasterCache<ImageMaskKey>(limit:16*1024*1024)
+    private var paintMasks = BoundedRasterCache<PaintMaskKey>(limit: 16 * 1024 * 1024)
     private let usesRasterCache: Bool
-    var derivedCacheBytes: Int { typedCache.bytes + clipCache.bytes + paintMasks.bytes + previewSources.bytes }
-    var rasterMisses: Int { typedCache.misses + clipCache.misses + paintMasks.misses }
+    var derivedCacheBytes: Int { imageMasks.bytes + typedCache.bytes + clipCache.bytes + paintMasks.bytes + previewSources.bytes }
+    var rasterMisses: Int { imageMasks.misses + typedCache.misses + clipCache.misses + paintMasks.misses }
     init(usesRasterCache: Bool = true, decodedCacheLimit: Int = ImagePipeline.cacheLimit, renderResources: ImageRenderResources? = nil) {
         self.decodedCacheLimit = max(0, decodedCacheLimit)
         self.usesRasterCache = usesRasterCache
@@ -254,7 +256,7 @@ actor ImagePipeline {
         if let image = cache.removeValue(forKey: id) { cacheBytes -= image.bytesPerRow * image.height }
         lru.removeAll { $0 == id }
     }
-    func retainCache(for ids: Set<String>) { for id in Array(cache.keys) where !ids.contains(id) { remove(id) }; if ids.isEmpty { typedCache.clear(); clipCache.clear(); paintMasks.clear(); previewSources.clear(); context.clearCaches() } }
+    func retainCache(for ids: Set<String>) { for id in Array(cache.keys) where !ids.contains(id) { remove(id) }; if ids.isEmpty { typedCache.clear(); clipCache.clear(); paintMasks.clear();imageMasks.clear(); previewSources.clear(); context.clearCaches() } }
     func normalizedImage(_ asset: EmbeddedImage) throws -> CGImage {
         if let image = cache[asset.descriptor.id] { lru.removeAll { $0 == asset.descriptor.id }; lru.append(asset.descriptor.id); return image }
         let source = try imageSource(asset.data)
@@ -455,6 +457,7 @@ actor ImagePipeline {
                 // resurrect source pixels excluded by a previous crop.
                 if let mask = retainedMask { local = local.applyingFilter("CIBlendWithMask", parameters: ["inputBackgroundImage": CIImage.empty(), "inputMaskImage": mask]) }
             }
+            local = try applyImageMask(layer.mask,to:local,scale:clipSamplingScale)
             let size=try model.localSize(of:layer)
             let mapped:CIImage
             if (try? LayerGeometry.bounds(size:size,transform:layer.transform)) != nil {
@@ -497,11 +500,33 @@ actor ImagePipeline {
             if scanFilters == nil { scanFilters = try ScanFilters() }
             ci = try scanFilters!.apply(settings, to: ci)
         }
+        ci=try applyImageMask(layer.mask,to:ci,scale:min(1,64/max(ci.extent.width,ci.extent.height)))
         let factor = min(1, 64 / max(ci.extent.width, ci.extent.height))
         let small = ci.transformed(by: .init(scaleX: factor, y: factor))
         return context.createCGImage(small, from: small.extent, format: .RGBA8, colorSpace: srgb)
     }
 
+    private func imageMask(_ mask:ImageLayerMask,scale:Double=1) throws -> CIImage {
+        let scale=min(1,max(1.0/64,scale)),key=ImageMaskKey(mask:mask,scale:scale)
+        if usesRasterCache,let cached=imageMasks.image(for:key) {
+            return CIImage(cgImage:cached).clampedToExtent().transformed(by:.init(scaleX:Double(mask.size.width)/Double(cached.width),y:Double(mask.size.height)/Double(cached.height))).cropped(to:CGRect(x:0,y:0,width:mask.size.width,height:mask.size.height))
+        }
+        let w=max(1,Int(ceil(Double(mask.size.width)*scale))),h=max(1,Int(ceil(Double(mask.size.height)*scale)))
+        let image=try ImageMaskRasterizer.image(mask,scale:scale).clampedToExtent().transformed(by:.init(scaleX:Double(w)/Double(mask.size.width),y:Double(h)/Double(mask.size.height)))
+        guard let raster=context.createCGImage(image,from:CGRect(x:0,y:0,width:w,height:h),format:.L8,colorSpace:CGColorSpace(name:CGColorSpace.linearGray)) else { throw ImageImportError.unreadable }
+        if usesRasterCache { imageMasks.insert(raster,for:key) }
+        return CIImage(cgImage:raster).clampedToExtent().transformed(by:.init(scaleX:Double(mask.size.width)/Double(w),y:Double(mask.size.height)/Double(h))).cropped(to:CGRect(x:0,y:0,width:mask.size.width,height:mask.size.height))
+    }
+    private func applyImageMask(_ mask:ImageLayerMask?,to image:CIImage,scale:Double=1) throws -> CIImage {
+        guard let mask,mask.enabled else { return image }
+        let gray=try imageMask(mask,scale:scale).clampedToExtent()
+        return image.applyingFilter("CIBlendWithMask",parameters:["inputBackgroundImage":CIImage(color:CIColor(red:0,green:0,blue:0,alpha:0)).cropped(to:image.extent),"inputMaskImage":gray]).cropped(to:image.extent)
+    }
+    func maskThumbnail(_ mask: ImageLayerMask) throws -> CGImage? {
+        let scale=min(1,36/Double(max(mask.size.width,mask.size.height)))
+        let image=try imageMask(mask,scale:scale).transformed(by:.init(scaleX:scale,y:scale))
+        return context.createCGImage(image,from:image.extent,format:.RGBA8,colorSpace:srgb)
+    }
     /// Exact normalized source alpha, evaluated on the image worker, not the UI thread.
     func hitTest(model: PhotoDocumentModel, assets: [String: EmbeddedImage], point: Point2D) throws -> UUID? {
         for layer in model.layers.reversed() where layer.isVisible && !layer.isLocked && layer.opacity > 0 {
@@ -509,6 +534,13 @@ actor ImagePipeline {
             guard let local = try? layer.transform.inverted().applying(to: point) else { continue }
             guard LayerGeometry.contains(local: local, size: try model.localSize(of: layer), clips: layer.clip) else { continue }
             let image:CGImage
+            if let mask=layer.mask,mask.enabled {
+                let gray=try imageMask(mask)
+                let rect=CGRect(x:floor(local.x),y:Double(mask.size.height)-floor(local.y)-1,width:1,height:1)
+                var rgba=[UInt8](repeating:0,count:4)
+                rgba.withUnsafeMutableBytes { context.render(gray,toBitmap:$0.baseAddress!,rowBytes:4,bounds:rect,format:.RGBA8,colorSpace:srgb) }
+                if rgba[0] == 0 { continue }
+            }
             var samplePoint = local
             switch layer.content {
             case .image(let id):

@@ -38,6 +38,7 @@ public extension PhotoDocumentModel {
         guard !layers[index].isLocked else{throw DocumentError.lockedLayer}
         try validateContent(content)
         var next=layers[index];next.content=content
+        if next.mask != nil { guard case .image=content,next.mask?.size == (try localSize(of:next)) else { throw DocumentError.invalidValue } }
         _=try LayerGeometry.bounds(size:localSize(of:next),transform:next.transform,clips:next.clip)
         if next != layers[index] {layers[index]=next;revision &+= 1}
     }
