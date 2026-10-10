@@ -1,3 +1,15 @@
+# Chốt gói thiết yếu cho công việc — 10/10/2026
+
+**DONE chốt phạm vi; TODO triển khai.** Theo yêu cầu tránh phình ứng dụng, thu gọn đề xuất Photoshop thành năm bổ sung: **E01 vùng chọn đa giác**, **E02 mặt nạ lớp ảnh**, **E03 Curves RGB tổng hợp**, **E04 cân bằng trắng**, **E05 làm nét có kiểm soát**; thêm **Q01 mẫu bố cục Bảng ảnh** trong công cụ hiện có. T01 vùng chọn/mặt nạ → T02 chỉnh ảnh → T03 mẫu Bảng ảnh. Đã ghi giới hạn, tiêu chí dữ liệu/hiệu suất và các phần nằm ngoài gói; thay thế gói ba chặng rộng từng đề xuất trong cuộc trò chuyện.
+
+- Giữ các công cụ hiện có OCR/Bảng ảnh/Làm mờ-che/Scan/ảnh thẻ/In/Brush/Clone; không dựng menu Điều tra hoặc workspace thứ hai.
+- Không triển khai Gradient/blend/styles/nhóm lớp/healing/warp/PSD/RAW/AI trong gói này. Bảng ảnh tự dàn trang đáp ứng nhu cầu lập bảng, thay vì bổ sung hệ thống thiết kế nhiều lớp.
+- Chặng này chỉ cập nhật và kiểm tra tài liệu/liên kết/phạm vi; **chưa sửa source ứng dụng, chưa có kiểm thử native cho E01–E05/Q01**. Build19, số ca test và gate public bên dưới không đổi; không build/cài lại khi chỉ chốt tài liệu.
+
+[Phạm vi đã chốt và tiêu chí triển khai](DAC_TA_TINH_NANG_THIET_YEU.md). Chặng đầu tiên khi giao triển khai/tiếp tục gói này: **T01**.
+
+---
+
 # Cài đặt và nền mở đầu — build 19, 08/10/2026
 
 **DONE triển khai native, kiểm thử và tự cài PhotoAxis 1.0.0 (19) vào Applications.** Phương án Cài đặt đã được người dùng chốt: bảy nhóm, sidebar/tìm kiếm VI/EN không dấu, hàng tùy chọn thẳng cột, Sáng/Tối/Theo hệ thống, tự lưu và reset từng nhóm. Thêm gợi ý công cụ, zoom ban đầu, mặc định In, preview ưu tiên độ mượt và tra cứu phím tắt từ menu. Nền mở đầu native tông than xanh đổi theo theme, chỉ hiện khi chưa mở tài liệu.
