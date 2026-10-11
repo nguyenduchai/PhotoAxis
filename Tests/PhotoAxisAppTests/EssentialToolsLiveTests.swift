@@ -174,6 +174,9 @@ import PhotoAxisCore
             canvas.selectTool(.polygonSelection)
             let bar=host.workspaceView.optionsBar;bar.frame.size.width=500;bar.display(d);bar.layoutSubtreeIfNeeded()
             XCTAssertTrue(bar.usesOverflow);XCTAssertNotNil(bar.overflowButton.flyout?.items.first?.action)
+            let hiddenOptions=try XCTUnwrap(bar.subviews.compactMap { $0 as? NSStackView }.first)
+            XCTAssertTrue(hiddenOptions.isHidden)
+            XCTAssertGreaterThanOrEqual(hiddenOptions.frame.width,hiddenOptions.fittingSize.width)
             host.reloadLayout()
             func point(_ x:Double,_ y:Double) -> NSPoint { let p=d.viewport.transform.viewPoint(fromDocument:.init(x:x,y:y));return .init(x:p.x,y:p.y) }
             for (x,y) in [(50.0,50.0),(200,50),(50,200)] { canvas.selecting.down(point(x,y));canvas.selecting.up(point(x,y),shift:false) }

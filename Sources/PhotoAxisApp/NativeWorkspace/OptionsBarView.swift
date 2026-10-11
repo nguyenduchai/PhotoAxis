@@ -251,10 +251,13 @@ final class OptionsBarView: SurfaceView {
         let labelWidth = min(180, toolLabel.intrinsicContentSize.width + 12)
         toolLabel.frame = NSRect(x: 14, y: 10, width: labelWidth, height: 18)
         let available = max(0, cancelButton.frame.minX - toolLabel.frame.maxX - 30)
-        usesOverflow = options.fittingSize.width > available
+        let requiredWidth = options.fittingSize.width
+        usesOverflow = requiredWidth > available
         options.isHidden = usesOverflow
         overflowButton.isHidden = !usesOverflow
-        options.frame = NSRect(x: toolLabel.frame.maxX + 16, y: 7, width: available, height: 22)
+        // Hidden controls still participate in Auto Layout. Keep their fitting width
+        // while the overflow popover provides the visible, usable controls.
+        options.frame = NSRect(x: toolLabel.frame.maxX + 16, y: 7, width: max(available, requiredWidth), height: 22)
         overflowButton.frame = NSRect(x: toolLabel.frame.maxX + 12, y: 4, width: 32, height: 28)
     }
 }
