@@ -1,0 +1,46 @@
+{
+  "createdAt": "2026-10-11T12:53:38.070012+07:00",
+  "sourceCommit": "3bd8ecf674a47f9d7b7c0c69bd83ebf25ddf9f4d",
+  "installedPath": "/Applications/PhotoAxis.app",
+  "backupPath": "$BUILD_ROOT/InstalledBackups/2026-10-11-125337-build19-before20/PhotoAxis.app",
+  "previous": {
+    "version": "1.0.0",
+    "build": "19",
+    "uuid": "C14CC4A2-42B8-31BC-982A-68B2BD6AF47E",
+    "binarySHA256": "029e742ad58c53f251edc451964924737162430147e8815365874d4461faaead",
+    "coreFrameworkSHA256": "a0a484c24777b8f8e6508a9e4c29ea56c76bfba689f38c184287866cd64faec1",
+    "appTreeSHA256": "17692e1afa38291ba27b0568c533a82480801185a855cbbe6936adb029dfc820",
+    "signature": "PASS",
+    "appRegularFileBytes": 6667012,
+    "regularFiles": 11,
+    "executableBytes": 4123904
+  },
+  "release": {
+    "version": "1.0.0",
+    "build": "20",
+    "uuid": "6ABFF239-FB30-3E74-926B-D7C01402DBB9",
+    "binarySHA256": "09775cef5bffabf326fc11722dc3c214f55d501c9724ff6a57b8728965e26bcb",
+    "coreFrameworkSHA256": "fe622bf34d766341189c3160eba279d08ec60f17e400db6b3693bb99760ec7e8",
+    "appTreeSHA256": "aa408c1abb167a86daf8fc94c74de5ee612c4b7925b6cdd95228272cfbb47f6e",
+    "signature": "PASS",
+    "appRegularFileBytes": 6967216,
+    "regularFiles": 11,
+    "executableBytes": 4324688
+  },
+  "installed": {
+    "version": "1.0.0",
+    "build": "20",
+    "uuid": "6ABFF239-FB30-3E74-926B-D7C01402DBB9",
+    "binarySHA256": "09775cef5bffabf326fc11722dc3c214f55d501c9724ff6a57b8728965e26bcb",
+    "coreFrameworkSHA256": "fe622bf34d766341189c3160eba279d08ec60f17e400db6b3693bb99760ec7e8",
+    "appTreeSHA256": "aa408c1abb167a86daf8fc94c74de5ee612c4b7925b6cdd95228272cfbb47f6e",
+    "signature": "PASS",
+    "appRegularFileBytes": 6967216,
+    "regularFiles": 11,
+    "executableBytes": 4324688
+  },
+  "treeAndBinaryMatch": true,
+  "treeHashAlgorithm": "Sorted relative paths + NUL + permission-mode-as-decimal + NUL + D/L/F marker + symlink target or file bytes + NUL",
+  "safeClose": "Last main app observation 2026-10-10 showed no open document, captured AX/window; normal Cmd+Q. Main process absent at both checks before replacement 2026-10-11. QA documents were synthetic and saved. No force quit, no user recovery/preferences modification.",
+  "publicReady": false
+}

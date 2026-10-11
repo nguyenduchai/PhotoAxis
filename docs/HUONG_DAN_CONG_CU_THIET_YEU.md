@@ -49,7 +49,7 @@ Slider và đồ thị preview trực tiếp; khi kết thúc thao tác thì ghi
 
 ## 5. Lưu và hiệu suất
 
-Tài liệu dùng polygon/mặt nạ/Curves/cân bằng trắng/làm nét lưu **schema 6**; reader mới đọc 1–6. File baseline không dùng những dữ liệu này giữ version cũ phù hợp. App cũ không đọc schema 6; nguồn ban đầu vẫn nhúng trong dự án. Không dựa vào tên file để đánh giá compatibility.
+Tài liệu có payload mới của mặt nạ, nét cọ giữ vùng đa giác hoặc điều chỉnh Curves/cân bằng trắng/làm nét lưu **schema 6**; reader mới đọc 1–6. Bản thân vùng chọn đang thao tác không được lưu như một đối tượng riêng. File baseline không dùng những dữ liệu này giữ version cũ phù hợp. App cũ không đọc schema 6; nguồn ban đầu vẫn nhúng trong dự án. Không dựa vào tên file để đánh giá compatibility.
 
 Mask lưu nét và metadata; không tạo ảnh History cho từng điểm. Cache nét cọ và cache mặt nạ chia 32 MiB thành 16+16 MiB, giữ tổng quota cache dẫn xuất hiện hành 192 MiB. Preview nhẹ trong tương tác và đầy đủ khi dừng; Export/In không dùng bản preview giảm sampling. Quota không đồng nghĩa chứng nhận tốc độ/RAM ở mọi ảnh lớn.
 

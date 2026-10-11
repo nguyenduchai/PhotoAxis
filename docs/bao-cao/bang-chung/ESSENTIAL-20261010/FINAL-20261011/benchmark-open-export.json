@@ -1,0 +1,61 @@
+{
+  "configuration" : "Release arm64; 6000x4000 synthetic JPEG on internal SSD; worker prepare through completed usable viewport bitmap, excludes SavePanel and desktop presentation",
+  "export" : {
+    "count" : 5,
+    "maximumSeconds" : 0.37123170833001495,
+    "medianSeconds" : 0.36980895833403338,
+    "p95Seconds" : 0.37123170833001495,
+    "samplesSeconds" : [
+      0.36980895833403338,
+      0.3705273749983462,
+      0.36278279166435823,
+      0.37123170833001495,
+      0.36452329166422714
+    ]
+  },
+  "exportGoalMet" : true,
+  "exportGoalSeconds" : 10,
+  "fixtureSHA256" : "a72af49f16aae3ca478d926ccbf4b61bd99dc3e13f33fedde11b80410a7a8611",
+  "memorySnapshots" : [
+    {
+      "metalCurrentAllocatedBytes" : 156909568,
+      "processHighWaterRSSBytes" : 536625152,
+      "residentBytes" : 467501056
+    },
+    {
+      "metalCurrentAllocatedBytes" : 156909568,
+      "processHighWaterRSSBytes" : 563396608,
+      "residentBytes" : 481017856
+    },
+    {
+      "metalCurrentAllocatedBytes" : 156909568,
+      "processHighWaterRSSBytes" : 576978944,
+      "residentBytes" : 491929600
+    },
+    {
+      "metalCurrentAllocatedBytes" : 156909568,
+      "processHighWaterRSSBytes" : 587890688,
+      "residentBytes" : 502841344
+    },
+    {
+      "metalCurrentAllocatedBytes" : 156909568,
+      "processHighWaterRSSBytes" : 598802432,
+      "residentBytes" : 513703936
+    }
+  ],
+  "open" : {
+    "count" : 5,
+    "maximumSeconds" : 0.097095041666761972,
+    "medianSeconds" : 0.093846541669336148,
+    "p95Seconds" : 0.097095041666761972,
+    "samplesSeconds" : [
+      0.093729666667059064,
+      0.097095041666761972,
+      0.093846541669336148,
+      0.09081141666683834,
+      0.096499291666987119
+    ]
+  },
+  "openGoalSeconds" : 3,
+  "openWorkerGoalMet" : true
+}

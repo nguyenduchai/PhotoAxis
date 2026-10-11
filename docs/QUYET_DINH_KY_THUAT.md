@@ -271,3 +271,5 @@ Tham chiếu chính: [AppKit Printing API](https://developer.apple.com/library/a
 
 - Tùy chọn vùng chọn dùng cùng `SelectionControlsView` cho thanh inline và popover `…` khi thiếu chiều rộng; không giấu thao tác bắt buộc ở cửa sổ nhỏ. Nhãn trợ giúp dài chuyển vào tooltip.
 - Khóa reload bảng layer chỉ xét cờ có/bật/đảo mask và mục tiêu đang sửa; thay điểm cọ cập nhật thumbnail, tránh reload toàn bảng mỗi sự kiện chuột. Cache thumbnail bỏ mục không còn trong tài liệu.
+
+- 11/10/2026: thanh Options giữ `fittingSize.width` cho stack controls khi ẩn do overflow. NSStackView ẩn vẫn tham gia Auto Layout; ép xuống 39 pt gây xung đột width của feather. Popover tiếp tục là controls hiển thị; hosted VI/EN ép 500 pt kiểm hidden-stack width và full Debug không còn constraint warning. Không đổi xử lý pixel/dữ liệu.

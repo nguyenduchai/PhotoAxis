@@ -1,0 +1,150 @@
+{
+  "date": "2026-10-10/11",
+  "sourceCommit": "3bd8ecf674a47f9d7b7c0c69bd83ebf25ddf9f4d",
+  "binaryUUID": "6ABFF239-FB30-3E74-926B-D7C01402DBB9",
+  "qaCopiesMatchReleaseUUIDAndCore": true,
+  "data": "Self-generated Fixtures/P02/grid-corners.png only",
+  "cases": [
+    {
+      "id": "N01",
+      "localeTheme": "vi-dark",
+      "description": "Open synthetic PNG through NSOpenPanel; polygon tool/options labels visible",
+      "result": "PASS",
+      "evidence": [
+        "native-vi-polygon"
+      ]
+    },
+    {
+      "id": "N02",
+      "localeTheme": "vi-dark",
+      "description": "Create mask; Brush and mask edit target selected",
+      "result": "PASS",
+      "evidence": [
+        "native-vi-mask-created"
+      ]
+    },
+    {
+      "id": "N03",
+      "localeTheme": "vi-dark",
+      "description": "Invert white mask to hide image; Undo restores source image",
+      "result": "PASS",
+      "evidence": [
+        "native-vi-mask-inverted",
+        "native-vi-mask-undo"
+      ]
+    },
+    {
+      "id": "N04",
+      "localeTheme": "vi-dark",
+      "description": "Choose light-contrast Curves preset and toggle Before comparison",
+      "result": "PASS",
+      "evidence": [
+        "native-vi-curves-before"
+      ]
+    },
+    {
+      "id": "N05",
+      "localeTheme": "vi-dark",
+      "description": "Commit temperature 25, sharpening 45/radius 1.5/threshold 8",
+      "result": "PASS",
+      "evidence": [
+        "native-vi-adjustments"
+      ]
+    },
+    {
+      "id": "N06",
+      "localeTheme": "vi-dark",
+      "description": "Save .paxis through SavePanel; Saved state",
+      "result": "PASS",
+      "evidence": [
+        "native-vi-saved"
+      ]
+    },
+    {
+      "id": "N07",
+      "localeTheme": "vi-dark",
+      "description": "Add current edited image to Photo Sheet",
+      "result": "PASS",
+      "evidence": [
+        "native-vi-sheet-default"
+      ]
+    },
+    {
+      "id": "N08",
+      "localeTheme": "vi-dark",
+      "description": "Choose two-photo landscape layout; save/rename/delete local preset while preserving photo/title/note/caption",
+      "result": "PASS",
+      "evidence": [
+        "native-vi-sheet-preset-saved",
+        "native-vi-sheet-preset-renamed",
+        "native-vi-sheet-preset-deleted"
+      ]
+    },
+    {
+      "id": "N09",
+      "localeTheme": "vi-dark",
+      "description": "Export PDF from Photo Sheet through SavePanel; success state, independent output audit and rendered visual review",
+      "result": "PASS",
+      "evidence": [
+        "native-vi-sheet-pdf-exported",
+        "native-sheet-page"
+      ]
+    },
+    {
+      "id": "N10",
+      "localeTheme": "en-light",
+      "description": "Reopen saved VI project; same mask/Curves/temperature/sharpening and Saved state",
+      "result": "PASS",
+      "evidence": [
+        "native-en-reopened"
+      ]
+    },
+    {
+      "id": "N11",
+      "localeTheme": "en-light",
+      "description": "Polygon controls localized; curve control visible",
+      "result": "PASS",
+      "evidence": [
+        "native-en-polygon"
+      ]
+    },
+    {
+      "id": "N12",
+      "localeTheme": "en-light",
+      "description": "Mask thumbnail visible; click targets mask Brush with black/white guidance",
+      "result": "PASS",
+      "evidence": [
+        "native-en-mask-thumbnail",
+        "native-en-mask-target"
+      ]
+    },
+    {
+      "id": "N13",
+      "localeTheme": "main-installed",
+      "description": "Installed build 20 launches; Settings footer version and preserved system theme verified",
+      "result": "PASS",
+      "evidence": [
+        "main-after-install",
+        "installed-settings"
+      ]
+    },
+    {
+      "id": "N14",
+      "localeTheme": "both",
+      "description": "Physical pointer polygon clicks/mask brush/curve anchor drag in normal window",
+      "result": "PARTIAL",
+      "evidence": []
+    },
+    {
+      "id": "N15",
+      "localeTheme": "both",
+      "description": "Physical printer output",
+      "result": "CHUA_KIEM_CHUNG",
+      "evidence": []
+    }
+  ],
+  "scope": "CUA native AX/buttons/fields/menus/keyboard screenshots; separate isolated VI dark/EN light preferences. Not part of 323 automatic case inventory. Evidence predates final hidden-options-width-only correction 56c1997; see FINAL-20261011 for final binary regression and reopen smoke.",
+  "pointerLimitation": "CUA canvas coordinate actions repeatedly returned Computer Use server error -10005: noWindowsAvailable. Hosted interaction/pixel tests passed, but do not replace physical pointer coverage.",
+  "physicalPrinter": "Not available; native print-to-PDF automated tests only.",
+  "publicReady": false
+}

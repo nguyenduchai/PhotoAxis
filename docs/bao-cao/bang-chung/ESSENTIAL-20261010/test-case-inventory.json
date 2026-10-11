@@ -1,0 +1,2592 @@
+[
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "validatesDimensionsBeforeAllocation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0003409385681152344,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "rejectsSingularityAndNonFiniteInput()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.00026607513427734375,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "documentOperationsComposeAfterLayerMapping()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.000244140625,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "perspectiveRoundTripPreservesCornerIdentity()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 9.894371032714844e-05,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "largeTranslationIsNotMistakenForSingularity()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 4.291534423828125e-05,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "retinaZoomAndPanRoundTrip()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 4.506111145019531e-05,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "BasicToolsTests/testEraseCannotCreateLayerOrEditLockedHiddenTransformedImage()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0018340349197387695,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "BasicToolsTests/testGuidesSnapNearestEdgeCenterAndIgnoreBeyondTolerance()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0006209611892700195,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "BasicToolsTests/testLevelsBackwardDecodeValidationAndSchemaFive()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.002019047737121582,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "BasicToolsTests/testQuickExportDoesNotUpscaleAndPrintKeepsPixels()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0006390810012817383,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "BasicToolsTests/testSelectionGeometryBoundsAndSchemaProtection()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.001515030860900879,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "EssentialToolsTests/testEssentialAdjustmentDefaultsBoundsAndInvalidAtomicity()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0008499622344970703,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "EssentialToolsTests/testMaskFullSizeQuotaRejectsDuplicateBeforeMutation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0008929967880249023,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "EssentialToolsTests/testMaskOnlyImageDuplicateQuotaAndHistoryMetadata()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0008900165557861328,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "EssentialToolsTests/testPolygonAddSubtractInvertAndBoundedFeather()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0007909536361694336,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "EssentialToolsTests/testSchemaSixRoundTripAndDowngradeRejectionForMaskCurveAndPolygon()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.002382040023803711,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "EssentialToolsTests/testSelectionRejectsBadGeometryLimitsAndOldDecode()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.001149892807006836,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "MultiLayerGeometryTests/mixedLayerCropUsesCommonMappingAndIsAtomic()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0008378028869628906,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "MultiLayerGeometryTests/homogeneousScaleDoesNotChangeTextRouting()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0002319812774658203,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "ExportOptionsTests/testExportBoundsQualityPPIAndOpaqueMatte()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0012500286102294922,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "DocumentTests/quotasAreAtomicAndDeduplicateSources()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0007870197296142578,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "DocumentTests/placementPreservesSourceAndInsertsAboveSelection()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 7.677078247070312e-05,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "DocumentTests/anchoredZoomAndBackingChangePreserveDocumentPoint()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 7.939338684082031e-05,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "DocumentTests/backgroundsStayTypedAndLocked()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 6.29425048828125e-05,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "InvestigationTests/testAnnotationPiecesRemainTypedSourcesAndClipsArePreserved()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.004848957061767578,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "InvestigationTests/testCalibratedDistanceAndConcaveAreaWithReversedWinding()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0018869638442993164,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "InvestigationTests/testCalibrationRequiresKnownScaleAndExplicitGeometryBasis()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.001551985740661621,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "InvestigationTests/testCaseJSONRejectsDeepNestingAndDuplicateKeysBeforeDecode()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0008249282836914062,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "InvestigationTests/testCaseLedgerChecksMetadataSequenceAndHashLinks()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0028520822525024414,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "InvestigationTests/testExactMediaTimeAndOffsetNeverReplaceOriginalPTS()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0011370182037353516,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "InvestigationTests/testLegacySchemaAndCaseBoundSchemaAreDistinctAndRoundTrip()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0009850263595581055,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "InvestigationTests/testMagnifierUsesSourceCoordinatesAfterCanvasCrop()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.002599000930786133,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "InvestigationTests/testMeasurementRejectsSelfIntersectionDegenerateAndNonfinitePoints()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0017590522766113281,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "InvestigationTests/testRegionBoundsRejectOverflowAndOffCanvas()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.000822901725769043,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "InvestigationTests/testVersionOneDigestSurvivesAndVersionTwoAnalysisIsIntegrityBound()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.003135085105895996,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "LayerHistoryTests/geometryComposesWithoutLosingProjectiveMapping()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0006968975067138672,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "LayerHistoryTests/lockedLayerProtectionAndSharedDuplicate()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0008251667022705078,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "LayerHistoryTests/historyBudgetCountsRedoOnlyAssetsOnce()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.023416757583618164,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "LayerHistoryTests/unsafeGeometryIsRejectedAtomically()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0014629364013671875,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "LayerHistoryTests/historyBranchAndSavedIdentitySurviveTrimming()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.000118255615234375,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "PaintTests/testCloneReferenceSurvivesSharedSourceAndPaintFollowsGeometry()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.001201033592224121,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "PaintTests/testHistoryAccountsForStrokeMetadataAndSourceRetention()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0007660388946533203,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "PaintTests/testInterpolatedSpacingDotAndInvalidNumbers()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0007330179214477539,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "PaintTests/testQuotaFailureIsAtomicAndLockedPaintCannotBeChanged()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0009660720825195312,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "PaintTests/testSchemaFourRoundTripAndOldVersionsRejectPaint()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0013899803161621094,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "PerspectiveGeometryTests/recoversKnownIndependentAnalyticHomography()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.00028705596923828125,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "PerspectiveGeometryTests/rejectsInvalidPolygonsAndSingularDomains()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0005700588226318359,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "PerspectiveGeometryTests/outputModesLimitsAndSwap()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.00026988983154296875,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "PerspectiveGeometryTests/cornerMappingInverseAndProjectedGrid()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0002639293670654297,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "PerspectiveGeometryTests/invalidOperationIsAtomicAndViewportIndependent()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 7.605552673339844e-05,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "PerspectiveGeometryTests/layerIdentityClipsHiddenLockedAndRepeatedCrop()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.001455068588256836,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "ProjectFormatTests/testSchemaRejectsInvalidVersionPayloadMatrixReferenceAndQuotas()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0009399652481079102,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "ProjectFormatTests/testSchemaTypedRoundTripClipsPrecisionAndImageParameters()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.003859996795654297,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "ProjectFormatTests/testZIPDeclaredAssetsAndSparseArchiveSizeAreBounded()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.002671957015991211,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "ProjectFormatTests/testZIPRejectsCRCTruncationTraversalSymlinkEncryptionOverlapAndBombBeforeInflate()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.006888985633850098,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "ContentTests/shapeColorAndContentKeepTransformsAndClip()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0003337860107421875,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "ContentTests/contentLayerQuotaAndHistoryRestoration()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.00102996826171875,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "ContentTests/typedContentValidationAndAtomicLock()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0001010894775390625,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "ScanModelTests/testDeskewGeometryKeepsSourcesClipsAndNormalizesWithoutStretch()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0008819103240966797,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "ScanModelTests/testSettingsValidationAtomicLockAndSchemaCompatibility()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0018500089645385742,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "ImageAdjustmentTests/duplicateAndGeometryPreserveStoredParametersAndSharedSource()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0002608299255371094,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "ImageAdjustmentTests/boundsAndInvalidChangesAreAtomic()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0008351802825927734,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "CropGeometryTests/invalidCropAtomicAndProjectiveClip()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.00028586387634277344,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "CropGeometryTests/rotationsFlipsAndPixelOutput()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0006086826324462891,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "CropGeometryTests/cropMapsEveryLayerAndKeepsSourceClip()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0004990100860595703,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "CropGeometryTests/repeatedCropIntersectsAndEmptyLayersAreRetained()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0007600784301757812,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "identifier": "CropGeometryTests/allNineAnchorsAndPPIOnly()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0009920597076416016,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "AcceptanceWorkflowTests/testFullMixedWorkflowSaveCloseReopenContinueAndExportBothLanguages()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.2556600570678711,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BasicToolsLiveTests/testBrushSelectionPersistsAfterDeselectSaveRecoveryAndUndoErase()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.051724910736083984,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BasicToolsLiveTests/testEraserOpacitySelectionAndUntouchedOutsidePixels()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.03354799747467041,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BasicToolsLiveTests/testHistogramBoundsAndAverageEyedropper()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.07357907295227051,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BasicToolsLiveTests/testLevelsEncodedSRGBOracleBypassAndAlpha()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.19012093544006348,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BasicToolsLiveTests/testPresetPersistenceFilteringCopyApplyUndoAndLock()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.023326992988586426,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BasicToolsLiveTests/testQuickExportControllerPrintMetadataAndDimensions()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.05933189392089844,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BasicToolsWorkspaceTests/testMarqueeCanvasCoordinatesTabIsolationAndShapeClipAfterDeselect()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.04931902885437012,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BasicToolsWorkspaceTests/testNativeGuidesZoomBackingScaleOptionBypassAndAlignmentUndo()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.046726107597351074,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BasicToolsWorkspaceTests/testUnifiedBilingualLayoutLegacyPreferencesAndNativeLevelsGesture()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 1.1670689582824707,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BenchmarkTests/testFiveRunMixedTenLayerInteractionWorkerLatency()",
+    "debugResult": "Skipped",
+    "debugDurationSeconds": 0.006245970726013184,
+    "benchmarkResult": "Passed",
+    "finalExecutedResult": "Passed",
+    "benchmarkDurationSeconds": 5.864053010940552
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BenchmarkTests/testFiveRunOpenAndFullPNGExport24MP()",
+    "debugResult": "Skipped",
+    "debugDurationSeconds": 0.002259969711303711,
+    "benchmarkResult": "Passed",
+    "finalExecutedResult": "Passed",
+    "benchmarkDurationSeconds": 2.615989089012146
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BenchmarkTests/testFullQuotaFiveTabsRepeatedLifecycleAndRecovery()",
+    "debugResult": "Skipped",
+    "debugDurationSeconds": 0.003867030143737793,
+    "benchmarkResult": "Passed",
+    "finalExecutedResult": "Passed",
+    "benchmarkDurationSeconds": 60.43127906322479
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BenchmarkTests/testNativePresentationProbe()",
+    "debugResult": "Skipped",
+    "debugDurationSeconds": 0.002789020538330078,
+    "benchmarkResult": "Passed",
+    "finalExecutedResult": "Passed",
+    "benchmarkDurationSeconds": 4.502354979515076
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BenchmarkTests/testRasterCacheAndDirectTextureComparison()",
+    "debugResult": "Skipped",
+    "debugDurationSeconds": 0.001237034797668457,
+    "benchmarkResult": "Passed",
+    "finalExecutedResult": "Passed",
+    "benchmarkDurationSeconds": 7.025817036628723
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "BenchmarkTests/testUtilityPreviewAndOCRRegionPreparation()",
+    "debugResult": "Skipped",
+    "debugDurationSeconds": 0.0014559030532836914,
+    "benchmarkResult": "Passed",
+    "finalExecutedResult": "Passed",
+    "benchmarkDurationSeconds": 2.3054569959640503
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ContentEditingTests/testInspectorLayoutColorActionsAndMissingFontNotice()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.1771780252456665,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ContentEditingTests/testInstalledVietnameseInputContext()",
+    "debugResult": "Failed",
+    "debugDurationSeconds": 1.5657010078430176,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Failed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ContentEditingTests/testNativeCompositionTypingKeysCancelAndApply()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.5307629108428955,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ContentEditingTests/testNativeShapeGesturesAndPropertiesRouting()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.36286306381225586,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ContentEditingTests/testShapeAlphaHitTestingAndCompositeEyedropper()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.035861968994140625,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ContentEditingTests/testSyntheticTelexAgainstUnmodifiedAppKitEditor()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 1.7268610000610352,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ContentEditingTests/testTextRenderingAlignmentBoundsAndQuota()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.007122039794921875,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ContentEditingTests/testTextSessionsUnicodeFontFallbackAndUndo()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.02150893211364746,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "CropEditingTests/testCropHandlesPanCancelAndApplyInNativeWindow()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.5138140916824341,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "CropEditingTests/testCropRenderUndoAndNoResurrectionAfterCanvasMoveRotate()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.029363036155700684,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "CropEditingTests/testRatioPixelsCancelAndIndependentTabs()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.030251026153564453,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "CropEditingTests/testSizeDialogValidationPPIAndLockedBackground()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.047403931617736816,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "DocumentAppTests/testBatchPartialFailureAndClosedTargetDiscard()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.022649049758911133,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "DocumentAppTests/testClipboardRoutingAndNativeNavigationWithoutDirtyOrUndo()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.37634503841400146,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "DocumentAppTests/testHighDepthGrayscaleUnprofiledAndOversizedMetadata()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.04124307632446289,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "DocumentAppTests/testImportUnicodeEXIFAlphaAndImmutableSources()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.056980013847351074,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "DocumentAppTests/testNewPresetsValidationAndRegionalNumbers()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.026315927505493164,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "DocumentAppTests/testP3AndHEICConversion()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.32423198223114014,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "DocumentAppTests/testQuotaPreflightResizeConsentAndCacheReclamation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.01249992847442627,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "DocumentAppTests/testRejectsCorruptUnsupportedAndMultipleImages()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.023736953735351562,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "DocumentAppTests/testRendererCornersAndOverlayCoordinatesAtBothBackingScales()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0434950590133667,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "DocumentAppTests/testTabsKeepNavigationSelectionUndoAndRejectSixth()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.007238984107971191,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testBlankMaskAtFractionalPreviewScaleDoesNotIntroduceDarkOrTransparentEdges()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.027081012725830078,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testCurveSessionSingleUndoCancelBypassAndLockedBeforeComparison()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.022876977920532227,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testCurvesWhiteBalanceSharpenPreserveAlphaAndDisableMatchesOriginal()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.32819902896881104,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testEssentialMaskCacheParityBudgetAndMeasuredWorkerLatency()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.08545303344726562,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testIDPhotoOriginalCanRestorePixelsWithBlackMaskWhiteBrushAndUndo()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.22638201713562012,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testMaskAdjustmentsProjectRecoveryExportPNGJPEGAndPrint()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.09645199775695801,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testMaskCanvasSelectionMapsThroughLayerTransformAndGeometry()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.027970075607299805,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testMaskLiveUndoCancelRevealInvertDisableDeleteAndImmutableSources()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.03791999816894531,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testNeutralWhiteBalanceRejectsClippedSampleAndMakesKnownCastNeutral()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.025633931159973145,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testPhotoSheetPresetPersistenceCorruptionValidationAndNoPrivatePayload()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0040090084075927734,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testPolygonInteractionAndEssentialControlsAtMinimumBilingualWidth()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 1.0624139308929443,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testPolygonRasterUnionSubtractInvertFeatherAndEraser()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.04016697406768799,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testSharpenThresholdSkipsLowContrastAndConstantImage()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.013383984565734863,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "EssentialToolsLiveTests/testSheetApplyingLayoutKeepsEntriesCaptionsTitleNoteAndPDFPrint()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 1.2342529296875,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ExportTests/testActualISOGainMapIsImportedAsSDRAndExportedWithoutHDRMetadata()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.1196819543838501,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ExportTests/testAtomicExportFailureCancellationAndConcurrentEditKeepDestinationAndDirtyState()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0407029390335083,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ExportTests/testFreshMetadataDropsGPSKeepsEXIFOrientationAndConvertsP3GrayDepth()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.1114499568939209,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ExportTests/testJPEGWhiteAndColoredMattePNGFlattenQualityAndLinearAlphaEdges()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.38614392280578613,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ExportTests/testMixedCropSaveCloseOpenEditExportCrossLanguageHiddenLayersAndSnapshot()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.058840036392211914,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ExportTests/testNativeExportFieldsLinkedDimensionsLocaleValidationAndPreviewForBothLanguages()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.1699209213256836,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ExportTests/testPNGAlphaICCResizePPIAndNoDocumentMutation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.34409797191619873,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "IDPhotoTests/testAutomaticCachesSegmentationAcrossBackgroundChangesAndApply()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.11457502841949463,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "IDPhotoTests/testAutomaticMaskIntegerAlphaOraclePreservesFullyRetainedRGBA()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0008330345153808594,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "IDPhotoTests/testContinuousControllerPreviewDoesNotEditUntilApplyAndStaleSelectionCancels()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.6040459871292114,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "IDPhotoTests/testCutoutCannotExpandExistingCropOrDoubleApplyAdjustments()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.03335404396057129,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "IDPhotoTests/testCutoutCommitsOneUndoKeepsOriginalTransformOpacityAndProjectBytes()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.035159945487976074,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "IDPhotoTests/testGreenBlueAndSampledKeyRemoveDifferentBrightnessWithoutChangingSubject()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0005670785903930664,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "IDPhotoTests/testManualSoftEdgeAndDespillOnlyChangePartiallyRetainedPixels()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0004639625549316406,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "IDPhotoTests/testNoSubjectCannotApplyAndCancellingLateSegmentationDoesNotEdit()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.5492739677429199,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "IDPhotoTests/testPresetsAre300PPIUniformScaleKeepOriginalAndHaveBackgroundBehindMovedImage()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.05348098278045654,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "IDPhotoTests/testQuotaLockAndStaleStateRejectAtomically()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0328679084777832,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "IDPhotoTests/testRealVisionPortraitPreservesOpaqueForegroundAndExportsTransparentBackground()",
+    "debugResult": "Skipped",
+    "debugDurationSeconds": 0.10262405872344971,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Skipped"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "IDPhotoTests/testRejectsMalformedMasksInvalidSettingsAndCancelledWork()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0976560115814209,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "IDPhotoTests/testTopLeftSamplingAndPreviewDownscaleUseCorrectDimensions()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.8251990079879761,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ImageAdjustmentTests/testAlphaOtherLayerAndPerspectivePreserveLocalAdjustment()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.34068799018859863,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ImageAdjustmentTests/testNativeControlsCommitCancelInvalidLockAndLanguageLayout()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.8425639867782593,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ImageAdjustmentTests/testNeutralExtremesOrderAndBypassPixelOracle()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.07108402252197266,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ImageAdjustmentTests/testRapidPreviewTabSwitchAndShortResponseMeasurement()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.11354303359985352,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ImageAdjustmentTests/testTransactionCancelUndoBranchEnableResetLockAndNoSourceMutation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.023823976516723633,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationAnalysisTests/testAnalysisTamperingIsRejectedAndExportContainsSeparateRawAndConfirmedText()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.26818203926086426,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationAnalysisTests/testCalibrationMeasureStalenessAndReceiptRollbackWithoutChangingPixels()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.1183159351348877,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationAnalysisTests/testCancelledRecognitionNeverMutatesCaseOrAuditLog()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.08791506290435791,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationAnalysisTests/testCancellingStalledOCRReturnsImmediatelyRejectsOverlapAndDiscardsLateResult()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.05577898025512695,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationAnalysisTests/testNativeOCRReviewKeepsRawReadOnlyAndSavesExplicitUserEdit()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.1746889352798462,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationAnalysisTests/testOCRComputeUsesOnlyRequestSupportedCPUDevices()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0009371042251586914,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationAnalysisTests/testOCRReceiptFailureKeepsPreviousConfirmationAndManifest()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.16255688667297363,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationAnalysisTests/testOriginalVideoBytesAndVariableRateFrameOrdinalExactPTSAndTrackRotation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.1314709186553955,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationAnalysisTests/testUnsupportedVietnameseOCRHasExplicitFailureAndNeverSubstitutesEnglish()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0006979703903198242,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationAnalysisTests/testVideoFailedIntakeCommitRollsBackNewOriginalAndAnalysis()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.023913025856018066,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationAnalysisTests/testVideoOutOfRangeMissingOffsetReasonAndOriginalMutationRefuseExtraction()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.04985404014587402,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationAnalysisTests/testVietnameseOCRSourceROIRecognitionConfirmationAndPersistentRevisions()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.19690001010894775,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testA4PDFLayoutsAreRasterOnlyAndPaginateOneTwoFour()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.47306597232818604,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testCanvasPickingUsesSourcePixelsWithMarginsReverseDragAndClamping()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.048795104026794434,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testCanvasPointsPersistAcrossMouseUpAndEscapeDiscardsPresentation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.46946704387664795,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testCaseBoundWorkingFileIsLockedWithoutCaseAndCannotBypassSharing()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.07320797443389893,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testCaseSelectionFollowsActiveTabAcrossTwoCases()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.4191340208053589,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testChangingTabOrModelCancelsDraftWithoutWritingAudit()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.5465819835662842,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testDeleteSaveUndoThenRestartRestoresIntakeWorkingSource()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.10149800777435303,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testFailedAuditRefusesEditAndUndoAndPreservesPreviousManifest()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0692589282989502,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testFailedSaveReceiptKeepsPreviousArchiveAndRestartableUnsavedEdits()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.08814597129821777,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testFlattenedPNGRedactionsRemovePixelsAndMetadataWhileOriginalIsUnchanged()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.09050798416137695,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testInlineAnnotationMakesOneUndoAndNeverChangesOriginalBytes()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.5331109762191772,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testInlineCaseEditApplyAndCancelAreTransactionalWithoutAuxiliaryWindow()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.5050009489059448,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testIntakePreservesExactOriginalSeparatesWorkingAndDetectsExternalMutation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.04530298709869385,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testInvestigationNativeControlsAndComparisonInBothLanguages()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.7913089990615845,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testOrphanUnsavedDocumentCannotBeDiscardedWhenOpeningCaseItem()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.10138809680938721,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testProcessingUndoRedoSaveAndRestartRetainLogWithoutSessionHistory()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.10227203369140625,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testResizedWorkingImageAndPrivateMetadataKeepReceivedBytesUnchanged()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0734870433807373,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testScanAuditSaveUndoAndReviewInvalidationPreserveOriginal()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.09308099746704102,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testStreamedPDFEnglishAndLongCaptionRefusesSilentTruncation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.13417601585388184,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "InvestigationWorkflowTests/testTwoTabQuitCancellationPreservesCaseEditsAndFinalDiscardIsRecorded()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.08912098407745361,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "LayerEditingTests/testNativeHandlesScaleModifiersKeyboardAndOverlay()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.8152010440826416,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "LayerEditingTests/testNativeOpacityActionAndTransformFieldsAcrossTabs()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.1445450782775879,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "LayerEditingTests/testNormalLinearCompositeOpacityOrderAndAlphaHitTest()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.03412508964538574,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "LayerEditingTests/testTabSessionsAndUndoRemainIndependent()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.033521056175231934,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "LayerEditingTests/testTransformPreviewRollbackNumbersFlipAndSingleCommit()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.016000032424926758,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "LayerEditingTests/testUndoBridgeTransactionsBranchSavedMarkerAndSourceSharing()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0164259672164917,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "MultiLayerPerspectiveTests/testFullyDiscardedTypedLayersStayEmptyAfterExpansionAndMove()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.03427994251251221,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "MultiLayerPerspectiveTests/testHiddenLockedAndDiscardedContentNeverReappears()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0390629768371582,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "MultiLayerPerspectiveTests/testMixedPreviewCommonMappingPixelOracleAndHistory()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 3.636056900024414,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "MultiLayerPerspectiveTests/testOldTextShapeEditsNewLayersAndProjectiveHitMoveTransform()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.029075026512145996,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "MultiLayerPerspectiveTests/testPropertiesEditorVisibleAndFocusForBothLanguages()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.792281985282898,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "MultiLayerPerspectiveTests/testRepeatedCropTransformKeepsResourcesAndTypedSources()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.14410805702209473,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "OpenImageCursorTests/testAnalysisTracksActiveTabAndNeverFallsBackToSelectedCaseOrClosedTab()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.11315703392028809,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "OpenImageCursorTests/testAsyncCaptureCannotSelectAnOlderTabAfterSwitch()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.08804404735565186,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "OpenImageCursorTests/testCropTransformResizeHandDragAndSpaceReleaseRestoreCorrectCursor()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.024866938591003418,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "OpenImageCursorTests/testDirectCaptureUsesCommittedEditedCanvasAndPreservesTabHistoryAssetsAndCheckpoint()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.08105695247650146,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "OpenImageCursorTests/testDirectInlineAnnotationMakesOneUndoAndChangingTabCancelsRedactionDraft()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.16301000118255615,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "OpenImageCursorTests/testEditingInvalidatesDirectCalibrationAndRedactionsAndCapturesNewCanvas()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.15568804740905762,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "OpenImageCursorTests/testEditingSavedSnapshotCannotReplaceAnalysisOfTheOriginalEditableTab()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0734720230102539,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "OpenImageCursorTests/testSavingDerivedAnalysisRetainsLedgerAndSnapshotWithoutAttachingOriginalTab()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.11807906627655029,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "OpenImageCursorTests/testTemporaryCaptureCleanupAndFailedSaveLeaveNoPartialCase()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.09326505661010742,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "OpenImageCursorTests/testToolCursorImagesAreDistinctCachedAndSetActualAppKitHotspots()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.09750497341156006,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PaintLiveTests/testBilingualContinuousPaintControlsAndNarrowOverflow()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.04327404499053955,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PaintLiveTests/testBrushUnionOpacityInterpolationSoftEdgeAndOrientation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.024345993995666504,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PaintLiveTests/testCaseCloneUnsavedRestartAuditRollbackAndTamper()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.11199295520782471,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PaintLiveTests/testFrozenCompositeCloneIncludesAdjustmentsAndHasNoFeedback()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.03369295597076416,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PaintLiveTests/testImageAndCanvasSizePreviewIsAutomaticAtomicAndCancelable()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.07061898708343506,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PaintLiveTests/testLiveStrokeOneUndoRedoCancelAndImmutableSource()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.023464083671569824,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PaintLiveTests/testNativeOptionClickAlignedAndUnalignedCloneAndBrushEscape()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.5196160078048706,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PaintLiveTests/testPaintMaskStaysTransparentOutsideStrokeAfterDeskewAndPerspective()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 1.3344550132751465,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PaintLiveTests/testPaintProjectExportRecoveryRoundTripAndDraftExclusion()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.09739601612091064,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PaintLiveTests/testPerspectiveInsetAutomaticallyRefreshesAndCancelsWithoutHistory()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.3202500343322754,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PaintLiveTests/testScanAutoPreviewLatestValueInvalidInputAndCancelWithoutButton()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.7711039781570435,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerformanceRegressionTests/testCachedRasterMatchesUncachedAcrossCropPerspectiveEditAndUndoSnapshots()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.06299102306365967,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerformanceRegressionTests/testCancelledQueueCannotPublishAnOldEpochAndCanRestart()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.001871943473815918,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerformanceRegressionTests/testCompletedStrokeMasksAreReusedAndLiveStrokeInvalidatesOnlyItself()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.01969301700592041,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerformanceRegressionTests/testGPUTextureMatchesBitmapIncludingTransparencyAndViewportOrientation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.14244401454925537,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerformanceRegressionTests/testLatestQueueKeepsOneRunningAndNewestPendingAndPresentsIntermediateFrame()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0017910003662109375,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerformanceRegressionTests/testLRUEvictionIsBoundedAndOversizedEntryDoesNotEvictUsefulImage()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0007410049438476562,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerformanceRegressionTests/testOCRRegionIsIdenticalToCroppingFullComposite()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.022442936897277832,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerformanceRegressionTests/testPreviewProfilesReduceInteractivePixelsAndKeepSettledOutputIdentical()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.2524620294570923,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerformanceRegressionTests/testPrivacyCacheReusesUnchangedRegionsAndNeverReusesAnotherSource()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.1338210105895996,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerformanceRegressionTests/testSharedRenderResourcesKeepConcurrentWorkersAndCacheClearsPixelCorrect()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.11983299255371094,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerformanceRegressionTests/testSheetCaptionChangesReuseImagesButExportRemainsFullResolution()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.14181792736053467,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerformanceRegressionTests/testValidatedAssetCannotBeForgedAndSaveStillRejectsUntrustedBytes()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.015102982521057129,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerspectiveEditingTests/testEXIFRotatedCornersKeepNamedOrder()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.029049992561340332,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerspectiveEditingTests/testNativeInitialDragAllHandlesZoomPanPreviewAndReturn()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.749224066734314,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerspectiveEditingTests/testNativeOptionsCallbacksAndLayoutInBothLanguages()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 1.2105571031570435,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerspectiveEditingTests/testOutputModesInvalidInputCancelAndIndependentTabs()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.03154706954956055,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerspectiveEditingTests/testPoleOutsideRetainedRegionUsesBoundedMetalRender()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.058966994285583496,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerspectiveEditingTests/testPreviewApplyCornerOrientationUndoRedoAndSourceBytes()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.04051792621612549,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PerspectiveEditingTests/testReferenceGradientAndAlphaAgainstIndependentMapping()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.09131300449371338,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PreferencesAppearanceTests/testAllSettingsPagesFitAtMinimumSizeInBothAppearancesAndLanguages()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.8457099199295044,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PreferencesAppearanceTests/testAppearancePersistenceImmediateApplicationAndSystemInheritance()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.3106520175933838,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PreferencesAppearanceTests/testBrushOutlineChangesLiveWithoutChangingDocumentOrToolCursor()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.3416990041732788,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PreferencesAppearanceTests/testCorruptPreferenceFallbackAndResetsAreScoped()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.2580660581588745,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PreferencesAppearanceTests/testDynamicSurfacesResolveTextBorderAndSelectionWithSufficientContrast()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0011349916458129883,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PreferencesAppearanceTests/testFilesDefaultsPersistValidateAndOnlyAffectNewExportDialogs()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.2660290002822876,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PreferencesAppearanceTests/testInvalidJPEGQualityDoesNotBlockIndependentValidFilePreferences()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.238381028175354,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PresentationMeasurementTests/testInvalidTimingAndPausesCannotBecomePerformanceSamples()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0006930828094482422,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PresentationMeasurementTests/testNoDrawablesAndMissingRunRemainVisibleAsZeroFrames()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0007100105285644531,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PresentationMeasurementTests/testWarmupSettleAndDuplicateRedrawDoNotInflateInteractiveFPS()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0005810260772705078,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testActualSizeUsesPPIAndCentersEightIDPhotosWithoutOverlap()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0007339715957641602,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testCropMarkSpacingIncreaseIsVisibleInBothLanguages()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.213250994682312,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testCustomWidthPreservesHeightAndNeverMutatesPixels()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0007159709930419922,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testFitRetainsAspectRatioAcrossPapersOrientationsAnd100Copies()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0012760162353515625,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testInvalidAndExtremeInputsFailSafelyWithoutIntegerOverflow()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0006690025329589844,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testInvalidCustomWidthDoesNotTrapInactiveSizingModes()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0712430477142334,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testMalformedPhotoSheetPDFCannotStartPrinting()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0007349252700805664,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testNativePrintOperationPDFMatchesLayoutWithoutSecondScaling()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0066939592361450195,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testNativeScaleOrMultipleLogicalPagesCannotChangeIDPhotoDimensions()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0014520883560180664,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testOnlyVisibleCompositeIsPrintedAndSnapshotDoesNotChange()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.017269015312194824,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testPDFHasPhysicalPaperSizeUprightImageAndWhiteMargins()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.002026081085205078,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testPDFOutputCancellationCreatesNoFile()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.052639007568359375,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testPhotoSheetCompletionDistinguishesSavedPDFPrinterSubmissionAndCancellation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.15332508087158203,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testPhotoSheetPrintsAllPagesThroughNativePDFOperation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.680698037147522,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testPhysicalSizeAndOverfullSheetRejectInsteadOfShrinkingOrClipping()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0006479024887084961,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testPrinterBoundsAreIntersectedAndCropMarksReserveInkSpace()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0008749961853027344,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testPrinterOperationSaveDestinationRetainsActualSizeAndPosition()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.1240009069442749,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testPrintSheetDefaultsToPhysicalIDSizeAndCachesLayoutPreview()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.054765939712524414,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "PrintTests/testRepeatedPDFReusesImagePayloadAndPrintGuidesDoNotAppear()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.005274057388305664,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ProjectDocumentTests/testAtomicNoSpaceDeniedCancellationAndRenameFailurePreservePreviousGoodFile()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.007745981216430664,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ProjectDocumentTests/testCoordinatorSaveAndOpenRouteOwnsDirtyStateWithoutUndoOrSourceURL()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.02979302406311035,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ProjectDocumentTests/testEmbeddedHashAndDimensionsAreCheckedWithoutDecodingUnboundedPixels()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.06193804740905762,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ProjectDocumentTests/testIndependentDeflateZIPAndRealPermissionDeniedSave()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.024461984634399414,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ProjectDocumentTests/testMixedTwiceCroppedRoundTripImmutableAssetsRenderCrossLanguageAndEditability()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.04676103591918945,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ProjectDocumentTests/testSavedSnapshotDoesNotClearLaterEditsAndUndoReturnsToWrittenState()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.03419697284698486,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "RecoveryTests/testCommittedSnapshotExcludesDraftReopensUnsavedAndPreservesNewerRecoveryOnSave()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.04928600788116455,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "RecoveryTests/testDiscardDuringSuspendedWriteCannotResurrectRecoveryAndOldArchiveIsAtomic()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.14638197422027588,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "RecoveryTests/testMissingFontControlsAndRecoveryListInBothLanguagesPreserveOriginalFont()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0977330207824707,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "RecoveryTests/testMultiDocumentCancelKeepsEveryTabAndRecoveryUntilFinalDontSave()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.037371039390563965,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "RecoveryTests/testPeriodicRecoveryCompletesWithinThirtySecondsAndSkipsUnchangedState()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 10.169088006019592,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "RecoveryTests/testRealControlledAbnormalChildExitAndRestartReadsLastCommittedRecovery()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.29666900634765625,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "RecoveryTests/testRecoveryPermissionFailureReportsOnceCorruptRecordIsExplicitAndNoSavedMarkerChanges()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.015416979789733887,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ScanTests/testBatchOutputsPageOrderHashesPDFAndRollback()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.3105419874191284,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ScanTests/testBowChangesPixelsWithoutExposingClippedSource()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.04516804218292236,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ScanTests/testBowCorrectionStraightensKnownCurvedBaseline()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 3.558119058609009,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ScanTests/testCleanupPreservesAlphaAndDisabledIsExact()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.24663197994232178,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ScanTests/testCleanupWhiteningAdaptiveTextAndSourceRoundTrip()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.1940150260925293,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ScanTests/testNativeBatchOrderAndInvalidSizeCannotApply()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.351828932762146,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ScanTests/testNativePreviewCancelSingleUndoAndBilingualControls()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.6071799993515015,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ScanTests/testPageDetectionAndTextDeskewRefuseBlank()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.027949929237365723,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "SettingsRedesignTests/testInitialZoomOnlyAppliesToNewTabsAndOnceAfterViewportIsSized()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.022552967071533203,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "SettingsRedesignTests/testNewPreferencesPersistAndCorruptValuesFallBackWithoutChangingLegacyData()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0038030147552490234,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "SettingsRedesignTests/testNewPrintDialogUsesDefaultsAndLeavesExistingDialogAndDocumentUnchanged()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.042765021324157715,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "SettingsRedesignTests/testPrintValidationAndSectionResetPreserveOtherGroups()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.23291003704071045,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "SettingsRedesignTests/testSearchIsAccentInsensitiveBilingualAndDoesNotModifyPreferences()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.2533060312271118,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "SettingsRedesignTests/testTooltipsToggleLiveSurvivesToolRefreshAndKeepsAccessibleNamesAndHistory()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.3156639337539673,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "SettingsRedesignTests/testWelcomeArtworkFollowsAppearanceAndNeverCoversOpenDocuments()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.03466999530792236,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testBlackCoverUsesTopLeftRegionAndDoesNotChangeAnyOutsidePixel()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.03611898422241211,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testBlurAndPixelationAreOpaqueAndChangeHighFrequencyContent()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.024192094802856445,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testBlurProjectRoundTripAndCropRetainImmutableOriginalAndOpaqueExport()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.052673935890197754,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testCancellingOCRAndChangingTabDiscardsLateResults()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.19916200637817383,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testCommittedPrivacyExportAndPhotoSheetExcludeOriginalsAndMetadata()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.30215299129486084,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testCutoutPreviewBlocksOutputAndCancelDoesNotChangeDocument()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 1.0869050025939941,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testFaceRectanglesConvertOriginExpandAndClampWithoutIdentification()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0007070302963256836,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testHundredPhotosProduceSeventeenPagesAndEncodedQuotaHasAnExactBoundary()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 2.765316963195801,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testLayerQuotaFailureIsAtomicAndDoesNotRetainPartialAssets()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.043234944343566895,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testLegacyProjectOpensAsDetachedEditableCopyAndCannotOverwriteArchive()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.038951992988586426,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testMultipleCoversCommitOneUndoAndPreserveSourceBytes()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.02376997470855713,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testNoFaceSyntheticImageHasNoSuggestedRegion()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.11952996253967285,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testOCRReadsCurrentCanvasAndPublishesEditableVietnameseWithoutChangingDocument()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.09764289855957031,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testOCRStatusFollowsOpeningAndResolvingAnImageDraftInBothLanguages()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.1352400779724121,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testPhotoSheetAspectRatioAndPaginationForEveryLayout()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.029834985733032227,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testPhotoSheetPDFHasA4PagesAndNoSelectableTextOrHiddenOriginal()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.4003869295120239,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testPhotoSheetRejectsLongCaptionHeaderMismatchAndOversizedDecodeBeforeRendering()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.003965020179748535,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testPhotoSheetReorderingAndCaptionRemainAttachedToTheirPhoto()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.06623005867004395,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testPrivacyDraftBlocksDocumentOutputUntilCancelOrCommit()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.623744010925293,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testPrivacyInvalidCoordinatesStrengthAndTooManyRegionsReject()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.012769937515258789,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "UtilityPrivacyTests/testProductionSidebarContainsIntegratedUtilitiesAndScrollControlsFit()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 1.048048973083496,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ViewportSamplingTests/testInteractiveSamplingKeepsColorOrientationViewportAndFullQualitySettle()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.481795072555542,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "ViewportSamplingTests/testOneXSamplingSettlesFullClipAndNeverChangesFinalPixels()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.2433300018310547,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceRefinementTests/testCanvasAppearanceChangesDisplayAndPreservesExportPixels()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.02918100357055664,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceRefinementTests/testLegacyAndNewPreferencePersistenceAndSectionResetIsolation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.27250897884368896,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceRefinementTests/testRulerCornerAlignmentAndHideRestoreDoNotTouchDocument()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.37288498878479004,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceRefinementTests/testRulerLabelsStayInsideAndTicksMatchViewportAtEveryScale()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.011987924575805664,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceRefinementTests/testSettingsBrushValidationAndDefaultsApplyOnlyToNextDocument()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.2569190263748169,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceRefinementTests/testSettingsCategoriesBilingualMinimumLayoutAndLiveWorkspaceControls()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.5533720254898071,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceRefinementTests/testVisibleWorkspacePagesInBothLanguagesAtMinimumPanelWidth()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.36506402492523193,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceTests/testDisabledToolsAndInspectorSwitch()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.330981969833374,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceTests/testLanguageChangeWaitsForNextLaunchAndResetPreservesIt()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.27246201038360596,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceTests/testLayoutPersistenceAndCorruptPreferencesRecovery()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.6508579254150391,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceTests/testNativeLayoutsAndSnapshotsInBothLanguages()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 2.2966580390930176,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceTests/testSaveAndExportProgressSurviveRefreshTabSwitchAndViewportChanges()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.6198689937591553,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceTests/testSidebarResizeAndNumericValidation()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.819674015045166,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceTests/testSystemLanguageOrderAndEnglishFallback()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.0007859468460083008,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "identifier": "WorkspaceTests/testTabIsScopedToCanvasAndDoesNotStealTextEditing()",
+    "debugResult": "Passed",
+    "debugDurationSeconds": 0.6262580156326294,
+    "benchmarkResult": null,
+    "finalExecutedResult": "Passed"
+  }
+]

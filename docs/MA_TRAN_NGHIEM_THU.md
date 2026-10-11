@@ -1,3 +1,11 @@
+# Ma trận A01–A43 — cập nhật gói thiết yếu build 20, 11/10/2026
+
+Source triển khai `3bd8ecf`, sửa bố cục cuối `56c1997`; T01–T03 DONE local. Full Debug 323 ca:315 PASS/1 known Telex FAIL/7 SKIP, sáu benchmark Release chạy riêng PASS; inventory duy nhất **321 PASS/1 FAIL/1 SKIP**. 20 ca mới và 18 release tooling PASS. Native VI/EN dark/light, save/reopen/mask/preset/PDF có scope/binary riêng; hosted minimum-width/overflow PASS không thay pointer thật. Release cuối và bản cài Applications verified; xem [báo cáo](bao-cao/CONG_CU_THIET_YEU_2026-10-10.md) và [bằng chứng](bao-cao/bang-chung/ESSENTIAL-20261010/README.md).
+
+**19/43 PASS vẫn là mốc build3 lịch sử; chưa nâng toàn ma trận thành PASS cho build20.** A01/A02/A22/A36/A39 có kiểm bổ sung theo phạm vi, nhưng hardwareIME/physical-input/VoiceOver/máy đích/nghiệm thu tổng thể/In vật lý/ký/cài sạch còn mở; `releaseReady=false`. Các mục bên dưới là lịch sử và bảng nghiệm thu chưa đóng.
+
+---
+
 # Ma trận A01–A43 — cập nhật tester build 18, 07/10/2026
 
 Toàn bộ295 ca tự động hiện có đã chạy:288PASS/1TelexFAIL/6opt-inSKIP; sáu benchmark Release riêngPASS (unique294PASS/1FAIL). 6 lỗi được sửa/8ca mớiPASS;19Print/18policy/Release/localizationPASS. Native build16/17 và bản18 cài Applications có scope/UUID riêng, output audit độc lập. Maclock không còn chặn native Print/Sheet. OCR ROI một dấu sai/PARTIAL, hardwareIME/máyđích/fullquota/longrun/printer/signing/Gatekeeper vẫn mở. **19/43 vẫn là build3 lịch sử, chưa nâng nghiệm thu toàn bộ bản18.**

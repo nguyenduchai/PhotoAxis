@@ -1,4 +1,21 @@
-# Chốt gói thiết yếu cho công việc — 10/10/2026
+# Gói thiết yếu hoàn tất local — build 20, 11/10/2026
+
+**DONE T01–T03: đã triển khai, kiểm thử/debug và tự cài PhotoAxis 1.0.0 (20) vào Applications.** E01 vùng chọn đa giác/E02 mask lớp ảnh, E03 Curves/E04 cân bằng trắng/E05 làm nét–Trước/Sau, Q01 mẫu bố cục Bảng ảnh. Một workspace native/offline, dùng nhóm/panel hiện có. [Hướng dẫn](HUONG_DAN_CONG_CU_THIET_YEU.md).
+
+- Full Debug cuối 323 ca: 315 PASS/1 known Telex FAIL/7 SKIP; sáu benchmark Release riêng 6 PASS. Inventory duy nhất **321 PASS/1 FAIL/1 portrait-fixture SKIP**, không cộng rerun. 20 ca mới/14 ca hồi quy/18 policy/Release/project/plist/844 khóa VI/EN–617 tham chiếu/chữ ký strict PASS.
+- Đã sửa WB sRGB→linear, mask trắng fractional-preview edge, In thừa kế hướng giấy, vùng chọn overflow/constraint stack ẩn và reload layer trên từng điểm mask. Full Debug cuối không còn constraint warning. Cache 192 MiB giữ nguyên, mask L8 chia quota 16 MiB; không engine/dependency/mô hình AI mới.
+- Native VI tối/EN sáng Save/Open/mask/preset/Bảng ảnh PDF được kiểm với UUID trước fix riêng. Final native VI pointer polygon/Brush trên mask/kéo Curves+Undo và EN mở lại/labels PASS, cùng 5 ca bổ sung. PDF synthetic A4 ngang được render/xem; nguồn project nguyên byte. Không coi các ca này là full native acceptance mọi cửa sổ/máy.
+- Đo cuối M1 Pro/32 GiB/macOS 27: mở 24 MP tối đa 0,0971 s / PNG 24 MP tối đa 0,3712 s; PNG 40 MP 1,4396 s; recovery 5 tab 10,571 s. Hosted pan 47,96–54,38 FPS / p95 48,06 ms, synthetic/nền, chưa chứng nhận 60 FPS từ chuột thật hoặc M1/16GB. Dung lượng app tăng 4.50% so với 19.
+- Source `3bd8ecf` + `56c1997`; installed UUID **`0CC24969-CF13-3D55-83BF-694DE164F3B1`**, version/executable/Core/cây file/mode/symlink/signature khớp Release. App đã mở, Settings thấy 20; giữ Theo hệ thống/VI/cm. Backup 19 và 20 trước sửa giữ ngoài repo; không tài liệu người dùng mở khi cập nhật, không force quit.
+- **`releaseReady=false`**. Hardware IME/fixture chân dung/VoiceOver/máy đích/full native–resize/máy in/tải dài hạn/Metal–QoS/full A01–A43/ký–notary/cài sạch vẫn mở; 19/43 là build 3 lịch sử. Không push/remote CI/deploy/DMG 20 trong chặng này. Bước tiếp theo là qualification các gate còn mở, không tự mở rộng tính năng ngoài gói đã chốt.
+
+[Báo cáo chi tiết](bao-cao/CONG_CU_THIET_YEU_2026-10-10.md) · [Bằng chứng](bao-cao/bang-chung/ESSENTIAL-20261010/README.md) · [Inventory cuối](bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/test-case-inventory.json) · [Receipt cài](bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/local-install-receipt.json).
+
+Các mục bên dưới là lịch sử theo chặng và trạng thái tại thời điểm ghi.
+
+---
+
+# Chốt gói thiết yếu cho công việc — 10/10/2026 (lịch sử trước triển khai)
 
 **DONE chốt phạm vi; TODO triển khai.** Theo yêu cầu tránh phình ứng dụng, thu gọn đề xuất Photoshop thành năm bổ sung: **E01 vùng chọn đa giác**, **E02 mặt nạ lớp ảnh**, **E03 Curves RGB tổng hợp**, **E04 cân bằng trắng**, **E05 làm nét có kiểm soát**; thêm **Q01 mẫu bố cục Bảng ảnh** trong công cụ hiện có. T01 vùng chọn/mặt nạ → T02 chỉnh ảnh → T03 mẫu Bảng ảnh. Đã ghi giới hạn, tiêu chí dữ liệu/hiệu suất và các phần nằm ngoài gói; thay thế gói ba chặng rộng từng đề xuất trong cuộc trò chuyện.
 

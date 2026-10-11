@@ -1,3 +1,19 @@
+# Tồn đọng hiện tại — build 20, 11/10/2026
+
+Gói thiết yếu T01–T03 đã triển khai và cài local. [Báo cáo/bằng chứng](bao-cao/CONG_CU_THIET_YEU_2026-10-10.md). Full Debug 315 PASS/1 FAIL/7 SKIP; sáu benchmark Release riêng PASS, hợp nhất 323 ca duy nhất thành 321 PASS/1 FAIL/1 SKIP. Không bỏ ca FAIL hoặc cộng các lần chạy lại vào tổng.
+
+- **A22/IME — FAIL đã biết:** synthetic Telex (`ContentEditingTests.testInstalledVietnameseInputContext`) nhận chuỗi ASCII không dấu. Đối chứng AppKit nguyên bản cũng tái hiện; chưa chứng nhận bộ gõ Telex/VNI/composition bằng phần cứng/WindowServer. Không thay bằng paste hoặc xử lý chuỗi riêng trong app để làm xanh test.
+- **Chân dung — SKIP:** thiếu fixture có giấy phép cho `IDPhotoTests.testRealVisionPortraitPreservesOpaqueForegroundAndExportsTransparentBackground`. Ảnh thẻ synthetic và các luồng mask trên nguồn giữ lại đã kiểm; chưa chứng nhận mọi tóc/vai/phông xanh thật.
+- **Native/resize — PARTIAL:** CUA coordinate actions ngày 10/10 từng bị `-10005 noWindowsAvailable`. Lượt cuối 11/10 đã hoạt động: VI click/đóng polygon, kéo cọ đen trên mask trong vùng chọn/Undo, kéo điểm Curves/Undo PASS trên normal window. EN light reopen/controls PASS. Chưa kiểm toàn ma trận chuột VI/EN và resize cửa sổ tối thiểu thực; hosted minimum-width/overflow PASS không thay phần còn thiếu. Cảnh báo Auto Layout của controls vùng chọn ẩn đã sửa tại `56c1997`; full Debug cuối không còn `Unable to simultaneously satisfy constraints`.
+- **Hiệu năng/Metal/QoS:** `MDB_MAP_FULL` và cảnh báo dịch vụ/QoS hệ thống còn xuất hiện. Benchmark hosted là pan synthetic trên MTKView nổi, app không foreground/key, không chứng nhận 60 FPS hoặc input-to-present chuột thật. Stress 40 MP/120 MP nguồn/50 lớp/5 tab chạy 5 vòng, cache decoded về 0 sau đóng; process/driver vẫn giữ bộ nhớ, chưa chứng nhận leak-free/tải dài hạn/M1-16GB.
+- **OCR/dữ liệu thực:** ROI từng sai dấu HÒ/HỒ ở build18; người dùng cần rà soát. Nhiều bộ scan, chân dung, dữ liệu thực đa dạng và full quota từng công cụ cần qualification riêng.
+- **In:** native print-to-PDF/paper/layout oracle tự động PASS, PDF Bảng ảnh được render kiểm trực quan. Máy in vật lý/driver/giấy/màu/kích thước và tác vụ giấy full40MP chưa kiểm.
+- **Public:** macOS14/non-Retina/M1-16GB/VoiceOver/IME thật/toàn bộ A01–A43, Developer ID/Hardened Runtime/notarization/staple/Gatekeeper/download/cài sạch còn thiếu. Bản cài ad-hoc local không thay bộ cài public; `releaseReady=false`. Mốc 19/43 PASS thuộc build3 lịch sử. Không push/remote CI/deploy/DMG20 ở chặng này.
+
+Các mục dưới giữ làm lịch sử theo phiên bản và phạm vi của từng binary.
+
+---
+
 # Kiểm thử toàn ứng dụng — build 18, 07/10/2026
 
 Đã sửa 6 lỗi UI/đầu ra, 8 ca mới PASS; full295=288PASS/1TelexFAIL/6benchmarkSKIP, sáu benchmark Release riêngPASS. Bản18 đã cài và kiểm native theo scope. [Báo cáo](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-07.md).

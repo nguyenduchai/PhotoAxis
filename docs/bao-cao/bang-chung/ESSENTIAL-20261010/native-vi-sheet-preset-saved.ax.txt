@@ -1,0 +1,101 @@
+Window: "grid-corners.png — PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường grid-corners.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên Description: Xuất nhanh, ID: export.quick
+	2 text Cọ vẽ Cỡ
+	3 trường văn bản (settable) Description: Cỡ, Value: 40, ID: paint.size
+	4 thanh trượt (settable, float) Description: Cỡ, Value: 40, ID: paint.size.slider
+		5 chỉ báo giá trị (settable, float) 40
+	6 text px Cứng
+	7 trường văn bản (settable) Description: Cứng, Value: 80, ID: paint.hardness
+	8 thanh trượt (settable, float) Description: Cứng, Value: 80, ID: paint.hardness.slider
+		9 chỉ báo giá trị (settable, float) 80
+	10 text % Đậm
+	11 trường văn bản (settable) Description: Đậm, Value: 100, ID: paint.opacity
+	12 thanh trượt (settable, float) Description: Đậm, Value: 100, ID: paint.opacity.slider
+		13 chỉ báo giá trị (settable, float) 100
+	14 text % Cọ đen: ẩn; cọ trắng hoặc Tẩy: hiện. D/X đổi màu.
+	15 nút (disabled) Hủy, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.cancel
+	16 nút (disabled) Áp dụng, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.apply
+	17 nút Description: Đổi công cụ giữa một và hai cột, ID: tools.columns
+	18 nút Description: Di chuyển (V), ID: tool.move
+	19 nút Description: Vùng chọn, Help: Kéo chọn · Shift: hình cân đối · ⌘D: bỏ chọn, ID: tool.marqueeRectangle
+	20 nút Description: Nhóm cắt xén, Help: Cắt xén (C). Kéo góc/cạnh hoặc di chuyển khung; Return áp dụng, Escape hủy., ID: tool.crop
+	21 nút Description: Cọ vẽ (B), ID: tool.brush
+	22 nút Description: Tẩy (E), ID: tool.eraser
+	23 nút Description: Đóng dấu sao chép (S), ID: tool.cloneStamp
+	24 nút Description: Lấy mẫu màu (I), ID: tool.eyedropper
+	25 nút Description: Văn bản (T), ID: tool.type
+	26 nút Description: Nhóm hình dạng, Help: Kéo để vẽ; Shift ràng buộc. Sửa màu/viền trong Thuộc tính. Return áp dụng., ID: tool.rectangle
+	27 nút Description: Bàn tay (H), ID: tool.hand
+	28 nút Description: Thu phóng (Z), ID: tool.zoom
+	29 bảng màu Description: Màu nền, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	30 bảng màu Description: Màu tiền cảnh, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	31 nút chuyển đổi grid-corners.png, Value: on
+	32 nút Đóng tab
+	33 trường văn bản (settable) Description: Thu phóng, Value: 251,67 %
+	34 text Value: 640 × 480 px · 72,00 PPI · Đã lưu sRGB px, ID: workspace.taskStatus
+	35 nút chuyển đổi Chỉnh sửa, Value: off, ID: workspace.page.edit
+	36 nút chuyển đổi OCR tiếng Việt, Value: off, ID: workspace.page.ocr
+	37 nút chuyển đổi Bảng ảnh, Value: on, ID: workspace.page.sheet
+	38 nút chuyển đổi Làm mờ/che, Value: off, ID: workspace.page.privacy
+	39 nút chuyển đổi Ảnh thẻ, Value: off, ID: workspace.page.idphoto
+	40 text Value: Thêm ảnh, viết chú thích và xuất bảng ảnh A4., ID: workspace.pageHelp
+	41 nút Description: Thu gọn các bảng, ID: sidebar.collapse
+	42 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+		43 text Bảng ảnh Thêm ảnh đang mở hoặc nhiều tệp. Chọn từng ảnh để ghi chú thích, đổi thứ tự; bản xem trước A4 cập nhật tự động.
+		44 nút Thêm ảnh đang mở, ID: sheet.addCurrent
+		45 nút Thêm tệp ảnh…, ID: sheet.addFiles
+		46 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+			47 bảng sheet.photos
+				48 row (selected)
+					49 ô (selected) 1. grid-corners.png
+			50 thanh cuộn (disabled, settable, float) 0
+		51 nút (disabled) Lên, ID: sheet.up
+		52 nút (disabled) Xuống, ID: sheet.down
+		53 nút Bỏ ảnh, ID: sheet.remove
+		54 text Mẫu bố cục
+		55 nút bật lên Description: Mẫu bố cục, Value: A4 ngang QA, ID: sheet.presets
+		56 nút Lưu bố cục thành mẫu…, ID: sheet.savePreset
+		57 nút Đổi tên mẫu…, ID: sheet.renamePreset
+		58 nút Xóa mẫu, ID: sheet.deletePreset
+		59 text Mẫu chỉ lưu bố cục, không lưu ảnh, đường dẫn, tiêu đề hay chú thích. Chú thích ảnh được chọn
+		60 trường văn bản (settable) Description: Chú thích ảnh được chọn, Value: Chú thích thử nghiệm, ID: sheet.caption
+		61 text Tiêu đề bảng ảnh
+		62 trường văn bản (settable) Description: Tiêu đề bảng ảnh, Value: BẢNG ẢNH QA, ID: sheet.title
+		63 text Ghi chú chung
+		64 trường văn bản (settable) Description: Ghi chú chung, Value: Dữ liệu tổng hợp, ID: sheet.note
+		65 text Số ảnh mỗi trang
+		66 nút bật lên Description: Số ảnh mỗi trang, Value: 2, ID: sheet.perPage
+		67 text Hướng giấy A4
+		68 nút bật lên Description: Hướng giấy A4, Value: Ngang, ID: sheet.orientation
+		69 hộp kiểm In tên tệp dưới ảnh, Value: 0, ID: sheet.fileNames
+		70 text Trang xem trước
+		71 nút bật lên Description: Trang xem trước, Value: Trang 1 / 1, ID: sheet.page
+		72 nút Xuất toàn bộ PDF…, ID: sheet.exportPDF
+		73 nút Xuất trang này PNG…, ID: sheet.exportPNG
+		74 nút In bảng ảnh…, ID: sheet.print
+		75 text PDF: tất cả trang. PNG: trang đang xem. Ảnh giữ đúng tỷ lệ, không cắt; xuất 300 PPI. Bản nháp chỉ giữ trong phiên làm việc. 1 ảnh · 1 trang A4
+		76 thanh cuộn (settable, float) 0.7186046511627907
+			77 chỉ báo giá trị (settable, float) 0.7186046511627907
+			78 nút mũi tên tăng dần
+			79 nút mũi tên giảm dần
+			80 nút trang tăng dần
+			81 nút trang giảm dần
+	82 bộ chia tách Description: Độ rộng bảng, Help: Kéo để đổi độ rộng bảng. Dùng phím mũi tên khi có focus., Value: 300, Secondary Actions: Increment, Decrement
+	83 nút Quay lại chỉnh sửa, ID: workspace.returnEditor
+	84 nút đóng
+	85 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	86 nút thu nhỏ
+	87 text grid-corners.png — PhotoAxis
+88 menu bar
+	89 PhotoAxis
+	90 Tệp
+	91 Chỉnh sửa
+	92 Ảnh
+	93 Lớp
+	94 Văn bản
+	95 Xem
+	96 Cửa sổ
+	97 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường grid-corners.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

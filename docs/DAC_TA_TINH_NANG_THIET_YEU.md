@@ -4,7 +4,7 @@ Ngày chốt: **10/10/2026** (Asia/Ho_Chi_Minh).
 
 Người dùng giao chốt những tính năng cần thiết cho nghề nghiệp để tránh phình ứng dụng, sau danh sách công cụ Photoshop được đề xuất ngày 08/10/2026. Phạm vi này thu gọn và thay thế gói ba chặng rộng trong lời đề xuất trước đó. Công việc hướng tới: xử lý tài liệu scan, xem/làm rõ ảnh, OCR tiếng Việt, che thông tin, lập bảng ảnh, ảnh thẻ và In.
 
-**Trạng thái: DONE chốt phạm vi; TODO triển khai.** Chưa có mã nguồn, UI hoặc kiểm thử cho các mục mới chỉ từ việc chốt này. Baseline hiện tại: source `0323f00`, tài liệu `ea205d2`, PhotoAxis 1.0.0 build 19. Gate public và các bằng chứng nghiệm thu cũ giữ nguyên.
+**Trạng thái: DONE triển khai T01–T03, kiểm thử phù hợp và cài local ngày 11/10/2026.** Source `3bd8ecf` + sửa bố cục `56c1997`, PhotoAxis 1.0.0 build 20. Full Debug 323 ca:315 PASS/1 FAIL Telex/7 SKIP; sáu benchmark Release chạy riêng PASS, inventory duy nhất 321 PASS/1 FAIL/1 SKIP. 20 ca mới PASS. [Hướng dẫn](HUONG_DAN_CONG_CU_THIET_YEU.md) và [báo cáo kiểm thử](bao-cao/CONG_CU_THIET_YEU_2026-10-10.md). Gate public vẫn chưa đóng.
 
 ## 1. Tiếp tục dùng các công cụ hiện có
 
@@ -54,18 +54,18 @@ Danh sách ngoài phạm vi áp dụng cho **công việc mới**; không xóa h
 2. Preview trực tiếp; xử lý trên worker, ưu tiên thao tác mới nhất, hoàn thiện chất lượng sau khi dừng. Không hứa tăng FPS/giảm RAM khi chưa đo; Xuất/In dùng chất lượng đầy đủ.
 3. Mask/vùng chọn/cache có quota trước cấp phát. Không sao chép toàn bộ ảnh vào History cho từng điểm cọ/slider; giữ giới hạn tài liệu và History hiện hành.
 4. Không đổi source ảnh chỉ vì chọn vùng, chuyển công cụ, đổi preset/mẫu hoặc theme. Dùng cùng hình học và phạm vi tác động giữa preview/Save/Open/Undo/Export/Print.
-5. Nếu cần mở rộng schema `.paxis`, thiết kế đọc được file cũ, từ chối phiên bản không hỗ trợ rõ ràng; kiểm tra round-trip/migration trước khi giao. Chưa quyết định schema mới trong chặng chốt này.
+5. Nếu cần mở rộng schema `.paxis`, thiết kế đọc được file cũ, từ chối phiên bản không hỗ trợ rõ ràng; kiểm tra round-trip/migration trước khi giao. Schema 6 cho payload mới; reader 1–6. Legacy/round-trip/downgrade rejection đã kiểm.
 
 ## 6. Trình tự và điều kiện hoàn tất
 
 | Chặng | Nội dung | Trạng thái |
 |---|---|---|
-| T01 | E01 + E02: nền tảng vùng chọn và mặt nạ; tích hợp cọ/tẩy, ảnh thẻ, hình học và lưu dự án | TODO |
-| T02 | E03 + E04 + E05: Curves/cân bằng trắng/làm nét và so sánh Trước/Sau | TODO |
-| T03 | Q01: mẫu Bảng ảnh, kiểm tra luồng Bảng ảnh → PDF/In → chia sẻ | TODO |
+| T01 | E01 + E02: nền tảng vùng chọn và mặt nạ; tích hợp cọ/tẩy, ảnh thẻ, hình học và lưu dự án | DONE triển khai/kiểm thử local |
+| T02 | E03 + E04 + E05: Curves/cân bằng trắng/làm nét và so sánh Trước/Sau | DONE triển khai/kiểm thử local |
+| T03 | Q01: mẫu Bảng ảnh, kiểm tra luồng Bảng ảnh → PDF/In → chia sẻ | DONE triển khai/kiểm thử local |
 
 Mỗi chặng phải kiểm tra kết quả pixel/phạm vi vùng chọn/alpha, giữ nguồn, Undo/Cancel, lưu-mở lại và compatibility, đầu ra PNG/JPEG/PDF/In theo phạm vi bị chạm. Đối chiếu trước/sau về thời gian tương tác và bộ nhớ trên cùng fixture; kiểm native VI/EN ở kích thước cửa sổ tối thiểu và theme hiện hành. Tồn đọng như IME/Metal/QoS phải ghi trung thực, không đổi FAIL/SKIP thành PASS.
 
-Sau triển khai và kiểm tra phù hợp, build Release và tự cập nhật `/Applications/PhotoAxis.app` theo ủy quyền thường xuyên; bảo toàn tài liệu chưa lưu, giữ bản app cũ và xác minh bản cài. Chặng chốt chỉ sửa tài liệu, không tăng build hoặc cài lại app. Phát hành public có gate riêng.
+Sau triển khai và kiểm tra phù hợp, build Release và tự cập nhật `/Applications/PhotoAxis.app` theo ủy quyền thường xuyên; bảo toàn tài liệu chưa lưu, giữ bản app cũ và xác minh bản cài. Build 20 đã triển khai, kiểm Release/VI tối/EN sáng và cập nhật Applications, giữ bản 19 phục hồi. Native pointer VI polygon/mask/Curves đã kiểm; ma trận VI/EN/resize đầy đủ và máy in vật lý còn thiếu; xem báo cáo để phân biệt hai binary trước/sau sửa chiều rộng controls ẩn. Phát hành public có gate riêng, `releaseReady=false`.
 
 Tài liệu tham khảo hành vi công cụ: [vùng chọn Photoshop](https://helpx.adobe.com/photoshop/desktop/make-selections/get-started-selections/selection-tools-overview.html), [mặt nạ lớp Photoshop](https://helpx.adobe.com/photoshop/desktop/create-masks/layer-masks/add-layer-masks.html). Việc lựa chọn phạm vi/ưu tiên PhotoAxis ở trên là quyết định cho nhu cầu nghề nghiệp của người dùng.
