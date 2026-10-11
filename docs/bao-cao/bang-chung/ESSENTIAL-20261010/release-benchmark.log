@@ -4,7 +4,7 @@ Command line invocation:
 
 Build settings from command line:
     CODE_SIGN_IDENTITY = -
-    DEVELOPMENT_TEAM = 
+    DEVELOPMENT_TEAM =
     ENABLE_TESTABILITY = YES
 
 Writing result bundle at path:
@@ -129,7 +129,7 @@ SwiftCompile normal arm64 Compiling\ BoundedZIP.swift,\ CanvasSize.swift,\ Conte
 
 SwiftCompile normal arm64 (in target 'PhotoAxisCore' from project 'PhotoAxis')
     cd $HOME/Documents/ChatGPT/Photoshop\ clone
-    
+
 
 SwiftDriver\ Compilation PhotoAxisCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PhotoAxisCore' from project 'PhotoAxis')
     cd $HOME/Documents/ChatGPT/Photoshop\ clone
@@ -167,13 +167,13 @@ SwiftDriver PhotoAxisCoreTests normal arm64 com.apple.xcode.tools.swift.compiler
 
 ProcessProductPackaging "" $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/PhotoAxis.app.xcent (in target 'PhotoAxis' from project 'PhotoAxis')
     cd $HOME/Documents/ChatGPT/Photoshop\ clone
-    
+
     Entitlements:
-    
+
     {
     "com.apple.security.get-task-allow" = 1;
 }
-    
+
     builtin-productPackagingUtility -entitlements -format xml -o $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/PhotoAxis.app.xcent
 
 ProcessProductPackagingDER $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/PhotoAxis.app.xcent $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/PhotoAxis.app.xcent.der (in target 'PhotoAxis' from project 'PhotoAxis')
@@ -201,9 +201,9 @@ GenerateTAPI $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/EagerLinkingTBD
 
 CodeSign $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxisCore.framework/Versions/A (in target 'PhotoAxisCore' from project 'PhotoAxis')
     cd $HOME/Documents/ChatGPT/Photoshop\ clone
-    
+
     Signing Identity:     "Sign to Run Locally"
-    
+
     /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxisCore.framework/Versions/A
 
 SwiftDriver\ Compilation PhotoAxisCoreTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PhotoAxisCoreTests' from project 'PhotoAxis')
@@ -222,7 +222,7 @@ SwiftCompile normal arm64 Compiling\ AppDelegate.swift,\ AdjustmentEditing.swift
 
 SwiftCompile normal arm64 (in target 'PhotoAxis' from project 'PhotoAxis')
     cd $HOME/Documents/ChatGPT/Photoshop\ clone
-    
+
 
 $REPO/Sources/PhotoAxisApp/Investigation/InvestigationController.swift:190:56: warning: left side of nil coalescing operator '??' has non-optional type 'String', so the right side is never used
 188 |         for label in [analysisTarget, outputTarget] { label.stringValue = description; label.font = .systemFont(ofSize: 11); label.textColor = .secondaryLabelColor }
@@ -296,7 +296,7 @@ SwiftCompile normal arm64 Compiling\ BasicToolsTests.swift,\ ContentTests.swift,
 
 SwiftCompile normal arm64 (in target 'PhotoAxisCoreTests' from project 'PhotoAxis')
     cd $HOME/Documents/ChatGPT/Photoshop\ clone
-    
+
 
 SwiftDriverJobDiscovery normal arm64 Compiling BasicToolsTests.swift, ContentTests.swift, CropGeometryTests.swift, DocumentTests.swift, EssentialToolsTests.swift, ExportOptionsTests.swift, FoundationTests.swift, ImageAdjustmentTests.swift, InvestigationTests.swift, LayerHistoryTests.swift, MultiLayerGeometryTests.swift, PaintTests.swift, PerspectiveGeometryTests.swift, ProjectFormatTests.swift, ScanTests.swift (in target 'PhotoAxisCoreTests' from project 'PhotoAxis')
 
@@ -337,9 +337,9 @@ ExtractAppIntentsMetadata (in target 'PhotoAxisCoreTests' from project 'PhotoAxi
 
 CodeSign $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxisCoreTests.xctest (in target 'PhotoAxisCoreTests' from project 'PhotoAxis')
     cd $HOME/Documents/ChatGPT/Photoshop\ clone
-    
+
     Signing Identity:     "Sign to Run Locally"
-    
+
     /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxisCoreTests.xctest
 
 SwiftDriverJobDiscovery normal arm64 Compiling AppDelegate.swift, AdjustmentEditing.swift, ContentEditing.swift, CropEditing.swift, ExportStore.swift, ICCEmbedding.swift, IDPhotoEditing.swift, MaskEditing.swift, PaintEditing.swift, PerspectiveEditing.swift, PhotoDocument.swift, PrivacyEditing.swift, ProjectStore.swift, RecoveryCrashFixture.swift, RecoveryStore.swift, TransformEditing.swift, InvestigationAnalysisEngine.swift, InvestigationAnalysisStore.swift, InvestigationCaseStore.swift, InvestigationComparison.swift, InvestigationController.swift, InvestigationReviewController.swift, InvestigationSharing.swift, InvestigationWorkspacePanel.swift, OCRExecution.swift, OpenImageAnalysis.swift, L10n.swift, AdjustmentControlsView.swift, AdjustmentLibrary.swift, CanvasCursor.swift, CanvasEditing.swift, ColorControlsView.swift, ContentControlsView.swift, ContentInteraction.swift, CropInteraction.swift, CropOptionsView.swift, CurveControlView.swift, DocumentCanvasView.swift, DocumentControls.swift, DocumentCoordinator.swift, DocumentSizeController.swift, ExportController.swift, LatestWorkQueue.swift, LayerListView.swift, NativeTextEditor.swift, OptionsBarView.swift, PaintInteraction.swift, PerspectiveInteraction.swift, PerspectiveLivePreview.swift, PerspectiveOptionsView.swift, PixelSelectionInteraction.swift, PrintController.swift, PrintLayout.swift, RecoveryController.swift, RulerView.swift, SelectionControlsView.swift, SettingsWindowController.swift, SidebarView.swift, ToolsRailView.swift, TransformOptionsView.swift, WelcomeArtworkView.swift, WorkspaceControls.swift, WorkspacePreferences.swift, WorkspaceWindowController.swift, AdjustmentFilters.swift, BoundedRasterCache.swift, CanvasPerformanceTrace.swift, ContentRasterizer.swift, IDPhotoEngine.swift, ImageMaskRasterizer.swift, ImagePipeline.swift, PaintRasterizer.swift, PrivacyEngine.swift, ScanFilters.swift, SelectionRasterizer.swift, SharpenFilters.swift, ScanBatchStore.swift, ScanController.swift, ScanEngine.swift, ToolKind.swift, DocumentUtilitiesController.swift, IDPhotoController.swift, PhotoSheetEngine.swift, PhotoSheetPresets.swift, PhotoSheetPreviewRenderer.swift, PhotoSheetPrinting.swift, UtilityViews.swift, main.swift (in target 'PhotoAxis' from project 'PhotoAxis')
@@ -557,7 +557,7 @@ PhaseScriptExecution Compile\ Core\ Image\ kernel $BUILD_ROOT/DerivedData/Build/
     export FIXED_FILES_DIR\=$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/FixedFiles
     export FRAMEWORKS_FOLDER_PATH\=PhotoAxis.app/Contents/Frameworks
     export FRAMEWORK_FLAG_PREFIX\=-framework
-    export FRAMEWORK_SEARCH_PATHS\=$BUILD_ROOT/DerivedData/Build/Products/Release\ 
+    export FRAMEWORK_SEARCH_PATHS\=$BUILD_ROOT/DerivedData/Build/Products/Release\
     export FRAMEWORK_VERSION\=A
     export FULL_PRODUCT_NAME\=PhotoAxis.app
     export FUSE_BUILD_PHASES\=YES
@@ -587,7 +587,7 @@ PhaseScriptExecution Compile\ Core\ Image\ kernel $BUILD_ROOT/DerivedData/Build/
     export HEADERMAP_INCLUDES_PROJECT_HEADERS\=YES
     export HEADERMAP_USES_FRAMEWORK_PREFIX_ENTRIES\=YES
     export HEADERMAP_USES_VFS\=NO
-    export HEADER_SEARCH_PATHS\=$BUILD_ROOT/DerivedData/Build/Products/Release/include\ 
+    export HEADER_SEARCH_PATHS\=$BUILD_ROOT/DerivedData/Build/Products/Release/include\
     export HOME\=$HOME
     export HOST_ARCH\=arm64
     export HOST_PLATFORM\=macosx
@@ -650,7 +650,7 @@ PhaseScriptExecution Compile\ Core\ Image\ kernel $BUILD_ROOT/DerivedData/Build/
     export LIBRARY_FLAG_NOSPACE\=YES
     export LIBRARY_FLAG_PREFIX\=-l
     export LIBRARY_KEXT_INSTALL_PATH\=/Library/Extensions
-    export LIBRARY_SEARCH_PATHS\=$BUILD_ROOT/DerivedData/Build/Products/Release\ 
+    export LIBRARY_SEARCH_PATHS\=$BUILD_ROOT/DerivedData/Build/Products/Release\
     export LINKER_DISPLAYS_MANGLED_NAMES\=NO
     export LINK_FILE_LIST_normal_arm64\=$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/Objects-normal/arm64/PhotoAxis.LinkFileList
     export LINK_OBJC_RUNTIME\=YES
@@ -765,7 +765,7 @@ PhaseScriptExecution Compile\ Core\ Image\ kernel $BUILD_ROOT/DerivedData/Build/
     export RESCHEDULE_INDEPENDENT_HEADERS_PHASES\=YES
     export REZ_COLLECTOR_DIR\=$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/ResourceManagerResources
     export REZ_OBJECTS_DIR\=$BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/ResourceManagerResources/Objects
-    export REZ_SEARCH_PATHS\=$BUILD_ROOT/DerivedData/Build/Products/Release\ 
+    export REZ_SEARCH_PATHS\=$BUILD_ROOT/DerivedData/Build/Products/Release\
     export RPATH_ORIGIN\=@loader_path
     export RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES\=NO
     export RUNTIME_EXCEPTION_ALLOW_JIT\=NO
@@ -960,7 +960,7 @@ SwiftCompile normal arm64 Compiling\ AcceptanceWorkflowTests.swift,\ BasicToolsL
 
 SwiftCompile normal arm64 (in target 'PhotoAxisAppTests' from project 'PhotoAxis')
     cd $HOME/Documents/ChatGPT/Photoshop\ clone
-    
+
 
 $REPO/Tests/PhotoAxisAppTests/ExportTests.swift:107:12: warning: unnecessary check for 'macOS'; enclosing scope ensures guard will always be true [#UselessAvailabilityCheck]
 103 |     }
@@ -1026,9 +1026,9 @@ ProcessInfoPlistFile $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxis.ap
 
 CodeSign $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxis.app/Contents/Frameworks/PhotoAxisCore.framework/Versions/A (in target 'PhotoAxis' from project 'PhotoAxis')
     cd $HOME/Documents/ChatGPT/Photoshop\ clone
-    
+
     Signing Identity:     "Sign to Run Locally"
-    
+
     /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxis.app/Contents/Frameworks/PhotoAxisCore.framework/Versions/A
 $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxis.app/Contents/Frameworks/PhotoAxisCore.framework/Versions/A: replacing existing signature
 
@@ -1106,9 +1106,9 @@ GenerateDSYMFile $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxis.app/Co
 
 CodeSign $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest (in target 'PhotoAxisAppTests' from project 'PhotoAxis')
     cd $HOME/Documents/ChatGPT/Photoshop\ clone
-    
+
     Signing Identity:     "Sign to Run Locally"
-    
+
     /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest
 
 RegisterExecutionPolicyException $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxis.app/Contents/PlugIns/PhotoAxisAppTests.xctest (in target 'PhotoAxisAppTests' from project 'PhotoAxis')
@@ -1121,9 +1121,9 @@ Touch $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxis.app/Contents/Plug
 
 CodeSign $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxis.app (in target 'PhotoAxis' from project 'PhotoAxis')
     cd $HOME/Documents/ChatGPT/Photoshop\ clone
-    
+
     Signing Identity:     "Sign to Run Locally"
-    
+
     /usr/bin/codesign --force --sign - --entitlements $BUILD_ROOT/DerivedData/Build/Intermediates.noindex/PhotoAxis.build/Release/PhotoAxis.build/PhotoAxis.app.xcent --timestamp\=none --generate-entitlement-der $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxis.app
 
 Validate $BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxis.app (in target 'PhotoAxis' from project 'PhotoAxis')

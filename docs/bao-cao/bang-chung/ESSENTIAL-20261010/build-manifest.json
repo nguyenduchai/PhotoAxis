@@ -332,11 +332,16 @@
     "native-vi-sheet-preset-renamed.png": "78d73d0d4434aa07a54e094f3ae1e7c156dcf780eb4b26d649ad2b2fd76d6388",
     "native-vi-sheet-preset-saved.ax.txt": "277cb257e2fd2eece2171580c5e5b2027bf2def1f19c9777cc50c079d5ddaa25",
     "native-vi-sheet-preset-saved.png": "2a7c8923ef5b55312e76c879a16dfd265a976619eeaf6cdda1fd14f9eeca6546",
-    "release-benchmark.log": "4a4060761ab91a6666c5c64d9306d89516b3fa04316dc346c3b5c6c37caa3ff7",
+    "release-benchmark.log": "aa9602e7e66590022905b7fb58e3cdb1dc4a1eea277e00943378bda6cdb9ea2e",
     "release-build.log": "a5f4f1fcc9b41a33a88f70fe372f96fd87f3480463be9d3f4190e21a91efe384",
     "release-policy.log": "b1686b79c99258a7989751ca5ac7a6b5375feb4c78b57781eb1b76d024388f52",
     "test-case-inventory.json": "6af91a3ece28fa1ac6d5ef4a99505a842ebd94227efd00045d14452d5e2818fe",
     "test-summary.json": "a0c5cf7d42ac5c15e3936868d8d5b33fde1848c7034b212d6650838cd0551195"
   },
-  "coreFrameworkSHA256": "fe622bf34d766341189c3160eba279d08ec60f17e400db6b3693bb99760ec7e8"
+  "coreFrameworkSHA256": "fe622bf34d766341189c3160eba279d08ec60f17e400db6b3693bb99760ec7e8",
+  "evidenceNormalization": {
+    "file": "release-benchmark.log",
+    "action": "Trailing whitespace removed after initial capture; diagnostic text and test results unchanged.",
+    "date": "2026-10-11"
+  }
 }
