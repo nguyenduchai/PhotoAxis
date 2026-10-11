@@ -26,6 +26,8 @@ final class PhotoDocument: NSDocument {
     var investigationUnavailable: Bool { model.investigation != nil && investigationSession == nil }
     var isInteractionLocked: Bool { importInProgress || lifecycleLocked || investigationUnavailable }
     var changed: (() -> Void)?
+    var saveFormat: DocumentFileFormat = .project
+    var saveFileRevision: FileSaveRevision?
     var foreground:RGBAColor = .black
     var background:RGBAColor = .white
     var textDefaults=TextContent(text:"",fontName:"Helvetica",fontSize:48,color:.black)
@@ -82,14 +84,15 @@ final class PhotoDocument: NSDocument {
     }
     override var isDocumentEdited: Bool { history.isDirty }
     override class var autosavesInPlace: Bool { false }
-    override var displayName: String! { get { model.name } set {} }
+    override var displayName: String! { get { fileURL?.lastPathComponent ?? model.name } set {} }
     override func data(ofType typeName: String) throws -> Data { throw CocoaError(.featureUnsupported) }
     override func read(from data: Data, ofType typeName: String) throws { throw CocoaError(.featureUnsupported) }
     func markSaved(stateID: UUID) { history.markSaved(stateID: stateID); changed?() }
     func snapshot() -> ProjectSnapshot { ProjectSnapshot(model:model,assets:assets,stateID:history.stateID) }
     convenience init(loaded snapshot: ProjectSnapshot, url: URL?, localization: L10n) {
         self.init(model:snapshot.model,localization:localization)
-        assets = snapshot.assets; fileURL = url; history = DocumentHistory(model:snapshot.model,stateID:snapshot.stateID)
+        assets = snapshot.assets; fileURL = url?.resolvingSymlinksInPath(); history = DocumentHistory(model:snapshot.model,stateID:snapshot.stateID)
+        if let fileURL { saveFileRevision = try? FileSaveRevision.capture(fileURL) }
         if url != nil { history.markSaved(stateID:history.stateID) }
     }
     func selectLayer(_ id: UUID) {

@@ -283,10 +283,14 @@
 "project.resourceLimit" = "The project exceeds the data or document limits of PhotoAxis 1.0.";
 "project.assetMismatch" = "An embedded source is missing, has incorrect dimensions or does not match its SHA-256.";
 "project.invalid" = "Invalid project, damaged ZIP, or a copy with the same ID is already open in another tab.";
-"project.closeBody" = "Save the project to keep all editable layers. Don’t Save discards unsaved changes.";
+"project.closeBody" = "Save writes changes to the file in its current format. Don’t Save discards unsaved changes. To keep editable layers, cancel closing and choose Save As → PhotoAxis (.paxis).";
 "project.saveHelp" = "Save one .paxis file containing layers, settings and all embedded image sources.";
-"project.saving" = "Saving project: %@";
-"project.writeError" = "Could not save the project. The previous good save is preserved. Details: %@";
+"save.imageHelp" = "Save the flattened image in the selected format. JPEG uses a white background for transparency; JPEG/HEIC use compression. Choose PhotoAxis (.paxis) to retain editable layers.";
+"save.unsupported" = "Unsupported save format. Choose PNG, JPEG, HEIC/HEIF or PhotoAxis (.paxis).";
+"save.changedFile" = "The file was changed or deleted outside PhotoAxis. Use Save As to retain your edits in another file.";
+"save.otherOpenDocument" = "The destination is open in another tab. Choose another name or close that tab before saving.";
+"project.saving" = "Saving file: %@";
+"project.writeError" = "Could not save the file. The previous good save is preserved. Details: %@";
 
 "export.preview" = "Export Preview";
 "export.format" = "Format";

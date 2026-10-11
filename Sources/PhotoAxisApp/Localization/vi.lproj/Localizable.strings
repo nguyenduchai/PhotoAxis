@@ -283,10 +283,14 @@
 "project.resourceLimit" = "Dự án vượt giới hạn dữ liệu hoặc giới hạn tài liệu của PhotoAxis 1.0.";
 "project.assetMismatch" = "Nguồn ảnh nhúng bị thiếu, sai kích thước hoặc không khớp SHA-256.";
 "project.invalid" = "Dự án không hợp lệ, ZIP hỏng hoặc một bản sao cùng ID đang mở ở tab khác.";
-"project.closeBody" = "Lưu dự án để giữ toàn bộ layer có thể chỉnh sửa. Không lưu sẽ bỏ các thay đổi chưa lưu.";
+"project.closeBody" = "Lưu ghi các thay đổi vào tệp ở định dạng hiện tại. Không lưu sẽ bỏ các thay đổi chưa lưu. Để giữ các lớp có thể chỉnh sửa, hủy đóng rồi chọn Lưu thành → PhotoAxis (.paxis).";
 "project.saveHelp" = "Lưu một file .paxis chứa layer, thông số và toàn bộ nguồn ảnh nhúng.";
-"project.saving" = "Đang lưu dự án: %@";
-"project.writeError" = "Không thể lưu dự án. Bản lưu tốt trước đó được giữ nguyên. Chi tiết: %@";
+"save.imageHelp" = "Lưu ảnh đã tổng hợp ở định dạng đã chọn. JPEG dùng nền trắng khi có vùng trong suốt; JPEG/HEIC có nén. Chọn PhotoAxis (.paxis) để giữ các lớp và chỉnh sửa lại.";
+"save.unsupported" = "Định dạng lưu chưa được hỗ trợ. Chọn PNG, JPEG, HEIC/HEIF hoặc PhotoAxis (.paxis).";
+"save.changedFile" = "Tệp đã bị thay đổi hoặc xóa bên ngoài PhotoAxis. Chọn Lưu thành để giữ chỉnh sửa vào một tệp khác.";
+"save.otherOpenDocument" = "Tệp đích đang mở ở một tab khác. Chọn tên khác hoặc đóng tab đó trước khi lưu.";
+"project.saving" = "Đang lưu tệp: %@";
+"project.writeError" = "Không thể lưu tệp. Bản lưu tốt trước đó được giữ nguyên. Chi tiết: %@";
 
 "export.preview" = "Xem trước ảnh xuất";
 "export.format" = "Định dạng";

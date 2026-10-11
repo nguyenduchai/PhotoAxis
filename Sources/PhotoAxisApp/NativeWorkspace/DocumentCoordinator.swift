@@ -221,32 +221,54 @@ final class DocumentCoordinator {
     func save(_ document: PhotoDocument, saveAs: Bool, destination: URL? = nil) async -> Bool {
         guard !isSaving, !isImporting, !document.investigationUnavailable, document.resolveSession() else { return false }
         if saveAs && document.model.investigation != nil { report?(localization.text("investigation.managedSave")); return false }
-        let url: URL
+        let url: URL, format: DocumentFileFormat
         if let session = document.investigationSession {
             let managed = session.store.projectURL(session.itemID)
             guard destination == nil || destination?.standardizedFileURL == managed.standardizedFileURL else { report?(localization.text("investigation.error.protectedDestination")); return false }
-            url = managed
+            url = managed;format = .project
         }
-        else if let destination { url = destination }
-        else if !saveAs, let existing = document.fileURL { url = existing }
+        else if let destination {
+            guard let selected=DocumentFileFormat.forExtension(destination.pathExtension) else { report?(localization.text("save.unsupported"));return false }
+            url = destination.resolvingSymlinksInPath();format=selected
+        }
+        else if !saveAs, let existing = document.fileURL { url = existing;format=document.saveFormat }
         else {
             isChoosingSaveLocation = true; changed?()
             defer { isChoosingSaveLocation = false; changed?() }
-            let panel = NSSavePanel(); panel.allowedContentTypes = [UTType(filenameExtension:"paxis") ?? .data]
-            panel.canCreateDirectories = true; panel.nameFieldStringValue = document.model.name + ".paxis"
-            panel.title = localization.text("action.saveAs"); panel.message = localization.text("project.saveHelp")
+            let panel = NSSavePanel()
+            let current=document.fileURL?.lastPathComponent ?? document.model.name
+            let ext=(current as NSString).pathExtension
+            let name=DocumentFileFormat.forExtension(ext) == nil ? current:(current as NSString).deletingPathExtension
+            let preferredExtension=DocumentFileFormat.forExtension(ext)==document.saveFormat ? ext:document.saveFormat.fileExtension
+            panel.canCreateDirectories = true; panel.nameFieldStringValue = name+"."+preferredExtension
+            panel.directoryURL=document.fileURL?.deletingLastPathComponent()
+            panel.title = localization.text("action.saveAs")
+            let accessory=DocumentSaveAccessory(panel:panel,selected:document.saveFormat,localization:localization)
+            panel.accessoryView=accessory
             let response: NSApplication.ModalResponse
             if let window = NSApp.keyWindow { response = await panel.beginSheetModal(for:window) }
             else { response = panel.runModal() }
-            guard response == .OK, let selected = panel.url else { return false }; url = selected
+            guard response == .OK, let selected = panel.url else { return false }
+            url = selected.resolvingSymlinksInPath();format=accessory.selectedFormat
         }
         let snapshot = document.snapshot()
+        let expectedRevision: FileSaveRevision?
         do {
             if let session = document.investigationSession {
                 try await session.store.verifyOriginal(try session.store.item(session.itemID))
                 try session.store.mutate("workingSaveStarted", itemID: session.itemID, details: ["snapshotSHA256": InvestigationDigest.hash(try ProjectSchema(snapshot.model).encoded())])
-            } else { try protectInvestigationDestination?(url) }
-        } catch { report?(localization.text("investigation.error.integrity")); return false }
+                expectedRevision=nil
+            } else {
+                try protectInvestigationDestination?(url)
+                guard !documents.contains(where:{$0 !== document && $0.fileURL?.resolvingSymlinksInPath().standardizedFileURL == url.standardizedFileURL}) else { throw DocumentSaveError.otherOpenDocument }
+                if document.fileURL?.standardizedFileURL == url.standardizedFileURL { expectedRevision=document.saveFileRevision }
+                else { expectedRevision=try FileSaveRevision.capture(url) }
+                try FileSaveRevision.check(url,expected:expectedRevision)
+            }
+        } catch {
+            report?((error as? DocumentSaveError).map { localization.text($0.localizationKey) } ?? String(format:localization.text("project.writeError"),error.localizedDescription));return false
+        }
+        if !saveAs, destination == nil, document.investigationSession == nil, document.fileURL != nil, !document.isDocumentEdited { return true }
         progressChanged?(String(format:localization.text("project.saving"),document.model.name))
         let task = Task { [weak self] () -> Bool in
             guard let self else { return false }
@@ -254,13 +276,18 @@ final class DocumentCoordinator {
             do {
                 if let session = document.investigationSession {
                     document.fileURL = try await session.store.saveWorking(session.itemID, snapshot: snapshot, projects: projectStore)
-                } else { try await projectStore.save(snapshot,to:url); document.fileURL = url }
+                } else {
+                    let check: @Sendable () throws -> Void = { try FileSaveRevision.check(url,expected:expectedRevision) }
+                    if format == .project { try await projectStore.save(snapshot,to:url,beforeCommit:check) }
+                    else { try await exportStore.saveImage(snapshot,format:format,quality:preferences?.files.validated().jpegQuality ?? 90,to:url,beforeCommit:check) }
+                    document.fileURL = url;document.saveFormat=format;document.saveFileRevision=try? FileSaveRevision.capture(url)
+                }
                 document.markSaved(stateID:snapshot.stateID)
                 do { try await recoveryStore.discard(document.model.id,stateID:snapshot.stateID); recoveredStates[document.model.id] = nil }
                 catch { recoveryFailure(error) }
                 return true
             } catch is CancellationError { return false }
-            catch { report?(String(format:localization.text("project.writeError"), error.localizedDescription)); return false }
+            catch { report?(String(format:localization.text("project.writeError"),(error as? DocumentSaveError).map { localization.text($0.localizationKey) } ?? error.localizedDescription)); return false }
         }
         projectTask = task; changed?(); return await task.value
     }
@@ -307,6 +334,10 @@ final class DocumentCoordinator {
                 guard !Task.isCancelled, importID == job else { break }
                 let target = targetID.flatMap { id in documents.first { $0.model.id == id } }
                 if targetID != nil && target == nil { break } // Closed target never redirects into another tab.
+                if targetID == nil, case .file(let url)=input,
+                   let existing=documents.first(where:{$0.fileURL?.resolvingSymlinksInPath().standardizedFileURL == url.resolvingSymlinksInPath().standardizedFileURL}) {
+                    select(existing.model.id);continue
+                }
                 if targetID == nil && documents.count >= DocumentLimits.maximumDocuments {
                     messages.append(String(format: localization.text("import.fileError"), input.name, localization.text("document.tabLimit"))); continue
                 }
@@ -348,7 +379,12 @@ final class DocumentCoordinator {
                         try live.place(asset) // Recheck quotas atomically on the current model.
                     } else {
                         let document = PhotoDocument(model: try PhotoDocumentModel(name: input.name, canvas: asset.descriptor.size, ppi: asset.ppi), localization: localization)
+                        document.saveFormat=asset.importedFormat ?? .png
+                        if case .file(let url)=input {
+                            document.fileURL=url.resolvingSymlinksInPath();document.saveFileRevision=try FileSaveRevision.capture(document.fileURL!)
+                        }
                         try document.place(asset, recordHistory: false); try add(document)
+                        if document.fileURL != nil, !asset.importWasResized { document.markSaved(stateID:document.history.stateID) }
                     }
                     if asset.convertedToSDR { messages.append(String(format: localization.text("import.fileError"), input.name, localization.text("import.sdr"))) }
                     changed?()

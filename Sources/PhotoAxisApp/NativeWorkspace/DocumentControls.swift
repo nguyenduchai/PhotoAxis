@@ -14,7 +14,7 @@ final class DocumentTabsView: SurfaceView {
     func update(_ documents: [PhotoDocument], activeID: UUID?, localization: L10n) {
         subviews.forEach { $0.removeFromSuperview() }; buttons = []; closes = []; ids = documents.map { $0.model.id }
         for (index, document) in documents.enumerated() {
-            let title = document.model.name + (document.isDocumentEdited ? " •" : "")
+            let title = document.displayName! + (document.isDocumentEdited ? " •" : "")
             let button = WorkspaceButton(title: title); button.title = title; button.imagePosition = .noImage
             button.setButtonType(.toggle); button.state = document.model.id == activeID ? .on : .off
             button.cell?.lineBreakMode = .byTruncatingMiddle; button.font = .systemFont(ofSize: 11)

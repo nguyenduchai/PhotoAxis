@@ -27,13 +27,15 @@ struct EmbeddedImage: Sendable {
     let name: String
     let ppi: Double
     let convertedToSDR: Bool
+    let importedFormat: DocumentFileFormat?
+    let importWasResized: Bool
     private let verifiedDigest: String?
     var hasVerifiedDigest: Bool { verifiedDigest == descriptor.id }
     init(descriptor: SourceDescriptor, data: Data, name: String, ppi: Double, convertedToSDR: Bool) {
-        self.descriptor = descriptor; self.data = data; self.name = name; self.ppi = ppi; self.convertedToSDR = convertedToSDR; verifiedDigest = nil
+        self.descriptor = descriptor; self.data = data; self.name = name; self.ppi = ppi; self.convertedToSDR = convertedToSDR; importedFormat = nil; importWasResized = false; verifiedDigest = nil
     }
-    fileprivate init(validatedDescriptor descriptor: SourceDescriptor, data: Data, name: String, ppi: Double, convertedToSDR: Bool) {
-        self.descriptor = descriptor; self.data = data; self.name = name; self.ppi = ppi; self.convertedToSDR = convertedToSDR; verifiedDigest = descriptor.id
+    fileprivate init(validatedDescriptor descriptor: SourceDescriptor, data: Data, name: String, ppi: Double, convertedToSDR: Bool, importedFormat: DocumentFileFormat? = nil, importWasResized: Bool = false) {
+        self.descriptor = descriptor; self.data = data; self.name = name; self.ppi = ppi; self.convertedToSDR = convertedToSDR; self.importedFormat = importedFormat; self.importWasResized = importWasResized; verifiedDigest = descriptor.id
     }
 }
 
@@ -189,7 +191,8 @@ actor ImagePipeline {
         let id = Self.digest(data)
         insert(normalized, id: id)
         return EmbeddedImage(validatedDescriptor: SourceDescriptor(id: id, size: size), data: data,
-            name: input.name, ppi: info.ppi, convertedToSDR: info.highDepth || hasGainMap)
+            name: input.name, ppi: info.ppi, convertedToSDR: info.highDepth || hasGainMap,
+            importedFormat: isClipboard ? .png : DocumentFileFormat.forImageType(CGImageSourceGetType(source) as String?),importWasResized:reduced)
     }
 
     private func sourceColorSpace(_ source: CGImageSource, decoded: CGImage) -> CGColorSpace {

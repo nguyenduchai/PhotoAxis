@@ -31,7 +31,7 @@ enum AtomicFile {
 actor ProjectStore {
     let pipeline: ImagePipeline
     init(pipeline: ImagePipeline) { self.pipeline = pipeline }
-    func save(_ snapshot: ProjectSnapshot, to url: URL) async throws {
+    func save(_ snapshot: ProjectSnapshot, to url: URL, beforeCommit: @Sendable () throws -> Void = {}) async throws {
         try Task.checkCancellation()
         let schema = ProjectSchema(snapshot.model), json = try schema.encoded()
         guard Set(snapshot.model.sources.keys).isSubset(of: Set(snapshot.assets.keys)) else { throw ProjectError.assetMismatch }
@@ -47,7 +47,7 @@ actor ProjectStore {
         CGImageDestinationAddImage(destination,preview,nil)
         guard CGImageDestinationFinalize(destination) else { throw ProjectError.invalidDocument }
         entries.append(("preview.png",buffer as Data))
-        try AtomicFile.write(to: url) { handle in try BoundedZIP.write(entries) { try handle.write(contentsOf: $0) } }
+        try AtomicFile.write(to: url,beforeCommit:beforeCommit) { handle in try BoundedZIP.write(entries) { try handle.write(contentsOf: $0) } }
     }
     func open(_ url: URL) async throws -> ProjectSnapshot {
         try Task.checkCancellation()
