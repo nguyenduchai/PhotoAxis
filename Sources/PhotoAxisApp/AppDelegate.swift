@@ -76,7 +76,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
             guard let self else { return }
             root.refreshDocuments(documents)
             utilities?.synchronizeActiveDocument()
-            workspace.window?.title = documents.active.map { $0.model.name + " — PhotoAxis" } ?? "PhotoAxis"
+            workspace.window?.title = documents.active.map { $0.displayName! + " — PhotoAxis" } ?? "PhotoAxis"
             workspace.window?.isDocumentEdited = documents.active?.isDocumentEdited ?? false
         }
         documents.progressChanged = { [weak root] in root?.setImportProgress($0) }
