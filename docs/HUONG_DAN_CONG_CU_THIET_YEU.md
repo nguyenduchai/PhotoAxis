@@ -5,7 +5,7 @@ Các công cụ nằm trong workspace native hiện có. Không có trang Điề
 ## 1. Vùng chọn đa giác
 
 - Mở ảnh. Chọn **Vùng chọn → Vùng chọn đa giác** ở thanh công cụ bên trái, hoặc phím **L**.
-- Bấm các đỉnh. Bấm lại điểm đầu (trong khoảng 7 pt) hoặc **Enter** để đóng. **Esc** hủy đa giác đang nhập; **⌘D** bỏ vùng chọn.
+- Bấm các đỉnh. Bấm lại điểm đầu (trong khoảng 7 pt) hoặc **Enter** để đóng. **Esc** hủy đa giác đang nhập và giữ vùng chọn đã chốt trước đó. Khi không còn thao tác chọn đang diễn ra, **Esc** bỏ vùng chọn. **⌘D** bỏ vùng chọn và dừng thao tác chọn đang diễn ra; thả chuột sau đó không dựng lại vùng cũ. Hành vi được sửa/kiểm ở build21; [báo cáo tester](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md).
 - Thanh tùy chọn có **Thay vùng / Cộng vùng / Trừ vùng**, **Mềm mép 0–50 px**, **Đảo vùng**, **Bỏ chọn**. Cộng/trừ dùng cùng nhóm chữ nhật/elip/đa giác. Mềm mép cập nhật khi nhập số hợp lệ.
 - Chuyển sang Cọ/Tẩy: nét mới chỉ tác động trong vùng chọn. Vùng chọn được giữ trong từng nét; bỏ vùng chọn sau đó không làm nét cũ lan ra ngoài.
 - Các đường đứt thể hiện thành phần hình học; vùng cộng/trừ được tính theo thứ tự thao tác. Làm mềm mép dùng blur trên mask, không tự mở rộng canvas.

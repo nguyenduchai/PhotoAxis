@@ -1,0 +1,362 @@
+[
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "AcceptanceWorkflowTests",
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "BasicToolsLiveTests",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "BasicToolsWorkspaceTests",
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "BenchmarkTests",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "ContentEditingTests",
+    "total": 8,
+    "passed": 7,
+    "failed": 1,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "CropEditingTests",
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "DocumentAppTests",
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "EssentialToolsLiveTests",
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "ExportTests",
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "IDPhotoTests",
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "ImageAdjustmentTests",
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "InvestigationAnalysisTests",
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "InvestigationWorkflowTests",
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "LayerEditingTests",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "MultiLayerPerspectiveTests",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "OpenImageCursorTests",
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "PaintLiveTests",
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "PerformanceRegressionTests",
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "PerspectiveEditingTests",
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "PreferencesAppearanceTests",
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "PresentationMeasurementTests",
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "PrintTests",
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "ProjectDocumentTests",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "RecoveryTests",
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "ScanTests",
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "SettingsRedesignTests",
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "UtilityPrivacyTests",
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "ViewportSamplingTests",
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "WorkspaceRefinementTests",
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisAppTests",
+    "suite": "WorkspaceTests",
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "BasicToolsTests",
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "ContentTests",
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "CropGeometryTests",
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "DocumentTests",
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "EssentialToolsTests",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "ExportOptionsTests",
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "ImageAdjustmentTests",
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "InvestigationTests",
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "LayerHistoryTests",
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "MultiLayerGeometryTests",
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "PaintTests",
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "PerspectiveGeometryTests",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "ProjectFormatTests",
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "ScanModelTests",
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "target": "PhotoAxisCoreTests",
+    "suite": "SwiftTesting",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  }
+]

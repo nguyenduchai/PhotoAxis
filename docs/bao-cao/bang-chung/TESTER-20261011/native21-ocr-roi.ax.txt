@@ -1,0 +1,70 @@
+Window: "ocr-tieng-viet.png — PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường ocr-tieng-viet.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên Description: Xuất nhanh, ID: export.quick
+	2 text Bàn tay
+	3 nút Vừa màn hình
+	4 nút 100%
+	5 text Kéo hoặc cuộn để di chuyển canvas
+	6 nút (disabled) Hủy, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.cancel
+	7 nút (disabled) Áp dụng, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.apply
+	8 nút Description: Đổi công cụ giữa một và hai cột, ID: tools.columns
+	9 nút Description: Di chuyển (V), ID: tool.move
+	10 nút Description: Vùng chọn, Help: Kéo chọn · Shift: hình cân đối · ⌘D: bỏ chọn, ID: tool.marqueeRectangle
+	11 nút Description: Nhóm cắt xén, Help: Cắt xén (C). Kéo góc/cạnh hoặc di chuyển khung; Return áp dụng, Escape hủy., ID: tool.crop
+	12 nút Description: Cọ vẽ (B), ID: tool.brush
+	13 nút Description: Tẩy (E), ID: tool.eraser
+	14 nút Description: Đóng dấu sao chép (S), ID: tool.cloneStamp
+	15 nút Description: Lấy mẫu màu (I), ID: tool.eyedropper
+	16 nút Description: Văn bản (T), ID: tool.type
+	17 nút Description: Nhóm hình dạng, Help: Kéo để vẽ; Shift ràng buộc. Sửa màu/viền trong Thuộc tính. Return áp dụng., ID: tool.rectangle
+	18 nút Description: Bàn tay (H), ID: tool.hand
+	19 nút Description: Thu phóng (Z), ID: tool.zoom
+	20 bảng màu Description: Màu nền, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	21 bảng màu Description: Màu tiền cảnh, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	22 nút chuyển đổi grid-corners.png, Value: off
+	23 nút Đóng tab
+	24 nút chuyển đổi ocr-tieng-viet.png •, Value: on
+	25 nút Đóng tab
+	26 trường văn bản (settable) Description: Thu phóng, Value: 104,38 %
+	27 text Value: 1.600 × 640 px · 72,00 PPI · Chưa lưu sRGB px, ID: workspace.taskStatus
+	28 nút chuyển đổi Chỉnh sửa, Value: off, ID: workspace.page.edit
+	29 nút chuyển đổi OCR tiếng Việt, Value: on, ID: workspace.page.ocr
+	30 nút chuyển đổi Bảng ảnh, Value: off, ID: workspace.page.sheet
+	31 nút chuyển đổi Làm mờ/che, Value: off, ID: workspace.page.privacy
+	32 nút chuyển đổi Ảnh thẻ, Value: off, ID: workspace.page.idphoto
+	33 text Value: Lấy chữ từ ảnh đang mở, toàn ảnh hoặc vùng chọn., ID: workspace.pageHelp
+	34 nút Description: Thu gọn các bảng, ID: sidebar.collapse
+	35 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+		36 text OCR tiếng Việt Đọc chữ tiếng Việt từ ảnh đang mở. Có thể chọn vùng, kiểm tra và sửa kết quả trước khi sao chép hoặc lưu TXT.
+		37 nút Chọn vùng đọc chữ, ID: ocr.selectRegion
+		38 nút Đọc toàn ảnh, ID: ocr.wholeImage
+		39 text Value: Vùng x=25, y=16; 1435 × 420 px, ID: ocr.regionInfo
+		40 nút Nhận dạng chữ, ID: ocr.run
+		41 text Kết quả — có thể chỉnh sửa
+		42 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+			43 vùng nhập văn bản (settable) Description: Kết quả — có thể chỉnh sửa, ID: ocr.text, Value: HỒ SƠ ĐIỀU TRA
+Tài liệu kiểm thử tiếng Việt
+Không suy đoán phần không đọc được
+			44 thanh cuộn (disabled, settable, float) 0
+		45 nút Sao chép, ID: ocr.copy
+		46 nút Lưu TXT…, ID: ocr.save
+		47 text Value: Đã nhận dạng. Kiểm tra lại dấu và nội dung trước khi sử dụng., ID: utility.ocr.status
+		48 thanh cuộn (disabled, settable, float) 0
+	49 bộ chia tách Description: Độ rộng bảng, Help: Kéo để đổi độ rộng bảng. Dùng phím mũi tên khi có focus., Value: 300, Secondary Actions: Increment, Decrement
+	50 nút Quay lại chỉnh sửa, ID: workspace.returnEditor
+	51 nút đóng
+	52 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	53 nút thu nhỏ
+	54 text ocr-tieng-viet.png — PhotoAxis
+55 menu bar
+	56 PhotoAxis
+	57 Tệp
+	58 Chỉnh sửa
+	59 Ảnh
+	60 Lớp
+	61 Văn bản
+	62 Xem
+	63 Cửa sổ
+	64 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường ocr-tieng-viet.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

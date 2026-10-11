@@ -6,6 +6,8 @@ Người dùng giao chốt những tính năng cần thiết cho nghề nghiệp
 
 **Trạng thái: DONE triển khai T01–T03, kiểm thử phù hợp và cài local ngày 11/10/2026.** Source `3bd8ecf` + sửa bố cục `56c1997`, PhotoAxis 1.0.0 build 20. Full Debug 323 ca:315 PASS/1 FAIL Telex/7 SKIP; sáu benchmark Release chạy riêng PASS, inventory duy nhất 321 PASS/1 FAIL/1 SKIP. 20 ca mới PASS. [Hướng dẫn](HUONG_DAN_CONG_CU_THIET_YEU.md) và [báo cáo kiểm thử](bao-cao/CONG_CU_THIET_YEU_2026-10-10.md). Gate public vẫn chưa đóng.
 
+**Tester tiếp theo, 11/10/2026:** build21/source `ae5f965` sửa hai lỗi vùng chọn; 325ca unique324PASS/1TelexFAIL/0SKIP sau sáu benchmarkRelease. Fixtureportrait thật đã chạyPASS; native VI/EN/outputaudits có scope, bản21đã càiApplications. Không đổi phạm vi T01–T03 hoặc tự nâng nghiệm thu public. [Báo cáo tester](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md).
+
 ## 1. Tiếp tục dùng các công cụ hiện có
 
 - Crop, Perspective Crop, xoay/căn thẳng, kích thước/PPI, Scan cleanup và xử lý nhiều trang.

@@ -1,3 +1,18 @@
+# Tồn đọng hiện tại — build 21, 11/10/2026
+
+Đợt tester mới đã sửa hai lỗi vùng chọn (Esc xóa vùng cũ, ⌘D chưa dừng gesture), thêm hai regression PASS, cài Release21. Full Debug318PASS/1FAIL/6SKIP; sáu benchmark Release PASS, inventory duy nhất **324 PASS/1FAIL/0 SKIP trên325 ca**. [Báo cáo](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md), [bằng chứng](bao-cao/bang-chung/TESTER-20261011/README.md).
+
+- **A22/IME — FAIL/PARTIAL:** synthetic Telex vẫn cho ASCII `tieengs vieetj ` thay `tiếng việt `. Đối chứng AppKit nguyên bản cũng tái hiện; chưa hardware/WindowServer Telex/VNI/composition. Không làm xanh bằng skip/paste/chuyển chuỗi trong app.
+- **Native/resize — PARTIAL:** polygon VI/EN final21, privacy/OCR/Sheet/preset/printPDF/settings/project/quit đã kiểm theo scope. Hai pointer drag resize thực không đổi geometry, minimum-window vẫn CHƯA KIỂM CHỨNG. Còn full pointer/modifier/session/size/shortcut/VoiceOver/cross-display. HostedtestsPASS không thay hardwareacceptance. Full Debug/benchmark0AutoLayoutconstraintwarning.
+- **Chân dung — mục thiếu fixture đã giải quyết, dataset PARTIAL:** positiveVision trên một NASAfixture1041×1325PASS, opaque579.713pixel giữ nguyên theo matchingImageIOdecoder; không chứng nhận mọi tóc/vai/phông xanh/thời gian/RAM/full40MP/máy đích. PillowJPEGdecoder so sánh ban đầu khác, diagnostic giữ nguyên; không coi pixel JPEG cross-decoder luôn bằng nhau.
+- **OCR/dữ liệu — PARTIAL:** nativewhole4dòng/ROI3dòng exactPASS, HỒ đúng trên ROI mới. Không sửa OCRengine; ROI build18sai dấu chưa tái hiện ở vùng mới, còn bộ scan/ảnh thực đa dạng/full quota từng công cụ.
+- **Hiệu năng — PARTIAL:** hosted48.22–54.36FPS/p9543.00ms, non-key/synthetic. Cache decoded về0 sau5stressvòng, allocator/driver còn RAM; chưa native60FPS/physicalinput/leak-free/nhiều giờ/M1-16GB. `MDB_MAP_FULL`, một cảnh báo runtime QoS ExportTests và syntheticImageIOgainmapmessages còn tronglog.
+- **In/public — CHƯA KIỂM CHỨNG/BLOCKED_EXTERNAL:** PDFnative/software vàmọi3trangrenderPASS; printer/driver/giấy/màu/thựckíchthước chưa thử. macOS14/non-Retina/M1-16GB/đầy đủ A01–A43/DeveloperID/HardenedRuntime/notarization/staple/Gatekeeper/download/cài sạch chưa đóng. **`releaseReady=false`**,19/43build 3 lịch sử. Chưa push/CIremote/website/DMG21.
+
+Các mục dưới là lịch sử, không dùng thiếu fixture/Maclock hoặc kết quả binary cũ làm trạng thái hiện tại.
+
+---
+
 # Tồn đọng hiện tại — build 20, 11/10/2026
 
 Gói thiết yếu T01–T03 đã triển khai và cài local. [Báo cáo/bằng chứng](bao-cao/CONG_CU_THIET_YEU_2026-10-10.md). Full Debug 315 PASS/1 FAIL/7 SKIP; sáu benchmark Release riêng PASS, hợp nhất 323 ca duy nhất thành 321 PASS/1 FAIL/1 SKIP. Không bỏ ca FAIL hoặc cộng các lần chạy lại vào tổng.

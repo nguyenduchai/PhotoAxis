@@ -2,15 +2,15 @@
 
 Ứng dụng chỉnh sửa ảnh **native trên macOS**, dành cho xử lý tài liệu scan, chỉnh ảnh, OCR tiếng Việt, che thông tin, lập bảng ảnh, ảnh thẻ và In. Một workspace AppKit/Metal/Core Image, chạy offline; không tài khoản, cloud, telemetry hoặc AI sinh ảnh.
 
-**Bản local hiện tại: PhotoAxis 1.0.0 (20), 11/10/2026.** Gói thiết yếu T01–T03 đã triển khai: vùng chọn đa giác, mặt nạ lớp ảnh bằng cọ trắng/đen, Curves RGB tổng hợp, cân bằng trắng, làm nét và mẫu bố cục Bảng ảnh lưu trên máy. Các công cụ mới nằm trong nhóm Vùng chọn, Thuộc tính/Lớp và Bảng ảnh hiện có. [Hướng dẫn công cụ](docs/HUONG_DAN_CONG_CU_THIET_YEU.md) · [Báo cáo kiểm thử và cài local](docs/bao-cao/CONG_CU_THIET_YEU_2026-10-10.md).
+**Bản local hiện tại: PhotoAxis 1.0.0 (21), 11/10/2026.** Gói thiết yếu T01–T03 đã triển khai: vùng chọn đa giác, mặt nạ lớp ảnh bằng cọ trắng/đen, Curves RGB tổng hợp, cân bằng trắng, làm nét và mẫu bố cục Bảng ảnh lưu trên máy. Các công cụ mới nằm trong nhóm Vùng chọn, Thuộc tính/Lớp và Bảng ảnh hiện có. [Hướng dẫn công cụ](docs/HUONG_DAN_CONG_CU_THIET_YEU.md) · [Báo cáo tester và cài local21](docs/bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md). Hai lỗi Esc/⌘D vùng chọn đã sửa; 325 ca tự động duy nhất324 PASS/1 Telex FAIL/0 SKIP sau benchmark Release.
 
 Các tiện ích đang dùng là **OCR tiếng Việt, Bảng ảnh, Làm mờ/che và Ảnh thẻ** trên ảnh đang mở. Những chức năng điều tra rộng trước đây đã được bỏ khỏi giao diện theo yêu cầu người dùng. [Hướng dẫn OCR/Bảng ảnh/bảo mật](docs/HUONG_DAN_OCR_BANG_ANH_BAO_MAT.md), [Scan](docs/HUONG_DAN_SCAN.md), [Brush/Clone](docs/HUONG_DAN_BRUSH_CLONE.md), [Ảnh thẻ](docs/HUONG_DAN_ANH_THE.md), [In](docs/HUONG_DAN_IN.md), [Cài đặt](docs/HUONG_DAN_CAI_DAT.md).
 
 `.paxis` giữ layer editable và nguồn ảnh nhúng. Reader hỗ trợ schema 1–6; schema 6 dành cho payload mới của gói thiết yếu. PNG/JPEG/PDF là đầu ra đã tổng hợp. Mặt nạ giữ nguồn trong dự án; dùng đầu ra đã rà soát để chia sẻ thông tin cần bảo mật.
 
-**Chưa đủ điều kiện phát hành stable public (`releaseReady=false`).** Kiểm thử tự động, benchmark và native có bằng chứng theo phạm vi; synthetic Telex còn FAIL, fixture chân dung có giấy phép còn thiếu, các gate máy đích/IME thật/VoiceOver/máy in/tải dài hạn/nghiệm thu A01–A43/ký-notarize/cài sạch chưa đóng. Bản cài local ad-hoc không thay bộ cài public. [Tiến độ](docs/TIEN_DO_TRIEN_KHAI.md) · [Ma trận nghiệm thu](docs/MA_TRAN_NGHIEM_THU.md) · [Readiness](docs/READINESS_PUBLIC.json).
+**Chưa đủ điều kiện phát hành stable public (`releaseReady=false`).** Kiểm thử tự động, benchmark và native có bằng chứng theo phạm vi; synthetic Telex còn FAIL; một fixture chân dung có provenance đã chạy Vision PASS, các gate máy đích/IME thật/VoiceOver/máy in/tải dài hạn/nghiệm thu A01–A43/ký-notarize/cài sạch chưa đóng. Bản cài local ad-hoc không thay bộ cài public. [Tiến độ](docs/TIEN_DO_TRIEN_KHAI.md) · [Ma trận nghiệm thu](docs/MA_TRAN_NGHIEM_THU.md) · [Readiness](docs/READINESS_PUBLIC.json).
 
-[Website Việt/Anh](https://nguyenduchai.github.io/PhotoAxis/) · [Mã nguồn](https://github.com/nguyenduchai/PhotoAxis) · [Báo lỗi](https://github.com/nguyenduchai/PhotoAxis/issues). Bản local 20 và tài liệu chặng này chưa được push/deploy; website và các DMG lịch sử có phiên bản riêng.
+[Website Việt/Anh](https://nguyenduchai.github.io/PhotoAxis/) · [Mã nguồn](https://github.com/nguyenduchai/PhotoAxis) · [Báo lỗi](https://github.com/nguyenduchai/PhotoAxis/issues). Bản local 21 và tài liệu chặng này chưa được push/deploy; website và các DMG lịch sử có phiên bản riêng.
 
 **Giấy phép: GNU GPL phiên bản 3 (GPL-3.0-only).** Copyright (C) 2026 PhotoAxis contributors. Bạn có thể phân phối lại và sửa đổi theo GNU General Public License phiên bản 3 do Free Software Foundation công bố. Phần mềm được cung cấp không có bảo đảm, kể cả bảo đảm về khả năng thương mại hoặc phù hợp một mục đích cụ thể. Xem [toàn văn LICENSE](LICENSE). Framework hệ thống và tài nguyên bên ngoài theo điều khoản của chủ sở hữu tương ứng.
 
@@ -34,4 +34,4 @@ open PhotoAxis.xcodeproj
 - [43 ca nghiệm thu V1.0 — chưa hoàn tất](docs/CHECKLIST_NGHIEM_THU_V1.0.md)
 - [Kế hoạch public](docs/KE_HOACH_PUBLIC.md), [runbook phát hành](docs/RUNBOOK_PHAT_HANH.md), [website](website/README.md)
 
-Các báo cáo P00–P16/build 1–19 trong `docs/bao-cao` là lịch sử theo từng binary và phạm vi thử, không phải bằng chứng của build 20. Mốc 19/43 PASS thuộc nghiệm thu build 3. Source công khai ban đầu từ snapshot build 3; lịch sử trước đó giữ local trên nhánh `local/implementation-history`. Không suy kết quả hiện hành từ số ca hoặc commit cũ.
+Các báo cáo P00–P16/build 1–20 trong `docs/bao-cao` là lịch sử theo từng binary và phạm vi thử, không phải bằng chứng của build 21. Mốc 19/43 PASS thuộc nghiệm thu build 3. Source công khai ban đầu từ snapshot build 3; lịch sử trước đó giữ local trên nhánh `local/implementation-history`. Không suy kết quả hiện hành từ số ca hoặc commit cũ.

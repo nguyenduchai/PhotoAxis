@@ -1,3 +1,9 @@
+# PhotoAxis 1.0.0 (21) — sửa vùng chọn, 11/10/2026
+
+Esc hủy vùng chọn đang nhập giữ vùng đã chốt trước đó; ⌘D dừng tracking để thả chuột muộn không chọn lại. Thêm hai ca hồi quy; scope tính năng/schema không đổi. 325 ca unique324 PASS/1knownsyntheticTelexFAIL/0 SKIP sau6Releasebenchmarks;18toolingPASS. Một Visionfixture thật có provenancePASS, native VI/EN/outputaudit theo scope. Release21 đã cài Applications, backup20giữ riêng. Chưa stablepublic/notarized/DMG21/CIremote/deploy; `releaseReady=false`. [Báo cáo và giới hạn](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md).
+
+---
+
 # PhotoAxis 1.0.0 (12) — công cụ cơ bản, 06/10/2026
 
 Thêm Tẩy trên Paint (E), Levels/histogram nguồn, Smart Guides/căn theo canvas, sao chép và preset chỉnh ảnh, ba preset xuất nhanh, vùng chọn chữ nhật/elip (M/Shift+M). Vùng chọn giới hạn Brush/Clone/Tẩy; clip được lưu trong từng nét. Eyedropper có mẫu 1/3/5 px và 8 màu gần đây. Bố cục Tập trung mặc định dành chung vùng panel cho Thuộc tính/Lớp/Lịch sử; Đầy đủ hiện Inspector và Lớp cùng lúc. Tối/Sáng/Theo hệ thống được giữ.

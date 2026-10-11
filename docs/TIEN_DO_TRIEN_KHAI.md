@@ -1,3 +1,21 @@
+# Kiểm thử toàn ứng dụng và debug — build 21, 11/10/2026
+
+**DONE đợt tester hiện hành: đã chạy toàn bộ ca tự động, sửa hai lỗi vùng chọn, kiểm đầu ra và tự cài PhotoAxis 1.0.0 (21) vào Applications.** Gói thiết yếu T01–T03 vẫn hoàn tất local; không mở rộng phạm vi tính năng.
+
+- Full Debug **325 ca:318 PASS/1 known synthetic Telex FAIL/6 benchmark SKIP**; sáu benchmark Release thực sự chạy PASS. Join target+identifier thành **324 PASS/1 FAIL/0 SKIP**, không cộng rerun. 18 release-tooling/Release/project/plist/844 khóa VI–EN/617 references/strict ad-hoc signature PASS.
+- Hai ca mới trước sửa FAIL (8 assertions), sau sửa PASS: Esc hủy gesture mới giữ vùng đã chọn; ⌘D dừng tracking, mouse-up muộn không dựng lại vùng. Native polygon VI/EN trên Release21 PASS. Esc khi không có gesture vẫn bỏ chọn.
+- Fixture chân dung NASA có provenance ngoài Git đã chạy Vision thật PASS; 579.713 opaque pixel giữ nguyên, ImageIO audit độc lập maxdifference0. Mục thiếu fixture build20 được giải quyết trong phạm vi một ảnh, chưa qualification chân dung/phông xanh đa dạng.
+- Native VI tối/EN sáng: vùng chọn, preview-che/output guard/Undo–Redo, OCR whole+ROI/TXT, Bảng ảnh ba ảnh/hai trang/preset/PDF, In hai ảnh/PDF, bảy nhóm Cài đặt/theme/search, Save–Open VI–EN byte exact, Quit Cancel hai tab PASS theo scope. Đã render/xem mọi trang PDF. Resize thật gửi drag nhưng geometry không đổi: **CHƯA KIỂM CHỨNG**, không lấy tool success làm PASS.
+- Đo Release: mở24MP max0.1012s, PNG24MP max0.3854s, PNG40MP1.4361s, recovery5tab10.5712s. Hosted48.22–54.36FPS/p9543.00ms, synthetic/non-key; chưa chứng nhận native60FPS/M1-16GB/longrun. Cache decoded về0 sau5vòng; Metal `MDB_MAP_FULL` và một QoS runtime warning còn. Full Debug/benchmark0constraintwarning.
+- Source **`ae5f965`**; installed UUID **`ACCA4E72-0C86-3AD0-B6FE-1CFFD3004DEB`**. Version/executable/Core/cây file/chữ ký strict khớp Release; app mở, Settings thấy21, giữ VI/Theo hệ thống/cm. Backup20 và19 giữ ngoài Git; main workspace trống và quit bình thường trước thay, không force quit.
+- **`releaseReady=false`**. Hardware Telex/VNI/VoiceOver/full native–resize/macOS14/non-Retina/M1-16GB/máy in/dataset–quota/tải dài hạn/đầy đủ A01–A43/DeveloperID–notary/cài sạch chưa đóng. 19/43 làbuild 3 lịch sử. Không push/CI remote/website/DMG21 trong chặng này.
+
+[Báo cáo đầy đủ](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md) · [Bằng chứng](bao-cao/bang-chung/TESTER-20261011/README.md) · [325 ca](bao-cao/bang-chung/TESTER-20261011/test-case-inventory.json) · [43 qualification](bao-cao/bang-chung/TESTER-20261011/acceptance-qualification.json) · [Receipt cài](bao-cao/bang-chung/TESTER-20261011/local-install-receipt.json).
+
+Các mục bên dưới là lịch sử theo build/binary/phạm vi tại thời điểm ghi.
+
+---
+
 # Gói thiết yếu hoàn tất local — build 20, 11/10/2026
 
 **DONE T01–T03: đã triển khai, kiểm thử/debug và tự cài PhotoAxis 1.0.0 (20) vào Applications.** E01 vùng chọn đa giác/E02 mask lớp ảnh, E03 Curves/E04 cân bằng trắng/E05 làm nét–Trước/Sau, Q01 mẫu bố cục Bảng ảnh. Một workspace native/offline, dùng nhóm/panel hiện có. [Hướng dẫn](HUONG_DAN_CONG_CU_THIET_YEU.md).

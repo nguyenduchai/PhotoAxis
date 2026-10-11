@@ -1,0 +1,78 @@
+Window: "grid-corners.png — PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường grid-corners.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên Description: Quick Export, ID: export.quick
+	2 text Hand
+	3 nút Fit on Screen
+	4 nút 100%
+	5 text Drag or scroll to pan the canvas
+	6 nút (disabled) Cancel, Help: No editing session to apply or cancel., ID: options.cancel
+	7 nút (disabled) Apply, Help: No editing session to apply or cancel., ID: options.apply
+	8 nút Description: Switch Tools between one and two columns, ID: tools.columns
+	9 nút Description: Move (V), ID: tool.move
+	10 nút Description: Selection, Help: Drag to select · Shift: equal sides · ⌘D: deselect, ID: tool.marqueeRectangle
+	11 nút Description: Crop Tools, Help: Crop (C). Drag corners/edges or move the crop; Return applies, Escape cancels., ID: tool.crop
+	12 nút Description: Brush (B), ID: tool.brush
+	13 nút Description: Eraser (E), ID: tool.eraser
+	14 nút Description: Clone Stamp (S), ID: tool.cloneStamp
+	15 nút Description: Eyedropper (I), ID: tool.eyedropper
+	16 nút Description: Type (T), ID: tool.type
+	17 nút Description: Shape Tools, Help: Drag to draw; Shift constrains. Edit Fill/Stroke in Properties. Return applies., ID: tool.rectangle
+	18 nút Description: Hand (H), ID: tool.hand
+	19 nút Description: Zoom (Z), ID: tool.zoom
+	20 bảng màu Description: Background Color, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	21 bảng màu Description: Foreground Color, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	22 nút chuyển đổi grid-corners.png, Value: on
+	23 nút Close tab
+	24 trường văn bản (settable) Description: Zoom, Value: 251,67 %
+	25 text Value: 640 × 480 px · 72,00 PPI · Saved sRGB px, ID: workspace.taskStatus
+	26 bảng màu Description: Foreground Color, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	27 bảng màu Description: Background Color, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	28 trường văn bản (settable) Description: HEX, Value: #000000
+	29 trường văn bản (settable) Description: Alpha %, Value: 100
+	30 trường văn bản (settable) Description: Red, Value: 0
+	31 trường văn bản (settable) Description: Green, Value: 0
+	32 trường văn bản (settable) Description: Blue, Value: 0
+	33 nút Description: Recent color #000000, Help: #000000
+	34 text Foreground Color Background Color HEX Alpha % R G B
+	35 vùng cuộn
+		36 hộp kiểm (disabled) Fill, Value: 1, ID: shape.fill
+		37 text Fill Color
+		38 bảng màu (disabled) Description: Fill Color, Value: rgb 0 0 0 1, ID: shape.fillColor, Secondary Actions: Hiển thị bảng màu
+		39 text Stroke
+		40 bảng màu (disabled) Description: Stroke, Value: rgb 0 0 0 1, ID: shape.stroke, Secondary Actions: Hiển thị bảng màu
+		41 text Stroke (px)
+		42 trường văn bản (disabled) Description: Stroke (px), Value: 0, ID: shape.strokeWidth
+		43 text Width (px)
+		44 trường văn bản (disabled) Description: Width (px), Value: 164, ID: document.width
+		45 text Height (px)
+		46 trường văn bản (disabled) Description: Height (px), Value: 74, ID: document.height
+		47 text Drag to draw; Shift constrains. Edit Fill/Stroke in Properties. Return applies.
+	48 text Color
+	49 Description: Properties, Layers and History, ID: sidebar.inspectorTabs
+		50 nút radio Description: Properties, Value: 1
+		51 nút radio Description: Layers, Value: 0
+		52 nút radio Description: History, Value: 0
+	53 nút chuyển đổi Edit, Value: on, ID: workspace.page.edit
+	54 nút chuyển đổi OCR (VI), Value: off, ID: workspace.page.ocr
+	55 nút chuyển đổi Photo sheet, Value: off, ID: workspace.page.sheet
+	56 nút chuyển đổi Blur / cover, Value: off, ID: workspace.page.privacy
+	57 nút chuyển đổi ID photo, Value: off, ID: workspace.page.idphoto
+	58 text Value: Layers, color and editing history., ID: workspace.pageHelp
+	59 nút Description: Collapse Panels, ID: sidebar.collapse
+	60 bộ chia tách Description: Panel Width, Help: Drag to resize panels. Use arrow keys when focused., Value: 300, Secondary Actions: Increment, Decrement
+	61 nút đóng
+	62 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	63 nút thu nhỏ
+	64 text grid-corners.png — PhotoAxis
+65 menu bar
+	66 PhotoAxis
+	67 File
+	68 Edit
+	69 Image
+	70 Layer
+	71 Type
+	72 View
+	73 Window
+	74 Help
+
+The focused UI element is 0 cửa sổ thông thường grid-corners.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

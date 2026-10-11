@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "build": "20",
+  "build": "21",
   "R01": {
     "status": "BLOCKED_EXTERNAL",
     "evidence": [
@@ -82,9 +82,16 @@
       "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/inventory-summary.json",
       "docs/bao-cao/bang-chung/ESSENTIAL-20261010/native-qa.json",
       "docs/bao-cao/bang-chung/ESSENTIAL-20261010/native-output-audit.json",
-      "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/native-qa.json"
+      "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/native-qa.json",
+      "docs/bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md",
+      "docs/bao-cao/bang-chung/TESTER-20261011/build-manifest.json",
+      "docs/bao-cao/bang-chung/TESTER-20261011/inventory-summary.json",
+      "docs/bao-cao/bang-chung/TESTER-20261011/native-qa.json",
+      "docs/bao-cao/bang-chung/TESTER-20261011/native-output-audit.json",
+      "docs/bao-cao/bang-chung/TESTER-20261011/acceptance-qualification.json",
+      "docs/bao-cao/bang-chung/TESTER-20261011/vision-imageio-audit.json"
     ],
-    "reason": "Build20 essential T01–T03 implemented,20 new cases PASS; full Debug323=315PASS/1known syntheticTelexFAIL/7SKIP,6Release benchmarks separately PASS,joined321PASS/1FAIL/1portraitFixtureSKIP.18policy/Release/844VIENkeys617refs verified. Native VI dark/EN light and project/PDF audits have per-source/binary scope; hidden Options constraints corrected56c1997 with final rerun. VI physical polygon/mask/Curves pointers verified on final Release; full pointer/resize matrix/IME/VoiceOver/target OS/display/M1-16GB/printer/longrun/full A01–A43/signing/clean install remain open;19/43 historicalbuild3. No public promotion."
+    "reason": "Build21/source ae5f965 fixes two selection bugs; full Debug325=318PASS/1known syntheticTelexFAIL/6benchmarkSKIP, six Release benchmarks PASS, unique324PASS/1FAIL/0SKIP. 18tooling/Release/844VIENkeys617refs PASS. One permitted NASA portrait Vision/pixel audit executed PASS, no fixture skip. Scoped native VI/EN selection/privacy/OCR/Sheet/preset/printPDF/settings/save-reopen/quit output audits PASS; actual resize geometry unchanged/unverified. Full native/IME hardware/VoiceOver/target OS/display/M1-16GB/printer/dataset/full quota/longrun/Metal-QoS/full A01–A43/signing/clean install remain open;19/43 historicalbuild3. No public promotion."
   },
   "R03": {
     "status": "CHUA_KIEM_CHUNG",
@@ -127,9 +134,12 @@
       "docs/bao-cao/bang-chung/TESTER-20261007/build-manifest.json",
       "docs/bao-cao/bang-chung/TESTER-20261007/local-install-receipt.json",
       "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/build-manifest.json",
-      "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/local-install-receipt.json"
+      "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/local-install-receipt.json",
+      "docs/bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md",
+      "docs/bao-cao/bang-chung/TESTER-20261011/build-manifest.json",
+      "docs/bao-cao/bang-chung/TESTER-20261011/local-install-receipt.json"
     ],
-    "reason": "Build20 local Release arm64/minOS14, executable/Core/tree/strict signature match installed Applications. Source56c1997. Local ad-hoc only; Developer ID/Hardened Runtime/notarization/public clean installation and full acceptance missing. Receipt records exact UUID and file hashes."
+    "reason": "Build21 local Release arm64/minOS14/source ae5f965 safely installed and launched; executable/Core/tree/strict ad-hoc signature match Release. UUID ACCA4E72-0C86-3AD0-B6FE-1CFFD3004DEB, Settings21/native preference retention verified. Developer ID/Hardened Runtime/notarization/public clean installation and full acceptance remain missing."
   },
   "R04": {
     "status": "BLOCKED_EXTERNAL",
@@ -201,9 +211,12 @@
       "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/delivery-receipt.json",
       "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/distribution-manifest.json",
       "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/native-final-audit.json",
-      "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/local-install-receipt.json"
+      "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/local-install-receipt.json",
+      "docs/bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md",
+      "docs/bao-cao/bang-chung/TESTER-20261011/local-install-receipt.json",
+      "docs/bao-cao/bang-chung/TESTER-20261011/native-qa.json"
     ],
-    "reason": "Latest local build20 was safely installed and launched; prior apps retained, user preferences/recovery preserved. Signed clean/offline/upgrade installation on supported target systems remains unverified."
+    "reason": "Latest build21 safely installed and launched, build20/19 backups retained; empty main workspace and normal quit before replace, user preferences/recovery preserved. Signed clean/offline/upgrade installation on supported target systems remains unverified."
   },
   "R09": {
     "status": "BLOCKED_EXTERNAL",
@@ -276,9 +289,12 @@
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/delivery-receipt.json",
       "docs/bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/distribution-manifest.json",
       "docs/bao-cao/bang-chung/LOCAL-INSTALL-20261007/local-install-receipt.json",
-      "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/local-install-receipt.json"
+      "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/local-install-receipt.json",
+      "docs/bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md",
+      "docs/bao-cao/bang-chung/TESTER-20261011/build-manifest.json",
+      "docs/bao-cao/bang-chung/TESTER-20261011/local-install-receipt.json"
     ],
-    "reason": "Latest build20 local Release installed and verified against executable/Core/tree/signature; source56c1997. No push, remote CI, Pages deployment, public download or DMG20 in this stage. Historical Pages/delivery evidence retains its own versions; no signed clean target qualification."
+    "reason": "Latest build21 local Release installed and native launch verified against executable/Core/tree/signature; source ae5f965. No push, remote CI, Pages deployment, public download or DMG21 in this tester stage. Historical delivery/publication evidence retains its own versions; no signed clean target qualification."
   },
   "R12": {
     "status": "CHUA_KIEM_CHUNG",
@@ -316,21 +332,26 @@
     "sourceCommit": "56c1997",
     "newTestsPassed": 20,
     "targetAndFullAcceptanceQualificationComplete": false,
-    "evidence": "docs/bao-cao/CONG_CU_THIET_YEU_2026-10-10.md"
+    "evidence": "docs/bao-cao/CONG_CU_THIET_YEU_2026-10-10.md",
+    "latestValidatedSourceCommit": "ae5f965",
+    "latestValidatedBuild": "21",
+    "latestTesterEvidence": "docs/bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md"
   },
   "currentAutomatedQA": {
-    "totalUnique": 323,
-    "passed": 321,
+    "totalUnique": 325,
+    "passed": 324,
     "failed": 1,
-    "skipped": 1,
+    "skipped": 0,
     "fullDebug": {
-      "passed": 315,
+      "passed": 318,
       "failed": 1,
-      "skipped": 7
+      "skipped": 6
     },
     "releaseBenchmarksPassed": 6,
     "releaseToolingPassed": 18,
     "countingRule": "Target + test identifier; separate Release benchmark runs replace Debug SKIP, reruns not added.",
-    "evidence": "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/inventory-summary.json"
+    "evidence": "docs/bao-cao/bang-chung/TESTER-20261011/inventory-summary.json",
+    "realPortraitFixturePassed": true,
+    "newRegressionTestsPassed": 2
   }
 }
