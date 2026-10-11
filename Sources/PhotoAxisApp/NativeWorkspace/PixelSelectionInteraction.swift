@@ -6,6 +6,7 @@ import PhotoAxisCore
     private weak var owner: PhotoDocument?
     private var start: Point2D?, original: PixelSelection?
     init(canvas: WelcomeCanvasView) { self.canvas=canvas }
+    var hasActiveGesture: Bool { start != nil || owner?.polygonDraft.isEmpty == false }
     private func point(_ view:NSPoint,_ d:PhotoDocument) -> Point2D {
         let p=d.viewport.transform.documentPoint(fromView:.init(x:view.x,y:view.y))
         return .init(x:min(Double(d.model.canvas.width),max(0,p.x)),y:min(Double(d.model.canvas.height),max(0,p.y)))

@@ -9,6 +9,49 @@ import PhotoAxisCore
     let helper=PaintLiveTests()
     func fixture() async throws -> (PhotoDocument,ImagePipeline) { try await helper.fixture() }
     func bytes(_ image:CGImage) -> Data? { image.dataProvider?.data as Data? }
+    func testEscapeCancelsSelectionGestureAndRetainsPreviousSelection() async throws {
+        for language in [InterfaceLanguage.vietnamese,.english] {
+            let (d,p)=try await fixture(),canvas=WelcomeCanvasView(localization:L10n(choice:language))
+            canvas.frame=NSRect(x:0,y:0,width:800,height:600);canvas.display(d,pipeline:p)
+            defer { canvas.display(nil,pipeline:p) }
+            for _ in 0..<300 { if canvas.presentedModel == d.model { break };try await Task.sleep(for:.milliseconds(10)) }
+            XCTAssertEqual(canvas.presentedModel,d.model)
+            let previous=PixelSelection(kind:.ellipse,x:20,y:30,width:80,height:90),model=d.model,state=d.history.stateID
+            func point(_ x:Double,_ y:Double) -> NSPoint { let q=d.viewport.transform.viewPoint(fromDocument:.init(x:x,y:y));return .init(x:q.x,y:q.y) }
+            let escape=try XCTUnwrap(NSEvent.keyEvent(with:.keyDown,location:.zero,modifierFlags:[],timestamp:0,windowNumber:0,context:nil,characters:"\u{1b}",charactersIgnoringModifiers:"\u{1b}",isARepeat:false,keyCode:53))
+            for tool in [ToolKind.marqueeRectangle,.marqueeEllipse,.polygonSelection] {
+                canvas.selectTool(tool);d.pixelSelection=previous;d.selectionOperation = .add
+                canvas.selecting.down(point(150,100))
+                if tool == .polygonSelection { canvas.selecting.down(point(250,100)) } else { canvas.selecting.drag(point(250,180),shift:false) }
+                canvas.keyDown(with:escape)
+                XCTAssertEqual(d.pixelSelection,previous,"Esc cancels only the current gesture: \(tool)")
+                XCTAssertTrue(d.polygonDraft.isEmpty)
+                canvas.keyDown(with:escape);XCTAssertNil(d.pixelSelection,"Esc without a gesture retains the existing deselect shortcut")
+            }
+            XCTAssertEqual(d.model,model);XCTAssertEqual(d.history.stateID,state)
+        }
+    }
+    func testCommandDStopsSelectionGestureWithoutResurrectingSelection() async throws {
+        let (d,p)=try await fixture(),canvas=WelcomeCanvasView(localization:L10n(choice:.english))
+        canvas.frame=NSRect(x:0,y:0,width:800,height:600);canvas.display(d,pipeline:p)
+        defer { canvas.display(nil,pipeline:p) }
+        for _ in 0..<300 { if canvas.presentedModel == d.model { break };try await Task.sleep(for:.milliseconds(10)) }
+        XCTAssertEqual(canvas.presentedModel,d.model)
+        func point(_ x:Double,_ y:Double) -> NSPoint { let q=d.viewport.transform.viewPoint(fromDocument:.init(x:x,y:y));return .init(x:q.x,y:q.y) }
+        let deselect=try XCTUnwrap(NSEvent.keyEvent(with:.keyDown,location:.zero,modifierFlags:.command,timestamp:0,windowNumber:0,context:nil,characters:"d",charactersIgnoringModifiers:"d",isARepeat:false,keyCode:2))
+        let enter=try XCTUnwrap(NSEvent.keyEvent(with:.keyDown,location:.zero,modifierFlags:[],timestamp:0,windowNumber:0,context:nil,characters:"\r",charactersIgnoringModifiers:"\r",isARepeat:false,keyCode:36))
+        for tool in [ToolKind.marqueeRectangle,.marqueeEllipse,.polygonSelection] {
+            canvas.selectTool(tool);d.pixelSelection=PixelSelection(kind:.rectangle,x:10,y:10,width:50,height:50);d.selectionOperation = .add
+            canvas.selecting.down(point(150,100));canvas.keyDown(with:deselect)
+            canvas.selecting.drag(point(250,180),shift:false);canvas.selecting.up(point(250,180),shift:false)
+            XCTAssertNil(d.pixelSelection,"A delayed mouse-up after Command-D must not recreate \(tool)")
+            XCTAssertTrue(d.polygonDraft.isEmpty)
+        }
+        for (x,y) in [(150.0,100.0),(250,100),(150,200)] { canvas.selecting.down(point(x,y)) }
+        canvas.keyDown(with:enter)
+        XCTAssertEqual(d.pixelSelection?.kind,.polygon);XCTAssertTrue(d.pixelSelection?.regions.isEmpty == true)
+        XCTAssertEqual(d.history.entries.count,0)
+    }
     func testPolygonRasterUnionSubtractInvertFeatherAndEraser() throws {
         let size=try CanvasSize(width:200,height:160)
         var s=try PixelSelection.polygon([.init(x:20,y:20),.init(x:160,y:20),.init(x:20,y:140)])

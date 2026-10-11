@@ -476,8 +476,15 @@ final class WelcomeCanvasView: SurfaceView {
         if event.keyCode == 53,document?.neutralSampleArmed == true { document?.neutralSampleArmed=false;document?.changed?();return }
         if document?.activeTool == .polygonSelection,[36,76].contains(event.keyCode) { selecting.closePolygon();return }
         if event.charactersIgnoringModifiers?.lowercased() == "l",!event.modifierFlags.contains(.command) { selectTool(.polygonSelection);return }
-        if event.modifierFlags.contains(.command), event.charactersIgnoringModifiers?.lowercased() == "d" { document?.pixelSelection = nil;document?.polygonDraft=[]; document?.changed?(); return }
-        if document?.activeTool.isMarquee == true, event.keyCode == 53 { selecting.cancel(); document?.pixelSelection = nil; document?.changed?(); return }
+        if event.modifierFlags.contains(.command), event.charactersIgnoringModifiers?.lowercased() == "d" { selecting.cancel();document?.pixelSelection = nil;document?.polygonDraft=[]; document?.changed?(); return }
+        if document?.activeTool.isMarquee == true, event.keyCode == 53 {
+            // Cancel the draft first; an already committed selection survives.
+            // Escape without a gesture keeps the existing deselect shortcut.
+            let cancelledGesture=selecting.hasActiveGesture
+            selecting.cancel()
+            if !cancelledGesture { document?.pixelSelection = nil }
+            document?.changed?();return
+        }
         if document?.activeTool == .cloneStamp, event.modifierFlags.contains(.option), [36,76].contains(event.keyCode) { painting.chooseSourceAtCursor(); return }
         if document?.paintSession != nil, event.keyCode == 53 { painting.cancel(); return }
         guard event.modifierFlags.intersection([.command, .control, .option]).isEmpty else { super.keyDown(with: event); return }
