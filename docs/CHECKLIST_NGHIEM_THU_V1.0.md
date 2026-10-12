@@ -2,7 +2,9 @@
 
 Tham chiếu: [DAC_TA_V1.0.md](DAC_TA_V1.0.md), bản 1.0-draft.3 đã được người dùng xác nhận, gồm 43 ca. Kiểm tra phát hành công khai được bổ sung riêng tại [PHAT_HANH_PUBLIC.md](PHAT_HANH_PUBLIC.md).
 
-**Trạng thái hiện tại (11/10/2026):** PhotoAxis 1.0.0(21), source `ae5f965`, đã kiểm/debug và cài Applications. Full Debug318PASS/1TelexFAIL/6benchmarkSKIP; sáu ReleasebenchmarkPASS, inventory duy nhất **324PASS/1FAIL/0SKIP/325ca**. Hai regression mới/18policy/Release/844VIENkeys617refsPASS. PositiveVision một fixture có provenancePASS; scoped native VI/EN và PDF/ZIP/OCR auditPASS. [Báo cáo](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md), [ma trận](MA_TRAN_NGHIEM_THU.md), [43qualification](bao-cao/bang-chung/TESTER-20261011/acceptance-qualification.json). **19 PASS/24ca chưa đóng là mốc build3 lịch sử**, không tick thêm từ unit tests. Resize thực chưa kiểm (CUAdrag không đổi geometry); fullpointer/IMEhardware/VoiceOver/macOS14/non-Retina/M1-16GB/máyin/longrun/ký/cài sạch chưa hoàn tất; R02BLOCKED_EXTERNAL, `releaseReady=false`.
+**Trạng thái hiện tại (12/10/2026):** Release1.0.0 (22), source `1b2ddfb` + `06115b7` đã kiểm Lưu đúng định dạng. 334 ca Debug: **326 PASS / 0 FAIL / 8 SKIP**; chín SaveFormat, sáu ProjectDocument, 18 tooling, Release, 848 khóa VI–EN/617 tham chiếu PASS. Native tiếng Việt Save/Save As/Cancel/.paxis reopen và ImageIO/ZIP audit PASS trong phạm vi chặng này. Applications đã cài và mở22; backup21 giữ riêng, version/executable/Core/cây file/strict signature khớp Release, Settings22/VI/Theo hệ thống/cm PASS. Tám SKIP gồm sáu benchmark và hai Telex unavailable, không chứng minh đã sửa FAIL Telex21. [Báo cáo](bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md), [ma trận](MA_TRAN_NGHIEM_THU.md). **19 PASS/24 ca chưa đóng là build3 lịch sử**, không tick thêm. Full native, IME phần cứng, VoiceOver, macOS14/non-Retina/M1-16GB, máy in, tải dài hạn, ký/cài sạch vẫn thiếu; `releaseReady=false`.
+
+**Điều chỉnh A08 đã duyệt11/10:** Save ảnh ghi đè tệp đang mở đúng định dạng; nguồn nhúng trong tài liệu vẫn nguyên byte. Save As .paxis giữ lớp. Yêu cầu mới thay quy tắc không ghi đè ảnh ngoài của baseline.
 
 Khi chạy, ghi build/commit, macOS, máy/RAM/màn hình, bộ dữ liệu, kết quả thực tế, bằng chứng và lỗi liên quan. Đối chiếu UI ở 1440×900 và 1280×800 pt; bổ sung màn hình Retina/non-Retina nếu có.
 
@@ -15,7 +17,7 @@ Khi chạy, ghi build/commit, macOS, máy/RAM/màn hình, bộ dữ liệu, kế
 | [ ] | A05 | F02 | Mở PNG alpha, JPEG EXIF xoay, HEIC tĩnh, file tiếng Việt; hướng, kích thước và nguồn đúng |
 | [ ] | A06 | F02,F05 | Place/drop/paste, nhiều file có một file lỗi; kết quả đúng layer/thứ tự/tỷ lệ, báo lỗi riêng |
 | [x] | A07 | F03 | Mở 5 tab, thay đổi khác nhau, đổi tab và undo; không lẫn trạng thái; tab thứ 6 có thông báo |
-| [ ] | A08 | F03,F13 | Đóng/quit có Save/Don't Save/Cancel; crop dở phải được giải quyết; Save không ghi đè ảnh nguồn |
+| [ ] | A08 | F03,F13 | Đóng/quit có Save/Don't Save/Cancel; crop dở phải được giải quyết; Save ghi đúng định dạng tệp đang mở theo yêu cầu11/10, nguồn nhúng không đổi |
 | [ ] | A09 | F04 | Zoom 5%–1600%, 100%, Fit, pan, đổi màn hình; con trỏ và điểm điều khiển khớp tọa độ |
 | [ ] | A10 | F05 | Đổi tên, order, visibility, lock, opacity, duplicate/delete; undo khôi phục đúng; chọn layer khóa được nhưng không sửa trực tiếp |
 | [ ] | A11 | F06 | Move, arrows, scale, rotate, flip, nhập số, Shift, Apply/Cancel; mỗi phiên một undo |

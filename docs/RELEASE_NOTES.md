@@ -1,3 +1,11 @@
+# PhotoAxis 1.0.0 (22) — Lưu đúng định dạng, kiểm11/10, chốt12/10/2026
+
+Lưu/⌘S ghi lại PNG/JPEG/HEIC/HEIF/.paxis đang mở; Lưu thành chọn định dạng và giữ đích mới cho lần lưu tiếp theo. PNG giữ alpha, JPEG nền trắng, HEIC dùng ImageIO; .paxis giữ lớp và nguồn nhúng. Tệp sạch không mã hóa lại; ghi an toàn và chặn đích chỉ đọc, bị thay đổi bên ngoài hoặc thuộc tab khác. Sửa tiêu đề cửa sổ sau Save As.
+
+334 ca Debug: **326 PASS / 0 FAIL / 8 SKIP**; chín ca mới, sáu persistence và18 tooling PASS. Native tiếng Việt/đầu ra đã xác minh. Tám SKIP gồm sáu benchmark và hai Telex unavailable; FAIL Telex21 chưa giải quyết. Release22 đã cài và mở từ Applications sau khi process cũ ngừng; backup21 giữ riêng, không can thiệp tài liệu/recovery/preferences. Chưa stable public/notarized/DMG22/CI remote/deploy, `releaseReady=false`. [Hướng dẫn](HUONG_DAN_LUU_DUNG_DINH_DANG.md), [báo cáo](bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md).
+
+---
+
 # PhotoAxis 1.0.0 (21) — sửa vùng chọn, 11/10/2026
 
 Esc hủy vùng chọn đang nhập giữ vùng đã chốt trước đó; ⌘D dừng tracking để thả chuột muộn không chọn lại. Thêm hai ca hồi quy; scope tính năng/schema không đổi. 325 ca unique324 PASS/1knownsyntheticTelexFAIL/0 SKIP sau6Releasebenchmarks;18toolingPASS. Một Visionfixture thật có provenancePASS, native VI/EN/outputaudit theo scope. Release21 đã cài Applications, backup20giữ riêng. Chưa stablepublic/notarized/DMG21/CIremote/deploy; `releaseReady=false`. [Báo cáo và giới hạn](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md).

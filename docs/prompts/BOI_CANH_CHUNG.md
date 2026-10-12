@@ -1,3 +1,9 @@
+# Điều chỉnh đã duyệt 11/10/2026 — Lưu đúng định dạng
+
+Người dùng yêu cầu: “khi phần mềm mở hoặc chỉnh sửa ở dạng file nào thì save dạng file đó luôn”. Lưu/⌘S ghi lại PNG/JPEG/HEIC/HEIF hoặc .paxis đang mở ở cùng đường dẫn; Lưu thành có bộ chọn định dạng và đổi đích cho các lần lưu tiếp theo. Tài liệu mới mặc định .paxis, clipboard mặc định PNG. Đây là ngoại lệ được người dùng ủy quyền đối với baseline chỉ lưu dự án/không ghi đè ảnh nguồn trên đĩa. Nguồn nhúng và schema dự án vẫn giữ nguyên; lưu ảnh là đầu ra tổng hợp. Không mở rộng sang PSD/TIFF/RAW/PDF editable. [Hướng dẫn](../HUONG_DAN_LUU_DUNG_DINH_DANG.md).
+
+---
+
 # Bối cảnh chung cho mọi prompt PhotoAxis
 
 ## Thẩm quyền và phạm vi

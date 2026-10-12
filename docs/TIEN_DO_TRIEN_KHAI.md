@@ -1,3 +1,19 @@
+# Lưu đúng định dạng — build 22, chốt 12/10/2026
+
+**DONE triển khai, kiểm đầu ra và cài PhotoAxis 1.0.0 (22) vào Applications.** Lưu/⌘S ghi PNG/JPEG/HEIC/HEIF/.paxis vào tệp đang mở. Lưu thành có bộ chọn native, đổi tên/vị trí/định dạng và cập nhật tab/tiêu đề. Tài liệu mới mặc định .paxis, clipboard mặc định PNG. Theo yêu cầu mới đã duyệt, Lưu ảnh có chỉnh sửa ghi đè nguồn ngoài; asset nhúng, model, schema và History vẫn giữ nguyên. [Hướng dẫn](HUONG_DAN_LUU_DUNG_DINH_DANG.md).
+
+- Full Debug bản cuối source `06115b7`: **334 ca: 326 PASS / 0 FAIL / 8 SKIP**. Chín ca SaveFormat mới và sáu ProjectDocument hồi quy PASS; 18 tooling, Release, project/plist, 848 khóa VI–EN/617 tham chiếu và strict ad-hoc signature PASS. Không cộng rerun hoặc benchmark build21 vào build22.
+- Tám SKIP: sáu benchmark Release opt-in không chạy chặng này, hai Telex do nguồn nhập không khả dụng. Không sửa IME hoặc test; FAIL Telex build21 chưa chứng minh đã sửa. Một fixture NASA Vision thực sự PASS trong run hiện tại. Log còn 676 `MDB_MAP_FULL` occurrences, hai QoS runtime warnings và không có constraint warning.
+- Native Release22 tiếng Việt: direct Save PNG/JPEG/HEIC, Save As/Cancel/mặc định định dạng/tên tab–cửa sổ/project reopen PASS. ImageIO/ZIP audit xác minh định dạng, kích thước, 72 PPI; PNG alpha, JPEG orientation chuẩn hóa, nguồn .paxis nguyên byte và phơi sáng−0,5 giữ lại. Sửa lỗi tiêu đề cửa sổ còn tên cũ sau Save As.
+- Source **`1b2ddfb` + `06115b7`**; Release UUID **D0EE2156-D9CC-3997-AFE1-CEB64A234822**. Bundle 7.042.336 byte regular files, tăng 1,08% so21; không dependency mới. Release/installed version, executable, Core, cây file và chữ ký strict khớp nhau. Ban đầu hoãn cài vì hai tài liệu cá nhân chưa lưu; sau hai lần xác nhận process đã ngừng, mới thay app. Không tự quit/save/discard hoặc thay recovery/preferences. Backup21 giữ riêng. Native Settings hiện22, giữ VI/Theo hệ thống/cm; màn hình chào trống. Không suy diễn cách phiên trước kết thúc hoặc các tài liệu đó đã được lưu ra sao.
+- **`releaseReady=false`**. Full native, IME phần cứng, resize, VoiceOver, máy đích, máy in, dataset/quota, tải dài hạn, Developer ID/notarization/cài sạch còn mở; 19/43 PASS build3 là lịch sử. Không push/remote CI/Pages/DMG22.
+
+[Báo cáo](bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md) · [Bằng chứng](bao-cao/bang-chung/SAVE-FORMAT-20261011/README.md) · [334 ca](bao-cao/bang-chung/SAVE-FORMAT-20261011/test-case-inventory.json) · [Receipt cài22](bao-cao/bang-chung/SAVE-FORMAT-20261011/local-install-receipt.json).
+
+Các mục bên dưới là lịch sử riêng từng build và phạm vi kiểm.
+
+---
+
 # Kiểm thử toàn ứng dụng và debug — build 21, 11/10/2026
 
 **DONE đợt tester hiện hành: đã chạy toàn bộ ca tự động, sửa hai lỗi vùng chọn, kiểm đầu ra và tự cài PhotoAxis 1.0.0 (21) vào Applications.** Gói thiết yếu T01–T03 vẫn hoàn tất local; không mở rộng phạm vi tính năng.

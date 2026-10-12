@@ -1,0 +1,64 @@
+{
+  "sourceCommit": "06115b79007ad45076393b0dbe42f1e289e85c65",
+  "totalUniqueCases": 334,
+  "results": {
+    "Passed": 326,
+    "Skipped": 8
+  },
+  "newSaveFormatCasesPassed": 9,
+  "projectDocumentRegressionCasesPassed": 6,
+  "releaseToolingPassed": 18,
+  "releaseBenchmarkCasesExecutedThisStage": 0,
+  "countingRule": "One final Debug run; target + test identifier, no reruns or historical Release benchmark substitutions.",
+  "skippedCases": [
+    {
+      "target": "PhotoAxisAppTests",
+      "identifier": "BenchmarkTests/testFiveRunMixedTenLayerInteractionWorkerLatency()",
+      "result": "Skipped",
+      "durationSeconds": 0.006371021270751953
+    },
+    {
+      "target": "PhotoAxisAppTests",
+      "identifier": "BenchmarkTests/testFiveRunOpenAndFullPNGExport24MP()",
+      "result": "Skipped",
+      "durationSeconds": 0.001970052719116211
+    },
+    {
+      "target": "PhotoAxisAppTests",
+      "identifier": "BenchmarkTests/testFullQuotaFiveTabsRepeatedLifecycleAndRecovery()",
+      "result": "Skipped",
+      "durationSeconds": 0.003152012825012207
+    },
+    {
+      "target": "PhotoAxisAppTests",
+      "identifier": "BenchmarkTests/testNativePresentationProbe()",
+      "result": "Skipped",
+      "durationSeconds": 0.0027599334716796875
+    },
+    {
+      "target": "PhotoAxisAppTests",
+      "identifier": "BenchmarkTests/testRasterCacheAndDirectTextureComparison()",
+      "result": "Skipped",
+      "durationSeconds": 0.0014249086380004883
+    },
+    {
+      "target": "PhotoAxisAppTests",
+      "identifier": "BenchmarkTests/testUtilityPreviewAndOCRRegionPreparation()",
+      "result": "Skipped",
+      "durationSeconds": 0.0012350082397460938
+    },
+    {
+      "target": "PhotoAxisAppTests",
+      "identifier": "ContentEditingTests/testInstalledVietnameseInputContext()",
+      "result": "Skipped",
+      "durationSeconds": 0.6600240468978882
+    },
+    {
+      "target": "PhotoAxisAppTests",
+      "identifier": "ContentEditingTests/testSyntheticTelexAgainstUnmodifiedAppKitEditor()",
+      "result": "Skipped",
+      "durationSeconds": 0.00769495964050293
+    }
+  ],
+  "knownHistoricalTelexFailureFixed": false
+}

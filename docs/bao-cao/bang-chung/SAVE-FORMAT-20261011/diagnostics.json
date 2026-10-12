@@ -1,0 +1,21 @@
+{
+  "debugConstraintWarningCount": 0,
+  "metalMDBMapFullLogOccurrences": 676,
+  "runtimeWarnings": [
+    {
+      "issueType": "Runtime Warning",
+      "message": "[Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions",
+      "sourceURL": "file://$REPO/Tests/PhotoAxisAppTests/ExportTests.swift"
+    },
+    {
+      "issueType": "Runtime Warning",
+      "message": "[Internal] Thread running at User-interactive quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions",
+      "sourceURL": "file://$REPO/Tests/PhotoAxisAppTests/MultiLayerPerspectiveTests.swift"
+    }
+  ],
+  "telexSkipReasons": [
+    "$REPO/Tests/PhotoAxisAppTests/ContentEditingTests.swift:173: -[PhotoAxisAppTests.ContentEditingTests testInstalledVietnameseInputContext] : Test skipped - The native context cannot activate Telex; manual IME acceptance remains required",
+    "$REPO/Tests/PhotoAxisAppTests/ContentEditingTests.swift:207: -[PhotoAxisAppTests.ContentEditingTests testSyntheticTelexAgainstUnmodifiedAppKitEditor] : Test skipped - No enabled Telex input source for the AppKit control experiment"
+  ],
+  "countScope": "Final Debug log only; occurrences are diagnostics, not failed tests."
+}

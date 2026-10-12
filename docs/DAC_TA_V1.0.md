@@ -8,6 +8,8 @@ Yêu cầu tiếp theo “xây dựng sản phẩm đến khi public” được
 
 Phần mở rộng người dùng yêu cầu sau baseline được ghi riêng: [Scan1](DAC_TA_SCAN.md), [Paint1/Brush/Clone và preview tự động](DAC_TA_PAINT.md), [gói điều tra](DAC_TA_GOI_DIEU_TRA.md). Các mục ngoài phạm vi dưới đây mô tả baseline đã duyệt; không phủ nhận các phần mở rộng đã được yêu cầu và triển khai. Xem [tiến độ thực tế](TIEN_DO_TRIEN_KHAI.md).
 
+**Bổ sung đã duyệt ngày 11/10/2026:** Lưu/⌘S ghi lại tệp đang mở ở định dạng PNG/JPEG/HEIC/HEIF/.paxis; Lưu thành chọn định dạng mới. Yêu cầu mới thay quy tắc baseline chỉ lưu .paxis và không ghi đè ảnh nguồn trên đĩa trong luồng Lưu đã được người dùng chủ động thực hiện. Nguồn nhúng trong tài liệu không thay đổi; lưu ảnh tổng hợp không lưu lớp editable. [Hướng dẫn và giới hạn](HUONG_DAN_LUU_DUNG_DINH_DANG.md).
+
 ## 1. Mục đích và yêu cầu bắt buộc
 
 Xây dựng một ứng dụng chỉnh sửa ảnh rút gọn, hoàn toàn native trên macOS, clone giao diện và cách bố trí công cụ Photoshop trong phạm vi tính năng V1.0. Perspective Crop là tính năng bắt buộc của bản phát hành đầu tiên.

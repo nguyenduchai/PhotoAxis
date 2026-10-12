@@ -1,0 +1,31 @@
+Window: "Lưu thành…", App: PhotoAxis.
+0 tờ Description: lưu thành…, ID: save-panel, Secondary Actions: Raise
+	1 nút chia tách
+		2 bộ chia tách (disabled, settable, float) -1
+		3 text Value: Vị trí:, ID: whereLabel
+		4 nút bật lên Vị trí:, Value: native, ID: where popup
+		5 tam giác hiển thị Description: hiện thêm tùy chọn, Value: 0
+		6 text Lưu ảnh đã tổng hợp ở định dạng đã chọn. JPEG dùng nền trắng khi có vùng trong suốt; JPEG/HEIC có nén. Chọn PhotoAxis (.paxis) để giữ các lớp và chỉnh sửa lại. Lưu thành:
+		7 trường văn bản (settable) Value: Ảnh kiểm thử.jpeg, ID: saveAsNameTextField
+		8 text Value: Thẻ:, ID: tagsLabel
+		9 trường văn bản (settable) trình sửa thẻ
+		10 text Định dạng
+		11 nút bật lên Description: Định dạng, Value: JPEG, ID: save.format
+		12 nút Hủy, ID: CancelButton
+		13 nút Lưu, ID: OKButton
+14 menu bar
+	15 PhotoAxis
+	16 Tệp
+	17 Chỉnh sửa
+	18 Ảnh
+	19 Lớp
+	20 Văn bản
+	21 Xem
+	22 Cửa sổ
+	23 Trợ giúp
+
+Selected text: ```
+Ảnh kiểm thử
+```
+
+Note: Pay special attention to the content selected by the user. If the user asks a question or refers to the content they are looking at on-screen, they might be referring to the selected content (but they might be referring to something else that's visible, too).

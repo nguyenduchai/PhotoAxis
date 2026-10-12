@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "build": "21",
+  "build": "22",
   "R01": {
     "status": "BLOCKED_EXTERNAL",
     "evidence": [
@@ -89,9 +89,14 @@
       "docs/bao-cao/bang-chung/TESTER-20261011/native-qa.json",
       "docs/bao-cao/bang-chung/TESTER-20261011/native-output-audit.json",
       "docs/bao-cao/bang-chung/TESTER-20261011/acceptance-qualification.json",
-      "docs/bao-cao/bang-chung/TESTER-20261011/vision-imageio-audit.json"
+      "docs/bao-cao/bang-chung/TESTER-20261011/vision-imageio-audit.json",
+      "docs/bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/build-manifest.json",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/native-output-audit.json",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/local-install-pending.json",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/local-install-receipt.json"
     ],
-    "reason": "Build21/source ae5f965 fixes two selection bugs; full Debug325=318PASS/1known syntheticTelexFAIL/6benchmarkSKIP, six Release benchmarks PASS, unique324PASS/1FAIL/0SKIP. 18tooling/Release/844VIENkeys617refs PASS. One permitted NASA portrait Vision/pixel audit executed PASS, no fixture skip. Scoped native VI/EN selection/privacy/OCR/Sheet/preset/printPDF/settings/save-reopen/quit output audits PASS; actual resize geometry unchanged/unverified. Full native/IME hardware/VoiceOver/target OS/display/M1-16GB/printer/dataset/full quota/longrun/Metal-QoS/full A01–A43/signing/clean install remain open;19/43 historicalbuild3. No public promotion."
+    "reason": "Build22/source06115b7 Save-current-format implemented; final Debug334=326PASS/0FAIL/8SKIP (6opt-in benchmarks not run,2Telex unavailable).9newSave/6ProjectDocument/18tooling PASS; nativeVI Save/SaveAs/Cancel/projectreopen and ImageIO/ZIP/source audit PASS. No IME code/test changes; known syntheticTelex21 failure unresolved. Full native/hardwareIME/VoiceOver/target systems/resize/printer/dataset/quota/longrun/signing/clean install remain open;19/43 historicalbuild3,releaseReady=false."
   },
   "R03": {
     "status": "CHUA_KIEM_CHUNG",
@@ -137,9 +142,14 @@
       "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/local-install-receipt.json",
       "docs/bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md",
       "docs/bao-cao/bang-chung/TESTER-20261011/build-manifest.json",
-      "docs/bao-cao/bang-chung/TESTER-20261011/local-install-receipt.json"
+      "docs/bao-cao/bang-chung/TESTER-20261011/local-install-receipt.json",
+      "docs/bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/build-manifest.json",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/native-output-audit.json",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/local-install-pending.json",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/local-install-receipt.json"
     ],
-    "reason": "Build21 local Release arm64/minOS14/source ae5f965 safely installed and launched; executable/Core/tree/strict ad-hoc signature match Release. UUID ACCA4E72-0C86-3AD0-B6FE-1CFFD3004DEB, Settings21/native preference retention verified. Developer ID/Hardened Runtime/notarization/public clean installation and full acceptance remain missing."
+    "reason": "Release22 arm64/minOS14/source06115b7 UUID D0EE2156-D9CC-3997-AFE1-CEB64A234822 safely installed and launched; version/executable/Core/tree/strict ad-hoc signature match Release. Native Settings22/VI/system/cm verified; backup21 retained. DeveloperID/HardenedRuntime/notarization/public clean install/full acceptance remain missing."
   },
   "R04": {
     "status": "BLOCKED_EXTERNAL",
@@ -194,7 +204,7 @@
       "docs/bao-cao/bang-chung/TESTER-20261007/distribution-manifest.json",
       "docs/bao-cao/bang-chung/TESTER-20261007/SHA256SUMS.txt"
     ],
-    "reason": "Historical build18 local ad-hoc DMG/source delivery evidence is retained. No DMG20 made in this stage. Signed/notarized installer and clean Gatekeeper installation remain unverified."
+    "reason": "Historical build18 local ad-hoc DMG/source delivery evidence is retained. No DMG22 made in this stage. Signed/notarized installer and clean Gatekeeper installation remain unverified."
   },
   "R07": {
     "status": "BLOCKED_EXTERNAL",
@@ -214,9 +224,14 @@
       "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/local-install-receipt.json",
       "docs/bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md",
       "docs/bao-cao/bang-chung/TESTER-20261011/local-install-receipt.json",
-      "docs/bao-cao/bang-chung/TESTER-20261011/native-qa.json"
+      "docs/bao-cao/bang-chung/TESTER-20261011/native-qa.json",
+      "docs/bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/build-manifest.json",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/native-output-audit.json",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/local-install-pending.json",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/local-install-receipt.json"
     ],
-    "reason": "Latest build21 safely installed and launched, build20/19 backups retained; empty main workspace and normal quit before replace, user preferences/recovery preserved. Signed clean/offline/upgrade installation on supported target systems remains unverified."
+    "reason": "Latest build22 safely installed and launched after current application process was independently absent; update initially deferred for two unsaved user documents. Agent did not quit/Save/discard or touch main documents/recovery/preferences; termination mode and prior save outcome not inferred. Native Settings22/VI/system/cm retained, backup21 preserved. Signed clean/offline/upgrade target qualification unverified."
   },
   "R09": {
     "status": "BLOCKED_EXTERNAL",
@@ -292,9 +307,14 @@
       "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/local-install-receipt.json",
       "docs/bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md",
       "docs/bao-cao/bang-chung/TESTER-20261011/build-manifest.json",
-      "docs/bao-cao/bang-chung/TESTER-20261011/local-install-receipt.json"
+      "docs/bao-cao/bang-chung/TESTER-20261011/local-install-receipt.json",
+      "docs/bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/build-manifest.json",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/native-output-audit.json",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/local-install-pending.json",
+      "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/local-install-receipt.json"
     ],
-    "reason": "Latest build21 local Release installed and native launch verified against executable/Core/tree/signature; source ae5f965. No push, remote CI, Pages deployment, public download or DMG21 in this tester stage. Historical delivery/publication evidence retains its own versions; no signed clean target qualification."
+    "reason": "Latest Release22 installed and native launch verified against version/executable/Core/tree/signature; source06115b7. No push/remoteCI/Pages/public download/DMG22. Historical delivery evidence retains own versions; signed clean target qualification pending."
   },
   "R12": {
     "status": "CHUA_KIEM_CHUNG",
@@ -304,7 +324,7 @@
     ],
     "reason": "Owner/admin access, Pages workflow/HTTPS and reproducible payload manifest established; final signed-installer incident/rollback and clean target verification pending."
   },
-  "userFacingUpdatedDate": "2026-10-11",
+  "userFacingUpdatedDate": "2026-10-12",
   "idPhotoExtension": {
     "implementedLocal": true,
     "newTestsPassed": 13,
@@ -313,13 +333,14 @@
     "evidence": "docs/bao-cao/ANH_THE_2026-10-07.md"
   },
   "latestLocalInstallation": {
-    "build": "20",
+    "build": "22",
     "path": "/Applications/PhotoAxis.app",
     "releasePayloadVerified": true,
     "nativeLaunchVerified": true,
-    "previousBuild19Retained": true,
+    "previousBuild21Retained": true,
+    "previousBuild20And19Retained": true,
     "cleanGatekeeperInstallVerified": false,
-    "evidence": "docs/bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/local-install-receipt.json"
+    "evidence": "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/local-install-receipt.json"
   },
   "releaseReady": false,
   "essentialExtension": {
@@ -338,6 +359,31 @@
     "latestTesterEvidence": "docs/bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md"
   },
   "currentAutomatedQA": {
+    "build": "22",
+    "sourceCommit": "06115b7",
+    "totalUnique": 334,
+    "passed": 326,
+    "failed": 0,
+    "skipped": 8,
+    "fullDebug": {
+      "passed": 326,
+      "failed": 0,
+      "skipped": 8
+    },
+    "newSaveFormatTestsPassed": 9,
+    "projectDocumentRegressionTestsPassed": 6,
+    "releaseBenchmarksPassedThisStage": 0,
+    "releaseToolingPassed": 18,
+    "countingRule": "Final Debug target+identifier only; no reruns or historical benchmark substitutions.",
+    "evidence": "docs/bao-cao/bang-chung/SAVE-FORMAT-20261011/inventory-summary.json",
+    "realPortraitFixturePassed": true,
+    "knownHistoricalTelexFailureFixed": false,
+    "skipReasons": {
+      "releaseBenchmarkOptIn": 6,
+      "nativeTelexUnavailable": 2
+    }
+  },
+  "previousAutomatedQA21": {
     "totalUnique": 325,
     "passed": 324,
     "failed": 1,
@@ -353,5 +399,22 @@
     "evidence": "docs/bao-cao/bang-chung/TESTER-20261011/inventory-summary.json",
     "realPortraitFixturePassed": true,
     "newRegressionTestsPassed": 2
+  },
+  "saveFormatExtension": {
+    "implementedLocal": true,
+    "build": "22",
+    "sourceCommit": "06115b7",
+    "newTestsPassed": 9,
+    "nativeSaveVerified": true,
+    "formats": [
+      "paxis",
+      "png",
+      "jpeg",
+      "heic/heif"
+    ],
+    "sourceAssetImmutable": true,
+    "openedExternalImageCanBeOverwrittenByExplicitSave": true,
+    "evidence": "docs/bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md",
+    "installedLocal": true
   }
 }

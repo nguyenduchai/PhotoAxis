@@ -1,3 +1,11 @@
+# Ma trận A01–A43 — bổ sung Lưu đúng định dạng build 22, chốt 12/10/2026
+
+Source `1b2ddfb` + `06115b7`; Full Debug334: **326 PASS / 0 FAIL / 8 SKIP**; chín SaveFormat, sáu ProjectDocument và18 tooling PASS. Native tiếng Việt PNG/JPEG/HEIC Save/Save As/Cancel và .paxis reopen có audit thực. Release22 đã xác minh, cài và mở tại Applications; backup21 giữ riêng, Settings22/VI/Theo hệ thống/cm PASS. [Báo cáo](bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md), [bằng chứng](bao-cao/bang-chung/SAVE-FORMAT-20261011/README.md).
+
+Yêu cầu11/10 thay phần A08 “Save không ghi đè ảnh nguồn”: ⌘S ảnh có chỉnh sửa ghi vào tệp ngoài đang mở; asset nhúng không đổi. A08/A20/A36/A39 bổ sung kiểm Save/Undo/roundtrip/atomic write/format–PPI và Release trong phạm vi chặng này; không nâng nghiệm thu toàn máy/full quota/ký/cài sạch. **19/43 PASS vẫn là build3 lịch sử, không tick thêm; `releaseReady=false`.** Tám SKIP gồm sáu benchmark opt-in và hai Telex unavailable; FAIL Telex21 chưa chứng minh đã sửa. Các bảng dưới giữ kết quả lịch sử.
+
+---
+
 # Ma trận A01–A43 — tester build 21, 11/10/2026
 
 Source `ae5f965`; đã sửa hai lỗi vùng chọn, full Debug325=318PASS/1FAIL/6SKIP, sáu ReleasebenchmarkPASS; unique **324 PASS/1FAIL/0 SKIP**. PositiveVision fixture có provenance đã thực sự chạy. Native VI/EN selection/privacy/OCR/Sheet/printPDF/Settings/save–reopen/quit và audits được ghi rõ từngbinary/scope. Build21 đã cài và mở từ Applications. [Báo cáo](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md), [inventory325 ca](bao-cao/bang-chung/TESTER-20261011/test-case-inventory.json), [43qualification](bao-cao/bang-chung/TESTER-20261011/acceptance-qualification.json).
