@@ -81,6 +81,7 @@ actor ImagePipeline {
     private var scanFilters: ScanFilters?
     private let srgb = CGColorSpace(name: CGColorSpace.sRGB)!
     private var cache: [String: CGImage] = [:]
+    private var verifiedCacheIDs: Set<String> = []
     private var lru: [String] = []
     private(set) var cacheBytes = 0
     private(set) var normalizedDecodeCount = 0
@@ -165,7 +166,7 @@ actor ImagePipeline {
         // Bytes are still owned/read and hashed on every import. Only identical
         // content with validated metadata may reuse the bounded normalized cache;
         // quotas and cancellation were checked before this point.
-        if !reduced, !isClipboard, let existing = cache[originalID],
+        if !reduced, !isClipboard, verifiedCacheIDs.contains(originalID), let existing = cache[originalID],
            existing.width == info.width, existing.height == info.height {
             lru.removeAll { $0 == originalID }; lru.append(originalID); importCacheHits += 1
             return EmbeddedImage(validatedDescriptor: SourceDescriptor(id: originalID, size: try CanvasSize(width: info.width, height: info.height)),
@@ -200,7 +201,7 @@ actor ImagePipeline {
             data = buffer as Data
         } else { data = originalData }
         let id = reduced || isClipboard ? Self.digest(data) : originalID
-        insert(normalized, id: id)
+        insert(normalized, id: id, verified: true)
         return EmbeddedImage(validatedDescriptor: SourceDescriptor(id: id, size: size), data: data,
             name: input.name, ppi: info.ppi, convertedToSDR: info.highDepth || hasGainMap,
             importedFormat: isClipboard ? .png : DocumentFileFormat.forImageType(CGImageSourceGetType(source) as String?),importWasResized:reduced)
@@ -258,21 +259,26 @@ actor ImagePipeline {
         guard let result = context.createCGImage(image,from:rect,format:.RGBA8,colorSpace:srgb) else { throw ProjectError.invalidDocument }
         return result
     }
-    private func insert(_ image: CGImage, id: String) {
+    private func insert(_ image: CGImage, id: String, verified: Bool) {
         if let old = cache.removeValue(forKey: id) { cacheBytes -= old.bytesPerRow * old.height }
+        verifiedCacheIDs.remove(id)
         lru.removeAll { $0 == id }
         let cost = image.bytesPerRow * image.height
         while cacheBytes + cost > decodedCacheLimit, let first = lru.first { remove(first) }
         guard cost <= decodedCacheLimit else { return }
         cache[id] = image; lru.append(id); cacheBytes += cost
+        if verified { verifiedCacheIDs.insert(id) }
     }
     private func remove(_ id: String) {
         if let image = cache.removeValue(forKey: id) { cacheBytes -= image.bytesPerRow * image.height }
+        verifiedCacheIDs.remove(id)
         lru.removeAll { $0 == id }
     }
     func retainCache(for ids: Set<String>) { for id in Array(cache.keys) where !ids.contains(id) { remove(id) }; if ids.isEmpty { typedCache.clear(); clipCache.clear(); paintMasks.clear();imageMasks.clear(); previewSources.clear(); context.clearCaches() } }
     func normalizedImage(_ asset: EmbeddedImage) throws -> CGImage {
-        if let image = cache[asset.descriptor.id] { lru.removeAll { $0 == asset.descriptor.id }; lru.append(asset.descriptor.id); return image }
+        if let image = cache[asset.descriptor.id], !asset.hasVerifiedDigest || verifiedCacheIDs.contains(asset.descriptor.id) {
+            lru.removeAll { $0 == asset.descriptor.id }; lru.append(asset.descriptor.id); return image
+        }
         let source = try imageSource(asset.data)
         let info = try metadata(source)
         normalizedDecodeCount += 1
@@ -281,7 +287,7 @@ actor ImagePipeline {
         var ci = CIImage(cgImage: decoded, options: [.colorSpace: sourceColorSpace(source, decoded: decoded)]).oriented(forExifOrientation: Int32(info.orientation))
         ci = ci.transformed(by: .init(translationX: -ci.extent.minX, y: -ci.extent.minY))
         guard let image = context.createCGImage(ci, from: ci.extent, format: .RGBA8, colorSpace: srgb) else { throw ImageImportError.unreadable }
-        insert(image, id: asset.descriptor.id); return image
+        insert(image, id: asset.descriptor.id, verified: asset.hasVerifiedDigest); return image
     }
 
     private func sourceImage(_ asset: EmbeddedImage, samplingScale: Double) throws -> CIImage {

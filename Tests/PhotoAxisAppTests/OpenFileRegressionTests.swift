@@ -35,6 +35,21 @@ import PhotoAxisCore
         _ = try await tiny.prepare(.file(url),budget:ImportBudget());_ = try await tiny.prepare(.file(url),budget:ImportBudget())
         let tinyBytes = await tiny.cacheBytes, tinyHits = await tiny.importCacheHits;XCTAssertEqual(tinyBytes,0);XCTAssertEqual(tinyHits,0)
     }
+    func testUnverifiedRendererCacheCannotSupplyPixelsForVerifiedImport() async throws {
+        let referencePipeline = ImagePipeline(), url = fixture("grid-corners.png")
+        let original = try await referencePipeline.prepare(.file(url),budget:ImportBudget())
+        let reference = try await referencePipeline.normalizedImage(original)
+        let forged = EmbeddedImage(descriptor:original.descriptor,data:try Data(contentsOf:fixture("alpha-edges.png")),name:"Unverified fixture",ppi:72,convertedToSDR:false)
+        let pipeline = ImagePipeline();_ = try await pipeline.normalizedImage(forged)
+        let imported = try await pipeline.prepare(.file(url),budget:ImportBudget())
+        let actual = try await pipeline.normalizedImage(imported), hits = await pipeline.importCacheHits
+        XCTAssertEqual(imported.data,original.data);XCTAssertEqual(hits,0)
+        XCTAssertTrue(actual.dataProvider?.data as Data? == reference.dataProvider?.data as Data?,"Unverified renderer pixels cannot replace decoded source pixels")
+        let projects = ImagePipeline();_ = try await projects.normalizedImage(forged)
+        let validated = try await projects.validateEmbedded(original.data,descriptor:original.descriptor,ppi:original.ppi)
+        let projectImage = try await projects.normalizedImage(validated)
+        XCTAssertTrue(projectImage.dataProvider?.data as Data? == reference.dataProvider?.data as Data?,"Verified project assets must also bypass an unverified cached bitmap")
+    }
     func testChangedOrCorruptFileNeverReusesOldPixelsAndEmbeddedBytesStayOwned() async throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString);try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
         defer { try? FileManager.default.removeItem(at:folder) }
