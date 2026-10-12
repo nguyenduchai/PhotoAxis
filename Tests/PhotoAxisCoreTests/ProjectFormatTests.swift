@@ -17,6 +17,18 @@ final class ProjectFormatTests: XCTestCase {
     func set32(_ data: inout Data, _ offset: Int, _ value: UInt32) {
         for i in 0..<4 { data[offset+i] = UInt8((value >> (i*8)) & 255) }
     }
+    func testReadProjectReturnsValidatedSchemaAndChecksFollowingPayloadCRC() throws {
+        let expected = try empty(), bytes = try archive(expected)
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString+".paxis")
+        defer { try? FileManager.default.removeItem(at:url) }
+        try bytes.write(to:url);let project = try BoundedZIP.readProject(url:url)
+        XCTAssertEqual(try project.schema.model(),try expected.model())
+        XCTAssertEqual(project.entries["document.json"],try expected.encoded())
+        XCTAssertEqual(project.entries,try BoundedZIP.read(url:url))
+        var corrupt = bytes;let headers = positions(bytes,signature:[0x50,0x4b,0x03,0x04])
+        corrupt[headers[1]+30+"preview.png".count] ^= 1;try corrupt.write(to:url)
+        XCTAssertThrowsError(try BoundedZIP.readProject(url:url)) { XCTAssertEqual($0 as? ProjectError,.invalidArchive) }
+    }
     func testSchemaTypedRoundTripClipsPrecisionAndImageParameters() throws {
         var model = try empty().model()
         let source = SourceDescriptor(id:String(repeating:"a",count:64),size:try CanvasSize(width:640,height:480))

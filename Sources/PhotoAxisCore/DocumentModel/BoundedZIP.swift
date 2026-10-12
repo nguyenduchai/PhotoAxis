@@ -31,6 +31,11 @@ public enum BoundedZIP {
         data.withUnsafeBytes { UInt32(crc32(0, $0.bindMemory(to: Bytef.self).baseAddress, uInt(data.count))) }
     }
     public static func read(url: URL) throws -> [String: Data] {
+        try readProject(url: url).entries
+    }
+    /// Return the schema already decoded during archive validation. Callers must
+    /// still wait for every payload's bounds/decompression/CRC checks to finish.
+    public static func readProject(url: URL) throws -> (entries: [String: Data], schema: ProjectSchema) {
         let handle = try FileHandle(forReadingFrom: url); defer { try? handle.close() }
         let count = Int(try handle.seekToEnd())
         guard count >= 22, count <= archiveLimit else { throw ProjectError.resourceLimit }
@@ -88,6 +93,7 @@ public enum BoundedZIP {
         }
         guard nextOffset == centralOffset else { throw ProjectError.invalidArchive }
         var result: [String: Data] = [:]
+        var validatedSchema: ProjectSchema?
         // Metadata is parsed before reading or decompressing any image payload.
         for record in records.sorted(by: { $0.name == "document.json" && $1.name != "document.json" }) {
             try Task.checkCancellation()
@@ -98,10 +104,12 @@ public enum BoundedZIP {
                 let schema = try ProjectSchema.decode(data)
                 let expected = Set(schema.sources.map { "assets/"+$0.id }).union(["document.json","preview.png"])
                 guard expected == names else { throw ProjectError.assetMismatch }
+                validatedSchema = schema
             }
             result[record.name] = data
         }
-        return result
+        guard let validatedSchema else { throw ProjectError.invalidDocument }
+        return (result, validatedSchema)
     }
     private static func inflateRaw(_ data: Data, size: Int) throws -> Data {
         var stream = z_stream()

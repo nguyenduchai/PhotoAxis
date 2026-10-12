@@ -84,6 +84,7 @@ actor ImagePipeline {
     private var lru: [String] = []
     private(set) var cacheBytes = 0
     private(set) var normalizedDecodeCount = 0
+    private(set) var importCacheHits = 0
     static let cacheLimit = 256 * 1024 * 1024
     private let decodedCacheLimit: Int
     private struct PreviewKey: Equatable { let id: String; let edge: Int }
@@ -161,6 +162,16 @@ actor ImagePipeline {
         }
         try Task.checkCancellation()
         let hasGainMap = hasHDRGainMap(source)
+        // Bytes are still owned/read and hashed on every import. Only identical
+        // content with validated metadata may reuse the bounded normalized cache;
+        // quotas and cancellation were checked before this point.
+        if !reduced, !isClipboard, let existing = cache[originalID],
+           existing.width == info.width, existing.height == info.height {
+            lru.removeAll { $0 == originalID }; lru.append(originalID); importCacheHits += 1
+            return EmbeddedImage(validatedDescriptor: SourceDescriptor(id: originalID, size: try CanvasSize(width: info.width, height: info.height)),
+                data: originalData, name: input.name, ppi: info.ppi, convertedToSDR: info.highDepth || hasGainMap,
+                importedFormat: DocumentFileFormat.forImageType(CGImageSourceGetType(source) as String?))
+        }
         let decodeOptions: [CFString: Any] = [kCGImageSourceShouldCacheImmediately: true,
             kCGImageSourceShouldAllowFloat: false, kCGImageSourceDecodeRequest: kCGImageSourceDecodeToSDR]
         let decoded: CGImage?
@@ -188,7 +199,7 @@ actor ImagePipeline {
             guard CGImageDestinationFinalize(destination) else { throw ImageImportError.unreadable }
             data = buffer as Data
         } else { data = originalData }
-        let id = Self.digest(data)
+        let id = reduced || isClipboard ? Self.digest(data) : originalID
         insert(normalized, id: id)
         return EmbeddedImage(validatedDescriptor: SourceDescriptor(id: id, size: size), data: data,
             name: input.name, ppi: info.ppi, convertedToSDR: info.highDepth || hasGainMap,

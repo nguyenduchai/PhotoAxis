@@ -51,9 +51,8 @@ actor ProjectStore {
     }
     func open(_ url: URL) async throws -> ProjectSnapshot {
         try Task.checkCancellation()
-        let entries = try BoundedZIP.read(url: url)
-        guard let json = entries["document.json"] else { throw ProjectError.invalidDocument }
-        let schema = try ProjectSchema.decode(json), model = try schema.model()
+        let archive = try BoundedZIP.readProject(url: url), entries = archive.entries
+        let schema = archive.schema, model = try schema.model()
         var assets: [String:EmbeddedImage] = [:]
         for source in schema.sources {
             try Task.checkCancellation()

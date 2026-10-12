@@ -383,11 +383,13 @@ final class DocumentCoordinator {
                         if case .file(let url)=input {
                             document.fileURL=url.resolvingSymlinksInPath();document.saveFileRevision=try FileSaveRevision.capture(document.fileURL!)
                         }
-                        try document.place(asset, recordHistory: false); try add(document)
+                        try document.place(asset, recordHistory: false)
                         if document.fileURL != nil, !asset.importWasResized { document.markSaved(stateID:document.history.stateID) }
+                        try add(document)
                     }
                     if asset.convertedToSDR { messages.append(String(format: localization.text("import.fileError"), input.name, localization.text("import.sdr"))) }
-                    changed?()
+                    // Place/add already notified the workspace. Avoid rebuilding
+                    // panels again for the same imported model.
                 } catch is CancellationError { break }
                 catch {
                     let key = (error as? ProjectError)?.localizationKey ?? (error as? ImageImportError)?.key ?? "import.unreadable"
