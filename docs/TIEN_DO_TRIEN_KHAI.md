@@ -1,3 +1,19 @@
+# Tối ưu mở tệp — build 23; kiểm 12/10, chốt 14/10/2026
+
+**DONE triển khai, đo trước/sau, kiểm hồi quy và cài PhotoAxis 1.0.0 (23) vào Applications.** `.paxis` chỉ giải mã JSON một lần; nguồn ảnh chỉ hash một lần. Cùng nội dung còn trong cache được dùng lại bitmap đã xác minh. Workspace mở ảnh có ba lần cập nhật thay vì năm và thấy trạng thái đã lưu ngay lần hiển thị đầu. Giữ cache 256 MiB, quota, type/EXIF/P3/alpha, CRC/SHA, cancellation, nguồn nhúng và Save đúng định dạng.
+
+- Năm lượt Release, cùng hash fixture: JPEG 24 MP qua bitmap hoàn tất100,39→96,69 ms (−3,7%); PNG noise24MP810,40→756,02 ms (−6,7%); reader dự án bốn lớp cọ/131.072 điểm751,20→366,51 ms (−51,2%). Cache ấm nhập lại cùng JPEG75,41→4,35 ms và PNG786,05→51,15 ms. Đây là worker/reader với filesystem–GPU đã ấm, không phải cold-disk hoặc chọn tệp→desktop frame. Tab-ready JPEG73,97→75,24 ms gần như không đổi; giảm 40% lần cập nhật không đồng nghĩa tăng tốc40% UI.
+- Full Debug 341: **332 PASS / 0 FAIL / 9 SKIP**; hai ca Release mở/xuất thực sự PASS. Inventory duy nhất **334 PASS / 0 FAIL / 7 SKIP**, không cộng baseline/targeted/rerun. Sáu ca hồi quy mới,18 tooling, Release/project/plist,848 khóa VI–EN/617 tham chiếu và strict ad-hoc PASS. Positive Vision fixture có provenance chạy trong full Debug. Bảy SKIP cuối gồm năm benchmark khác và hai Telex unavailable; FAIL Telex21 chưa chứng minh đã sửa.
+- Cache provenance mới FAIL trước sửa với hai assertions trên `7d97bdd`; bản `e958c03` chỉ reuse entry đã xác minh cho import/asset dự án. Ca này PASS trong full Debug cuối. Native trên binary cuối: JPEG 24 MP/cùng bytes path khác, .paxis bốn lớp cọ, PNG alpha, chỉnh−1/⌘S PNG Dirty→Saved PASS. Canvas/layers đã xem; source JPEG/project không đổi khi mở. Lỗi pipe Sky của lượt đầu được nối lại; các ca đều lặp trên bản cuối.
+- Source **`e958c03`**, UUID **7CFB4D22-14C7-31CD-9814-4DDA8BCBB0BC**. Bản cài version/executable/Core/cây file/mode/symlink/strict signature khớp Release; backup22 và interim23 giữ riêng. Main workspace trống, quit bình thường và process vắng trước thay cuối; không force quit/save/discard hoặc sửa recovery/preferences. Native Settings23/VI/Theo hệ thống/cm đã kiểm 12/10. Payload chỉ tăng 2.608 byte (+0,04% làm tròn) so22; chưa nhận giảm RAM.
+- **`releaseReady=false`**. Còn full native/cold-open/máy đích/IME phần cứng/VoiceOver/resize/máy in/dataset/quota/tải dài hạn/ký-notary/cài sạch. Final Debug 0 constraint warning,692 `MDB_MAP_FULL` occurrences và hai runtime QoS warnings;19/43 PASS build 3 là lịch sử. Không push/remote CI/Pages/DMG23.
+
+[Báo cáo](bao-cao/TOI_UU_MO_TEP_2026-10-12.md) · [Số đo](bao-cao/bang-chung/OPEN-FILE-20261012/comparison.json) · [341 ca](bao-cao/bang-chung/OPEN-FILE-20261012/test-case-inventory.json) · [Bằng chứng](bao-cao/bang-chung/OPEN-FILE-20261012/README.md) · [Receipt cài 23](bao-cao/bang-chung/OPEN-FILE-20261012/local-install-receipt.json).
+
+Đối chiếu độc lập ngày 14/10: Applications/Release/fingerprint nguồn và backup22/interim23 vẫn khớp. Giữ nguyên kết quả chạy/cài 12/10; chỉ đọc khi hoàn thiện bàn giao, không thao tác phiên người dùng hiện tại. Các mục dưới giữ lịch sử từng build và phạm vi kiểm.
+
+---
+
 # Lưu đúng định dạng — build 22, chốt 12/10/2026
 
 **DONE triển khai, kiểm đầu ra và cài PhotoAxis 1.0.0 (22) vào Applications.** Lưu/⌘S ghi PNG/JPEG/HEIC/HEIF/.paxis vào tệp đang mở. Lưu thành có bộ chọn native, đổi tên/vị trí/định dạng và cập nhật tab/tiêu đề. Tài liệu mới mặc định .paxis, clipboard mặc định PNG. Theo yêu cầu mới đã duyệt, Lưu ảnh có chỉnh sửa ghi đè nguồn ngoài; asset nhúng, model, schema và History vẫn giữ nguyên. [Hướng dẫn](HUONG_DAN_LUU_DUNG_DINH_DANG.md).

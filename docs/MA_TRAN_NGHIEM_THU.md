@@ -1,3 +1,11 @@
+# Ma trận A01–A43 — tối ưu Mở build 23; chốt 14/10/2026
+
+Source `e958c03`, đã cài/mở23 tại Applications ngày 12/10; payload/backup đối chiếu lại chỉ đọc14/10. Full Debug 341=332 PASS / 0 FAIL / 9 SKIP; hai Release benchmark PASS, join unique 334 PASS / 0 FAIL / 7 SKIP. Sáu regression mới/18 tooling PASS; native JPEG 24 MP/PNG alpha/bốn lớp Paint/.paxis/Save verified trên bản cuối. [Báo cáo](bao-cao/TOI_UU_MO_TEP_2026-10-12.md), [bằng chứng](bao-cao/bang-chung/OPEN-FILE-20261012/README.md).
+
+A05/A06/A20/A36/A39 bổ sung open–source/cache/CRC/quota/persistence/worker timing theo scope; giữ FAIL-before/PASS-after của cache provenance. Không tick nghiệm thu toàn bộ: cold-open/desktop input→presentation/máy đích/dataset/full quota/IME hardware/VoiceOver/ký/cài sạch chưa đóng. Lần cập nhật giảm 5→3; tab-ready JPEG không nhanh hơn trong run này. **19/43 PASS vẫn build 3 lịch sử; `releaseReady=false`.**
+
+---
+
 # Ma trận A01–A43 — bổ sung Lưu đúng định dạng build 22, chốt 12/10/2026
 
 Source `1b2ddfb` + `06115b7`; Full Debug334: **326 PASS / 0 FAIL / 8 SKIP**; chín SaveFormat, sáu ProjectDocument và18 tooling PASS. Native tiếng Việt PNG/JPEG/HEIC Save/Save As/Cancel và .paxis reopen có audit thực. Release22 đã xác minh, cài và mở tại Applications; backup21 giữ riêng, Settings22/VI/Theo hệ thống/cm PASS. [Báo cáo](bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md), [bằng chứng](bao-cao/bang-chung/SAVE-FORMAT-20261011/README.md).

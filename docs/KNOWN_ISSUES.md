@@ -1,3 +1,18 @@
+# Tồn đọng hiện tại — tối ưu Mở build 23; chốt 14/10/2026
+
+Giảm xử lý lặp trong Mở ảnh/.paxis, giữ validation và giới hạn cache. Release 23 đã cài, native mở/alpha/layers/Save PASS trong phạm vi đã kiểm 12/10. Full Debug 341=332 PASS / 0 FAIL / 9 SKIP; hai Release benchmark PASS, unique 334 PASS / 0 FAIL / 7 SKIP. [Báo cáo](bao-cao/TOI_UU_MO_TEP_2026-10-12.md).
+
+- **Độ trễ Mở — PARTIAL:** JPEG/PNG bitmap worker giảm 3,7%/6,7%; reader dự án heavy JSON giảm 51,2%; nhập nội dung còn trong cache giảm 93–94%. Tab-ready JPEG gần như không đổi. Chưa đo cold disk/iCloud/network/chọn tệp→presentation hoặc máy đích; không khẳng định mọi file/UI nhanh hơn50%.
+- **Cache provenance — FIXED:** entry chưa xác minh không được cung cấp bitmap cho nguồn import/asset dự án đã xác minh. Ca regression FAIL trước sửa trên `7d97bdd`, PASS trong final `e958c03`; giữ log trước sửa.
+- **IME — CHƯA GIẢI QUYẾT:** hai Telex SKIP do context/source hiện tại không khả dụng; FAIL synthetic Telex21 chưa chứng minh đã sửa. Năm benchmark khác không chạy chặng Mở; không lấy số build 21 làm kết quả23.
+- **Driver/hiệu năng — PARTIAL:** Final Debug 0 constraint warning,692 `MDB_MAP_FULL` occurrences và hai runtime QoS warnings. Chưa qualification native 60 FPS/tải dài hạn/full quota/máy đích/RAM; cache 256 MiB giữ nguyên.
+- **Cài local — DONE:** build23/version/executable/Core/cây file/strict signature khớp Release; native launch/Settings23/VI/Theo hệ thống/cm đã kiểm 12/10; payload/backup đối chiếu lại chỉ đọc14/10. Backup22/interim23 còn. Signed/Gatekeeper/cài sạch chưa có. [Receipt](bao-cao/bang-chung/OPEN-FILE-20261012/local-install-receipt.json).
+- **Public — CHƯA ĐẠT:** gate phần cứng/máy đích/full native/resize/VoiceOver/máy in/dataset/ký/notary/cài sạch vẫn mở;19/43build 3 lịch sử, `releaseReady=false`. Không DMG23/push/Pages trong chặng.
+
+Các mục dưới giữ bằng chứng/tồn đọng lịch sử.
+
+---
+
 # Tồn đọng hiện tại — Lưu đúng định dạng build 22, chốt 12/10/2026
 
 Lưu/Save As PNG/JPEG/HEIC/HEIF/.paxis đã triển khai và kiểm tự động/native tiếng Việt/đầu ra. Full Debug 334 ca: **326 PASS / 0 FAIL / 8 SKIP**; chín SaveFormat, sáu ProjectDocument, 18 tooling và Release PASS. [Báo cáo](bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md).

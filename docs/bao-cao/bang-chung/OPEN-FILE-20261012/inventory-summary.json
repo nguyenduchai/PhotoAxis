@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "e958c03",
+  "totalUnique": 341,
+  "fullDebug": {
+    "Passed": 332,
+    "Failed": 0,
+    "Skipped": 9
+  },
+  "finalResults": {
+    "Passed": 334,
+    "Failed": 0,
+    "Skipped": 7
+  },
+  "releaseBenchmarksExecuted": 2,
+  "newFunctionalRegressionCasesPassed": 6,
+  "releaseToolingPassed": 18,
+  "countingRule": "Join final Debug and after23-final Release run by target+identifier. Only two executed Release cases replace Debug SKIP; baseline, targeted, first passes and reruns are not added.",
+  "skippedCases": [
+    "BenchmarkTests/testFiveRunMixedTenLayerInteractionWorkerLatency()",
+    "BenchmarkTests/testFullQuotaFiveTabsRepeatedLifecycleAndRecovery()",
+    "BenchmarkTests/testNativePresentationProbe()",
+    "BenchmarkTests/testRasterCacheAndDirectTextureComparison()",
+    "BenchmarkTests/testUtilityPreviewAndOCRRegionPreparation()",
+    "ContentEditingTests/testInstalledVietnameseInputContext()",
+    "ContentEditingTests/testSyntheticTelexAgainstUnmodifiedAppKitEditor()"
+  ],
+  "knownHistoricalTelexFailureFixed": false
+}

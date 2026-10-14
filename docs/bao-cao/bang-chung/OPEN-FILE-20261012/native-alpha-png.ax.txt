@@ -1,0 +1,82 @@
+Window: "Ảnh trong suốt.png — PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường Ảnh trong suốt.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên Description: Xuất nhanh, ID: export.quick
+	2 text Bàn tay
+	3 nút Vừa màn hình
+	4 nút 100%
+	5 text Kéo hoặc cuộn để di chuyển canvas
+	6 nút (disabled) Hủy, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.cancel
+	7 nút (disabled) Áp dụng, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.apply
+	8 nút Description: Đổi công cụ giữa một và hai cột, ID: tools.columns
+	9 nút Description: Di chuyển (V), ID: tool.move
+	10 nút Description: Vùng chọn, Help: Kéo chọn · Shift: hình cân đối · ⌘D: bỏ chọn, ID: tool.marqueeRectangle
+	11 nút Description: Nhóm cắt xén, Help: Cắt xén (C). Kéo góc/cạnh hoặc di chuyển khung; Return áp dụng, Escape hủy., ID: tool.crop
+	12 nút Description: Cọ vẽ (B), ID: tool.brush
+	13 nút Description: Tẩy (E), ID: tool.eraser
+	14 nút Description: Đóng dấu sao chép (S), ID: tool.cloneStamp
+	15 nút Description: Lấy mẫu màu (I), ID: tool.eyedropper
+	16 nút Description: Văn bản (T), ID: tool.type
+	17 nút Description: Nhóm hình dạng, Help: Kéo để vẽ; Shift ràng buộc. Sửa màu/viền trong Thuộc tính. Return áp dụng., ID: tool.rectangle
+	18 nút Description: Bàn tay (H), ID: tool.hand
+	19 nút Description: Thu phóng (Z), ID: tool.zoom
+	20 bảng màu Description: Màu nền, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	21 bảng màu Description: Màu tiền cảnh, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	22 nút chuyển đổi Ảnh lớn 24MP.jpeg, Value: off
+	23 nút Đóng tab
+	24 nút chuyển đổi Bản sao cùng ảnh.jpeg, Value: off
+	25 nút Đóng tab
+	26 nút chuyển đổi Dự án nhiều nét cọ.paxis, Value: off
+	27 nút Đóng tab
+	28 nút chuyển đổi Ảnh trong suốt.png, Value: on
+	29 nút Đóng tab
+	30 trường văn bản (settable) Description: Thu phóng, Value: 251,67 %
+	31 text Value: 640 × 480 px · 72,00 PPI · Đã lưu sRGB px, ID: workspace.taskStatus
+	32 Description: Thuộc tính, Lớp và Lịch sử, ID: sidebar.inspectorTabs
+		33 nút radio Description: Thuộc tính, Value: 0
+		34 nút radio Description: Lớp, Value: 1
+		35 nút radio Description: Lịch sử, Value: 0
+	36 text Lớp
+	37 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+		38 bảng
+			39 row (selected)
+				40 ô (selected)
+					41 nút Description: Ẩn/hiện lớp: Ảnh trong suốt.png, Help: Ẩn/hiện lớp
+					42 hình ảnh
+					43 text Help: Ảnh trong suốt.png, Value: Ảnh trong suốt.png Ảnh
+					44 nút Description: Khóa/mở khóa lớp: Ảnh trong suốt.png, Help: Khóa/mở khóa lớp
+		45 thanh cuộn (disabled, settable, float) 0
+	46 nút bật lên (disabled) Description: Chế độ hòa trộn, Value: Bình thường
+	47 text Độ mờ
+	48 trường văn bản (settable) Description: Độ mờ, Value: 100 %
+	49 thanh trượt (settable, float) Description: Độ mờ, Value: 100
+		50 chỉ báo giá trị (settable, float) 100
+	51 nút Thêm lớp
+	52 nút Đổi tên lớp
+	53 nút Đưa lớp lên
+	54 nút Đưa lớp xuống
+	55 nút Nhân bản lớp
+	56 nút Xóa lớp
+	57 nút chuyển đổi Chỉnh sửa, Value: on, ID: workspace.page.edit
+	58 nút chuyển đổi OCR tiếng Việt, Value: off, ID: workspace.page.ocr
+	59 nút chuyển đổi Bảng ảnh, Value: off, ID: workspace.page.sheet
+	60 nút chuyển đổi Làm mờ/che, Value: off, ID: workspace.page.privacy
+	61 nút chuyển đổi Ảnh thẻ, Value: off, ID: workspace.page.idphoto
+	62 text Value: Layer, màu và lịch sử chỉnh sửa., ID: workspace.pageHelp
+	63 nút Description: Thu gọn các bảng, ID: sidebar.collapse
+	64 bộ chia tách Description: Độ rộng bảng, Help: Kéo để đổi độ rộng bảng. Dùng phím mũi tên khi có focus., Value: 300, Secondary Actions: Increment, Decrement
+	65 nút đóng
+	66 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	67 nút thu nhỏ
+	68 text Ảnh trong suốt.png — PhotoAxis
+69 menu bar
+	70 PhotoAxis
+	71 Tệp
+	72 Chỉnh sửa
+	73 Ảnh
+	74 Lớp
+	75 Văn bản
+	76 Xem
+	77 Cửa sổ
+	78 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường Ảnh trong suốt.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

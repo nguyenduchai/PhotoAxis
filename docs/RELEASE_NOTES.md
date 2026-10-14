@@ -1,3 +1,11 @@
+# PhotoAxis 1.0.0 (23) — tối ưu Mở tệp
+
+Kiểm/cài 12/10/2026; đối chiếu và chốt 14/10/2026. Mở `.paxis` tái sử dụng schema đã kiểm thay vì giải mã JSON hai lần; nguồn ảnh hash một lần và dùng lại bitmap đã xác minh nếu cùng bytes còn trong cache. Giảm cập nhật workspace; trạng thái Saved đúng ngay lần hiển thị đầu. Giữ type/EXIF/P3/alpha/quota/CRC/SHA/cancellation/nguồn nhúng và Save đúng định dạng. Sửa thêm cache provenance, ca hồi quy FAIL-before/PASS-after đã lưu.
+
+Năm lượt Release: JPEG/PNG 24 MP qua bitmap worker giảm 3,7%/6,7%; project131.072 điểm reader giảm 51,2%; cache ấm nhập lại cùng nội dung giảm 93–94%. Tab-ready JPEG gần như không đổi; chưa chứng nhận cold-open/desktop presentation. Full Debug 332 PASS / 0 FAIL / 9 SKIP +hai Release PASS → unique 334 PASS / 0 FAIL / 7 SKIP trên341 ca.18 tooling/native theo scope PASS. Release 23 đã cài Applications, backup22/interim23 giữ riêng; Settings23/VI/Theo hệ thống/cm verified12/10, payload khớp khi đối chiếu14/10. `releaseReady=false`; chưa DMG23/push/deploy. [Báo cáo](bao-cao/TOI_UU_MO_TEP_2026-10-12.md).
+
+---
+
 # PhotoAxis 1.0.0 (22) — Lưu đúng định dạng, kiểm11/10, chốt12/10/2026
 
 Lưu/⌘S ghi lại PNG/JPEG/HEIC/HEIF/.paxis đang mở; Lưu thành chọn định dạng và giữ đích mới cho lần lưu tiếp theo. PNG giữ alpha, JPEG nền trắng, HEIC dùng ImageIO; .paxis giữ lớp và nguồn nhúng. Tệp sạch không mã hóa lại; ghi an toàn và chặn đích chỉ đọc, bị thay đổi bên ngoài hoặc thuộc tab khác. Sửa tiêu đề cửa sổ sau Save As.

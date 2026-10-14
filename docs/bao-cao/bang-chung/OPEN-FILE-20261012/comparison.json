@@ -1,0 +1,80 @@
+{
+  "baselineApplicationSource": "37bbe5a (build22 app); identical new measurement harness",
+  "afterApplicationSource": "e958c03",
+  "afterApplicationBuild": "23",
+  "sampleCountPerPath": 5,
+  "sameFixtureHashes": true,
+  "rows": [
+    {
+      "fixture": "jpeg24MP",
+      "measurement": "prepare",
+      "beforeMedianMs": 74.19020833549439,
+      "afterMedianMs": 75.17725000070641,
+      "reductionPercent": -1.3304203982667628
+    },
+    {
+      "fixture": "jpeg24MP",
+      "measurement": "throughUsableViewportBitmap",
+      "beforeMedianMs": 100.39145833434304,
+      "afterMedianMs": 96.69104166459874,
+      "reductionPercent": 3.6859875642213047
+    },
+    {
+      "fixture": "jpeg24MP",
+      "measurement": "repeatedSameSource",
+      "beforeMedianMs": 75.4119166667806,
+      "afterMedianMs": 4.346458335930947,
+      "reductionPercent": 94.23637731535659
+    },
+    {
+      "fixture": "noisyPNG24MP",
+      "measurement": "prepare",
+      "beforeMedianMs": 782.1815416682512,
+      "afterMedianMs": 734.6305833343649,
+      "reductionPercent": 6.079273902637572
+    },
+    {
+      "fixture": "noisyPNG24MP",
+      "measurement": "throughUsableViewportBitmap",
+      "beforeMedianMs": 810.3990416675515,
+      "afterMedianMs": 756.0207083333808,
+      "reductionPercent": 6.710068810332858
+    },
+    {
+      "fixture": "noisyPNG24MP",
+      "measurement": "repeatedSameSource",
+      "beforeMedianMs": 786.0538333334262,
+      "afterMedianMs": 51.14704166408046,
+      "reductionPercent": 93.4931884439542
+    },
+    {
+      "fixture": "project131072Points",
+      "measurement": "validatedProjectOpen",
+      "beforeMedianMs": 751.2044583345414,
+      "afterMedianMs": 366.5070833339996,
+      "reductionPercent": 51.21074172715049
+    },
+    {
+      "fixture": "coordinatorJPEG24MP",
+      "measurement": "tabReadyExcludingDesktopPresentation",
+      "beforeMedianMs": 73.9711249989341,
+      "afterMedianMs": 75.24133333208738,
+      "reductionPercent": -1.717167791042229
+    }
+  ],
+  "callbacksBefore": [
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "callbacksAfter": [
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "scope": "Release arm64; 5 measured runs, warm filesystem/GPU after warm-up; same immutable synthetic fixtures. No file-dialog latency, physical presentation, cold-disk or target-machine qualification."
+}
