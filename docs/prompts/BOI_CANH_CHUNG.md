@@ -24,9 +24,13 @@ Ngày **10/10/2026**, người dùng giao chốt các tính năng cần thiết 
 
 **Đợt tester hiện tại 11/10/2026:** source `ae5f965`, **build21 đã cài và mở tại Applications**, sửa Esc/⌘D vùng chọn; full Debug318PASS/1FAIL/6benchmarkSKIP, sáuReleasebenchmarkPASS, unique325=324PASS/1knownTelexFAIL/0SKIP. Một positiveVisionfixtureNASA có provenance đã chạy, không còn fixtureSKIP trong đợt mới. Native VI/EN/PDF/ZIP/OCR có bằng chứng theo scope, resize thật vẫn chưa kiểm (drag không đổi geometry), máy đích/IMEhardware/VoiceOver/longrun/máyin/fullA01–A43/ký/cài sạch chưa đóng; `releaseReady=false`. [Báo cáo tester mới nhất](../bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md). Đọc đây cùng tiến độ thay vì lấy số build20lịch sử làm hiện hành.
 
-## Build và cài local theo yêu cầu 07/10/2026
+## Build và cài local — cập nhật theo yêu cầu 10/11/2026
 
-Người dùng yêu cầu “ghi nhớ: build và tự cài đặt vào Application bản mới nhất”. Sau khi hoàn tất thay đổi và kiểm tra phù hợp, build Release rồi tự cài/cập nhật `/Applications/PhotoAxis.app`, xác minh version/build, chữ ký và binary/cây file khớp bản đã kiểm; mở và kiểm tra app nếu phiên hiện hành cho phép. Đây là ủy quyền cài/cập nhật local thường xuyên, không cần hỏi lại chỉ vì thay app. Giữ bản cũ phục hồi khi thay thế; không force quit hoặc bỏ tài liệu chưa lưu. Khi tài liệu chưa lưu cản cập nhật, bảo toàn phiên và chờ đóng an toàn. Đây là quy trình làm việc của trợ lý, không phải updater tự động trong sản phẩm, không thay quyền push/public hoặc gate Developer ID/notarization.
+Người dùng yêu cầu “ghi nhớ: build và tự cài đặt vào Application bản mới nhất”. Sau khi hoàn tất thay đổi và kiểm tra phù hợp, build Release rồi tự cài/cập nhật `/Applications/PhotoAxis.app`, xác minh version/build, chữ ký và binary/cây file khớp bản đã kiểm; mở và kiểm tra app nếu phiên hiện hành cho phép. Đây là ủy quyền cài/cập nhật local thường xuyên, không cần hỏi lại chỉ vì thay app.
+
+Ngày **10/11/2026**, người dùng yêu cầu “dọn sạch các phiên bản cũ, chỉ để lại 1 phiên bản chính thức mới nhất” và ghi nhớ cho những lần build sau. **Chỉ giữ một app đã kiểm tại `/Applications/PhotoAxis.app` sau bàn giao.** Backup chỉ tồn tại tạm trong quá trình thay thế; khi bản mới đã được xác minh và chạy được, xóa backup cũ, bản QA/review/trung gian, app trùng và gói cài/mã nguồn đóng gói cũ. Nếu tạo bộ cài, chỉ giữ bộ cài của phiên bản hiện hành cùng mã nguồn/checksum tương ứng. Nếu bản mới lỗi, giữ hoặc khôi phục bản đang hoạt động; không xóa bản tốt trước khi xác minh xong. Quy tắc này thay yêu cầu giữ backup lâu dài trong các báo cáo trước. Giữ nguyên repository, Git history, mã nguồn, tài liệu người dùng và bằng chứng kiểm thử; các đường dẫn binary trong receipt lịch sử có thể đã được dọn theo chính sách mới. [Báo cáo dọn bản cũ](../bao-cao/DON_PHIEN_BAN_CU_2026-11-10.md).
+
+Không force quit hoặc bỏ tài liệu chưa lưu. Khi tài liệu chưa lưu cản cập nhật, bảo toàn phiên và chờ đóng an toàn. Đây là quy trình làm việc của trợ lý, không phải updater hay tác vụ xóa tự động trong sản phẩm, không thay quyền push/public hoặc gate Developer ID/notarization.
 
 ## Các ràng buộc đã duyệt
 

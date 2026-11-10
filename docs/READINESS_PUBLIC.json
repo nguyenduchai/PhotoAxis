@@ -345,7 +345,7 @@
     ],
     "reason": "Owner/admin access, Pages workflow/HTTPS and reproducible payload manifest established; final signed-installer incident/rollback and clean target verification pending."
   },
-  "userFacingUpdatedDate": "2026-10-14",
+  "userFacingUpdatedDate": "2026-11-10",
   "idPhotoExtension": {
     "implementedLocal": true,
     "newTestsPassed": 13,
@@ -358,13 +358,16 @@
     "path": "/Applications/PhotoAxis.app",
     "releasePayloadVerified": true,
     "nativeLaunchVerified": true,
-    "previousBuild22Retained": true,
-    "previousBuild21And20And19Retained": true,
+    "previousBuild22Retained": false,
+    "previousBuild21And20And19Retained": false,
     "cleanGatekeeperInstallVerified": false,
     "evidence": "docs/bao-cao/bang-chung/OPEN-FILE-20261012/local-install-receipt.json",
-    "initialBuild23AlsoRetained": true,
-    "readOnlyReverifiedDate": "2026-10-14",
-    "handoverEvidence": "docs/bao-cao/bang-chung/OPEN-FILE-20261012/handover-audit.json"
+    "initialBuild23AlsoRetained": false,
+    "readOnlyReverifiedDate": "2026-11-10",
+    "handoverEvidence": "docs/bao-cao/bang-chung/OPEN-FILE-20261012/handover-audit.json",
+    "retentionPolicy": "One latest verified installed app; old backups, QA and duplicate app bundles and obsolete packages removed after successful verification.",
+    "cleanupEvidence": "docs/bao-cao/bang-chung/CLEANUP-20261110/cleanup-receipt.json",
+    "nativeLaunchEvidenceDate": "2026-10-12"
   },
   "releaseReady": false,
   "essentialExtension": {
@@ -481,5 +484,22 @@
     "evidence": "docs/bao-cao/TOI_UU_MO_TEP_2026-10-12.md",
     "latestValidatedSourceCommit": "e958c03",
     "verifiedCacheReuseRegressionFixed": true
+  },
+  "localArtifactCleanup": {
+    "date": "2026-11-10",
+    "status": "DONE",
+    "retainedBuild": "23",
+    "retainedApp": "/Applications/PhotoAxis.app",
+    "removedAppCopies": 158,
+    "removedPackages": 41,
+    "removedLogicalBytes": 1292430246,
+    "remainingAppCount": 1,
+    "remainingLocalPackages": 0,
+    "installedPayloadAndSignatureUnchanged": true,
+    "historicalEvidencePreserved": true,
+    "noNewBuildOrAppTestRun": true,
+    "permanentRollbackCopiesRetained": false,
+    "report": "docs/bao-cao/DON_PHIEN_BAN_CU_2026-11-10.md",
+    "evidence": "docs/bao-cao/bang-chung/CLEANUP-20261110/cleanup-receipt.json"
   }
 }

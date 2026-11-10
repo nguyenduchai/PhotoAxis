@@ -1,5 +1,9 @@
 # Build và kiểm tra PhotoAxis
 
+## Quy tắc bàn giao local từ 10/11/2026
+
+Theo yêu cầu người dùng, sau khi build/kiểm thử và cài an toàn, chỉ giữ **một app mới nhất đã kiểm tại `/Applications/PhotoAxis.app`**. Backup chỉ dùng tạm khi thay thế; xóa sau khi bản mới được xác minh và chạy được, cùng các app QA/review/trung gian, bản trùng và bộ cài/gói mã nguồn cũ. Nếu đóng gói, chỉ giữ bộ cài hiện hành cùng mã nguồn/checksum tương ứng. Không xóa bản đang hoạt động khi bản thay thế chưa được xác minh, không force quit hoặc bỏ tài liệu chưa lưu. Giữ source/Git/tài liệu và bằng chứng kiểm thử. Đây là quy trình bàn giao của trợ lý; `build.sh` vẫn chỉ build, không tự cài hoặc tự xóa phiên người dùng. [Chi tiết và kết quả dọn local](bao-cao/DON_PHIEN_BAN_CU_2026-11-10.md).
+
 ## Yêu cầu
 
 - Mac Apple Silicon; deployment target macOS 14.0, Swift 6; Xcode 16.4 trở lên với macOS SDK và thiết lập ban đầu hoàn tất. Máy P00–P02 dùng Xcode 27.0, xem báo cáo để biết cấu hình đã kiểm chứng; khả năng chạy trên macOS 14 phải thử riêng ở P12.

@@ -1,0 +1,2217 @@
+{
+  "date": "2026-11-10",
+  "keep": {
+    "path": "/Applications/PhotoAxis.app",
+    "version": "1.0.0",
+    "build": "23",
+    "treeSHA256": "2d77bfa57daa07d1f1a8442d2f8d5df3c736c9ce189f9dc8d538bb232adc35ff",
+    "strictSignature": "PASS"
+  },
+  "remove": [
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P12-RUNTIME-20261006/QA/PhotoAxis Runtime VI.app",
+      "kind": "app",
+      "logicalBytes": 6271724,
+      "build": "12",
+      "bundleID": "local.photoaxis.p12.runtime.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P12-RUNTIME-20261006/DerivedData/Build/Products/Release/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 21934409,
+      "build": "12",
+      "bundleID": "local.photoaxis.p12.runtime.tests",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P12-RUNTIME-20261006/DerivedData/Build/Products/Debug/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 15311365,
+      "build": "12",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-c3te6v_2/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 4752003,
+      "build": "3",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-eunce_6z/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 4749757,
+      "build": "3",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QAEssentialFinal20/vi/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6966780,
+      "build": "20",
+      "bundleID": "local.photoaxis.qa.essential20.final.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QAEssentialFinal20/en/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6966780,
+      "build": "20",
+      "bundleID": "local.photoaxis.qa.essential20.final.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QASettings19/vi/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6666569,
+      "build": "19",
+      "bundleID": "local.photoaxis.qa.settings19.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QASettings19/en/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6666569,
+      "build": "19",
+      "bundleID": "local.photoaxis.qa.settings19.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-240h72ey/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 5347352,
+      "build": "6",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-nh21ss3v/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 5457810,
+      "build": "7",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester-qa/PhotoAxis-Tester-en.app",
+      "kind": "app",
+      "logicalBytes": 6561240,
+      "build": "16",
+      "bundleID": "local.photoaxis.tester16.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester-qa/PhotoAxis-Tester-vi.app",
+      "kind": "app",
+      "logicalBytes": 6561240,
+      "build": "16",
+      "bundleID": "local.photoaxis.tester16.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-lltz7nid/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6272180,
+      "build": "13",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/id-photo-qa/PhotoAxis-IDPhoto-en.app",
+      "kind": "app",
+      "logicalBytes": 6455953,
+      "build": "14",
+      "bundleID": "local.photoaxis.idphoto14.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/id-photo-qa/PhotoAxis-IDPhoto-vi.app",
+      "kind": "app",
+      "logicalBytes": 6455953,
+      "build": "14",
+      "bundleID": "local.photoaxis.idphoto14.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester18-qa/PhotoAxis-Tester-en.app",
+      "kind": "app",
+      "logicalBytes": 6579328,
+      "build": "18",
+      "bundleID": "local.photoaxis.tester18.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester18-qa/PhotoAxis-Tester-vi.app",
+      "kind": "app",
+      "logicalBytes": 6579328,
+      "build": "18",
+      "bundleID": "local.photoaxis.tester18.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-bwa8c92a/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 3393012,
+      "build": "1",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-zd1gnczg/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 5571044,
+      "build": "8",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester17-qa/PhotoAxis-Tester-en.app",
+      "kind": "app",
+      "logicalBytes": 6578572,
+      "build": "17",
+      "bundleID": "local.photoaxis.tester17.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester17-qa/PhotoAxis-Tester-vi.app",
+      "kind": "app",
+      "logicalBytes": 6578572,
+      "build": "17",
+      "bundleID": "local.photoaxis.tester17.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P12-native2-benchmark/DerivedData/Build/Products/Release/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 15034695,
+      "build": "3",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-77dev7mf/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 3393012,
+      "build": "1",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/PhotoAxis-P13-LOCAL-UNSIGNED.xcarchive/Products/Applications/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 2518836,
+      "build": "1",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/open-file-20261012/QA23/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 7044103,
+      "build": "23",
+      "bundleID": "local.photoaxis.qa.open23.20261012",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P15-final/PhotoAxis final vi.app",
+      "kind": "app",
+      "logicalBytes": 3392742,
+      "build": "1",
+      "bundleID": "com.photoaxis.qa.p15.final.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P15-final/PhotoAxis final en.app",
+      "kind": "app",
+      "logicalBytes": 3392742,
+      "build": "1",
+      "bundleID": "com.photoaxis.qa.p15.final.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06-en/PhotoAxis Content English.app",
+      "kind": "app",
+      "logicalBytes": 1631165,
+      "build": "1",
+      "bundleID": "local.photoaxis.p06english",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Utilities10/PhotoAxis Utilities10 en.app",
+      "kind": "app",
+      "logicalBytes": 5929950,
+      "build": "10",
+      "bundleID": "org.photoaxis.Utilities10.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Utilities10/PhotoAxis Utilities10 vi.app",
+      "kind": "app",
+      "logicalBytes": 5929950,
+      "build": "10",
+      "bundleID": "org.photoaxis.Utilities10.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P10/PhotoAxis P10 vi verified.app",
+      "kind": "app",
+      "logicalBytes": 2187012,
+      "build": "1",
+      "bundleID": "com.photoaxis.qa.p10.vi.verified",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P10/PhotoAxis P10 en verified.app",
+      "kind": "app",
+      "logicalBytes": 2187012,
+      "build": "1",
+      "bundleID": "com.photoaxis.qa.p10.en.verified",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06-verified/PhotoAxis P06 vi.app",
+      "kind": "app",
+      "logicalBytes": 1631104,
+      "build": "1",
+      "bundleID": "local.photoaxis.p06verifiedvi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06-verified/PhotoAxis P06 en.app",
+      "kind": "app",
+      "logicalBytes": 1631104,
+      "build": "1",
+      "bundleID": "local.photoaxis.p06verifieden",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Scan-20261003/PhotoAxis Scan vi.app",
+      "kind": "app",
+      "logicalBytes": 5028234,
+      "build": "4",
+      "bundleID": "local.photoaxis.qa.scan4.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Scan-20261003/PhotoAxis Scan en.app",
+      "kind": "app",
+      "logicalBytes": 5028234,
+      "build": "4",
+      "bundleID": "local.photoaxis.qa.scan4.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P05/PhotoAxis Perspective QA.app",
+      "kind": "app",
+      "logicalBytes": 1390849,
+      "build": "1",
+      "bundleID": "local.photoaxis.p05qa",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-finish-20260924/PhotoAxis Stage Review.app",
+      "kind": "app",
+      "logicalBytes": 1176820,
+      "build": "1",
+      "bundleID": "local.photoaxis.p03finish0924",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Preferences9/PhotoAxis Preferences9 en.app",
+      "kind": "app",
+      "logicalBytes": 5654107,
+      "build": "9",
+      "bundleID": "local.photoaxis.qa.preferences9.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Preferences9/PhotoAxis Preferences9 vi.app",
+      "kind": "app",
+      "logicalBytes": 5654107,
+      "build": "9",
+      "bundleID": "local.photoaxis.qa.preferences9.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/PAINT6/PhotoAxis Paint6 vi.app",
+      "kind": "app",
+      "logicalBytes": 5346925,
+      "build": "6",
+      "bundleID": "local.photoaxis.qa.paint6.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/PAINT6/PhotoAxis Paint6 en.app",
+      "kind": "app",
+      "logicalBytes": 5346925,
+      "build": "6",
+      "bundleID": "local.photoaxis.qa.paint6.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/PAINT6-Final/PhotoAxis Paint6 Final en.app",
+      "kind": "app",
+      "logicalBytes": 5346942,
+      "build": "6",
+      "bundleID": "local.photoaxis.qa.paint6final.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/PAINT6-Final/PhotoAxis Paint6 Final vi.app",
+      "kind": "app",
+      "logicalBytes": 5346942,
+      "build": "6",
+      "bundleID": "local.photoaxis.qa.paint6final.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8-Done/PhotoAxis OpenImage8 Done en.app",
+      "kind": "app",
+      "logicalBytes": 5570624,
+      "build": "8",
+      "bundleID": "local.photoaxis.qa.openimage8done.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8-Done/PhotoAxis OpenImage8 Done vi.app",
+      "kind": "app",
+      "logicalBytes": 5570624,
+      "build": "8",
+      "bundleID": "local.photoaxis.qa.openimage8done.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation/PhotoAxis Investigation final en.app",
+      "kind": "app",
+      "logicalBytes": 4146285,
+      "build": "2",
+      "bundleID": "com.photoaxis.qa.investigation.final.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation/PhotoAxis Investigation final vi.app",
+      "kind": "app",
+      "logicalBytes": 4146285,
+      "build": "2",
+      "bundleID": "com.photoaxis.qa.investigation.final.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation/PhotoAxis Investigation verified en.app",
+      "kind": "app",
+      "logicalBytes": 4167424,
+      "build": "2",
+      "bundleID": "com.photoaxis.qa.investigation.verified.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation/PhotoAxis Investigation en.app",
+      "kind": "app",
+      "logicalBytes": 4138099,
+      "build": "2",
+      "bundleID": "com.photoaxis.qa.investigation.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation/PhotoAxis Investigation verified vi.app",
+      "kind": "app",
+      "logicalBytes": 4167424,
+      "build": "2",
+      "bundleID": "com.photoaxis.qa.investigation.verified.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation/PhotoAxis Investigation vi.app",
+      "kind": "app",
+      "logicalBytes": 4138099,
+      "build": "2",
+      "bundleID": "com.photoaxis.qa.investigation.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8-Verified/PhotoAxis OpenImage8 Verified en.app",
+      "kind": "app",
+      "logicalBytes": 5570472,
+      "build": "8",
+      "bundleID": "local.photoaxis.qa.openimage8verified.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8-Verified/PhotoAxis OpenImage8 Verified vi.app",
+      "kind": "app",
+      "logicalBytes": 5570472,
+      "build": "8",
+      "bundleID": "local.photoaxis.qa.openimage8verified.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/WORKSPACE5-Final/PhotoAxis Workspace Final en.app",
+      "kind": "app",
+      "logicalBytes": 5143311,
+      "build": "5",
+      "bundleID": "local.photoaxis.qa.workspace5final.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/WORKSPACE5-Final/PhotoAxis Workspace Final vi.app",
+      "kind": "app",
+      "logicalBytes": 5143311,
+      "build": "5",
+      "bundleID": "local.photoaxis.qa.workspace5final.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8/PhotoAxis OpenImage8 vi.app",
+      "kind": "app",
+      "logicalBytes": 5566619,
+      "build": "8",
+      "bundleID": "local.photoaxis.qa.openimage8.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8/PhotoAxis OpenImage8 en.app",
+      "kind": "app",
+      "logicalBytes": 5566619,
+      "build": "8",
+      "bundleID": "local.photoaxis.qa.openimage8.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation2/PhotoAxis Investigation2 en.app",
+      "kind": "app",
+      "logicalBytes": 4749334,
+      "build": "3",
+      "bundleID": "com.photoaxis.qa.investigation2.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation2/PhotoAxis Investigation2 vi.app",
+      "kind": "app",
+      "logicalBytes": 4749334,
+      "build": "3",
+      "bundleID": "com.photoaxis.qa.investigation2.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation2/PhotoAxis Investigation2 verified en.app",
+      "kind": "app",
+      "logicalBytes": 4750453,
+      "build": "3",
+      "bundleID": "com.photoaxis.qa.investigation2.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation2/PhotoAxis Investigation2 verified vi.app",
+      "kind": "app",
+      "logicalBytes": 4750453,
+      "build": "3",
+      "bundleID": "com.photoaxis.qa.investigation2.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P05-final/PhotoAxis Perspective Final.app",
+      "kind": "app",
+      "logicalBytes": 1398693,
+      "build": "1",
+      "bundleID": "local.photoaxis.p05final",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-review-0730/PhotoAxis Layer Review.app",
+      "kind": "app",
+      "logicalBytes": 1175636,
+      "build": "1",
+      "bundleID": "local.photoaxis.p03review0730",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Preferences9-Final/PhotoAxis Preferences9-Final en.app",
+      "kind": "app",
+      "logicalBytes": 5654118,
+      "build": "9",
+      "bundleID": "local.photoaxis.qa.preferences9final.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Preferences9-Final/PhotoAxis Preferences9-Final vi.app",
+      "kind": "app",
+      "logicalBytes": 5654118,
+      "build": "9",
+      "bundleID": "local.photoaxis.qa.preferences9final.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/UI7-Final/PhotoAxis UI7 Final vi.app",
+      "kind": "app",
+      "logicalBytes": 5457455,
+      "build": "7",
+      "bundleID": "local.photoaxis.qa.ui7final.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/UI7-Final/PhotoAxis UI7 Final en.app",
+      "kind": "app",
+      "logicalBytes": 5457455,
+      "build": "7",
+      "bundleID": "local.photoaxis.qa.ui7final.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-20260924/PhotoAxis P03 QA.app",
+      "kind": "app",
+      "logicalBytes": 1174256,
+      "build": "1",
+      "bundleID": "local.photoaxis.p03qa",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P02-20260923/PhotoAxis QA Final.app",
+      "kind": "app",
+      "logicalBytes": 874770,
+      "build": "1",
+      "bundleID": "local.photoaxis.p02qa.final",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P02-20260923/PhotoAxis QA Verified.app",
+      "kind": "app",
+      "logicalBytes": 874761,
+      "build": "1",
+      "bundleID": "local.photoaxis.p02qa.verified",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P02-20260922/PhotoAxis QA English.app",
+      "kind": "app",
+      "logicalBytes": 874328,
+      "build": "1",
+      "bundleID": "local.photoaxis.p02qa.english",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P02-20260922/PhotoAxis QA.app",
+      "kind": "app",
+      "logicalBytes": 874288,
+      "build": "1",
+      "bundleID": "local.photoaxis.p02qa",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P15/PhotoAxis P15 native vi.app",
+      "kind": "app",
+      "logicalBytes": 3392567,
+      "build": "1",
+      "bundleID": "com.photoaxis.qa.p15.native.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P15/PhotoAxis P15 native en.app",
+      "kind": "app",
+      "logicalBytes": 3392567,
+      "build": "1",
+      "bundleID": "com.photoaxis.qa.p15.native.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-closeout/PhotoAxis Stage Review.app",
+      "kind": "app",
+      "logicalBytes": 1176818,
+      "build": "1",
+      "bundleID": "local.photoaxis.p03closeout",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06/PhotoAxis Content QA.app",
+      "kind": "app",
+      "logicalBytes": 3036371,
+      "build": "1",
+      "bundleID": "local.photoaxis.p06qa",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 vi.app",
+      "kind": "app",
+      "logicalBytes": 1711574,
+      "build": "1",
+      "bundleID": "local.photoaxis.p08vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 en final.app",
+      "kind": "app",
+      "logicalBytes": 1711596,
+      "build": "1",
+      "bundleID": "local.photoaxis.p08en.final",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 en pointer-before-keyboard-fix.app",
+      "kind": "app",
+      "logicalBytes": 1713023,
+      "build": "1",
+      "bundleID": "local.photoaxis.p08en.verified",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 vi final.app",
+      "kind": "app",
+      "logicalBytes": 1711596,
+      "build": "1",
+      "bundleID": "local.photoaxis.p08vi.final",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 vi verified.app",
+      "kind": "app",
+      "logicalBytes": 1713023,
+      "build": "1",
+      "bundleID": "local.photoaxis.p08vi.verified",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 en.app",
+      "kind": "app",
+      "logicalBytes": 1711574,
+      "build": "1",
+      "bundleID": "local.photoaxis.p08en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 en verified.app",
+      "kind": "app",
+      "logicalBytes": 1713023,
+      "build": "1",
+      "bundleID": "local.photoaxis.p08en.verified",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 vi completed.app",
+      "kind": "app",
+      "logicalBytes": 1713024,
+      "build": "1",
+      "bundleID": "local.photoaxis.p08vi.completed",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P04-final/PhotoAxis Crop Final.app",
+      "kind": "app",
+      "logicalBytes": 1267841,
+      "build": "1",
+      "bundleID": "local.photoaxis.p04final",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P04-final/PhotoAxis Crop Before Input Fix.app",
+      "kind": "app",
+      "logicalBytes": 1267457,
+      "build": "1",
+      "bundleID": "local.photoaxis.p04final",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P04-final/PhotoAxis Crop Before Ratio Guard.app",
+      "kind": "app",
+      "logicalBytes": 1267841,
+      "build": "1",
+      "bundleID": "local.photoaxis.p04final",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P09/PhotoAxis P09 vi verified.app",
+      "kind": "app",
+      "logicalBytes": 2077378,
+      "build": "1",
+      "bundleID": "com.photoaxis.qa.p09.vi.verified",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P09/PhotoAxis P09 vi.app",
+      "kind": "app",
+      "logicalBytes": 2077993,
+      "build": "1",
+      "bundleID": "com.photoaxis.qa.p09.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P09/PhotoAxis P09 en verified.app",
+      "kind": "app",
+      "logicalBytes": 2077378,
+      "build": "1",
+      "bundleID": "com.photoaxis.qa.p09.en.verified",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P09/PhotoAxis P09 en.app",
+      "kind": "app",
+      "logicalBytes": 2077993,
+      "build": "1",
+      "bundleID": "com.photoaxis.qa.p09.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06-final/PhotoAxis Content Final.app",
+      "kind": "app",
+      "logicalBytes": 1631163,
+      "build": "1",
+      "bundleID": "local.photoaxis.p06final",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P04-20260925/PhotoAxis Crop QA.app",
+      "kind": "app",
+      "logicalBytes": 1267456,
+      "build": "1",
+      "bundleID": "local.photoaxis.p04qa20260925",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P07/PhotoAxis P07 vi.app",
+      "kind": "app",
+      "logicalBytes": 1631656,
+      "build": "1",
+      "bundleID": "local.photoaxis.p07vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P07/PhotoAxis P07 en.app",
+      "kind": "app",
+      "logicalBytes": 1631656,
+      "build": "1",
+      "bundleID": "local.photoaxis.p07en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-closeout-final/PhotoAxis Stage Review.app",
+      "kind": "app",
+      "logicalBytes": 1176866,
+      "build": "1",
+      "bundleID": "local.photoaxis.p03closeout",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Scan-Final-20261003/PhotoAxis Scan Final en.app",
+      "kind": "app",
+      "logicalBytes": 5028982,
+      "build": "4",
+      "bundleID": "local.photoaxis.qa.scan4.final.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Scan-Final-20261003/PhotoAxis Scan Final vi.app",
+      "kind": "app",
+      "logicalBytes": 5028982,
+      "build": "4",
+      "bundleID": "local.photoaxis.qa.scan4.final.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/WORKSPACE5/PhotoAxis Workspace en.app",
+      "kind": "app",
+      "logicalBytes": 5142120,
+      "build": "5",
+      "bundleID": "local.photoaxis.qa.workspace5.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/WORKSPACE5/PhotoAxis Workspace vi.app",
+      "kind": "app",
+      "logicalBytes": 5142120,
+      "build": "5",
+      "bundleID": "local.photoaxis.qa.workspace5.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/UI7-Verified/PhotoAxis UI7 Verified vi.app",
+      "kind": "app",
+      "logicalBytes": 5457400,
+      "build": "7",
+      "bundleID": "local.photoaxis.qa.ui7verified.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/UI7-Verified/PhotoAxis UI7 Verified en.app",
+      "kind": "app",
+      "logicalBytes": 5457400,
+      "build": "7",
+      "bundleID": "local.photoaxis.qa.ui7verified.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8-Final/PhotoAxis OpenImage8 Final vi.app",
+      "kind": "app",
+      "logicalBytes": 5570306,
+      "build": "8",
+      "bundleID": "local.photoaxis.qa.openimage8final.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8-Final/PhotoAxis OpenImage8 Final en.app",
+      "kind": "app",
+      "logicalBytes": 5570306,
+      "build": "8",
+      "bundleID": "local.photoaxis.qa.openimage8final.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-_pehi_4j/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 4750867,
+      "build": "3",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-dvn3yvps/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6458176,
+      "build": "14",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-r2eunot4/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 4750867,
+      "build": "3",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/BasicToolsQA/PhotoAxis QA build12 vi.app",
+      "kind": "app",
+      "logicalBytes": 6271392,
+      "build": "12",
+      "bundleID": "local.photoaxis.basic.qa.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/BasicToolsQA/PhotoAxis QA build12 en.app",
+      "kind": "app",
+      "logicalBytes": 6271392,
+      "build": "12",
+      "bundleID": "local.photoaxis.basic.qa.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/BasicToolsQA/Final/PhotoAxis QA build12 vi.app",
+      "kind": "app",
+      "logicalBytes": 6271522,
+      "build": "12",
+      "bundleID": "local.photoaxis.basic.qa.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/BasicToolsQA/Final/PhotoAxis QA build12 en.app",
+      "kind": "app",
+      "logicalBytes": 6271522,
+      "build": "12",
+      "bundleID": "local.photoaxis.basic.qa.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-x6q9c6wu/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6273718,
+      "build": "12",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-lgy4c2tb/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 5654532,
+      "build": "9",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/save-format-20261011/QA22-final/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 7041917,
+      "build": "22",
+      "bundleID": "local.photoaxis.qa.save22.final.20261011",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/save-format-20261011/QA22/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 7041895,
+      "build": "22",
+      "bundleID": "local.photoaxis.qa.save22.20261011",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/save-format-20261011/ReadyToInstall/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 7042336,
+      "build": "22",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-07-build14-id-photo/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6458176,
+      "build": "14",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-06-build13-unified-workspace/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6272180,
+      "build": "13",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-06-build12-basic-tools/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6273718,
+      "build": "12",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-9igzwq09/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6579766,
+      "build": "18",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-6wuevsex/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 5029410,
+      "build": "4",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/print-qa/PhotoAxis-Print-vi.app",
+      "kind": "app",
+      "logicalBytes": 6559887,
+      "build": "15",
+      "bundleID": "local.photoaxis.print15.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/print-qa/PhotoAxis-Print-en.app",
+      "kind": "app",
+      "logicalBytes": 6559887,
+      "build": "15",
+      "bundleID": "local.photoaxis.print15.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QAEssential20/vi/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6966774,
+      "build": "20",
+      "bundleID": "local.photoaxis.qa.essential20.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QAEssential20/en/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6966774,
+      "build": "20",
+      "bundleID": "local.photoaxis.qa.essential20.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build15-before16-DC5D2926/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6560336,
+      "build": "15",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-12-210136-build23-interim-before-open23-final/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 7044544,
+      "build": "23",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-08-224841-build18-before19/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6579766,
+      "build": "18",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-11-130434-build20-before-overflow-fix/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6967216,
+      "build": "20",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-11-183241-build20-before-tester21/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6967216,
+      "build": "20",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build15-preview-before-final-c34e9adc/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6554760,
+      "build": "15",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build17-before18-5CCE4C25/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6579010,
+      "build": "17",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-12-203812-build22-before-open23/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 7042336,
+      "build": "22",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build16-before17-E87691F9/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6561678,
+      "build": "16",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build14-before15-8ea5797e/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6458176,
+      "build": "14",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-11-125337-build19-before20/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6667012,
+      "build": "19",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build13-before14-17055148/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6272180,
+      "build": "13",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-11-210815-build21-before-save22/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6967360,
+      "build": "21",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-23whbmyp/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 5930382,
+      "build": "10",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/UnifiedWorkspaceQA/PhotoAxis Unified EN.app",
+      "kind": "app",
+      "logicalBytes": 6269958,
+      "build": "13",
+      "bundleID": "local.photoaxis.ui13.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/UnifiedWorkspaceQA/PhotoAxis Unified VI.app",
+      "kind": "app",
+      "logicalBytes": 6269958,
+      "build": "13",
+      "bundleID": "local.photoaxis.ui13.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/performance-20261005/PhotoAxis Initial Delivery.app",
+      "kind": "app",
+      "logicalBytes": 6107054,
+      "build": "11",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/performance-20261005/PhotoAxis Performance QA.app",
+      "kind": "app",
+      "logicalBytes": 6108109,
+      "build": "11",
+      "bundleID": "local.photoaxis.performance.qa11",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/performance-20261005/PhotoAxis Initial Performance QA.app",
+      "kind": "app",
+      "logicalBytes": 6106639,
+      "build": "11",
+      "bundleID": "local.photoaxis.performance.qa11",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/performance-20261005/isolated-memory/before/DerivedData/Build/Products/Release/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 19987269,
+      "build": "10",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/performance-20261005/isolated-memory/after/DerivedData/Build/Products/Release/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 21037006,
+      "build": "11",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-__mxz4h8/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6560336,
+      "build": "15",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-nq58wpzy/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 5143730,
+      "build": "5",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester-20261011/QA21-en/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6966924,
+      "build": "21",
+      "bundleID": "local.photoaxis.qa.tester21.20261011.en",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester-20261011/QA21-vi/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6966924,
+      "build": "21",
+      "bundleID": "local.photoaxis.qa.tester21.20261011.vi",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester-20261011/QA20/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 6966777,
+      "build": "20",
+      "bundleID": "local.photoaxis.qa.tester20.20261011",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-esza83lu/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 3393188,
+      "build": "1",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-a07jawdt/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 4750867,
+      "build": "3",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/DerivedData/Build/Products/Release/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 7044944,
+      "build": "23",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/DerivedData/Build/Products/Debug/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 18072415,
+      "build": "23",
+      "bundleID": "local.photoaxis.development",
+      "incompleteBundle": false
+    },
+    {
+      "path": "$REPO/build/DerivedData/Build/Products/Debug/PhotoAxis.app",
+      "kind": "app",
+      "logicalBytes": 19064,
+      "build": null,
+      "bundleID": null,
+      "incompleteBundle": true
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/PhotoAxis-website-P14-LOCAL-PREVIEW.zip",
+      "kind": "package",
+      "logicalBytes": 716440
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/PhotoAxis-website-P15-native-LOCAL-PREVIEW.zip",
+      "kind": "package",
+      "logicalBytes": 1220448
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-c3te6v_2/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2318267
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-eunce_6z/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2300581
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-240h72ey/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2526701
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-nh21ss3v/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2561655
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-lltz7nid/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2840506
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-bwa8c92a/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 1842310
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-zd1gnczg/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2611249
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-77dev7mf/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 1842320
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-_pehi_4j/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2301204
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-dvn3yvps/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2905106
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-r2eunot4/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2301211
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-x6q9c6wu/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2843367
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-lgy4c2tb/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2632676
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-04-build9-preferences-qa/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2632676
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-04-build8-open-image-cursor/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2611249
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-07-build14-id-photo/PhotoAxis-1.0.0-build14-arm64-local.dmg",
+      "kind": "package",
+      "logicalBytes": 2905106
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-07-build14-id-photo/PhotoAxis-1.0.0-build14-source.tar.gz",
+      "kind": "package",
+      "logicalBytes": 63256951
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-03-build3/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2316060
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-03-build7-workspace-ui/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2561655
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-03-build3-final/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2318267
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-07-build15-print/PhotoAxis-1.0.0-build15-arm64-local.dmg",
+      "kind": "package",
+      "logicalBytes": 2942857
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-07-build15-print/PhotoAxis-1.0.0-build15-source.tar.gz",
+      "kind": "package",
+      "logicalBytes": 69192411
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-03-build5-workspace/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2446543
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-03-build4-scan/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2410092
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-05-build10-utilities-privacy/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2721645
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-05-build11-performance/PhotoAxis-build11-source.tar.gz",
+      "kind": "package",
+      "logicalBytes": 54775016
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-06-build13-unified-workspace/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2840506
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-06-build13-unified-workspace/PhotoAxis-1.0.0-build13-source.tar.gz",
+      "kind": "package",
+      "logicalBytes": 62498090
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-06-build12-basic-tools/PhotoAxis-1.0.0-build12-GPLv3-source.tar.gz",
+      "kind": "package",
+      "logicalBytes": 60514757
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-06-build12-basic-tools/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2843367
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-03-build6-paint-live/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2526701
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-9igzwq09/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2945036
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-9igzwq09/PhotoAxis-1.0.0-build18-source.tar.gz",
+      "kind": "package",
+      "logicalBytes": 70514650
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-6wuevsex/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2410092
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-23whbmyp/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2721645
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-__mxz4h8/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2942857
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-nq58wpzy/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2446543
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-esza83lu/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 1842309
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-a07jawdt/PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg",
+      "kind": "package",
+      "logicalBytes": 2316060
+    }
+  ],
+  "appCopiesToRemove": 158,
+  "packagesToRemove": 41,
+  "logicalBytesToRemove": 1292430246,
+  "completedAt": "2026-11-10T15:54:40.259210+07:00",
+  "status": "PASS",
+  "keepAfter": {
+    "path": "/Applications/PhotoAxis.app",
+    "version": "1.0.0",
+    "build": "23",
+    "treeSHA256": "2d77bfa57daa07d1f1a8442d2f8d5df3c736c9ce189f9dc8d538bb232adc35ff",
+    "strictSignature": "PASS"
+  },
+  "keptAppUnchanged": true,
+  "historicalEvidence41HashesUnchanged": true,
+  "allPlannedTargetsRemoved": true,
+  "oldLaunchServicesUnregisterErrors": [
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P12-RUNTIME-20261006/QA/PhotoAxis Runtime VI.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P12-RUNTIME-20261006/DerivedData/Build/Products/Release/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P12-RUNTIME-20261006/DerivedData/Build/Products/Debug/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-c3te6v_2/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-eunce_6z/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QAEssentialFinal20/vi/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QAEssentialFinal20/en/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QASettings19/vi/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QASettings19/en/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-240h72ey/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-nh21ss3v/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester-qa/PhotoAxis-Tester-en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester-qa/PhotoAxis-Tester-vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-lltz7nid/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/id-photo-qa/PhotoAxis-IDPhoto-en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/id-photo-qa/PhotoAxis-IDPhoto-vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester18-qa/PhotoAxis-Tester-en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester18-qa/PhotoAxis-Tester-vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-bwa8c92a/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-zd1gnczg/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester17-qa/PhotoAxis-Tester-en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester17-qa/PhotoAxis-Tester-vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P12-native2-benchmark/DerivedData/Build/Products/Release/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-77dev7mf/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/PhotoAxis-P13-LOCAL-UNSIGNED.xcarchive/Products/Applications/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/open-file-20261012/QA23/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P15-final/PhotoAxis final vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P15-final/PhotoAxis final en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06-en/PhotoAxis Content English.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Utilities10/PhotoAxis Utilities10 en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Utilities10/PhotoAxis Utilities10 vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P10/PhotoAxis P10 vi verified.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P10/PhotoAxis P10 en verified.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06-verified/PhotoAxis P06 vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06-verified/PhotoAxis P06 en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Scan-20261003/PhotoAxis Scan vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Scan-20261003/PhotoAxis Scan en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P05/PhotoAxis Perspective QA.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-finish-20260924/PhotoAxis Stage Review.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Preferences9/PhotoAxis Preferences9 en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Preferences9/PhotoAxis Preferences9 vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/PAINT6/PhotoAxis Paint6 vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/PAINT6/PhotoAxis Paint6 en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/PAINT6-Final/PhotoAxis Paint6 Final en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/PAINT6-Final/PhotoAxis Paint6 Final vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8-Done/PhotoAxis OpenImage8 Done en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8-Done/PhotoAxis OpenImage8 Done vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation/PhotoAxis Investigation final en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation/PhotoAxis Investigation final vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation/PhotoAxis Investigation verified en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation/PhotoAxis Investigation en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation/PhotoAxis Investigation verified vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation/PhotoAxis Investigation vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8-Verified/PhotoAxis OpenImage8 Verified en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8-Verified/PhotoAxis OpenImage8 Verified vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/WORKSPACE5-Final/PhotoAxis Workspace Final en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/WORKSPACE5-Final/PhotoAxis Workspace Final vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8/PhotoAxis OpenImage8 vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8/PhotoAxis OpenImage8 en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation2/PhotoAxis Investigation2 en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation2/PhotoAxis Investigation2 vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation2/PhotoAxis Investigation2 verified en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Investigation2/PhotoAxis Investigation2 verified vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P05-final/PhotoAxis Perspective Final.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-review-0730/PhotoAxis Layer Review.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Preferences9-Final/PhotoAxis Preferences9-Final en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Preferences9-Final/PhotoAxis Preferences9-Final vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/UI7-Final/PhotoAxis UI7 Final vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/UI7-Final/PhotoAxis UI7 Final en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-20260924/PhotoAxis P03 QA.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P02-20260923/PhotoAxis QA Final.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P02-20260923/PhotoAxis QA Verified.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P02-20260922/PhotoAxis QA English.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P02-20260922/PhotoAxis QA.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P15/PhotoAxis P15 native vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P15/PhotoAxis P15 native en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-closeout/PhotoAxis Stage Review.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06/PhotoAxis Content QA.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 en final.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 en pointer-before-keyboard-fix.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 vi final.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 vi verified.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 en verified.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08/PhotoAxis P08 vi completed.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P04-final/PhotoAxis Crop Final.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P04-final/PhotoAxis Crop Before Input Fix.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P04-final/PhotoAxis Crop Before Ratio Guard.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P09/PhotoAxis P09 vi verified.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P09/PhotoAxis P09 vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P09/PhotoAxis P09 en verified.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P09/PhotoAxis P09 en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06-final/PhotoAxis Content Final.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P04-20260925/PhotoAxis Crop QA.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P07/PhotoAxis P07 vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P07/PhotoAxis P07 en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-closeout-final/PhotoAxis Stage Review.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Scan-Final-20261003/PhotoAxis Scan Final en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Scan-Final-20261003/PhotoAxis Scan Final vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/WORKSPACE5/PhotoAxis Workspace en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/WORKSPACE5/PhotoAxis Workspace vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/UI7-Verified/PhotoAxis UI7 Verified vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/UI7-Verified/PhotoAxis UI7 Verified en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8-Final/PhotoAxis OpenImage8 Final vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QA/OpenImage8-Final/PhotoAxis OpenImage8 Final en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-_pehi_4j/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-dvn3yvps/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-r2eunot4/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/BasicToolsQA/PhotoAxis QA build12 vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/BasicToolsQA/PhotoAxis QA build12 en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/BasicToolsQA/Final/PhotoAxis QA build12 vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/BasicToolsQA/Final/PhotoAxis QA build12 en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-x6q9c6wu/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-lgy4c2tb/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/save-format-20261011/QA22-final/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/save-format-20261011/QA22/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/save-format-20261011/ReadyToInstall/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-07-build14-id-photo/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-06-build13-unified-workspace/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/Deliverables/2026-10-06-build12-basic-tools/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-9igzwq09/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-6wuevsex/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/print-qa/PhotoAxis-Print-vi.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/print-qa/PhotoAxis-Print-en.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QAEssential20/vi/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/QAEssential20/en/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build15-before16-DC5D2926/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-12-210136-build23-interim-before-open23-final/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-08-224841-build18-before19/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-11-130434-build20-before-overflow-fix/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-11-183241-build20-before-tester21/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build15-preview-before-final-c34e9adc/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build17-before18-5CCE4C25/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-12-203812-build22-before-open23/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build16-before17-E87691F9/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build14-before15-8ea5797e/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-11-125337-build19-before20/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build13-before14-17055148/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-23whbmyp/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/UnifiedWorkspaceQA/PhotoAxis Unified EN.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/UnifiedWorkspaceQA/PhotoAxis Unified VI.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/performance-20261005/PhotoAxis Initial Delivery.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/performance-20261005/PhotoAxis Performance QA.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/performance-20261005/PhotoAxis Initial Performance QA.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/performance-20261005/isolated-memory/before/DerivedData/Build/Products/Release/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/performance-20261005/isolated-memory/after/DerivedData/Build/Products/Release/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-__mxz4h8/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-nq58wpzy/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester-20261011/QA21-en/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester-20261011/QA21-vi/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/tester-20261011/QA20/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-esza83lu/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/P13-local-a07jawdt/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/DerivedData/Build/Products/Release/PhotoAxis.app",
+      "returnCode": 1
+    },
+    {
+      "path": "$PHOTOAXIS_BUILDS/83990cd22abb/DerivedData/Build/Products/Debug/PhotoAxis.app",
+      "returnCode": 1
+    }
+  ],
+  "canonicalAppLaunchServicesRegistered": true,
+  "noApplicationLaunchOrUserSessionChanges": true,
+  "policy": "One verified installed PhotoAxis app. Temporary rollback allowed only during safe installation; remove rollback/QA/duplicate apps and obsolete packages after replacement verification. Preserve source, Git, documents, settings and historical evidence.",
+  "launchServicesFinalPaths": [
+    "/Applications/PhotoAxis.app"
+  ],
+  "launchServicesOnlyCanonicalApp": true,
+  "incompleteDebugRegistrationRemoved": true,
+  "spotlightPhotoAxisAppAndDMGPaths": [
+    "/Applications/PhotoAxis.app"
+  ],
+  "removedPackageTypes": {
+    "dmg": 33,
+    "sourceTarGz": 6,
+    "websitePreviewZip": 2
+  },
+  "publicReleaseReady": false,
+  "publicReadinessUnchanged": true,
+  "postCleanupScan": {
+    "appPaths": [
+      "/Applications/PhotoAxis.app"
+    ],
+    "packagePaths": [],
+    "scanErrors": [],
+    "photoAxisDefaultXcodeDerivedDataDirectories": [],
+    "roots": [
+      "$HOME/Library/Developer/PhotoAxisBuilds",
+      "$REPO/build",
+      "$REPO/.build",
+      "$REPO/.release-artifacts",
+      "$HOME/Downloads",
+      "$HOME/Desktop",
+      "$HOME/Applications",
+      "/Applications"
+    ],
+    "userFolderDepthLimit": 3,
+    "opaqueTestResultsAndFrameworksNotTraversed": true,
+    "temporaryFolderCheck": "Only PhotoAxis-named top-level entries in /private/tmp and current per-user TMPDIR; no matching directories remain. Unrelated temporary app/service folders not inspected."
+  },
+  "notes": "Nonzero unregister attempts did not block filesystem cleanup. Final LaunchServices and Spotlight contain only the canonical installed PhotoAxis; no global database reset. Receipt records historical artifacts removed by direct user authorization.",
+  "removedEmptyArtifactDirectories": [
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QAEssentialFinal20/vi",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QAEssentialFinal20/en",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QAEssentialFinal20",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QASettings19/vi",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QASettings19/en",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QASettings19",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/PhotoAxis-P13-LOCAL-UNSIGNED.xcarchive/Products/Applications",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/PhotoAxis-P13-LOCAL-UNSIGNED.xcarchive/Products",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/open-file-20261012/QA23",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P15-final",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06-en",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P10",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06-verified",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/Scan-20261003",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P05",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-finish-20260924",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P05-final",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-review-0730",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-20260924",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P02-20260923",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P02-20260922",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-closeout",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P08",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P04-final",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P09",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P06-final",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P04-20260925",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P07",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QA/P03-closeout-final",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/BasicToolsQA/Final",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/save-format-20261011/QA22-final",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/save-format-20261011/QA22",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/save-format-20261011/ReadyToInstall",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QAEssential20/vi",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/QAEssential20/en",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build15-before16-DC5D2926",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-12-210136-build23-interim-before-open23-final",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-08-224841-build18-before19",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-11-130434-build20-before-overflow-fix",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-11-183241-build20-before-tester21",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build15-preview-before-final-c34e9adc",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build17-before18-5CCE4C25",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-12-203812-build22-before-open23",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build16-before17-E87691F9",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build14-before15-8ea5797e",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-11-125337-build19-before20",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-07-build13-before14-17055148",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups/2026-10-11-210815-build21-before-save22",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/InstalledBackups",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/tester-20261011/QA21-en",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/tester-20261011/QA21-vi",
+    "$PHOTOAXIS_BUILDS/83990cd22abb/tester-20261011/QA20"
+  ]
+}

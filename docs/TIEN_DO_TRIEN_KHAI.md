@@ -1,3 +1,16 @@
+# Dọn phiên bản local — DONE, 10/11/2026
+
+Theo yêu cầu mới, **chỉ giữ PhotoAxis 1.0.0 (23) tại `/Applications/PhotoAxis.app`**. Đã xóa 158 app QA/review/backup/trung gian/trùng (gồm một bundle không hoàn chỉnh) và 41 gói cũ: 33 DMG, 6 source archive, 2 website preview ZIP. Tổng dung lượng tệp logic đã dọn 1.292.430.246 byte, không đồng nhất với dung lượng APFS vật lý được giải phóng. Không tạo build hoặc DMG mới.
+
+- Version/build, cây file/mode/symlink và strict signature của app giữ lại khớp receipt build 23 trước/sau; 41 hash bằng chứng Mở tệp lịch sử vẫn PASS. Scan local, Spotlight và LaunchServices chỉ còn app chính, không còn gói PhotoAxis trong phạm vi đã kiểm.
+- Giữ source/Git, tài liệu, fixture, log và xcresult. Không có process PhotoAxis khi dọn; không launch/quit/force quit hoặc tác động tài liệu/recovery/preferences.
+- **Quy tắc build sau:** kiểm thử và cài an toàn bản mới nhất vào Applications; backup chỉ tạm thời trong lúc thay, dọn khi bản mới được xác minh và chạy được. Sau bàn giao chỉ giữ app chính và, nếu có đóng gói, bộ cài hiện hành cùng source/checksum. Quy tắc mới thay yêu cầu giữ backup lâu dài; receipt lịch sử không cam kết binary/backup cũ còn tồn tại sau đợt này.
+- Đã cập nhật bối cảnh chung/hướng dẫn build và ghi nhớ theo yêu cầu. `releaseReady=false` giữ nguyên; không chạy lại test ứng dụng, không push, publish hoặc đổi website.
+
+[Báo cáo và quy tắc](bao-cao/DON_PHIEN_BAN_CU_2026-11-10.md) · [Receipt và danh sách đã xóa](bao-cao/bang-chung/CLEANUP-20261110/cleanup-receipt.json).
+
+---
+
 # Tối ưu mở tệp — build 23; kiểm 12/10, chốt 14/10/2026
 
 **DONE triển khai, đo trước/sau, kiểm hồi quy và cài PhotoAxis 1.0.0 (23) vào Applications.** `.paxis` chỉ giải mã JSON một lần; nguồn ảnh chỉ hash một lần. Cùng nội dung còn trong cache được dùng lại bitmap đã xác minh. Workspace mở ảnh có ba lần cập nhật thay vì năm và thấy trạng thái đã lưu ngay lần hiển thị đầu. Giữ cache 256 MiB, quota, type/EXIF/P3/alpha, CRC/SHA, cancellation, nguồn nhúng và Save đúng định dạng.
