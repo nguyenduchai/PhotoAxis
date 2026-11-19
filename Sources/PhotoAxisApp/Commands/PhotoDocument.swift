@@ -17,15 +17,12 @@ final class PhotoDocument: NSDocument {
     var linkedProportions = true
     var importInProgress = false
     var lifecycleLocked = false
-    var investigationSession: InvestigationSession?
-    /// Opening checkpoint for direct before/after review. COW data stays separate
-    /// from History pruning and is released with the tab.
-    private(set) var analysisBaseline: ProjectSnapshot?
-    func retainAnalysisBaseline() { if analysisBaseline == nil { analysisBaseline = snapshot() } }
-    var auditFailed: ((String) -> Void)?
-    var investigationUnavailable: Bool { model.investigation != nil && investigationSession == nil }
-    var isInteractionLocked: Bool { importInProgress || lifecycleLocked || investigationUnavailable }
+    var isInteractionLocked: Bool { importInProgress || lifecycleLocked }
     var changed: (() -> Void)?
+    /// Pointer-rate updates that only change pixels (each brush point). When set, the host
+    /// redraws the canvas only; panels refresh once the gesture commits via `changed`.
+    var canvasChanged: (() -> Void)?
+    func notifyCanvas() { if let canvasChanged { canvasChanged() } else { changed?() } }
     var saveFormat: DocumentFileFormat = .project
     var saveFileRevision: FileSaveRevision?
     var foreground:RGBAColor = .black
@@ -103,23 +100,16 @@ final class PhotoDocument: NSDocument {
     func perform(_ command: DocumentCommand, _ operation: (inout PhotoDocumentModel) throws -> Void) throws {
         guard !hasSession, !isInteractionLocked else { throw DocumentError.activeSession }
         var next = model; try operation(&next)
-        guard commit(next, command: command) else { if next != model { throw InvestigationError.auditUnavailable }; return }
+        commit(next, command: command)
     }
     @discardableResult func commit(_ next: PhotoDocumentModel, command: DocumentCommand) -> Bool {
         var newHistory = history
         guard newHistory.record(next, command: command, sourceBytes: assets.mapValues { $0.data.count }) else { return true }
-        if model.investigation != nil {
-            do {
-                guard let investigationSession else { throw InvestigationError.missingCase }
-                try investigationSession.record(command.rawValue, before: model, after: next, assets: assets)
-            } catch { auditFailed?(localization.text((error as? InvestigationError)?.localizationKey ?? "investigation.error.auditUnavailable")); return false }
-        }
         history = newHistory
         model = next; validateSelection(); reclaimAssets(); rebuildUndo(); changed?()
         return true
     }
     func place(_ asset: EmbeddedImage, recordHistory: Bool = true) throws {
-        guard model.investigation == nil else { throw InvestigationError.protectedDestination }
         guard !hasSession else { throw DocumentError.activeSession }
         var next = model
         let id = try next.place(asset.descriptor, name: asset.name, above: selectedLayerID)
@@ -212,16 +202,6 @@ final class PhotoDocument: NSDocument {
             MainActor.assumeIsolated {
                 document.registerRestore(to: from, from: index, command: command)
                 if !document.rebuildingUndo {
-                    if document.model.investigation != nil {
-                        do {
-                            guard let session = document.investigationSession else { throw InvestigationError.missingCase }
-                            let next = index == 0 ? document.history.base : document.history.entries[index - 1].after
-                            try session.record(index < document.history.cursor ? "undo" : "redo", before: document.model, after: next, assets: document.assets)
-                        } catch {
-                            document.auditFailed?(document.localization.text((error as? InvestigationError)?.localizationKey ?? "investigation.error.auditUnavailable"))
-                            DispatchQueue.main.async { document.rebuildUndo() }; return
-                        }
-                    }
                     document.history.select(index); document.model = document.history.current
                     document.validateSelection(); document.changed?()
                 }

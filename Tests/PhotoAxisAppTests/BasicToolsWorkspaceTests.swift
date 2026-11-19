@@ -16,24 +16,24 @@ import PhotoAxisCore
             c.changed = { [weak host,weak c] in if let c { host?.workspaceView.refreshDocuments(c) } }
             host.showWindow(nil); host.window!.setFrame(NSRect(x:30,y:30,width:1100,height:700),display:true); host.reloadLayout(); host.workspaceView.refreshDocuments(c)
             let sidebar = host.workspaceView.sidebar
-            XCTAssertEqual(sidebar.inspectorTabs.segmentCount,3); XCTAssertFalse(sidebar.adjustmentControls.isHidden); XCTAssertTrue(sidebar.layerList.isHidden)
+            // Properties (top) and Layers (bottom) are visible together; the bottom tabs switch Layers | History.
+            XCTAssertEqual(sidebar.inspectorTabs.segmentCount,2); XCTAssertFalse(sidebar.adjustmentControls.isHidden); XCTAssertFalse(sidebar.layerList.isHidden)
+            XCTAssertLessThanOrEqual(sidebar.adjustmentControls.frame.maxY,sidebar.splitter.frame.minY+1)
+            XCTAssertGreaterThanOrEqual(sidebar.layerList.frame.minY,sidebar.splitter.frame.maxY)
             sidebar.inspectorTabs.selectedSegment = 1; sidebar.changeInspector(); host.workspaceView.layoutSubtreeIfNeeded()
-            XCTAssertFalse(sidebar.layerList.isHidden); XCTAssertTrue(sidebar.adjustmentControls.isHidden)
+            XCTAssertFalse(sidebar.historyList.isHidden); XCTAssertTrue(sidebar.layerList.isHidden); XCTAssertFalse(sidebar.adjustmentControls.isHidden)
             let beforeNavigation = d.model, state = d.history.stateID
             host.reloadLayout()
-            XCTAssertEqual(sidebar.inspectorTabs.selectedSegment,1)
-            XCTAssertEqual(sidebar.inspectorTabs.segmentCount,3); XCTAssertFalse(sidebar.layerList.isHidden)
-            XCTAssertTrue(sidebar.adjustmentControls.isHidden)
-            sidebar.inspectorTabs.selectedSegment = 2; sidebar.changeInspector(); host.reloadLayout()
-            XCTAssertEqual(sidebar.inspectorTabs.selectedSegment,2)
-            XCTAssertFalse(sidebar.historyList.isHidden); XCTAssertTrue(sidebar.layerList.isHidden)
-            XCTAssertTrue(sidebar.colorControls.isHidden); XCTAssertFalse(sidebar.collapseButton.isHidden)
+            XCTAssertEqual(sidebar.inspectorTabs.selectedSegment,1); XCTAssertFalse(sidebar.historyList.isHidden)
+            // Colour controls moved to the tools-rail popover.
+            XCTAssertFalse(sidebar.colorControls.isDescendant(of:sidebar)); XCTAssertTrue(host.workspaceView.tools.colorsButton.isEnabled)
+            XCTAssertFalse(sidebar.collapseButton.isHidden)
             sidebar.collapseButton.performClick(nil); XCTAssertTrue(prefs.layout.panelCollapsed)
             host.togglePanel(); XCTAssertFalse(prefs.layout.panelCollapsed)
-            XCTAssertEqual(sidebar.inspectorTabs.selectedSegment,2)
+            XCTAssertEqual(sidebar.inspectorTabs.selectedSegment,1)
             sidebar.inspectorTabs.selectedSegment = 0; sidebar.changeInspector(); host.workspaceView.layoutSubtreeIfNeeded()
             XCTAssertEqual(d.model,beforeNavigation); XCTAssertEqual(d.history.stateID,state)
-            XCTAssertFalse(sidebar.adjustmentControls.isHidden); XCTAssertTrue(sidebar.layerList.isHidden)
+            XCTAssertFalse(sidebar.adjustmentControls.isHidden); XCTAssertFalse(sidebar.layerList.isHidden)
             for width in [260.0,300,420] {
                 var layout = prefs.layout; layout.panelWidth = width; prefs.layout = layout; host.reloadLayout()
                 XCTAssertTrue(sidebar.bounds.contains(sidebar.collapseButton.frame))

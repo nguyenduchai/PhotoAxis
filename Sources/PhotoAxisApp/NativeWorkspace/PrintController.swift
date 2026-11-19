@@ -47,13 +47,13 @@ import PhotoAxisCore
         gapField.stringValue = DocumentNumber.format(defaults.gapMM, language: Locale.current.identifier)
         let controls: [(String, NSControl)] = [("print.paper", paper), ("print.orientation", orientation), ("print.sizing", sizing), ("print.widthCM", widthField),
                                                ("print.imagesPerPage", countField), ("print.marginMM", marginField), ("print.gapMM", gapField)]
-        for (index, pair) in controls.enumerated() {
-            let y = 28 + index * 45
-            let label = WorkspaceStyle.label(localization.text(pair.0)); label.frame = NSRect(x: 360, y: y, width: 178, height: 32); root.addSubview(label)
-            pair.1.frame = NSRect(x: 540, y: y - 2, width: 180, height: 28); pair.1.setAccessibilityLabel(localization.text(pair.0)); pair.1.identifier = .init(pair.0); root.addSubview(pair.1)
+        for pair in controls {
+            pair.1.setAccessibilityLabel(localization.text(pair.0)); pair.1.identifier = .init(pair.0)
             if let field = pair.1 as? NSTextField { field.delegate = self }
             else { pair.1.target = self; pair.1.action = #selector(layoutChanged) }
         }
+        let grid = WorkspaceStyle.formGrid(controls.map { (localization.text($0.0), $0.1) }, controlWidth: 180, rowSpacing: 17)
+        grid.frame = NSRect(x: 360, y: 26, width: 360, height: CGFloat(controls.count) * 45 - 17); root.addSubview(grid)
         marks.title = localization.text("print.cropMarks"); marks.frame = NSRect(x: 360, y: 350, width: 360, height: 26)
         marks.target = self; marks.action = #selector(layoutChanged); root.addSubview(marks)
         let help = NSTextField(wrappingLabelWithString: localization.text("print.help")); help.frame = NSRect(x: 360, y: 387, width: 360, height: 55)
@@ -117,7 +117,8 @@ import PhotoAxisCore
                 if let settings = try? settings(), settings.imagesPerPage > 1, settings.cropMarks, settings.gapMM < layout.gapMM {
                     notice.stringValue += "\n" + String(format: localization.text("print.markGap"), layout.gapMM)
                 }
-                if layout.effectivePPI < 150 { notice.stringValue += "\n" + localization.text("print.lowResolution") }
+                // Low effective resolution is the one print problem the user can still fix; make it stand out.
+                if layout.effectivePPI < 150 { notice.stringValue += "\n⚠︎ " + localization.text("print.lowResolution"); notice.textColor = .systemOrange }
             }
         } catch {
             preview.layout = nil; printButton.isEnabled = false; pdfButton.isEnabled = false

@@ -2,6 +2,7 @@ import Foundation
 
 public struct LayerBounds: Equatable, Sendable {
     public let x, y, width, height: Double
+    public init(x: Double, y: Double, width: Double, height: Double) { self.x = x; self.y = y; self.width = width; self.height = height }
     public var center: Point2D { .init(x: x + width / 2, y: y + height / 2) }
     public func contains(_ point: Point2D) -> Bool { point.x >= x && point.x <= x + width && point.y >= y && point.y <= y + height }
     public var corners: [Point2D] { [.init(x: x,y: y), .init(x: x+width,y: y), .init(x: x+width,y: y+height), .init(x: x,y: y+height)] }

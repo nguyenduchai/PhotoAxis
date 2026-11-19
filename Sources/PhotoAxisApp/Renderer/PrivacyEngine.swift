@@ -65,7 +65,7 @@ actor PrivacyEngine {
             try Task.checkCancellation(); try region.validate(in: CanvasSize(width: image.width, height: image.height))
             if style == .cover { return PrivacyPatch(region: region, asset: nil) }
             let output = try patch(image: image, region: region, style: style, strength: strength)
-            let bytes = try InvestigationSharing.pngBytes(output, ppi: ppi)
+            let bytes = try ImageFiles.pngBytes(output, ppi: ppi)
             let source = SourceDescriptor(id: ImagePipeline.digest(bytes), size: try CanvasSize(width: region.width, height: region.height))
             return PrivacyPatch(region: region, asset: EmbeddedImage(descriptor: source, data: bytes, name: style.rawValue, ppi: ppi, convertedToSDR: false))
         }

@@ -1,4 +1,10 @@
-# Tồn đọng hiện tại — tối ưu Mở build 23; chốt 14/10/2026
+# Tồn đọng hiện tại — build 25, 19/11/2026
+
+- **Cài local build 25 — DONE:** thay build 24 theo cùng quy trình; chỉ còn một app. [Receipt](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build25.json).
+- **Cài local build 24 — lịch sử:** version/build/cây file/strict signature khớp Release; mở từ Applications và thoát bình thường; chỉ còn một app. [Receipt](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build24.json).
+- **Còn mở từ đợt đánh giá:** độ trễ phần cứng chuột/bút thật cần người vẽ tay; hiện tượng mất kéo ngay sau bấm nút chỉ tái hiện bằng sự kiện tổng hợp (xem báo cáo mục 10); chưa in ra máy in vật lý; mã nguồn chưa commit.
+
+## Lịch sử — tối ưu Mở build 23; chốt 14/10/2026
 
 Giảm xử lý lặp trong Mở ảnh/.paxis, giữ validation và giới hạn cache. Release 23 đã cài, native mở/alpha/layers/Save PASS trong phạm vi đã kiểm 12/10. Full Debug 341=332 PASS / 0 FAIL / 9 SKIP; hai Release benchmark PASS, unique 334 PASS / 0 FAIL / 7 SKIP. [Báo cáo](bao-cao/TOI_UU_MO_TEP_2026-10-12.md).
 

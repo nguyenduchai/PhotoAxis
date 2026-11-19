@@ -1,3 +1,17 @@
+# PhotoAxis 1.0.0 (25) — Bảng ảnh, 19/11/2026
+
+Ảnh trên trang Bảng ảnh/PDF tựa vào đáy ô, nằm ngay trên chú thích của nó, thay vì căn giữa và để một khoảng trống lớn; các chú thích cùng hàng thẳng một dòng. Danh sách ảnh hiện 2 dòng căn giữa: tên tệp và chú thích (hoặc kích thước px). Đã kiểm với ảnh và PDF thật, panel 300/420 pt, sáng/tối, VI/EN. check.sh: Core 25/25, App 256 = 246 PASS / 10 SKIP / 0 FAIL; benchmark 6/6. Release 25 đã cài và mở từ Applications, chỉ còn một app. Chưa commit; `releaseReady=false`. [Báo cáo mục 13](bao-cao/DANH_GIA_GIAO_DIEN_THUAT_TOAN_2026-11-12.md) · [Receipt cài 25](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build25.json).
+
+---
+
+# PhotoAxis 1.0.0 (24) — đánh giá giao diện và thuật toán, 12–19/11/2026
+
+Hiệu năng (Release): nét cọ đang vẽ 4.838 → ≈ 10 ms nhờ cache nét tăng dần; 300 nét ấm 354 → ≈ 24 ms và pan 382 → ≈ 11 ms nhờ bake lớp vẽ (half-float tuyến tính, theo vùng nhìn thấy khi zoom lớn); Curves ở 100 % 1.674 → ≈ 20–27 ms; thumbnail 44 → 17–23 ms. Độ trễ sự kiện nhập → khung trên app thật: trung vị 37,1 ms, p95 45,7 ms, ≈ 60 fps. Giao diện: panel phải Thuộc tính trên/Lớp–Lịch sử dưới với thanh chia, chiều cao danh sách theo số hàng; màu tách ra popover; nút chọn có tô màu nhấn; theme và nền canvas tự theo hệ thống; Điều chỉnh chia 4 nhóm thu gọn; histogram trong Curves; tiện ích có nút chính rõ, chỉ hiện điều khiển áp dụng được và hàng nút tự xếp dọc khi hẹp; Xuất thêm HEIC và ước tính dung lượng; In cảnh báo PPI thấp. OCR đọc theo hàng có dung sai. Gỡ mô-đun Điều tra; `.paxis` v2 có liên kết hồ sơ vẫn mở được và lưu lại thành v1.
+
+check.sh: Core 25/25, App 255 ca = 245 PASS / 10 SKIP / 0 FAIL, 0 cảnh báo constraint; benchmark 6/6. Release 24 đã cài và mở từ Applications; backup tạm build 23 và bản trùng đã dọn theo quy tắc một app. Ad-hoc local, chưa commit; `releaseReady=false`, chưa DMG24/push/deploy. [Báo cáo](bao-cao/DANH_GIA_GIAO_DIEN_THUAT_TOAN_2026-11-12.md) · [Receipt cài 24](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build24.json).
+
+---
+
 # PhotoAxis 1.0.0 (23) — tối ưu Mở tệp
 
 Kiểm/cài 12/10/2026; đối chiếu và chốt 14/10/2026. Mở `.paxis` tái sử dụng schema đã kiểm thay vì giải mã JSON hai lần; nguồn ảnh hash một lần và dùng lại bitmap đã xác minh nếu cùng bytes còn trong cache. Giảm cập nhật workspace; trạng thái Saved đúng ngay lần hiển thị đầu. Giữ type/EXIF/P3/alpha/quota/CRC/SHA/cancellation/nguồn nhúng và Save đúng định dạng. Sửa thêm cache provenance, ca hồi quy FAIL-before/PASS-after đã lưu.

@@ -135,7 +135,7 @@ import PhotoAxisCore
         XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))
     }
     func testPhotoSheetPrintsAllPagesThroughNativePDFOperation() throws {
-        let data = try InvestigationSharing.pngBytes(image(), ppi: 300)
+        let data = try ImageFiles.pngBytes(image(), ppi: 300)
         let pixels = try CanvasSize(width: 60, height: 80)
         let entries = (1...3).map { PhotoSheetEntry(name: "Synthetic \($0)", pixels: pixels, data: data, caption: "Caption \($0)") }
         var settings = PhotoSheetSettings(); settings.perPage = 1; settings.title = "Print fixture"
@@ -158,7 +158,7 @@ import PhotoAxisCore
         XCTAssertThrowsError(try PhotoSheetPrinting(data: Data(), settings: PhotoSheetSettings(), title: "Invalid"))
     }
     func testPhotoSheetCompletionDistinguishesSavedPDFPrinterSubmissionAndCancellation() throws {
-        let bytes = try InvestigationSharing.pngBytes(image(), ppi: 300)
+        let bytes = try ImageFiles.pngBytes(image(), ppi: 300)
         let entry = PhotoSheetEntry(name: "Status fixture", pixels: try CanvasSize(width: 60, height: 80), data: bytes)
         let settings = PhotoSheetSettings()
         let printing = try PhotoSheetPrinting(data: PhotoSheetEngine.pdf(entries: [entry], settings: settings, language: "en"), settings: settings, title: "Status")
@@ -179,8 +179,8 @@ import PhotoAxisCore
     }
     func testOnlyVisibleCompositeIsPrintedAndSnapshotDoesNotChange() async throws {
         let doc = PhotoDocument(model: try PhotoDocumentModel(name: "Print privacy fixture", canvas: CanvasSize(width: 60, height: 80), ppi: 300), localization: L10n(choice: .english))
-        let original = ImagePipeline.digest(try InvestigationSharing.pngBytes(image(), ppi: 300))
-        let asset = EmbeddedImage(descriptor: .init(id: original, size: doc.model.canvas), data: try InvestigationSharing.pngBytes(image(), ppi: 300), name: "Original hidden.png", ppi: 300, convertedToSDR: false)
+        let original = ImagePipeline.digest(try ImageFiles.pngBytes(image(), ppi: 300))
+        let asset = EmbeddedImage(descriptor: .init(id: original, size: doc.model.canvas), data: try ImageFiles.pngBytes(image(), ppi: 300), name: "Original hidden.png", ppi: 300, convertedToSDR: false)
         try doc.place(asset, recordHistory: false)
         try doc.perform(.visibility) { try $0.setVisibility(doc.selectedLayerID!, false) }
         let before = doc.snapshot(), pipeline = ImagePipeline()

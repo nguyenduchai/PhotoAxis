@@ -220,7 +220,8 @@ import PhotoAxisCore
             XCTAssertNil(d.contentSession);XCTAssertEqual(d.history.entries.count,count)
             root.sidebar.inspectorTabs.selectedSegment=1;root.sidebar.changeInspector()
             root.canvas.contentEditing.edit(f.shape);root.layoutSubtreeIfNeeded()
-            XCTAssertEqual(root.sidebar.inspectorTabs.selectedSegment,0)
+            // Properties are always visible above the list; focusing them keeps the list tab.
+            XCTAssertEqual(root.sidebar.inspectorTabs.selectedSegment,1);XCTAssertFalse(root.sidebar.contentControls.isHidden)
             XCTAssertTrue(controls.propertiesEditor.isHidden)
             XCTAssertTrue(controller.window?.firstResponder===controls.width.currentEditor())
             XCTAssertTrue(NSApp.sendAction(root.optionsBar.cancelButton.action!,to:root.optionsBar.cancelButton.target,from:root.optionsBar.cancelButton))

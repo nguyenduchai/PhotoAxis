@@ -53,7 +53,7 @@ extension PhotoDocument {
     }
     func extendPaint(to point: Point2D) throws {
         guard var state = paintSession else { throw DocumentError.activeSession }
-        if state.isMask { try extendMaskPaint(to:point,state:&state);paintSession=state;changed?();return }
+        if state.isMask { try extendMaskPaint(to:point,state:&state);paintSession=state;notifyCanvas();return }
         if let last = state.stroke.points.last, hypot(last.x-point.x,last.y-point.y) < 0.25 { return }
         var stroke = state.stroke; stroke.points.append(point)
         var candidate = state.original
@@ -61,7 +61,7 @@ extension PhotoDocument {
         if id != state.layerID, let content = candidate.layer(id)?.content {
             candidate = state.candidate; try candidate.setContent(state.layerID,content)
         }
-        state.stroke = stroke; state.candidate = candidate; paintSession = state; changed?()
+        state.stroke = stroke; state.candidate = candidate; paintSession = state; notifyCanvas()
     }
     func finishPaint() {
         guard let state = paintSession else { return }

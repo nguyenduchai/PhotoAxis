@@ -46,7 +46,7 @@ final class PresentationMeasurementTests: XCTestCase {
         let size = try CanvasSize(width: 240, height: 160), c = try ContentRasterizer.context(size)
         c.setFillColor(ContentRasterizer.color(.white)); c.fill(CGRect(x: 0, y: 0, width: 240, height: 160))
         c.setFillColor(ContentRasterizer.color(.black)); c.fill(CGRect(x: 10, y: 20, width: 60, height: 30))
-        let asset = try await pipeline.prepare(.clipboard(InvestigationSharing.pngBytes(XCTUnwrap(c.makeImage()), ppi: 72), name: "Fixture"), budget: ImportBudget())
+        let asset = try await pipeline.prepare(.clipboard(ImageFiles.pngBytes(XCTUnwrap(c.makeImage()), ppi: 72), name: "Fixture"), budget: ImportBudget())
         var model = try PhotoDocumentModel(name: "Performance", canvas: size, ppi: 72)
         _ = try model.place(asset.descriptor, name: "Source", above: nil)
         _ = try model.insertContent(.text(ContentRasterizer.measured(TextContent(text: "Tiếng Việt", fontName: "Helvetica", fontSize: 22, color: .black))), name: "Text", transform: LayerGeometry.translation(x: 85, y: 25), above: model.layers.last?.id)
@@ -171,7 +171,7 @@ final class PresentationMeasurementTests: XCTestCase {
     func testSheetCaptionChangesReuseImagesButExportRemainsFullResolution() async throws {
         let p = ImagePipeline(); let (model, assets) = try await fixture(p)
         let image = try await p.renderDocument(model: model, assets: assets)
-        var entries = [PhotoSheetEntry(name: "Fixture", pixels: model.canvas, data: try InvestigationSharing.pngBytes(image, ppi: 72))]
+        var entries = [PhotoSheetEntry(name: "Fixture", pixels: model.canvas, data: try ImageFiles.pngBytes(image, ppi: 72))]
         let renderer = PhotoSheetPreviewRenderer(), settings = PhotoSheetSettings()
         _ = try await renderer.page(entries: entries, settings: settings, index: 0, language: "vi")
         let count = await renderer.decodeCount; entries[0].caption = "Chú thích được cập nhật"

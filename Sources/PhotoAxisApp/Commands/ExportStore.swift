@@ -8,7 +8,9 @@ actor ExportStore {
     init(pipeline: ImagePipeline) { self.pipeline = pipeline }
     func write(_ snapshot: ProjectSnapshot, options: ExportOptions, to url: URL,
                beforeCommit: @Sendable () throws -> Void = {}) async throws {
-        try await write(snapshot,options:options,type:options.format == .png ? .png:.jpeg,iccFormat:options.format,to:url,beforeCommit:beforeCommit)
+        let type: UTType = switch options.format { case .png: .png; case .jpeg: .jpeg; case .heic: .heic }
+        // HEIC carries its colour profile in the container; PNG/JPEG get an explicit ICC payload.
+        try await write(snapshot,options:options,type:type,iccFormat:options.format == .heic ? nil : options.format,to:url,beforeCommit:beforeCommit)
     }
     func saveImage(_ snapshot: ProjectSnapshot, format: DocumentFileFormat, quality: Int, to url: URL,
                    beforeCommit: @Sendable () throws -> Void = {}) async throws {

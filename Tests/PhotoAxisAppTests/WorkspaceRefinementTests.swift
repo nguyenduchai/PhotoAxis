@@ -111,8 +111,11 @@ import PhotoAxisCore
             var collapses = 0; sidebar.collapse = { collapses += 1 }
             for (i,button) in sidebar.pageButtons.enumerated() {
                 XCTAssertFalse(button.isHidden); XCTAssertTrue(sidebar.bounds.contains(button.frame))
-                let textWidth = (button.title as NSString).size(withAttributes:[.font:button.font!]).width
-                XCTAssertLessThan(textWidth+32,button.frame.width)
+                // Equal icon-only mode buttons; the title is the tooltip and accessibility label.
+                XCTAssertEqual(button.imagePosition,.imageOnly); XCTAssertGreaterThanOrEqual(button.frame.width,28)
+                XCTAssertTrue(button.toolTip?.hasPrefix(button.title) == true); XCTAssertEqual(button.accessibilityLabel(),button.title)
+                XCTAssertEqual(button.frame.width,sidebar.pageButtons[0].frame.width,accuracy:0.5)
+                XCTAssertFalse(button.frame.intersects(sidebar.collapseButton.frame))
                 button.performClick(nil); XCTAssertEqual(sidebar.selectedPage,i)
                 XCTAssertEqual(button.state,.on)
                 for (j,page) in pages.enumerated() { XCTAssertEqual(page.isHidden,i != j+1) }
@@ -134,7 +137,7 @@ import PhotoAxisCore
             for i in 0..<SettingsCategory.allCases.count { settings.selectCategory(i); settings.window!.contentView!.layoutSubtreeIfNeeded() }
             settings.rulers.state = .off; settings.rulerUnits.selectItem(at:3); settings.changeWorkspace()
             XCTAssertFalse(preferences.layout.rulersVisible); XCTAssertEqual(preferences.rulerUnit,.inches)
-            settings.canvasBackground.selectItem(at:2); settings.transparency.state = .off; settings.changeCanvas()
+            settings.canvasBackground.selectItem(at:3); settings.transparency.state = .off; settings.changeCanvas()
             XCTAssertEqual(preferences.canvasAppearance.background,.light); XCTAssertFalse(settings.gridSizes.isEnabled)
             XCTAssertEqual(changes,2)
         }

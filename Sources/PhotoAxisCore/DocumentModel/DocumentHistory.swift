@@ -52,10 +52,13 @@ public struct DocumentHistory: Sendable {
             let extra = history.retainedSourceIDs.subtracting(common)
             return history.entries.reduce(0) { $0 + $1.metadataBytes } + extra.reduce(0) { $0 + (sourceBytes[$1] ?? 0) }
         }
-        while !entries.isEmpty && (entries.count > max(0, maximumSteps) || bytes(self) > max(0, maximumBytes)) {
+        // Recompute the byte total only after a removal (it was evaluated on every loop test).
+        var total = bytes(self)
+        while !entries.isEmpty && (entries.count > max(0, maximumSteps) || total > max(0, maximumBytes)) {
             let removed = entries.removeFirst(); base = removed.after; baseID = removed.afterID; cursor -= 1
+            total = bytes(self)
         }
-        retainedBytes = bytes(self); return true
+        retainedBytes = total; return true
     }
     private static func cost(_ model: PhotoDocumentModel) -> Int {
         512 + model.name.utf8.count + model.sources.count * 192 + model.layers.reduce(0) { total, layer in

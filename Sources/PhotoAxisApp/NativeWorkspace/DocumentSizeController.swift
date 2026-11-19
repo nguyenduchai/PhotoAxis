@@ -69,7 +69,7 @@ final class DocumentSizeController:NSWindowController,NSTextFieldDelegate {
     @objc func confirm() {
         validate(); guard apply.isEnabled else { return }
         photoDocument.applySession()
-        guard photoDocument.geometrySession == nil else { notice.textColor = .systemRed; notice.stringValue = localization.text("investigation.error.auditUnavailable"); return }
+        guard photoDocument.geometrySession == nil else { notice.textColor = .systemRed; notice.stringValue = localization.text("utility.finishDraft"); return }
         end()
     }
     @objc func cancel() { photoDocument.cancelSession(); end() }

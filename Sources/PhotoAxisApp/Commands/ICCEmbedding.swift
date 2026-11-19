@@ -9,7 +9,11 @@ enum ICCEmbedding {
     static func attachSRGB(to data: Data, format: ExportFormat) throws -> Data {
         guard let space = CGColorSpace(name:CGColorSpace.sRGB), let raw = space.copyICCData() else { throw CocoaError(.fileWriteUnknown) }
         let profile = raw as Data
-        return try format == .png ? png(data,profile:profile) : jpeg(data,profile:profile)
+        switch format {
+        case .png: return try png(data,profile:profile)
+        case .jpeg: return try jpeg(data,profile:profile)
+        case .heic: return data  // the HEIF container already references the sRGB profile
+        }
     }
     private static func png(_ data: Data, profile: Data) throws -> Data {
         guard data.starts(with:[137,80,78,71,13,10,26,10]) else { throw CocoaError(.fileWriteUnknown) }

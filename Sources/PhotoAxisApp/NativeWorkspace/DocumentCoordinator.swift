@@ -11,13 +11,14 @@ final class DocumentCoordinator {
     private(set) var activeID: UUID?
     var active: PhotoDocument? { documents.first { $0.model.id == activeID } }
     var changed: (() -> Void)?
+    /// Canvas-only refresh for pointer-rate pixel changes; nil falls back to `changed`.
+    var canvasChanged: (() -> Void)?
     var progressChanged: ((String?) -> Void)?
     var report: ((String) -> Void)?
     var confirmResize: ((ImageImportError) -> Bool)?
-    var investigationSessionFor: ((InvestigationReference) -> InvestigationSession?)?
-    var protectInvestigationDestination: ((URL) throws -> Void)?
+    /// Refuses destinations inside an old `.paxcase` archive (former investigation cases).
+    var protectDestination: ((URL) throws -> Void)? = DocumentCoordinator.protectLegacyDestination
     private let preferences: WorkspacePreferences?
-    private let opensLegacyProjectsAsCopies: Bool
     let pipeline: ImagePipeline
     let utilityPipeline: ImagePipeline
     let backgroundPipeline: ImagePipeline
@@ -38,8 +39,7 @@ final class DocumentCoordinator {
     private(set) var importTask: Task<Void, Never>?
     private var importID: UUID?
     var isImporting: Bool { importTask != nil }
-    init(localization: L10n, pipeline: ImagePipeline = ImagePipeline(), recoveryRoot: URL? = nil, preferences: WorkspacePreferences? = nil, opensLegacyProjectsAsCopies: Bool = false) {
-        self.opensLegacyProjectsAsCopies = opensLegacyProjectsAsCopies
+    init(localization: L10n, pipeline: ImagePipeline = ImagePipeline(), recoveryRoot: URL? = nil, preferences: WorkspacePreferences? = nil) {
         self.preferences = preferences
         self.localization = localization; self.pipeline = pipeline
         utilityPipeline = ImagePipeline(decodedCacheLimit: 128 * 1024 * 1024, renderResources: pipeline.renderResources)
@@ -47,15 +47,14 @@ final class DocumentCoordinator {
         projectStore = ProjectStore(pipeline:backgroundPipeline)
         exportStore = ExportStore(pipeline:backgroundPipeline)
         recoveryStore = RecoveryStore(root:recoveryRoot ?? RecoveryStore.defaultRoot,pipeline:backgroundPipeline)
-        if opensLegacyProjectsAsCopies { protectInvestigationDestination = Self.protectLegacyDestination }
     }
-    /// Production no longer manages cases. Never write into an old case archive,
-    /// including a destination reached through a symlink.
-    static func protectLegacyDestination(_ destination: URL) throws {
+    /// Cases are no longer supported. Never write into an old case archive, including a
+    /// destination reached through a symlink.
+    nonisolated static func protectLegacyDestination(_ destination: URL) throws {
         func inspect(_ value: URL) throws {
             var path = value
             while path.path != "/" {
-                guard path.pathExtension.lowercased() != "paxcase" else { throw InvestigationError.protectedDestination }
+                guard path.pathExtension.lowercased() != "paxcase" else { throw UtilityError.protectedDestination }
                 path.deleteLastPathComponent()
             }
         }
@@ -71,18 +70,18 @@ final class DocumentCoordinator {
         try inspect(resolved)
     }
 
-    private func ordinaryCopy(_ snapshot: ProjectSnapshot) -> ProjectSnapshot {
-        guard opensLegacyProjectsAsCopies, snapshot.model.investigation != nil else { return snapshot }
-        var model = snapshot.model; model.investigation = nil
-        return ProjectSnapshot(model: model, assets: snapshot.assets, stateID: snapshot.stateID)
-    }
+    /// A project inside an old `.paxcase` opens as an unsaved copy, so a later Save asks
+    /// for a new location instead of writing into the archive.
+    nonisolated static func isInsideLegacyCase(_ url: URL) -> Bool { (try? protectLegacyDestination(url)) == nil }
 
     func add(_ document: PhotoDocument) throws {
         guard documents.count < DocumentLimits.maximumDocuments else { throw CocoaError(.validationMultipleErrors) }
-        if !opensLegacyProjectsAsCopies { document.retainAnalysisBaseline() }
         if let preferences { document.brushSettings = preferences.brushDefaults; document.initialZoom = preferences.initialZoom }
         document.changed = { [weak self] in self?.changed?() }
-        document.auditFailed = { [weak self] in self?.report?($0) }
+        document.canvasChanged = { [weak self, weak document] in
+            guard let self, let canvasChanged, let document, document === active else { self?.changed?(); return }
+            canvasChanged()
+        }
         documents.append(document)
         select(document.model.id)
     }
@@ -144,12 +143,9 @@ final class DocumentCoordinator {
     func openRecovered(_ entry:RecoveryEntry) async -> Bool {
         guard documents.count < DocumentLimits.maximumDocuments, !documents.contains(where:{$0.model.id == entry.id}) else { report?(localization.text("recovery.alreadyOpen")); return false }
         do {
-            var snapshot = ordinaryCopy(try await recoveryStore.open(entry))
-            let session = snapshot.model.investigation.flatMap { investigationSessionFor?($0) }
-            if let session { snapshot = try await session.store.openSnapshot(session.itemID, projects: projectStore) }
-            let document = PhotoDocument(loaded:snapshot,url:nil,localization:localization); document.investigationSession = session
+            let snapshot = try await recoveryStore.open(entry)
+            let document = PhotoDocument(loaded:snapshot,url:nil,localization:localization)
             try add(document)
-            if document.investigationUnavailable { report?(localization.text("investigation.error.missingCase")) }
             recoveredStates[entry.id] = snapshot.stateID; return true
         } catch { recoveryFailure(error); return false }
     }
@@ -198,15 +194,6 @@ final class DocumentCoordinator {
         // can still cancel it. Never close underneath a SavePanel.
         if let projectTask { _ = await projectTask.value }
         for document in targets { guard await mayClose(document) else { return false } }
-        var groups: [ObjectIdentifier: (InvestigationCaseStore, [UUID])] = [:]
-        for document in targets where document.isDocumentEdited {
-            if let session = document.investigationSession {
-                let key = ObjectIdentifier(session.store)
-                var group = groups[key] ?? (session.store, []); group.1.append(session.itemID); groups[key] = group
-            }
-        }
-        do { for group in groups.values { try group.0.discardMany(group.1) } }
-        catch { report?(localization.text("investigation.error.auditUnavailable")); return false }
         // Don't Save cleanup happens only after ALL decisions have succeeded.
         for document in targets {
             do { try await recoveryStore.discard(document.model.id); recoveredStates[document.model.id] = nil }
@@ -219,15 +206,9 @@ final class DocumentCoordinator {
     func cancelImport() { projectTask?.cancel(); documents.forEach { $0.importInProgress = false }; importID = nil; importTask?.cancel(); importTask = nil; progressChanged?(nil); changed?() }
 
     func save(_ document: PhotoDocument, saveAs: Bool, destination: URL? = nil) async -> Bool {
-        guard !isSaving, !isImporting, !document.investigationUnavailable, document.resolveSession() else { return false }
-        if saveAs && document.model.investigation != nil { report?(localization.text("investigation.managedSave")); return false }
+        guard !isSaving, !isImporting, document.resolveSession() else { return false }
         let url: URL, format: DocumentFileFormat
-        if let session = document.investigationSession {
-            let managed = session.store.projectURL(session.itemID)
-            guard destination == nil || destination?.standardizedFileURL == managed.standardizedFileURL else { report?(localization.text("investigation.error.protectedDestination")); return false }
-            url = managed;format = .project
-        }
-        else if let destination {
+        if let destination {
             guard let selected=DocumentFileFormat.forExtension(destination.pathExtension) else { report?(localization.text("save.unsupported"));return false }
             url = destination.resolvingSymlinksInPath();format=selected
         }
@@ -254,34 +235,26 @@ final class DocumentCoordinator {
         let snapshot = document.snapshot()
         let expectedRevision: FileSaveRevision?
         do {
-            if let session = document.investigationSession {
-                try await session.store.verifyOriginal(try session.store.item(session.itemID))
-                try session.store.mutate("workingSaveStarted", itemID: session.itemID, details: ["snapshotSHA256": InvestigationDigest.hash(try ProjectSchema(snapshot.model).encoded())])
-                expectedRevision=nil
-            } else {
-                try protectInvestigationDestination?(url)
-                guard !documents.contains(where:{$0 !== document && $0.fileURL?.resolvingSymlinksInPath().standardizedFileURL == url.standardizedFileURL}) else { throw DocumentSaveError.otherOpenDocument }
-                if document.fileURL?.standardizedFileURL == url.standardizedFileURL { expectedRevision=document.saveFileRevision }
-                else { expectedRevision=try FileSaveRevision.capture(url) }
-                try FileSaveRevision.check(url,expected:expectedRevision)
-            }
+            try protectDestination?(url)
+            guard !documents.contains(where:{$0 !== document && $0.fileURL?.resolvingSymlinksInPath().standardizedFileURL == url.standardizedFileURL}) else { throw DocumentSaveError.otherOpenDocument }
+            if document.fileURL?.standardizedFileURL == url.standardizedFileURL { expectedRevision=document.saveFileRevision }
+            else { expectedRevision=try FileSaveRevision.capture(url) }
+            try FileSaveRevision.check(url,expected:expectedRevision)
+        } catch let error as UtilityError {
+            report?(localization.text(error.localizationKey));return false
         } catch {
             report?((error as? DocumentSaveError).map { localization.text($0.localizationKey) } ?? String(format:localization.text("project.writeError"),error.localizedDescription));return false
         }
-        if !saveAs, destination == nil, document.investigationSession == nil, document.fileURL != nil, !document.isDocumentEdited { return true }
+        if !saveAs, destination == nil, document.fileURL != nil, !document.isDocumentEdited { return true }
         progressChanged?(String(format:localization.text("project.saving"),document.model.name))
         let task = Task { [weak self] () -> Bool in
             guard let self else { return false }
             defer { projectTask = nil; progressChanged?(nil); changed?() }
             do {
-                if let session = document.investigationSession {
-                    document.fileURL = try await session.store.saveWorking(session.itemID, snapshot: snapshot, projects: projectStore)
-                } else {
-                    let check: @Sendable () throws -> Void = { try FileSaveRevision.check(url,expected:expectedRevision) }
-                    if format == .project { try await projectStore.save(snapshot,to:url,beforeCommit:check) }
-                    else { try await exportStore.saveImage(snapshot,format:format,quality:preferences?.files.validated().jpegQuality ?? 90,to:url,beforeCommit:check) }
-                    document.fileURL = url;document.saveFormat=format;document.saveFileRevision=try? FileSaveRevision.capture(url)
-                }
+                let check: @Sendable () throws -> Void = { try FileSaveRevision.check(url,expected:expectedRevision) }
+                if format == .project { try await projectStore.save(snapshot,to:url,beforeCommit:check) }
+                else { try await exportStore.saveImage(snapshot,format:format,quality:preferences?.files.validated().jpegQuality ?? 90,to:url,beforeCommit:check) }
+                document.fileURL = url;document.saveFormat=format;document.saveFileRevision=try? FileSaveRevision.capture(url)
                 document.markSaved(stateID:snapshot.stateID)
                 do { try await recoveryStore.discard(document.model.id,stateID:snapshot.stateID); recoveredStates[document.model.id] = nil }
                 catch { recoveryFailure(error) }
@@ -293,24 +266,20 @@ final class DocumentCoordinator {
     }
     func export(_ snapshot: ProjectSnapshot, options: ExportOptions, destination: URL? = nil) async -> Bool {
         guard !isSaving, !isImporting, !isClosing else { return false }
-        let investigationSession = snapshot.model.investigation.flatMap { investigationSessionFor?($0) }
-        if snapshot.model.investigation != nil {
-            // Investigation sharing has its own reviewed/flattened export path.
-            report?(localization.text(investigationSession == nil ? "investigation.error.missingCase" : "investigation.useSharing")); return false
-        }
         let url: URL
         if let destination { url = destination }
         else {
             isChoosingSaveLocation = true; changed?(); defer { isChoosingSaveLocation = false; changed?() }
-            let panel = NSSavePanel(); panel.allowedContentTypes = [options.format == .png ? .png : .jpeg]
+            let type: UTType = switch options.format { case .png: .png; case .jpeg: .jpeg; case .heic: .heic }
+            let panel = NSSavePanel(); panel.allowedContentTypes = [type]
             panel.title = localization.text("action.export"); panel.message = localization.text("export.saveHelp")
-            panel.nameFieldStringValue = snapshot.model.name + (options.format == .png ? ".png" : ".jpg")
+            panel.nameFieldStringValue = snapshot.model.name + "." + options.format.fileExtension
             let response: NSApplication.ModalResponse
             if let window = NSApp.keyWindow { response = await panel.beginSheetModal(for:window) } else { response = panel.runModal() }
             guard response == .OK, let selected = panel.url else { return false }; url = selected
         }
         progressChanged?(String(format:localization.text("export.progress"),snapshot.model.name))
-        do { try protectInvestigationDestination?(url) } catch { report?(localization.text("investigation.error.protectedDestination")); return false }
+        do { try protectDestination?(url) } catch { report?(localization.text(UtilityError.protectedDestination.localizationKey)); return false }
         let task = Task { [weak self] () -> Bool in
             guard let self else { return false }; defer { projectTask = nil; progressChanged?(nil); changed?() }
             do { try await exportStore.write(snapshot,options:options,to:url); return true }
@@ -323,7 +292,6 @@ final class DocumentCoordinator {
     func startImport(_ inputs: [ImageInput], into targetID: UUID?) {
         guard importTask == nil, !isClosing, !isSaving else { report?(localization.text("import.busy")); return }
         if let target = targetID.flatMap({ id in documents.first { $0.model.id == id } }) {
-            guard target.model.investigation == nil else { report?(localization.text("investigation.useIntake")); return }
             guard target.resolveSession() else { return }; target.importInProgress = true
         }
         let job = UUID(); importID = job
@@ -344,19 +312,15 @@ final class DocumentCoordinator {
                 progressChanged?(String(format: localization.text("import.progress"), index + 1, inputs.count, input.name))
                 do {
                     if case .file(let url) = input, url.pathExtension.lowercased() == "paxis", targetID == nil {
-                        let original = try await projectStore.open(url)
-                        let detached = opensLegacyProjectsAsCopies && original.model.investigation != nil
-                        var snapshot = ordinaryCopy(original)
-                        let session = snapshot.model.investigation.flatMap { investigationSessionFor?($0) }
-                        if let session { snapshot = try await session.store.openSnapshot(session.itemID, projects: projectStore) }
+                        let snapshot = try await projectStore.open(url)
+                        let detached = Self.isInsideLegacyCase(url)
                         guard !Task.isCancelled, importID == job else { break }
                         if let existing = documents.first(where: { $0.model.id == snapshot.model.id }) {
                             if detached || existing.fileURL?.standardizedFileURL == url.standardizedFileURL { select(existing.model.id) }
                             else { throw ProjectError.invalidDocument }
                         } else {
-                            let document = PhotoDocument(loaded:snapshot,url:detached ? nil : url,localization:localization); document.investigationSession = session
+                            let document = PhotoDocument(loaded:snapshot,url:detached ? nil : url,localization:localization)
                             try add(document)
-                            if document.investigationUnavailable { report?(localization.text("investigation.error.missingCase")) }
                         }
                         let missing = snapshot.model.layers.compactMap { layer -> String? in
                             if case .text(let text) = layer.content, ContentRasterizer.missingFont(text) { return text.fontName }; return nil

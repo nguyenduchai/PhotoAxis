@@ -83,7 +83,6 @@ public struct PhotoDocumentModel: Equatable, Identifiable, Sendable {
     public let id: UUID
     public var name: String
     public var canvas: CanvasSize
-    public var investigation: InvestigationReference?
     public internal(set) var ppi: Double
     /// Bottom to top. Geometry operates on every layer, including hidden/locked ones.
     public internal(set) var layers: [PhotoLayer]

@@ -1,3 +1,17 @@
+# Đánh giá giao diện/thuật toán và cài build 25 — DONE local, 12–19/11/2026
+
+**PhotoAxis 1.0.0 (25) đã build, kiểm thử, cài và mở tại `/Applications/PhotoAxis.app`; chỉ còn một app.** Build 25 (19/11/2026, chiều): kiểm Bảng ảnh với ảnh và PDF thật, sửa vị trí ảnh so với chú thích và danh sách ảnh 2 dòng, chụp panel 420 pt. check.sh 256 = 246 PASS / 10 SKIP / 0 FAIL, benchmark 6/6. [Receipt cài 25](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build25.json).
+
+Build 24 (19/11/2026, sáng): Bốn đợt cải tiến hiệu năng/giao diện, gỡ mô-đun Điều tra, kiểm tiếng Anh qua Cài đặt, đo độ trễ con trỏ thật, kiểm 1100×700 sáng/tối VI/EN và sửa bố cục panel/hàng nút. Chi tiết số đo trước/sau ở báo cáo.
+
+- check.sh Core 25/25; App 255 = 245 PASS / 10 SKIP / 0 FAIL; 0 cảnh báo constraint; benchmark 6/6; build.sh Release PASS.
+- Cài: backup tạm build 23 (hash khớp receipt cũ) → staging → thay; version/build 24, strict signature, cây file khớp bản Release (`22f5c8a3…`). Mở app: màn hình chào tiếng Việt, Giới thiệu "1.0.0 (24)"; thoát bình thường. Sau xác minh đã xóa backup tạm và 2 bản trùng Debug/Release (28.453.261 byte logic), gỡ 5 mục LaunchServices cũ trỏ tới đường dẫn tạm đã mất.
+- Mã nguồn **chưa commit** theo yêu cầu người dùng; `releaseReady=false`; không DMG/push/deploy.
+
+[Báo cáo](bao-cao/DANH_GIA_GIAO_DIEN_THUAT_TOAN_2026-11-12.md) · [Receipt cài 24](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build24.json).
+
+---
+
 # Dọn phiên bản local — DONE, 10/11/2026
 
 Theo yêu cầu mới, **chỉ giữ PhotoAxis 1.0.0 (23) tại `/Applications/PhotoAxis.app`**. Đã xóa 158 app QA/review/backup/trung gian/trùng (gồm một bundle không hoàn chỉnh) và 41 gói cũ: 33 DMG, 6 source archive, 2 website preview ZIP. Tổng dung lượng tệp logic đã dọn 1.292.430.246 byte, không đồng nhất với dung lượng APFS vật lý được giải phóng. Không tạo build hoặc DMG mới.

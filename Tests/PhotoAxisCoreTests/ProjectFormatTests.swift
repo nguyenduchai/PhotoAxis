@@ -51,6 +51,20 @@ final class ProjectFormatTests: XCTestCase {
         pole.layers[0].clip = [[.init(x:0,y:0),.init(x:2,y:0),.init(x:2,y:2),.init(x:0,y:2)]]
         XCTAssertEqual(try ProjectSchema.decode(ProjectSchema(pole).encoded()).model(),pole)
     }
+    /// Version-2 projects from the removed investigation feature still open: the case link
+    /// is validated, then dropped, and a re-save writes an ordinary version-1 project.
+    func testLegacyCaseLinkIsReadValidatedAndNeverWritten() throws {
+        var schema = try empty(); schema.formatVersion = 2
+        schema.investigation = LegacyCaseLink(caseID: UUID(), itemID: schema.id)
+        let decoded = try ProjectSchema.decode(schema.encoded()), model = try decoded.model()
+        let rewritten = ProjectSchema(model)
+        XCTAssertNil(rewritten.investigation); XCTAssertEqual(rewritten.formatVersion, 1)
+        XCTAssertFalse(String(decoding: try rewritten.encoded(), as: UTF8.self).contains("investigation"))
+        var mismatched = schema; mismatched.investigation = LegacyCaseLink(caseID: UUID(), itemID: UUID())
+        XCTAssertThrowsError(try ProjectSchema.decode(mismatched.encoded()).model(), "a link to another item is rejected")
+        var missing = schema; missing.investigation = nil
+        XCTAssertThrowsError(try ProjectSchema.decode(missing.encoded()).model(), "version 2 always carried a link")
+    }
     func testSchemaRejectsInvalidVersionPayloadMatrixReferenceAndQuotas() throws {
         var schema = try empty(); schema.formatVersion = 7
         XCTAssertThrowsError(try schema.model()) { XCTAssertEqual($0 as? ProjectError,.newerVersion(7)) }

@@ -192,7 +192,7 @@ import PhotoAxisCore
     func testSheetApplyingLayoutKeepsEntriesCaptionsTitleNoteAndPDFPrint() throws {
         let c=DocumentCoordinator(localization:L10n(choice:.vietnamese)),u=DocumentUtilitiesController(coordinator:c,localization:L10n(choice:.vietnamese))
         let context=try ContentRasterizer.context(CanvasSize(width:60,height:80));context.setFillColor(ContentRasterizer.color(.white));context.fill(CGRect(x:0,y:0,width:60,height:80))
-        let image=try XCTUnwrap(context.makeImage()),data=try InvestigationSharing.pngBytes(image,ppi:72)
+        let image=try XCTUnwrap(context.makeImage()),data=try ImageFiles.pngBytes(image,ppi:72)
         let entry=PhotoSheetEntry(name:"Ảnh",pixels:try CanvasSize(width:image.width,height:image.height),data:data,caption:"Chú thích riêng")
         try u.appendPhoto(entry);u.sheetTitle.stringValue="Tiêu đề";u.sheetNote.stringValue="Ghi chú"
         try u.applySheetLayout(.init(perPage:6,landscape:true));XCTAssertEqual(u.entries.first?.id,entry.id);XCTAssertEqual(u.entries.first?.caption,entry.caption)
@@ -256,7 +256,7 @@ import PhotoAxisCore
     func testBlankMaskAtFractionalPreviewScaleDoesNotIntroduceDarkOrTransparentEdges() async throws {
         let p=ImagePipeline(),size=try CanvasSize(width:641,height:479),context=try ContentRasterizer.context(size)
         context.setFillColor(ContentRasterizer.color(.white));context.fill(CGRect(x:0,y:0,width:size.width,height:size.height))
-        let asset=try await p.prepare(.clipboard(InvestigationSharing.pngBytes(XCTUnwrap(context.makeImage()),ppi:72),name:"Odd-sized white"),budget:ImportBudget())
+        let asset=try await p.prepare(.clipboard(ImageFiles.pngBytes(XCTUnwrap(context.makeImage()),ppi:72),name:"Odd-sized white"),budget:ImportBudget())
         var model=try PhotoDocumentModel(name:"Mask preview",canvas:size,ppi:72)
         let id=try model.place(asset.descriptor,name:"White",above:nil),assets=[asset.descriptor.id:asset]
         var masked=model;try masked.setMask(id,ImageLayerMask(size:size))

@@ -10,12 +10,38 @@ enum WorkspaceStyle {
     static let panel = gray("panel",dark:43/255,light:0.91)
     static let toolbar = gray("toolbar",dark:50/255,light:0.96)
     static let control = gray("control",dark:60/255,light:0.82)
-    static let selected = gray("selected",dark:0.20,light:0.75)
     static let divider = gray("divider",dark:69/255,light:0.68)
     static let text = gray("text",dark:217/255,light:0.12)
     static let settings = gray("settings", dark: 37/255, light: 0.98)
     static let settingsSidebar = gray("settingsSidebar", dark: 32/255, light: 0.94)
 
+    /// Type scale for workspace chrome. Rulers use 9 pt digits; Settings/Welcome page titles
+    /// are display sizes outside this scale.
+    enum TextSize {
+        static let caption: CGFloat = 10   // secondary hints, units, field captions
+        static let small: CGFloat = 11     // controls and option bars
+        static let body: CGFloat = 12      // panel text, messages
+        static let heading: CGFloat = 13   // panel and section headings (semibold)
+    }
+    /// Spacing on a 4 pt grid and the two control heights used by panels.
+    enum Metric {
+        static let controlSmall: CGFloat = 22, control: CGFloat = 28
+        static let margin: CGFloat = 12, gap: CGFloat = 8, tightGap: CGFloat = 4
+    }
+    /// Label/control form: the label column sizes to the longest label in either language,
+    /// controls share one width, rows are evenly spaced. Replaces hand-placed frames.
+    @MainActor static func formGrid(_ rows: [(String, NSView)], controlWidth: CGFloat, rowSpacing: CGFloat = 13) -> NSGridView {
+        let grid = NSGridView(views: rows.map { title, control -> [NSView] in
+            let label = Self.label(title, size: TextSize.body); label.lineBreakMode = .byWordWrapping; label.maximumNumberOfLines = 2
+            control.translatesAutoresizingMaskIntoConstraints = false
+            control.widthAnchor.constraint(equalToConstant: controlWidth).isActive = true
+            control.heightAnchor.constraint(greaterThanOrEqualToConstant: Metric.controlSmall).isActive = true
+            return [label, control]
+        })
+        grid.rowSpacing = rowSpacing; grid.columnSpacing = Metric.margin; grid.yPlacement = .center
+        grid.column(at: 0).xPlacement = .leading; grid.column(at: 1).xPlacement = .trailing
+        return grid
+    }
     @MainActor static func label(_ text: String, size: CGFloat = 12, secondary: Bool = false) -> NSTextField {
         let label = NSTextField(labelWithString: text)
         label.font = .systemFont(ofSize: size)
@@ -80,10 +106,17 @@ class WorkspaceButton: NSButton {
     }
     override func mouseEntered(with event: NSEvent) { hover = true; needsDisplay = true }
     override func mouseExited(with event: NSEvent) { hover = false; needsDisplay = true }
+    /// The active tool must read at a glance in both themes: an accent-tinted fill and
+    /// icon (a neutral gray fill was darker than an idle hover in Dark Mode, 1.1:1).
+    override var state: NSControl.StateValue {
+        didSet { if state != oldValue { contentTintColor = state == .on ? .controlAccentColor : WorkspaceStyle.text; needsDisplay = true } }
+    }
     override func draw(_ dirtyRect: NSRect) {
-        if state == .on || (isEnabled && (hover || isHighlighted)) {
-            (state == .on ? WorkspaceStyle.selected : WorkspaceStyle.control).setFill()
-            NSBezierPath(roundedRect: bounds.insetBy(dx: 1, dy: 1), xRadius: 3, yRadius: 3).fill()
+        let shape = NSBezierPath(roundedRect: bounds.insetBy(dx: 1, dy: 1), xRadius: 4, yRadius: 4)
+        if state == .on {
+            NSColor.controlAccentColor.withAlphaComponent(0.22).setFill(); shape.fill()
+        } else if isEnabled && (hover || isHighlighted) {
+            WorkspaceStyle.control.setFill(); shape.fill()
         }
         super.draw(dirtyRect)
     }

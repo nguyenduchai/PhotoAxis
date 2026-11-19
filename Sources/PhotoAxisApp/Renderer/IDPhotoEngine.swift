@@ -2,6 +2,7 @@ import Foundation
 import CoreGraphics
 import CoreVideo
 import Vision
+import Accelerate
 import PhotoAxisCore
 
 enum IDPhotoError: Error, Equatable { case noSubject, unavailable }
@@ -40,12 +41,30 @@ actor IDPhotoEngine {
               CVPixelBufferGetPixelFormatType(buffer) == kCVPixelFormatType_OneComponent32Float else { throw IDPhotoError.unavailable }
         CVPixelBufferLockBaseAddress(buffer, .readOnly); defer { CVPixelBufferUnlockBaseAddress(buffer, .readOnly) }
         guard let base = CVPixelBufferGetBaseAddress(buffer) else { throw IDPhotoError.unavailable }
-        let stride = CVPixelBufferGetBytesPerRow(buffer); var mask = Data(count: image.width * image.height)
+        let stride = CVPixelBufferGetBytesPerRow(buffer)
+        return try maskBytes(width: image.width, height: image.height) { y in
+            UnsafeBufferPointer(start: base.advanced(by: y*stride).assumingMemoryBound(to: Float.self), count: image.width)
+        }
+    }
+    /// Float mask rows (0…1) to 8-bit: vectorised per row (clip, ×255, round half away from
+    /// zero = `rounded()` for non-negative values). A row with a non-finite value takes the
+    /// scalar path so NaN/∞ still map to 0, exactly as before.
+    static func maskBytes(width: Int, height: Int, row: (Int) -> UnsafeBufferPointer<Float>) throws -> Data {
+        var mask = Data(count: width * height), scaled = [Float](repeating: 0, count: width)
         try mask.withUnsafeMutableBytes { (out: UnsafeMutableRawBufferPointer) in
-            for y in 0..<image.height {
+            let bytes = out.bindMemory(to: UInt8.self)
+            for y in 0..<height {
                 if y % 64 == 0 { try Task.checkCancellation() }
-                let row = base.advanced(by: y*stride).assumingMemoryBound(to: Float.self)
-                for x in 0..<image.width { let value = row[x]; out[y*image.width+x] = value.isFinite ? UInt8((min(1,max(0,value))*255).rounded()) : 0 }
+                let source = row(y)
+                if vDSP.sum(source).isFinite {
+                    vDSP.clip(source, to: 0...1, result: &scaled)
+                    vDSP.multiply(255, scaled, result: &scaled); vDSP.add(0.5, scaled, result: &scaled)
+                    let target = UnsafeMutableBufferPointer(rebasing: bytes[(y*width)..<((y+1)*width)])
+                    var destination = target
+                    vDSP.convertElements(of: scaled, to: &destination, rounding: .towardZero)
+                } else {
+                    for x in 0..<width { let value = source[x]; bytes[y*width+x] = value.isFinite ? UInt8((min(1,max(0,value))*255).rounded()) : 0 }
+                }
             }
         }
         return mask
@@ -134,7 +153,7 @@ actor IDPhotoEngine {
     }
     func asset(_ image: CGImage, settings: IDPhotoSettings, ppi: Double, name: String) throws -> EmbeddedImage {
         let output = try render(image,settings:settings,preview:false)
-        let data = try InvestigationSharing.pngBytes(output,ppi:ppi)
+        let data = try ImageFiles.pngBytes(output,ppi:ppi)
         return EmbeddedImage(descriptor:SourceDescriptor(id:ImagePipeline.digest(data),size:try CanvasSize(width:output.width,height:output.height)),data:data,name:name,ppi:ppi,convertedToSDR:false)
     }
     func sample(_ image: CGImage, point: Point2D) throws -> RGBAColor {

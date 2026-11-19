@@ -42,10 +42,12 @@ enum PhotoSheetEngine {
         settings.landscape ? CGSize(width: 841.89, height: 595.276) : CGSize(width: 595.276, height: 841.89)
     }
     static func pageCount(_ count: Int, perPage: Int) -> Int { (count + perPage - 1) / perPage }
+    /// Fit inside the cell, centred horizontally and resting on the cell's bottom edge (y up),
+    /// so every caption sits just below its own photo instead of below a centred gap.
     static func imageRect(source: CanvasSize, cell: CGRect) -> CGRect {
         let scale = min(cell.width / Double(source.width), cell.height / Double(source.height))
         let w = Double(source.width) * scale, h = Double(source.height) * scale
-        return CGRect(x: cell.midX - w / 2, y: cell.midY - h / 2, width: w, height: h)
+        return CGRect(x: cell.midX - w / 2, y: cell.minY, width: w, height: h)
     }
     private static func text(_ value: String, rect: CGRect, size: Double, bold: Bool = false, context: CGContext) throws {
         if value.isEmpty { return }

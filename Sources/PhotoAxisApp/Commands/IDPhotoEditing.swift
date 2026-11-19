@@ -9,7 +9,7 @@ extension PhotoDocument {
         let previous = assets, previousSelection = selectedLayerID
         retainPaintAsset(asset); selectedLayerID = newID
         guard commit(next,command:.cutout) else {
-            assetsRestoreAfterFailedPrivacy(previous,selected:previousSelection); throw InvestigationError.auditUnavailable
+            assetsRestoreAfterFailedPrivacy(previous,selected:previousSelection); throw DocumentError.invalidValue
         }
     }
     static func idPhoto(original: EmbeddedImage, result: EmbeddedImage, size: IDPhotoSize, matte: RGBAColor = .clear, localization: L10n) throws -> PhotoDocument {

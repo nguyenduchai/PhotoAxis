@@ -6,6 +6,9 @@ final class ToolsRailView: SurfaceView {
     let columnsButton: WorkspaceButton
     var selectTool: ((ToolKind) -> Void)?
     var changeColumns: (() -> Void)?
+    /// Opens the colour popover (HEX/RGB/alpha and recent colours) anchored to the button.
+    var showColors: ((NSView) -> Void)?
+    let colorsButton: WorkspaceButton
     var columnCount = 1 { didSet { needsLayout = true } }
     var showsTooltips = true { didSet { updateNavigationTools(document?.activeTool); displayColors(document) } }
     private let localization: L10n
@@ -17,6 +20,7 @@ final class ToolsRailView: SurfaceView {
     init(localization: L10n) {
         self.localization = localization
         columnsButton = WorkspaceButton(title: localization.text("tools.toggleColumns"), symbol: "chevron.right.2")
+        colorsButton = WorkspaceButton(title: localization.text("panel.color"), symbol: "paintpalette")
         let tools: [ToolKind] = [.move, .marqueeRectangle, .crop, .brush, .eraser, .cloneStamp, .eyedropper, .type, .rectangle, .hand, .zoom]
         slots = tools.map { tool in
             let group: [ToolKind] = tool == .marqueeRectangle ? [.marqueeRectangle, .marqueeEllipse, .polygonSelection] : tool == .crop ? [.crop, .perspectiveCrop] : tool == .rectangle ? [.rectangle, .ellipse, .line] : []
@@ -48,7 +52,10 @@ final class ToolsRailView: SurfaceView {
         columnsButton.target = self; columnsButton.action = #selector(toggleColumns)
         columnsButton.toolTip = localization.text("tools.toggleColumns")
         columnsButton.identifier = .init("tools.columns")
-        for child in [columnsButton] + slots { addSubview(child) }
+        colorsButton.target = self; colorsButton.action = #selector(openColors)
+        colorsButton.identifier = .init("tools.colors"); colorsButton.isEnabled = false
+        colorsButton.toolTip = localization.text("feature.noDocument")
+        for child in [columnsButton, colorsButton] + slots { addSubview(child) }
         foreground.color = .black; background.color = .white
         for (well, key) in [(background, "color.background"), (foreground, "color.foreground")] {
             well.target=self;well.action=#selector(changeColor(_:));well.isEnabled = false; well.setAccessibilityLabel(localization.text(key))
@@ -58,8 +65,10 @@ final class ToolsRailView: SurfaceView {
     }
     required init?(coder: NSCoder) { fatalError("Use init(localization:)") }
     @objc private func toggleColumns() { changeColumns?() }
+    @objc private func openColors() { showColors?(colorsButton) }
 
-    func displayColors(_ document:PhotoDocument?){self.document=document;foreground.color=document?.foreground.nsColor ?? .black;background.color=document?.background.nsColor ?? .white;foreground.isEnabled=document != nil;background.isEnabled=document != nil;foreground.toolTip=showsTooltips ? localization.text("color.foreground") : nil;background.toolTip=showsTooltips ? localization.text("color.background") : nil}
+    func displayColors(_ document:PhotoDocument?){self.document=document;foreground.color=document?.foreground.nsColor ?? .black;background.color=document?.background.nsColor ?? .white;foreground.isEnabled=document != nil;background.isEnabled=document != nil;foreground.toolTip=showsTooltips ? localization.text("color.foreground") : nil;background.toolTip=showsTooltips ? localization.text("color.background") : nil
+        colorsButton.isEnabled=document != nil;colorsButton.toolTip=showsTooltips ? localization.text(document == nil ? "feature.noDocument" : "panel.color") : nil}
     @objc private func changeColor(_ sender:NSColorWell){guard let color=RGBAColor(sender.color) else{return};if sender===foreground{document?.setForeground(color)}else{document?.background=color;document?.changed?()}}
     func updateNavigationTools(_ selected: ToolKind?) {
         for button in slots {
@@ -112,6 +121,7 @@ final class ToolsRailView: SurfaceView {
         let y = 44 + CGFloat((slots.count + count - 1) / count) * 34
         background.frame = NSRect(x: bounds.width / 2 - 3, y: y + 11, width: 23, height: 23)
         foreground.frame = NSRect(x: bounds.width / 2 - 17, y: y, width: 23, height: 23)
+        colorsButton.frame = NSRect(x: (bounds.width - 30) / 2, y: y + 40, width: 30, height: 26)
     }
     override func draw(_ dirtyRect: NSRect) {
         super.draw(dirtyRect)

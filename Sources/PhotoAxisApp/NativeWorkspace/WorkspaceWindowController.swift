@@ -72,6 +72,9 @@ final class WorkspaceView: SurfaceView {
     private let colorLabel: NSTextField
     private let collapsedRail = SurfaceView(color: WorkspaceStyle.toolbar)
     let preferences: WorkspacePreferences
+    /// Colour controls live in a popover from the tools rail, not in the properties panel.
+    let colorPopover = NSPopover()
+    private let colorPopoverContent = SurfaceView(color: .clear)
     var chromeHidden = false { didSet { needsLayout = true } }
     var layoutChanged: (() -> Void)?
 
@@ -132,13 +135,24 @@ final class WorkspaceView: SurfaceView {
         optionsBar.actualPixels = { [weak canvas] in canvas?.zoom(to: 1) }
         sidebar.editContent={ [weak self] id in self?.canvas.contentEditing.edit(id) }
         canvas.contentEditing.focusProperties={ [weak self] in
-            guard let self else{return};sidebar.showPage(0);sidebar.inspectorTabs.selectedSegment=0;sidebar.changeInspector()
+            guard let self else{return};sidebar.showPage(0);sidebar.changeInspector()
             if preferences.layout.panelCollapsed{setCollapsed(false);layoutSubtreeIfNeeded()}
             layoutSubtreeIfNeeded()
             sidebar.contentControls.focusContentEditor()
         }
         sidebar.contentControls.propertiesEditor.focusCanvas={ [weak self] in self?.window?.makeFirstResponder(self?.canvas) }
         canvas.viewportChanged = { [weak self] in self?.updateNavigation() }
+        colorPopoverContent.frame = NSRect(x: 0, y: 0, width: 268, height: ColorControlsView.preferredHeight + 24)
+        sidebar.colorControls.frame = colorPopoverContent.bounds.insetBy(dx: 12, dy: 12)
+        colorPopoverContent.addSubview(sidebar.colorControls)
+        let colorController = NSViewController(); colorController.view = colorPopoverContent
+        colorPopover.contentViewController = colorController; colorPopover.behavior = .transient
+        colorPopover.contentSize = colorPopoverContent.frame.size
+        tools.showColors = { [weak self] anchor in
+            guard let self else { return }
+            if colorPopover.isShown { colorPopover.performClose(nil) }
+            else { colorPopover.show(relativeTo: anchor.bounds, of: anchor, preferredEdge: .maxX) }
+        }
         for child in [zoomLabel, statusLabel, colorLabel, cancelImportButton] { statusBar.addSubview(child) }
         collapsedRail.addSubview(restorePanelButton)
     }
@@ -153,20 +167,24 @@ final class WorkspaceView: SurfaceView {
         tools.updateNavigationTools(coordinator.active?.activeTool);tools.displayColors(coordinator.active)
         optionsBar.display(coordinator.active)
         updateNavigation()
+        if hasDocument != (coordinator.active != nil) { hasDocument = coordinator.active != nil; needsLayout = true }
     }
+    /// Rulers and the tab strip only appear once a document is open.
+    private(set) var hasDocument = false
     private var contextKey: String {
         guard let document = coordinator?.active else { return "none" }
-        return document.model.id.uuidString + InvestigationDigest.hash((try? ProjectSchema(document.model).encoded()) ?? Data())
+        return document.model.id.uuidString + ImagePipeline.digest((try? ProjectSchema(document.model).encoded()) ?? Data())
     }
     func showPresentation(_ view: NSView) {
         presentation?.removeFromSuperview(); presentation = view; presentationContext = contextKey
         view.frame = NSRect(x: 0, y: 36, width: canvas.frame.width, height: max(0, canvas.frame.height - 36))
         presentationHost.addSubview(view); presentationHost.isHidden = false; canvas.isHidden = true
+        optionsBar.presentationActive = true
         needsLayout = true; layoutSubtreeIfNeeded(); window?.makeFirstResponder(view)
     }
     @objc func dismissPresentation() {
         presentation?.removeFromSuperview(); presentation = nil; presentationContext = nil
-        presentationHost.isHidden = true; canvas.isHidden = false; presentationDismissed?()
+        presentationHost.isHidden = true; canvas.isHidden = false; optionsBar.presentationActive = false; needsLayout = true; presentationDismissed?()
         window?.makeFirstResponder(canvas)
     }
     func revealPanel(_ page: Int) {
@@ -176,7 +194,7 @@ final class WorkspaceView: SurfaceView {
         let document = coordinator?.active
         zoomLabel.isEnabled = document != nil
         if window?.firstResponder !== window?.fieldEditor(false, for: zoomLabel) {
-            zoomLabel.stringValue = document.map { DocumentNumber.format($0.viewport.zoom * 100, language: Locale.current.identifier) + " %" } ?? "— %"
+            zoomLabel.stringValue = document.map { DocumentNumber.format(ViewportState.displayPercent($0.viewport.zoom), language: Locale.current.identifier) + " %" } ?? "— %"
         }
         horizontalRuler.viewport = document?.viewport; verticalRuler.viewport = document?.viewport
         horizontalRuler.ppi = document?.presentedModel.ppi ?? 72; verticalRuler.ppi = horizontalRuler.ppi
@@ -236,16 +254,18 @@ final class WorkspaceView: SurfaceView {
         collapsedRail.frame = NSRect(x: bounds.width - sidebarWidth, y: 36, width: sidebarWidth, height: bottom - 36)
         restorePanelButton.frame = NSRect(x: 1, y: 2, width: 26, height: 26)
         tabBar.frame = NSRect(x: toolWidth, y: 36, width: centerWidth, height: 28)
-        tabBar.layoutSubtreeIfNeeded()
+        tabBar.layoutSubtreeIfNeeded(); tabBar.isHidden = !hasDocument
         tabLabel.frame = NSRect(x: 14, y: 6, width: max(0, centerWidth - 28), height: 18)
-        let rulerWidth = layout.rulersVisible ? RulerView.verticalWidth : 0
-        let rulerHeight = layout.rulersVisible ? RulerView.horizontalHeight : 0
-        horizontalRuler.isHidden = !layout.rulersVisible; verticalRuler.isHidden = !layout.rulersVisible; rulerCorner.isHidden = !layout.rulersVisible
-        horizontalRuler.frame = NSRect(x:toolWidth+rulerWidth,y:64,width:max(0,centerWidth-rulerWidth),height:rulerHeight)
-        verticalRuler.frame = NSRect(x:toolWidth,y:64+rulerHeight,width:rulerWidth,height:max(0,bottom-64-rulerHeight))
-        rulerCorner.frame = NSRect(x:toolWidth,y:64,width:rulerWidth,height:rulerHeight)
+        // Rulers measure the editing canvas; a utility presentation draws its own previews.
+        let showsRulers = layout.rulersVisible && hasDocument && presentation == nil, top: CGFloat = hasDocument ? 64 : 36
+        let rulerWidth = showsRulers ? RulerView.verticalWidth : 0
+        let rulerHeight = showsRulers ? RulerView.horizontalHeight : 0
+        horizontalRuler.isHidden = !showsRulers; verticalRuler.isHidden = !showsRulers; rulerCorner.isHidden = !showsRulers
+        horizontalRuler.frame = NSRect(x:toolWidth+rulerWidth,y:top,width:max(0,centerWidth-rulerWidth),height:rulerHeight)
+        verticalRuler.frame = NSRect(x:toolWidth,y:top+rulerHeight,width:rulerWidth,height:max(0,bottom-top-rulerHeight))
+        rulerCorner.frame = NSRect(x:toolWidth,y:top,width:rulerWidth,height:rulerHeight)
         rulerUnitLabel.frame = NSRect(x:4,y:5,width:max(0,rulerWidth-8),height:18)
-        canvas.frame = NSRect(x:toolWidth+rulerWidth,y:64+rulerHeight,width:max(0,centerWidth-rulerWidth),height:max(0,bottom-64-rulerHeight))
+        canvas.frame = NSRect(x:toolWidth+rulerWidth,y:top+rulerHeight,width:max(0,centerWidth-rulerWidth),height:max(0,bottom-top-rulerHeight))
         presentationHost.frame = canvas.frame
         returnToEditor.frame = NSRect(x: 8, y: 4, width: max(180, returnToEditor.intrinsicContentSize.width), height: 28)
         presentation?.frame = NSRect(x: 0, y: 36, width: canvas.frame.width, height: max(0, canvas.frame.height - 36))

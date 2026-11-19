@@ -107,22 +107,22 @@ import PhotoAxisCore
     let fields = (0..<3).map { _ in NSTextField(string:"") }
     let sliders = (0..<3).map { _ in NSSlider() }
     let aligned = NSButton(checkboxWithTitle:"",target:nil,action:nil)
-    let help = WorkspaceStyle.label("",size:10,secondary:true)
+    let help = WorkspaceStyle.label("",size:WorkspaceStyle.TextSize.caption,secondary:true)
     private let localization: L10n
     init(localization: L10n) {
         self.localization = localization
         super.init(frame:NSRect(x:0,y:0,width:660,height:24)); orientation = .horizontal; spacing = 5; alignment = .centerY
         for (i,key) in ["paint.size","paint.hardness","paint.opacity"].enumerated() {
-            addArrangedSubview(WorkspaceStyle.label(localization.text(key),size:10))
+            addArrangedSubview(WorkspaceStyle.label(localization.text(key),size:WorkspaceStyle.TextSize.small))
             let field = fields[i], slider = sliders[i]
             field.tag = i; field.delegate = self; field.widthAnchor.constraint(equalToConstant:38).isActive = true
-            field.font = .systemFont(ofSize:10); field.identifier = .init(key); field.setAccessibilityLabel(localization.text(key))
+            field.font = .systemFont(ofSize:WorkspaceStyle.TextSize.small); field.identifier = .init(key); field.setAccessibilityLabel(localization.text(key))
             slider.tag = i; slider.minValue = i == 0 ? 1:0; slider.maxValue = i == 0 ? 1000:100
             slider.isContinuous = true; slider.target = self; slider.action = #selector(slide(_:)); slider.widthAnchor.constraint(equalToConstant:52).isActive = true
             slider.identifier = .init(key+".slider"); slider.setAccessibilityLabel(localization.text(key)); addArrangedSubview(field); addArrangedSubview(slider)
-            addArrangedSubview(WorkspaceStyle.label(i == 0 ? "px":"%",size:10,secondary:true))
+            addArrangedSubview(WorkspaceStyle.label(i == 0 ? "px":"%",size:WorkspaceStyle.TextSize.small,secondary:true))
         }
-        aligned.title = localization.text("paint.aligned"); aligned.font = .systemFont(ofSize:10); aligned.target = self; aligned.action = #selector(toggleAligned)
+        aligned.title = localization.text("paint.aligned"); aligned.font = .systemFont(ofSize:WorkspaceStyle.TextSize.small); aligned.target = self; aligned.action = #selector(toggleAligned)
         aligned.identifier = .init("paint.aligned"); addArrangedSubview(aligned)
         help.lineBreakMode = .byTruncatingTail; help.widthAnchor.constraint(lessThanOrEqualToConstant:110).isActive = true; addArrangedSubview(help)
     }

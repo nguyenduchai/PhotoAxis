@@ -14,6 +14,7 @@ final class OptionsBarView: SurfaceView {
     let cancelButton: NSButton
     let overflowButton: ToolGroupButton
     let toolLabel: NSTextField
+    var presentationActive = false { didSet { if presentationActive != oldValue { needsLayout = true } } }
     private let options = NSStackView(frame: NSRect(x: 0, y: 0, width: 600, height: 22))
     private let localization: L10n
     private(set) var usesOverflow = false
@@ -182,8 +183,15 @@ final class OptionsBarView: SurfaceView {
         (popover.contentViewController?.view as? CropOptionsView)?.refresh(document)
         transformControls?.refresh(document)
         (popover.contentViewController?.view as? TransformOptionsView)?.refresh(document)
+        if document == nil {
+            // Welcome state: no tool options to show yet.
+            options.arrangedSubviews.forEach { options.removeArrangedSubview($0); $0.removeFromSuperview() }
+            toolLabel.stringValue = ""
+        }
         applyButton.isEnabled = document?.sessionIsValid == true
         cancelButton.isEnabled = document?.hasSession == true
+        // Apply/Cancel only matter while a session is open; hidden otherwise.
+        applyButton.isHidden = document?.hasSession != true; cancelButton.isHidden = applyButton.isHidden
         let hint = document?.hasAdjustmentSession == true ? (document?.sessionIsValid == true ? "adjustment.help":"adjustment.invalid") : document?.contentSession != nil ? (document?.sessionIsValid==true ? "content.help":"content.invalid") : document?.perspectiveSession != nil ? (document?.perspectiveSession?.error?.localizationKey ?? "perspective.help") : document?.hasSession != true ? "options.noSession" : document?.cropSession != nil ? (document?.sessionIsValid == true ? "tool.crop":"crop.invalid") : document?.sessionIsValid == false ? "transform.invalid" : "layer.transform"
         applyButton.toolTip = localization.text(hint); cancelButton.toolTip = localization.text(hint)
         needsLayout = true
@@ -253,8 +261,11 @@ final class OptionsBarView: SurfaceView {
         let available = max(0, cancelButton.frame.minX - toolLabel.frame.maxX - 30)
         let requiredWidth = options.fittingSize.width
         usesOverflow = requiredWidth > available
-        options.isHidden = usesOverflow
-        overflowButton.isHidden = !usesOverflow
+        // A utility presentation (OCR region, privacy, ID photo) replaces the canvas: the
+        // current tool's options do not apply to it.
+        options.isHidden = usesOverflow || presentationActive
+        overflowButton.isHidden = !usesOverflow || presentationActive
+        toolLabel.isHidden = presentationActive
         // Hidden controls still participate in Auto Layout. Keep their fitting width
         // while the overflow popover provides the visible, usable controls.
         options.frame = NSRect(x: toolLabel.frame.maxX + 16, y: 7, width: max(available, requiredWidth), height: 22)

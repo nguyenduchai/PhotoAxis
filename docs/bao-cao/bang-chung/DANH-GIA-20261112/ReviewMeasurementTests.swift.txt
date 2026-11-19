@@ -1,0 +1,165 @@
+import AppKit
+import CoreImage
+import ImageIO
+import XCTest
+import PhotoAxisCore
+@testable import PhotoAxis
+
+/// Scratch-only measurements for the 12/11/2026 review. Not part of the product repo.
+@MainActor final class ReviewMeasurementTests: XCTestCase {
+    let bench = BenchmarkTests()
+    var out: [String: Any] = [:]
+    func t() -> Double { ProcessInfo.processInfo.systemUptime }
+    func ms(_ v: Double) -> Double { (v * 10000).rounded() / 10 }
+    func median(_ a: [Double]) -> Double { let s = a.sorted(); return (s[(s.count-1)/2] + s[s.count/2]) / 2 }
+
+    func testReviewMeasurements() async throws {
+        try FileManager.default.createDirectory(at: bench.root, withIntermediateDirectories: true)
+        let size = try CanvasSize(width: 6000, height: 4000)
+        let p = ImagePipeline()
+        let asset = try await p.prepare(.file(bench.jpeg(size, seed: 0)), budget: ImportBudget())
+        let viewport = bench.viewport(size)
+
+        // M1: brush stroke growth through the real document path + workspace refresh.
+        let loc = L10n(choice: .vietnamese)
+        let d = PhotoDocument(model: try PhotoDocumentModel(name: "M1", canvas: size, ppi: 72), localization: loc)
+        try d.place(asset, recordHistory: false)
+        let c = DocumentCoordinator(localization: loc, pipeline: p); try c.add(d)
+        let suite = "Review-" + UUID().uuidString, defaults = UserDefaults(suiteName: suite)!
+        let host = WorkspaceWindowController(preferences: WorkspacePreferences(defaults: defaults), localization: loc, restoreFrame: false)
+        defer { host.workspaceView.canvas.display(nil, pipeline: p); host.close(); c.remove(d.model.id); defaults.removePersistentDomain(forName: suite) }
+        host.showWindow(nil); host.window!.setFrame(NSRect(x: 30, y: 30, width: 1280, height: 800), display: true); host.reloadLayout()
+        host.workspaceView.refreshDocuments(c)
+        d.activeTool = .brush
+        func pt(_ i: Int) -> Point2D { Point2D(x: 300 + Double(i % 600) * 8, y: 400 + Double(i / 600) * 400 + 200 * sin(Double(i) / 30)) }
+        try d.startPaint(at: pt(0))
+        var withRefresh: [Int: Double] = [:], renders: [Int: Double] = [:]
+        let checkpoints = [50, 200, 600, 1200]
+        var window: [Double] = []
+        for i in 1...1200 {
+            c.changed = { [weak host, weak c] in if let c { host?.workspaceView.refreshDocuments(c) } }
+            let s = t(); try d.extendPaint(to: pt(i)); window.append(t() - s)
+            if checkpoints.contains(i) {
+                withRefresh[i] = ms(median(Array(window.suffix(20))))
+                // interactive render of the growing stroke: cache miss each time because the key holds the full stroke
+                var r: [Double] = []
+                for k in 0..<3 {
+                    try d.extendPaint(to: pt(i + 1 + k))
+                    let s2 = t(); _ = try await p.render(model: d.presentedModel, assets: d.assets, viewport: viewport, samplingScale: 0.5, lightweightClip: true); r.append(t() - s2)
+                }
+                renders[i] = ms(median(r))
+            }
+        }
+        // same extendPaint cost without the workspace refresh
+        c.changed = nil; d.changed = nil
+        var noRefresh: [Double] = []
+        for i in 1220..<1260 { let s = t(); try d.extendPaint(to: pt(i)); noRefresh.append(t() - s) }
+        d.finishPaint()
+        out["M1_extendPaint_ms_median_last20_with_workspace_refresh_by_points"] = withRefresh.mapKeys { String($0) }
+        out["M1_extendPaint_ms_median_without_refresh_at_~1240_points"] = ms(median(noRefresh))
+        out["M1_interactive_render_ms_growing_stroke_by_points"] = renders.mapKeys { String($0) }
+
+        // M2: 300 committed strokes on one paint layer.
+        var m = try PhotoDocumentModel(name: "M2", canvas: size, ppi: 72)
+        _ = try m.place(asset.descriptor, name: "base", above: nil)
+        var strokes: [PaintStroke] = []
+        for n in 0..<300 {
+            let x0 = 200 + Double(n % 20) * 270, y0 = 200 + Double(n / 20) * 240
+            strokes.append(PaintStroke(points: (0..<20).map { Point2D(x: x0 + Double($0) * 10, y: y0 + 40 * sin(Double($0) / 3)) }, diameter: 30, hardness: 0.7, opacity: 0.8, color: .black))
+        }
+        let paintID = try m.insertContent(.paint(PaintContent(size: size, strokes: strokes)), name: "paint", transform: .identity, above: m.layers.last?.id)
+        let assets = [asset.descriptor.id: asset]
+        var s = t(); _ = try await p.render(model: m, assets: assets, viewport: viewport); let cold = t() - s
+        var warm: [Double] = []
+        for _ in 0..<5 { s = t(); _ = try await p.render(model: m, assets: assets, viewport: viewport); warm.append(t() - s) }
+        var base = try PhotoDocumentModel(name: "M2b", canvas: size, ppi: 72); _ = try base.place(asset.descriptor, name: "base", above: nil)
+        var baseRuns: [Double] = []
+        for _ in 0..<5 { s = t(); _ = try await p.render(model: base, assets: assets, viewport: viewport); baseRuns.append(t() - s) }
+        out["M2_full_render_ms_300_strokes_cold"] = ms(cold)
+        out["M2_full_render_ms_300_strokes_warm_median"] = ms(median(warm))
+        out["M2_full_render_ms_image_only_warm_median"] = ms(median(baseRuns))
+
+        // M7: first frame after one more stroke is committed (incremental bake path).
+        var m7 = m
+        if case .paint(var content) = m7.layer(paintID)!.content {
+            content.strokes.append(PaintStroke(points: (0..<20).map { Point2D(x: 1000 + Double($0) * 12, y: 3000) }, diameter: 30, hardness: 0.7, opacity: 0.8, color: .black))
+            try m7.setContent(paintID, .paint(content))
+        }
+        _ = try await p.render(model: m7, assets: assets, viewport: viewport)
+        var m7b = m7
+        if case .paint(var content) = m7b.layer(paintID)!.content {
+            content.strokes.append(PaintStroke(points: (0..<20).map { Point2D(x: 1000 + Double($0) * 12, y: 3100) }, diameter: 30, hardness: 0.7, opacity: 0.8, color: .black))
+            try m7b.setContent(paintID, .paint(content))
+        }
+        s = t(); _ = try await p.render(model: m7b, assets: assets, viewport: viewport); out["M7_first_frame_ms_after_adding_stroke_302"] = ms(t() - s)
+        // M8: settle frame at 100% zoom on the 300-stroke document (bake exceeds budget → live graph).
+        var z100 = viewport; z100.setZoom(1)
+        var m8: [Double] = []
+        for _ in 0..<3 { s = t(); _ = try await p.render(model: m, assets: assets, viewport: z100); m8.append(t() - s) }
+        out["M8_full_render_ms_300_strokes_100pct_median"] = ms(median(m8))
+        var m8i: [Double] = []
+        for n in 0..<5 { var v = z100; v.pan(x: Double(n * 3), y: 0); s = t(); _ = try await p.render(model: m, assets: assets, viewport: v, samplingScale: 0.5, lightweightClip: true); m8i.append(t() - s) }
+        out["M8_pan_frame_ms_300_strokes_100pct_median"] = ms(median(m8i))
+
+        // M6: whole-model equality as used by RenderKey (differs only in the last point of the last stroke).
+        var m2 = m
+        if case .paint(var content) = m2.layer(paintID)!.content { let q = content.strokes[299].points[19]; content.strokes[299].points[19] = Point2D(x: q.x + 1, y: q.y); try m2.setContent(paintID, .paint(content)) }
+        var eq: [Double] = []
+        for _ in 0..<200 { s = t(); _ = (m == m2); eq.append(t() - s) }
+        out["M6_model_equality_us_median_300_strokes"] = (median(eq) * 1e7).rounded() / 10
+
+        // M3: pan 20 frames on the 300-stroke document, interactive sampling.
+        var pans: [Double] = []
+        for n in 0..<20 { var v = viewport; v.pan(x: Double(n * 3), y: Double(n)); s = t(); _ = try await p.render(model: m, assets: assets, viewport: v, samplingScale: 0.5, lightweightClip: true); pans.append(t() - s) }
+        out["M3_pan_frame_ms_median_300_strokes"] = ms(median(pans)); out["M3_pan_frame_ms_max"] = ms(pans.max()!)
+        var pans0: [Double] = []
+        for n in 0..<20 { var v = viewport; v.pan(x: Double(n * 3), y: Double(n)); s = t(); _ = try await p.render(model: base, assets: assets, viewport: v, samplingScale: 0.5, lightweightClip: true); pans0.append(t() - s) }
+        out["M3_pan_frame_ms_median_image_only"] = ms(median(pans0))
+        var textures: [Double] = []
+        for n in 0..<20 { var v = viewport; v.pan(x: Double(n * 3), y: Double(n)); s = t(); _ = try await p.renderTexture(model: base, assets: assets, viewport: v, samplingScale: 1); textures.append(t() - s) }
+        out["M3_pan_texture_frame_ms_median_image_only_retina"] = ms(median(textures))
+
+        // M4: layer thumbnail with adjustments (current path vs downsampled-source path).
+        var adj = ImageAdjustments(); adj.exposure = 0.4; adj.contrast = 15; adj.sharpenAmount = 60; adj.sharpenRadius = 2
+        var am = base; try am.setAdjustments(am.layers[0].id, adj)
+        var thumbs: [Double] = []
+        for _ in 0..<3 { s = t(); _ = try await p.thumbnail(layer: am.layers[0], assets: assets); thumbs.append(t() - s) }
+        let ctx = p.renderResources.context
+        var proposed: [Double] = []
+        for _ in 0..<3 {
+            s = t()
+            let src = CGImageSourceCreateWithData(asset.data as CFData, nil)!
+            let small = CGImageSourceCreateThumbnailAtIndex(src, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: 256] as CFDictionary)!
+            let ci = try AdjustmentFilters.apply(adj, to: CIImage(cgImage: small))
+            let f = 64 / max(ci.extent.width, ci.extent.height), sm = ci.transformed(by: .init(scaleX: f, y: f))
+            _ = ctx.createCGImage(sm, from: sm.extent, format: .RGBA8, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!)
+            proposed.append(t() - s)
+        }
+        out["M4_thumbnail_ms_current_median"] = ms(median(thumbs)); out["M4_thumbnail_ms_downsampled_source_median"] = ms(median(proposed))
+
+        // M5: scan filter, 100% zoom small viewport (only a corner of the page is visible).
+        var zoomed = viewport; zoomed.setZoom(1)
+        var scan = ScanSettings(); scan.radius = 0.04
+        var sm1 = base; try sm1.setScan(sm1.layers[0].id, scan)
+        var scanCurve = scan; scanCurve.curveX = 0.3
+        var sm2 = base; try sm2.setScan(sm2.layers[0].id, scanCurve)
+        func full(_ model: PhotoDocumentModel, _ v: ViewportState) async throws -> Double {
+            var r: [Double] = []; for _ in 0..<3 { let a = t(); _ = try await p.render(model: model, assets: assets, viewport: v); r.append(t() - a) }; return ms(median(r))
+        }
+        out["M5_render_ms_100pct_no_scan"] = try await full(base, zoomed)
+        out["M5_render_ms_100pct_scan_flat"] = try await full(sm1, zoomed)
+        out["M5_render_ms_100pct_scan_with_curve"] = try await full(sm2, zoomed)
+        out["M5_render_ms_fit_scan_flat"] = try await full(sm1, viewport)
+
+        out["machine"] = ProcessInfo.processInfo.hostName.isEmpty ? "?" : "local Apple Silicon"
+        out["note"] = "Release, ENABLE_TESTABILITY, scratch copy of 544f367; 6000x4000 synthetic JPEG; viewport 1000x680 pt @2x; worker time to completed bitmap, not present."
+        let data = try JSONSerialization.data(withJSONObject: out, options: [.prettyPrinted, .sortedKeys])
+        try data.write(to: bench.root.appendingPathComponent("review-measurements.json"))
+        print("REVIEW_MEASUREMENTS_BEGIN\n" + String(data: data, encoding: .utf8)! + "\nREVIEW_MEASUREMENTS_END")
+        await p.retainCache(for: [])
+    }
+}
+
+private extension Dictionary {
+    func mapKeys<K: Hashable>(_ f: (Key) -> K) -> [K: Value] { Dictionary<K, Value>(uniqueKeysWithValues: map { (f($0.key), $0.value) }) }
+}

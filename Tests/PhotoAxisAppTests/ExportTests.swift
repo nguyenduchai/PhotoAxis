@@ -86,7 +86,7 @@ import PhotoAxisCore
         let snapshot = d.snapshot(), store = ExportStore(pipeline:pipeline)
         for format in ExportFormat.allCases {
             var options = ExportOptions(size:d.model.canvas,ppi:144); options.format = format
-            let url = try output("gps-stripped."+(format == .png ? "png":"jpg")); try await store.write(snapshot,options:options,to:url)
+            let url = try output("gps-stripped."+format.fileExtension); try await store.write(snapshot,options:options,to:url)
             let (image,props,_) = try inspect(url); XCTAssertEqual(image.width,480); XCTAssertEqual(image.height,640)
             XCTAssertNil(props[kCGImagePropertyGPSDictionary]); XCTAssertEqual(props[kCGImagePropertyOrientation] as? Int ?? 1,1)
             let corner = try rgba(image,30,30); XCTAssertGreaterThan(corner[0],0.95); XCTAssertGreaterThan(corner[1],0.95); XCTAssertLessThan(corner[2],0.05)
@@ -130,7 +130,7 @@ import PhotoAxisCore
         for (a,b) in zip(try rgba(restored,32,32),try rgba(normalized,32,32)) { XCTAssertEqual(a,b,accuracy:0.01) }
         for format in ExportFormat.allCases {
             var options = ExportOptions(size:d.model.canvas,ppi:72); options.format = format
-            let target = try output("hdr-to-sdr."+(format == .png ? "png":"jpg")); try await store.write(d.snapshot(),options:options,to:target)
+            let target = try output("hdr-to-sdr."+format.fileExtension); try await store.write(d.snapshot(),options:options,to:target)
             let (image,props,_) = try inspect(target); XCTAssertEqual(image.width,64); XCTAssertNotNil(props[kCGImagePropertyProfileName])
             let result = try XCTUnwrap(CGImageSourceCreateWithURL(target as CFURL,nil))
             XCTAssertNil(CGImageSourceCopyAuxiliaryDataInfoAtIndex(result,0,kCGImageAuxiliaryDataTypeHDRGainMap))

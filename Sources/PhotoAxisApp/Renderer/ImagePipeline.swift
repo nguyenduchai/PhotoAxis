@@ -97,14 +97,29 @@ actor ImagePipeline {
         let width: Int, height: Int, maskWidth: Int, maskHeight: Int
         let polygons: [[Point2D]]
     }
-    private var typedCache = BoundedRasterCache<TypedKey>(limit: 64 * 1024 * 1024)
-    private var clipCache = BoundedRasterCache<ClipKey>(limit: 32 * 1024 * 1024)
+    // Derived caches total 192 MiB: preview 64 + typed 24 + clip 24 + image masks 16
+    // + paint masks 16 + baked paint 48.
+    private var typedCache = BoundedRasterCache<TypedKey>(limit: 24 * 1024 * 1024)
+    /// Viewport-only raster of committed paint strokes at a power-of-two display scale,
+    /// stored as linear half float: 8-bit premultiplied sRGB visibly shifts colour in
+    /// semi-transparent strokes. Exports, samples, hit tests and thumbnails keep evaluating
+    /// the exact stroke graph.
+    private struct BakedPaintKey: Equatable { let size: CanvasSize; let strokes: [PaintStroke]; let scale: Double; let region: CGRect }
+    private var bakedPaint = BoundedRasterCache<BakedPaintKey>(limit: 48 * 1024 * 1024)
+    private static let bakedPaintBytesPerPixel = 8
+    private let linearSRGB = CGColorSpace(name: CGColorSpace.extendedLinearSRGB)!
+    /// Working bitmap of the stroke being drawn (viewport only, ≤ 2 × 16 MiB gray).
+    private let growingStroke = GrowingStrokeCache()
+    nonisolated let texturePool = ViewportTexturePool()
+    var growingStrokeDraws: (incremental: Int, full: Int) { (growingStroke.incrementalDraws, growingStroke.fullDraws) }
+    private var clipCache = BoundedRasterCache<ClipKey>(limit: 24 * 1024 * 1024)
     private struct ImageMaskKey:Equatable { let mask:ImageLayerMask;let scale:Double }
     private var imageMasks=BoundedRasterCache<ImageMaskKey>(limit:16*1024*1024)
     private var paintMasks = BoundedRasterCache<PaintMaskKey>(limit: 16 * 1024 * 1024)
     private let usesRasterCache: Bool
-    var derivedCacheBytes: Int { imageMasks.bytes + typedCache.bytes + clipCache.bytes + paintMasks.bytes + previewSources.bytes }
+    var derivedCacheBytes: Int { imageMasks.bytes + typedCache.bytes + clipCache.bytes + paintMasks.bytes + previewSources.bytes + bakedPaint.bytes }
     var rasterMisses: Int { imageMasks.misses + typedCache.misses + clipCache.misses + paintMasks.misses }
+    var bakedPaintMisses: Int { bakedPaint.misses }
     init(usesRasterCache: Bool = true, decodedCacheLimit: Int = ImagePipeline.cacheLimit, renderResources: ImageRenderResources? = nil) {
         self.decodedCacheLimit = max(0, decodedCacheLimit)
         self.usesRasterCache = usesRasterCache
@@ -238,7 +253,12 @@ actor ImagePipeline {
             || (properties[kCGImagePropertyProfileName] as? String ?? "").localizedCaseInsensitiveContains("PQ")
         return (rotated ? h : w, rotated ? w : h, orientation, ppi.isFinite && ppi > 0 ? ppi : 72, highDepth)
     }
-    static func digest(_ data: Data) -> String { SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() }
+    private static let hexDigits = Array("0123456789abcdef".utf8)
+    static func digest(_ data: Data) -> String {
+        var hex = [UInt8](); hex.reserveCapacity(64)
+        for byte in SHA256.hash(data: data) { hex.append(hexDigits[Int(byte >> 4)]); hex.append(hexDigits[Int(byte & 0x0f)]) }
+        return String(decoding: hex, as: UTF8.self)
+    }
     private func hasHDRGainMap(_ source: CGImageSource) -> Bool {
         var result = CGImageSourceCopyAuxiliaryDataInfoAtIndex(source,0,kCGImageAuxiliaryDataTypeHDRGainMap) != nil
         if #available(macOS 15, *) { result = result || CGImageSourceCopyAuxiliaryDataInfoAtIndex(source,0,kCGImageAuxiliaryDataTypeISOGainMap) != nil }
@@ -274,7 +294,7 @@ actor ImagePipeline {
         verifiedCacheIDs.remove(id)
         lru.removeAll { $0 == id }
     }
-    func retainCache(for ids: Set<String>) { for id in Array(cache.keys) where !ids.contains(id) { remove(id) }; if ids.isEmpty { typedCache.clear(); clipCache.clear(); paintMasks.clear();imageMasks.clear(); previewSources.clear(); context.clearCaches() } }
+    func retainCache(for ids: Set<String>) { for id in Array(cache.keys) where !ids.contains(id) { remove(id) }; if ids.isEmpty { typedCache.clear(); clipCache.clear(); paintMasks.clear();imageMasks.clear(); previewSources.clear(); bakedPaint.clear(); growingStroke.clear(); context.clearCaches() } }
     func normalizedImage(_ asset: EmbeddedImage) throws -> CGImage {
         if let image = cache[asset.descriptor.id], !asset.hasVerifiedDigest || verifiedCacheIDs.contains(asset.descriptor.id) {
             lru.removeAll { $0 == asset.descriptor.id }; lru.append(asset.descriptor.id); return image
@@ -320,10 +340,13 @@ actor ImagePipeline {
         let viewportRect = CGRect(x: 0, y: 0, width: w, height: h)
         let canvasRect = CGRect(x: 0, y: 0, width: model.canvas.width, height: model.canvas.height)
         let clipScale = lightweightClip ? min(1,max(1.0/64,viewport.zoom*samplingScale)) : 1
-        let composite = try composite(model:model,assets:assets,clipSamplingScale:clipScale)
         let mapping = CGAffineTransform(a: viewport.zoom * samplingScale, b: 0, c: 0, d: viewport.zoom * samplingScale,
             tx: viewport.origin.x * viewport.backingScale * samplingScale,
             ty: ((viewport.height - viewport.origin.y) * viewport.backingScale - Double(model.canvas.height) * viewport.zoom) * samplingScale)
+        // Part of the canvas (canvas pixels, Core Image orientation) the viewport shows.
+        let visibleDocument = viewportRect.applying(mapping.inverted()).intersection(canvasRect)
+        let composite = try composite(model:model,assets:assets,clipSamplingScale:clipScale,paintBakeScales:Self.paintBakeScales(zoom:viewport.zoom,samplingScale:samplingScale),
+                                      visibleCanvas:visibleDocument.isNull ? nil : visibleDocument)
         let visibleCanvas = canvasRect.applying(mapping).intersection(viewportRect)
         let background = CIImage(color: CIColor(red:appearance.background.gray,green:appearance.background.gray,blue:appearance.background.gray)).cropped(to: viewportRect)
         let checker = CIFilter(name: "CICheckerboardGenerator", parameters: ["inputCenter": CIVector(x: 0, y: 0),
@@ -345,16 +368,21 @@ actor ImagePipeline {
                        lightweightClip: Bool = false, appearance: CanvasAppearance = CanvasAppearance()) async throws -> TextureFrame {
         let (image, rect) = try viewportGraph(model: model, assets: assets, viewport: viewport, samplingScale: samplingScale, lightweightClip: lightweightClip, appearance: appearance)
         guard let device, let buffer = queue?.makeCommandBuffer() else { throw ImageImportError.unreadable }
-        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: Int(rect.width), height: Int(rect.height), mipmapped: false)
-        descriptor.storageMode = .shared; descriptor.usage = [.shaderRead, .shaderWrite, .renderTarget]
-        guard let texture = device.makeTexture(descriptor: descriptor) else { throw ImageImportError.unreadable }
+        let texture: any MTLTexture
+        if let reused = texturePool.take(width: Int(rect.width), height: Int(rect.height)) { texture = reused }
+        else {
+            let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: Int(rect.width), height: Int(rect.height), mipmapped: false)
+            descriptor.storageMode = .shared; descriptor.usage = [.shaderRead, .shaderWrite, .renderTarget]
+            guard let made = device.makeTexture(descriptor: descriptor) else { throw ImageImportError.unreadable }
+            texture = made
+        }
         context.render(image, to: texture, commandBuffer: buffer, bounds: rect, colorSpace: srgb)
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             buffer.addCompletedHandler { _ in continuation.resume() }; buffer.commit()
         }
         try Task.checkCancellation()
         guard buffer.status == .completed else { throw ImageImportError.unreadable }
-        return TextureFrame(texture: texture)
+        return TextureFrame(texture: texture, pool: texturePool)
     }
 
     /// Shared image-only output for pixel validation and the future export path. No checkerboard or overlay.
@@ -382,6 +410,91 @@ actor ImagePipeline {
         }
         if usesRasterCache { return try PaintRasterizer.image(paint, sources: images, samplingScale: scale, maskCache: &paintMasks) }
         return try PaintRasterizer.image(paint,sources:images,samplingScale:scale)
+    }
+    private func paintSources(_ strokes: ArraySlice<PaintStroke>, assets: [String: EmbeddedImage]) throws -> [String: CGImage] {
+        var images: [String: CGImage] = [:]
+        for id in Set(strokes.compactMap(\.sourceID)) {
+            guard let asset = assets[id] else { throw DocumentError.missingSource }
+            images[id] = try normalizedImage(asset)
+        }
+        return images
+    }
+    /// Bake resolution follows the zoom, not the interactive sampling, so panning and the
+    /// settle frame share one bake. Interactive frames may fall back to half that scale
+    /// when the full one exceeds the bake budget.
+    nonisolated static func paintBakeScales(zoom: Double, samplingScale: Double) -> [Double] {
+        func bucket(_ value: Double) -> Double? {
+            guard value.isFinite, value > 0 else { return nil }
+            return min(1, pow(2, ceil(log2(max(1.0 / 64, value)))))
+        }
+        guard let full = bucket(zoom) else { return [] }
+        guard let reduced = bucket(zoom * samplingScale), reduced < full else { return [full] }
+        return [full, reduced]
+    }
+    /// Viewport paint: committed strokes come from one baked raster, so a frame evaluates
+    /// at most the newest stroke as a live graph instead of 3–4 filters per stroke.
+    private func viewportPaintImage(_ paint: PaintContent, assets: [String: EmbeddedImage], maskScale: Double, bakeScales: [Double], visible: CGRect?) throws -> CIImage {
+        let canvas = CGRect(x: 0, y: 0, width: paint.size.width, height: paint.size.height)
+        // Whole layer at the first scale that fits; otherwise (zoomed in on a large canvas)
+        // only the visible part plus a margin, at full display scale.
+        var choice: (scale: Double, region: CGRect)?
+        if let scale = bakeScales.first(where: { Self.bakedPaintFits(canvas, scale: $0, limit: bakedPaint.limit) }) { choice = (scale, canvas) }
+        else if let visible, let scale = bakeScales.first,
+                let region = Self.bakeRegion(visible: visible, canvas: canvas, scale: scale, limit: bakedPaint.limit) { choice = (scale, region) }
+        guard paint.strokes.count >= 2, let choice,
+              let baked = try bakedPaintImage(paint.strokes.dropLast(), size: paint.size, assets: assets, scale: choice.scale, region: choice.region) else {
+            return try PaintRasterizer.image(paint, sources: paintSources(paint.strokes[...], assets: assets), samplingScale: maskScale,
+                                             maskCache: &paintMasks, growing: growingStroke)
+        }
+        let last = paint.strokes.suffix(1)
+        return try PaintRasterizer.image(PaintContent(size: paint.size, strokes: Array(last)), sources: paintSources(last, assets: assets),
+                                         samplingScale: maskScale, maskCache: &paintMasks, base: baked, growing: growingStroke)
+    }
+    private static func bakedPaintPixels(_ region: CGRect, scale: Double) -> (Int, Int) {
+        (max(1, Int(ceil(region.width * scale))), max(1, Int(ceil(region.height * scale))))
+    }
+    private static func bakedPaintFits(_ region: CGRect, scale: Double, limit: Int) -> Bool {
+        let (width, height) = bakedPaintPixels(region, scale: scale); return width * height * bakedPaintBytesPerPixel <= limit
+    }
+    /// Visible canvas rect grown by 25 % and snapped to a 256 px grid, so small pans reuse
+    /// the same bake; without the margin if that is what fits the budget.
+    nonisolated static func bakeRegion(visible: CGRect, canvas: CGRect, scale: Double, limit: Int) -> CGRect? {
+        guard !visible.isNull, !visible.isEmpty else { return nil }
+        for margin in [0.25, 0.0] {
+            let grown = visible.insetBy(dx: -visible.width * margin, dy: -visible.height * margin)
+            let snapped = CGRect(x: floor(grown.minX / 256) * 256, y: floor(grown.minY / 256) * 256,
+                                 width: 0, height: 0).union(CGRect(x: ceil(grown.maxX / 256) * 256, y: ceil(grown.maxY / 256) * 256, width: 0, height: 0))
+            let region = snapped.intersection(canvas)
+            if !region.isNull, !region.isEmpty, bakedPaintFits(region, scale: scale, limit: limit) { return region }
+        }
+        return nil
+    }
+    /// Reuses the bake of a shorter prefix when one exists (the usual case right after a
+    /// stroke is committed), so a new stroke costs one stroke, not the whole layer.
+    private func bakedPaintImage(_ strokes: ArraySlice<PaintStroke>, size: CanvasSize, assets: [String: EmbeddedImage], scale: Double, region: CGRect) throws -> CIImage? {
+        let (width, height) = Self.bakedPaintPixels(region, scale: scale)
+        guard Self.bakedPaintFits(region, scale: scale, limit: bakedPaint.limit) else { return nil }
+        func upscaled(_ image: CGImage) -> CIImage {
+            CIImage(cgImage: image).transformed(by: .init(scaleX: region.width / Double(width), y: region.height / Double(height)))
+                .transformed(by: .init(translationX: region.minX, y: region.minY)).cropped(to: region)
+        }
+        let all = Array(strokes)
+        if let hit = bakedPaint.image(for: BakedPaintKey(size: size, strokes: all, scale: scale, region: region)) { return upscaled(hit) }
+        var base: CIImage?, start = 0
+        for back in 1...min(4, all.count) {
+            if let hit = bakedPaint.image(for: BakedPaintKey(size: size, strokes: Array(all.dropLast(back)), scale: scale, region: region)) {
+                base = upscaled(hit); start = all.count - back; break
+            }
+        }
+        let rest = strokes.suffix(all.count - start)
+        let graph = try PaintRasterizer.image(PaintContent(size: size, strokes: Array(rest)), sources: paintSources(rest, assets: assets),
+                                              samplingScale: scale, maskCache: &paintMasks, base: base)
+        let output = graph.transformed(by: .init(translationX: -region.minX, y: -region.minY))
+            .transformed(by: .init(scaleX: Double(width) / region.width, y: Double(height) / region.height))
+        try Task.checkCancellation()
+        guard let raster = context.createCGImage(output, from: CGRect(x: 0, y: 0, width: width, height: height), format: .RGBAh, colorSpace: linearSRGB) else { throw ImageImportError.unreadable }
+        bakedPaint.insert(raster, for: BakedPaintKey(size: size, strokes: all, scale: scale, region: region))
+        return upscaled(raster)
     }
     /// Shares the full layer graph; preview only changes the evaluation extent.
     func exportImage(snapshot: ProjectSnapshot, options: ExportOptions, previewEdge: Int? = nil) throws -> CGImage {
@@ -424,7 +537,7 @@ actor ImagePipeline {
         guard let result = context.createCGImage(image, from: rect, format: .RGBA8, colorSpace: srgb) else { throw ImageImportError.unreadable }
         try Task.checkCancellation(); return result
     }
-    private func composite(model:PhotoDocumentModel,assets:[String:EmbeddedImage],clipSamplingScale:Double = 1) throws -> CIImage {
+    private func composite(model:PhotoDocumentModel,assets:[String:EmbeddedImage],clipSamplingScale:Double = 1,paintBakeScales:[Double] = [],visibleCanvas:CGRect? = nil) throws -> CIImage {
         // A document with no visible retained pixels is still a finite, fully
         // transparent canvas. CIImage.empty() cannot create an output CGImage.
         var composite = CIImage(color:CIColor(red:0,green:0,blue:0,alpha:0))
@@ -444,7 +557,13 @@ actor ImagePipeline {
                     local=CIImage(color:CIColor(red:shape.fill.red,green:shape.fill.green,blue:shape.fill.blue,alpha:shape.fill.alpha)).cropped(to:CGRect(x:0,y:0,width:shape.size.width,height:shape.size.height))
                 }else{local=CIImage(cgImage:try typedImage(.shape(shape)))}
             case .text(let text): local=CIImage(cgImage:try typedImage(.text(text)))
-            case .paint(let paint): local = try paintImage(paint,assets:assets,scale:clipSamplingScale)
+            case .paint(let paint):
+                if !paintBakeScales.isEmpty, usesRasterCache {
+                    // Region bakes need layer pixels = canvas pixels (untransformed, canvas-sized paint layer).
+                    let visible = layer.transform == .identity && paint.size == model.canvas ? visibleCanvas : nil
+                    local = try viewportPaintImage(paint,assets:assets,maskScale:clipSamplingScale,bakeScales:paintBakeScales,visible:visible)
+                }
+                else { local = try paintImage(paint,assets:assets,scale:clipSamplingScale) }
             }
             var retainedMask: CIImage?
             if !layer.clip.isEmpty {
@@ -480,7 +599,11 @@ actor ImagePipeline {
             local = try applyImageMask(layer.mask,to:local,scale:clipSamplingScale)
             let size=try model.localSize(of:layer)
             let mapped:CIImage
-            if (try? LayerGeometry.bounds(size:size,transform:layer.transform)) != nil {
+            let c=layer.transform.coefficients
+            if c[0]==1,c[1]==0,c[3]==0,c[4]==1,c[6]==0,c[7]==0,c[8]==1,c[2].rounded()==c[2],c[5].rounded()==c[5] {
+                // Whole-pixel translation (an unscaled layer): a plain offset needs no resampling.
+                mapped=local.transformed(by:CGAffineTransform(translationX:c[2],y:Double(model.canvas.height)-c[5]-Double(size.height)))
+            } else if (try? LayerGeometry.bounds(size:size,transform:layer.transform)) != nil {
                 func corner(_ x:Double,_ y:Double)throws->CIVector {
                     let point=try layer.transform.applying(to:.init(x:x,y:y))
                     return CIVector(x:point.x,y:Double(model.canvas.height)-point.y)
@@ -498,20 +621,43 @@ actor ImagePipeline {
                 let matrix=try layer.transform.inverted().coefficients,scale=matrix.map{abs($0)}.max()!,m=matrix.map{$0/scale}
                 let extent=CGRect(x:0,y:0,width:model.canvas.width,height:model.canvas.height),sourceExtent=local.extent
                 let args:[Any]=[CIVector(x:m[0],y:m[1],z:m[2]),CIVector(x:m[3],y:m[4],z:m[5]),CIVector(x:m[6],y:m[7],z:m[8]),Double(model.canvas.height),Double(size.height)]
-                guard let image=perspectiveKernel?.apply(extent:extent,roiCallback:{_,_ in sourceExtent},image:local,arguments:args) else {throw ImageImportError.unreadable}
+                let outputHeight=Double(model.canvas.height),inputHeight=Double(size.height)
+                guard let image=perspectiveKernel?.apply(extent:extent,roiCallback:{_,rect in Self.perspectiveROI(rect,m:m,outputHeight:outputHeight,inputHeight:inputHeight,source:sourceExtent)},image:local,arguments:args) else {throw ImageImportError.unreadable}
                 mapped=image
             }
-            let visible=mapped.applyingFilter("CIColorMatrix",parameters:["inputAVector":CIVector(x:0,y:0,z:0,w:layer.opacity)])
+            // Full opacity needs no colour-matrix pass.
+            let visible=layer.opacity >= 1 ? mapped : mapped.applyingFilter("CIColorMatrix",parameters:["inputAVector":CIVector(x:0,y:0,z:0,w:layer.opacity)])
             composite = visible.composited(over: composite)
         }
         return composite
     }
 
+    /// Source region read by `photoAxisPerspective` for a destination tile. A projective map
+    /// sends the tile to the convex hull of its corners only while the denominator keeps one
+    /// sign over the tile; otherwise (pole inside or too close) fall back to the full source.
+    nonisolated static func perspectiveROI(_ rect: CGRect, m: [Double], outputHeight: Double, inputHeight: Double, source: CGRect) -> CGRect {
+        guard m.count == 9, !rect.isEmpty, !rect.isInfinite else { return source }
+        var xs: [Double] = [], ys: [Double] = [], signs: Set<Bool> = []
+        for (dx, dy) in [(rect.minX, rect.minY), (rect.maxX, rect.minY), (rect.minX, rect.maxY), (rect.maxX, rect.maxY)] {
+            let px = dx, py = outputHeight - dy
+            let w = m[6]*px + m[7]*py + m[8], scale = abs(m[6]*px) + abs(m[7]*py) + abs(m[8])
+            guard abs(w) > 1e-6 * max(scale, 1e-12) else { return source }
+            signs.insert(w > 0)
+            let sx = (m[0]*px + m[1]*py + m[2]) / w, sy = (m[3]*px + m[4]*py + m[5]) / w
+            guard sx.isFinite, sy.isFinite else { return source }
+            xs.append(sx); ys.append(inputHeight - sy)
+        }
+        guard signs.count == 1 else { return source }
+        let hull = CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
+        return hull.insetBy(dx: -2, dy: -2).intersection(source)
+    }
     func thumbnail(layer: PhotoLayer, assets: [String: EmbeddedImage]) throws -> CGImage? {
         var ci: CIImage
         switch layer.content {
         case .image(let id):
-            guard let asset = assets[id] else { return nil }; ci = try AdjustmentFilters.apply(layer.adjustments,to:CIImage(cgImage:try normalizedImage(asset)))
+            // A 64 px thumbnail only needs a small decode (power-of-two preview, ≥ 256 px edge).
+            guard let asset = assets[id] else { return nil }
+            ci = try AdjustmentFilters.apply(layer.adjustments,to:try sourceImage(asset,samplingScale:min(1,256/Double(max(asset.descriptor.size.width,asset.descriptor.size.height)))))
         case .shape(let shape): ci=CIImage(cgImage:try typedImage(.shape(shape)))
         case .text(let text): ci=CIImage(cgImage:try typedImage(.text(text)))
         case .paint(let paint): ci = try paintImage(paint,assets:assets,scale:min(1,64/Double(max(paint.size.width,paint.size.height))))
@@ -555,7 +701,9 @@ actor ImagePipeline {
             guard LayerGeometry.contains(local: local, size: try model.localSize(of: layer), clips: layer.clip) else { continue }
             let image:CGImage
             if let mask=layer.mask,mask.enabled {
-                let gray=try imageMask(mask)
+                // One pixel of the mask graph; a full-size raster of a large mask exceeds its cache
+                // and was rebuilt on every click.
+                let gray=try ImageMaskRasterizer.image(mask,scale:1)
                 let rect=CGRect(x:floor(local.x),y:Double(mask.size.height)-floor(local.y)-1,width:1,height:1)
                 var rgba=[UInt8](repeating:0,count:4)
                 rgba.withUnsafeMutableBytes { context.render(gray,toBitmap:$0.baseAddress!,rowBytes:4,bounds:rect,format:.RGBA8,colorSpace:srgb) }

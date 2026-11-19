@@ -24,9 +24,58 @@ final class UtilityPanel: NSView {
     }
     required init?(coder: NSCoder) { fatalError("Use identifier initializer") }
     func append(_ view: NSView) { stack.addArrangedSubview(view); view.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true }
-    func note(_ value: String, heading: Bool = false) {
-        let label = NSTextField(wrappingLabelWithString: value); label.font = heading ? .boldSystemFont(ofSize: 13) : .systemFont(ofSize: 11)
-        if !heading { label.textColor = .secondaryLabelColor }; append(label)
+    @discardableResult func note(_ value: String, heading: Bool = false) -> NSTextField {
+        let label = NSTextField(wrappingLabelWithString: value); label.font = heading ? .systemFont(ofSize: WorkspaceStyle.TextSize.heading, weight: .semibold) : .systemFont(ofSize: WorkspaceStyle.TextSize.small)
+        if !heading { label.textColor = .secondaryLabelColor }; append(label); return label
+    }
+    /// Group title inside a utility panel (Source, Options, Result, Output…).
+    @discardableResult func section(_ value: String) -> NSTextField {
+        let label = NSTextField(labelWithString: value); label.font = .systemFont(ofSize: 11, weight: .semibold)
+        label.textColor = WorkspaceStyle.text; append(label)
+        stack.setCustomSpacing(4, after: label)
+        if let index = stack.arrangedSubviews.firstIndex(of: label), index > 0 { stack.setCustomSpacing(16, after: stack.arrangedSubviews[index - 1]) }
+        return label
+    }
+    /// A warning the user must not miss (e.g. what sharing a redacted image still exposes).
+    @discardableResult func callout(_ value: String) -> NSTextField {
+        let label = NSTextField(wrappingLabelWithString: "⚠︎ " + value); label.font = .systemFont(ofSize: 11)
+        label.textColor = .systemOrange; append(label); return label
+    }
+    /// The one action each utility exists for: accent bezel, so it reads first.
+    static func prominent(_ button: NSButton) {
+        button.bezelStyle = .push; button.bezelColor = .controlAccentColor; button.keyEquivalent = ""
+        button.font = .systemFont(ofSize: 12, weight: .semibold)
+    }
+}
+
+/// Equal-width actions side by side while every title fits; one per line otherwise, so the
+/// narrowest panel (260 pt) or a longer language never truncates an action's name.
+@MainActor
+final class AdaptiveButtonRow: NSStackView {
+    private var fullWidth: [NSLayoutConstraint] = []
+    init(_ views: [NSView]) {
+        super.init(frame: .zero)
+        views.forEach(addArrangedSubview); orientation = .horizontal; spacing = 6; distribution = .fillEqually
+    }
+    required init?(coder: NSCoder) { fatalError("Use init(_:)") }
+    /// True when an equal split still gives the widest view its natural width.
+    static func fits(_ widths: [CGFloat], in width: CGFloat, spacing: CGFloat) -> Bool {
+        guard let widest = widths.max() else { return true }
+        return widest * CGFloat(widths.count) + spacing * CGFloat(widths.count - 1) <= width + 0.5
+    }
+    override func layout() {
+        let visible = arrangedSubviews.filter { !$0.isHidden }
+        let horizontal = bounds.width <= 0 || Self.fits(visible.map(\.intrinsicContentSize.width), in: bounds.width, spacing: spacing)
+        if horizontal != (orientation == .horizontal) {
+            NSLayoutConstraint.deactivate(fullWidth); fullWidth = []
+            orientation = horizontal ? .horizontal : .vertical
+            // 999, not required: NSStackView swaps its own edge constraints a pass later.
+            if !horizontal {
+                fullWidth = arrangedSubviews.map { let c = $0.widthAnchor.constraint(equalTo: widthAnchor); c.priority = .init(999); return c }
+                NSLayoutConstraint.activate(fullWidth)
+            }
+        }
+        super.layout()
     }
 }
 
@@ -51,6 +100,13 @@ final class UtilityCanvasView: NSView {
         super.init(frame: .zero); setAccessibilityIdentifier("utility.canvas"); setAccessibilityRole(.image)
     }
     required init?(coder: NSCoder) { fatalError("Use image initializer") }
+    /// Integer pixel rectangle spanned by two source points; nil when empty or not finite.
+    static func region(from a: Point2D, to b: Point2D) -> EvidenceRegion? {
+        guard [a.x, a.y, b.x, b.y].allSatisfy({ $0.isFinite && abs($0) < Double(Int.max) / 2 }) else { return nil }
+        let x = Int(floor(min(a.x, b.x))), y = Int(floor(min(a.y, b.y)))
+        let w = Int(ceil(max(a.x, b.x))) - x, h = Int(ceil(max(a.y, b.y))) - y
+        guard w > 0, h > 0 else { return nil }; return EvidenceRegion(x: x, y: y, width: w, height: h)
+    }
     override var acceptsFirstResponder: Bool { selectable || samplePoint != nil }
     var imageRect: CGRect {
         let scale = max(0, min((bounds.width - 24) / Double(sourceSize.width), (bounds.height - 24) / Double(sourceSize.height)))
@@ -70,7 +126,7 @@ final class UtilityCanvasView: NSView {
         let rect = imageRect; guard rect.width > 0 else { return }
         image.draw(in: rect, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
         var selections = regions
-        if let start, let end, let region = InvestigationCaptureView.region(from: start, to: end) { selections.append(region) }
+        if let start, let end, let region = UtilityCanvasView.region(from: start, to: end) { selections.append(region) }
         NSColor.systemBlue.setStroke()
         for region in selections {
             let box = NSRect(x: rect.minX + Double(region.x) / Double(sourceSize.width) * rect.width,
@@ -91,7 +147,7 @@ final class UtilityCanvasView: NSView {
     override func mouseUp(with event: NSEvent) {
         defer { start = nil; end = nil; needsDisplay = true }
         guard let start, let point = sourcePoint(convert(event.locationInWindow, from: nil), clamp: true),
-              let region = InvestigationCaptureView.region(from: start, to: point) else { return }
+              let region = UtilityCanvasView.region(from: start, to: point) else { return }
         if multiple { guard regions.count < 20 else { selectionLimit?(); return }; regions.append(region) }
         else { regions = [region] }
         selectionChanged?(regions)

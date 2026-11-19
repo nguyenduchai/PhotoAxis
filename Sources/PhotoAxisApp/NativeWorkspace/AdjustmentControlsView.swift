@@ -17,6 +17,9 @@ import PhotoAxisCore
     private var histogramTask: Task<Void,Never>?, histogramToken = UUID(), histogramSource: String?
     private let body=SurfaceView()
     private var rows:[AdjustmentRow]=[]
+    /// Collapsible groups: Curves & Levels, Light, Colour, Detail (row indices into `rows`).
+    private(set) var sections:[SectionHeader]=[]
+    private let sectionRows:[[Int]]=[[4,5,6],[0,1,2],[3,7,8],[9,10,11]]
     private weak var document:PhotoDocument?
     private weak var gestureOwner:PhotoDocument?
     private let localization:L10n
@@ -31,6 +34,7 @@ import PhotoAxisCore
         body.addSubview(enable);body.addSubview(reset);body.addSubview(message)
         histogramLabel.stringValue = localization.text("adjustment.histogram")
         histogram.setAccessibilityLabel(histogramLabel.stringValue)
+        histogram.isHidden = true; histogramLabel.isHidden = true
         presets.target = self; presets.action = #selector(selectPreset); presets.identifier = .init("adjustment.presets")
         presets.setAccessibilityLabel(localization.text("adjustment.presets"))
         for (button,key,action) in [(copySettings,"adjustment.copy",#selector(copyValues)),(pasteSettings,"adjustment.paste",#selector(pasteValues))] {
@@ -44,7 +48,8 @@ import PhotoAxisCore
         curveLabel.stringValue=localization.text("adjustment.curve")
         curvePreset.addItems(withTitles:["curve.custom","curve.reset","curve.contrast","curve.brighten"].map { localization.text($0) });curvePreset.target=self;curvePreset.action=#selector(curvePresetAction);curvePreset.identifier = .init("adjustment.curvePreset");curvePreset.setAccessibilityLabel(curveLabel.stringValue)
         curve.setAccessibilityLabel(curveLabel.stringValue);curve.identifier = .init("adjustment.curve")
-        curveHelp.stringValue=localization.text("curve.help");curveHelp.lineBreakMode = .byTruncatingTail;curveHelp.toolTip=curveHelp.stringValue
+        curveHelp.stringValue=localization.text("curve.help");curveHelp.lineBreakMode = .byWordWrapping;curveHelp.maximumNumberOfLines=3;curveHelp.toolTip=curveHelp.stringValue
+        curveHelp.cell?.wraps=true;curve.toolTip=localization.text("adjustment.histogram")
         curve.begin={ [weak self] in self?.beginGesture() };curve.change={ [weak self] values in do { try self?.document?.previewCurve(values) } catch { NSSound.beep() } };curve.end={ [weak self] in self?.endGesture() }
         neutral.title=localization.text("adjustment.neutralSample");neutral.target=self;neutral.action=#selector(armNeutralSample);neutral.bezelStyle = .rounded;neutral.identifier = .init("adjustment.neutralSample");neutral.setAccessibilityLabel(neutral.title)
         [before,editMask,maskActions,curve,curveLabel,curvePreset,curveHelp,neutral].forEach { body.addSubview($0) }
@@ -60,7 +65,12 @@ import PhotoAxisCore
             let row=AdjustmentRow(label:WorkspaceStyle.label(label,size:11),field:field,slider:slider,unit:WorkspaceStyle.label(parameter == .exposure ? "EV" : parameter == .gamma ? "γ" : parameter == .sharpenRadius ? "px" : [.blackPoint,.whitePoint,.sharpenThreshold].contains(parameter) ? "":"%",size:11,secondary:true))
             rows.append(row);body.addSubview(row)
         }
+        for (index,key) in ["adjustment.sectionTone","adjustment.sectionLight","adjustment.sectionColor","adjustment.sectionDetail"].enumerated() {
+            let header=SectionHeader(title:localization.text(key)); header.tag=index; header.target=self; header.action=#selector(toggleSection(_:))
+            header.identifier = .init(key); sections.append(header); body.addSubview(header)
+        }
     }
+    @objc private func toggleSection(_ sender:SectionHeader) { sender.expanded.toggle(); needsLayout=true }
     required init?(coder:NSCoder){fatalError("Use init(localization:)")}
     func refresh(_ document:PhotoDocument?, pipeline:ImagePipeline? = nil) {
         let switched=self.document !== document
@@ -76,11 +86,11 @@ import PhotoAxisCore
         if presets.itemTitles != titles { presets.removeAllItems(); presets.addItems(withTitles:titles) }
         if case .image(let id) = layer.content, let asset = d.assets[id], let pipeline, histogramSource != id {
             histogramSource = id; histogramTask?.cancel(); histogramToken = UUID(); let token = histogramToken
-            histogram.bins = []
+            histogram.bins = []; curve.histogram = []
             histogramTask = Task { [weak self,weak d] in
                 let bins = try? await pipeline.sourceHistogram(asset)
                 guard let self, !Task.isCancelled, token == histogramToken, self.document === d else { return }
-                histogram.bins = bins ?? []; histogramTask = nil
+                histogram.bins = bins ?? []; curve.histogram = histogram.bins; histogramTask = nil
             }
         }
         before.isEnabled=editable && layer.adjustments.enabled;before.state=d.showsBeforeAdjustments ? .on:.off
@@ -214,13 +224,31 @@ import PhotoAxisCore
         maskActions.frame=NSRect(x:4,y:82,width:width,height:26)
         presets.frame=NSRect(x:4,y:114,width:width,height:26)
         copySettings.frame=NSRect(x:4,y:144,width:width/2-4,height:24);pasteSettings.frame=NSRect(x:width/2+4,y:144,width:width/2-4,height:24)
-        histogramLabel.frame=NSRect(x:4,y:174,width:width,height:16);histogram.frame=NSRect(x:4,y:192,width:width,height:34)
-        curveLabel.frame=NSRect(x:4,y:234,width:width,height:18);curvePreset.frame=NSRect(x:4,y:255,width:width,height:26)
-        curve.frame=NSRect(x:4,y:287,width:width,height:130);curveHelp.frame=NSRect(x:4,y:421,width:width,height:18)
-        neutral.frame=NSRect(x:4,y:444,width:width,height:26)
-        for (position,index) in [4,5,6,0,1,2,3,7,8,9,10,11].enumerated() { rows[index].frame=NSRect(x:4,y:CGFloat(480+position*54),width:width,height:50) }
-        message.frame=NSRect(x:4,y:CGFloat(480+rows.count*54),width:width,height:64)
-        body.frame=NSRect(x:0,y:0,width:contentSize.width,height:max(contentSize.height,CGFloat(548+rows.count*54)))
+        histogramLabel.frame = .zero; histogram.frame = .zero
+        var y: CGFloat = 178
+        let toneViews: [NSView] = [curveLabel,curvePreset,curve,curveHelp,neutral]
+        for (index,header) in sections.enumerated() {
+            header.frame=NSRect(x:0,y:y,width:width+4,height:24); y += 28
+            let open = header.expanded
+            if index == 0 {
+                toneViews.forEach { $0.isHidden = !open }
+                if open {
+                    curvePreset.frame=NSRect(x:4,y:y,width:width,height:26); y += 32
+                    curve.frame=NSRect(x:4,y:y,width:width,height:160); y += 164
+                    let help=curveHelp.sizeThatFits(NSSize(width:width,height:60)).height
+                    curveHelp.frame=NSRect(x:4,y:y,width:width,height:max(16,help)); y += max(16,help)+6
+                    neutral.frame=NSRect(x:4,y:y,width:width,height:26); y += 34
+                }
+                curveLabel.frame = .zero
+            }
+            for row in sectionRows[index] {
+                rows[row].isHidden = !open
+                if open { rows[row].frame=NSRect(x:4,y:y,width:width,height:50); y += 54 }
+            }
+            y += 4
+        }
+        message.frame=NSRect(x:4,y:y,width:width,height:64)
+        body.frame=NSRect(x:0,y:0,width:contentSize.width,height:max(contentSize.height,y+72))
     }
 }
 
@@ -236,5 +264,27 @@ import PhotoAxisCore
         label.frame=NSRect(x:0,y:4,width:max(0,width-84),height:18)
         field.frame=NSRect(x:width-80,y:0,width:58,height:24);unit.frame=NSRect(x:width-19,y:4,width:19,height:18)
         slider.frame=NSRect(x:0,y:28,width:width,height:18)
+    }
+}
+
+/// Collapsible group title inside the properties panel.
+@MainActor final class SectionHeader: NSButton {
+    var expanded = true { didSet { refresh() } }
+    init(title: String) {
+        super.init(frame: .zero)
+        self.title = title; isBordered = false; bezelStyle = .regularSquare; setButtonType(.momentaryChange)
+        font = .systemFont(ofSize: 11, weight: .semibold); contentTintColor = WorkspaceStyle.text
+        imagePosition = .imageLeading; alignment = .left; imageHugsTitle = true
+        setAccessibilityLabel(title); refresh()
+    }
+    required init?(coder: NSCoder) { fatalError("Use init(title:)") }
+    private func refresh() {
+        image = NSImage(systemSymbolName: expanded ? "chevron.down" : "chevron.right", accessibilityDescription: nil)?
+            .withSymbolConfiguration(.init(pointSize: 9, weight: .semibold))
+        setAccessibilityValue(expanded ? "expanded" : "collapsed")
+    }
+    override func draw(_ dirtyRect: NSRect) {
+        WorkspaceStyle.divider.setFill(); NSRect(x: 0, y: 0, width: bounds.width, height: 1).fill()
+        super.draw(dirtyRect)
     }
 }

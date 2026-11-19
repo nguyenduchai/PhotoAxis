@@ -86,7 +86,7 @@ final class SettingsWindowController: NSWindowController, NSSearchFieldDelegate 
         formatter = NumberFormatter(); formatter.locale = .current; formatter.numberStyle = .decimal
         formatter.maximumFractionDigits = 0; formatter.isLenient = false
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 960, height: 680), styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
-        window.title = localization.text("menu.settings"); window.tabbingMode = .disallowed; window.isReleasedWhenClosed = false
+        window.title = localization.text("settings.title"); window.tabbingMode = .disallowed; window.isReleasedWhenClosed = false
         window.identifier = .init("settings.window"); window.minSize = NSSize(width: 800, height: 560)
         super.init(window: window); buildContent(); refreshLayoutControls(); window.center()
     }
@@ -207,7 +207,7 @@ final class SettingsWindowController: NSWindowController, NSSearchFieldDelegate 
         checkbox(panelVisible, "settings.panelVisible", action: #selector(changeWorkspace)); checkbox(rulers, "settings.rulers", action: #selector(changeWorkspace))
         addSection(.workspace, "settings.panels", [entry("settings.panelWidth", widthControls, help: "settings.widthRange", notice: validationNotice), entry("settings.toolColumns", columns), entry("settings.panelVisible", panelVisible)])
         popup(rulerUnits, ["settings.unit.px", "settings.unit.mm", "settings.unit.cm", "settings.unit.in"], key: "settings.rulerUnit", action: #selector(changeWorkspace))
-        popup(canvasBackground, ["settings.background.dark", "settings.background.medium", "settings.background.light"], key: "settings.background", action: #selector(changeCanvas))
+        popup(canvasBackground, ["settings.background.automatic", "settings.background.dark", "settings.background.medium", "settings.background.light"], key: "settings.background", action: #selector(changeCanvas))
         popup(gridSizes, ["settings.grid.small", "settings.grid.medium", "settings.grid.large"], key: "settings.gridSize", action: #selector(changeCanvas)); checkbox(transparency, "settings.transparency", action: #selector(changeCanvas))
         addSection(.workspace, "settings.rulersCanvas", [entry("settings.rulers", rulers), entry("settings.rulerUnit", rulerUnits, help: "settings.rulerHelp"), entry("settings.background", canvasBackground), entry("settings.transparency", transparency), entry("settings.gridSize", gridSizes)])
         checkbox(brushOutline, "settings.brushOutline", action: #selector(changeBrushOutline))

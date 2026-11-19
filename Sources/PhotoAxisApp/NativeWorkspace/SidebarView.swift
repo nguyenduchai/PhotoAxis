@@ -1,67 +1,87 @@
 import AppKit
 import PhotoAxisCore
 
+/// Horizontal splitter between the properties and the layers/history regions.
 @MainActor
-final class ColorPreviewView: NSView {
+final class PanelSplitter: NSView {
+    var moved: ((CGFloat) -> Void)?, step: ((CGFloat) -> Void)?
+    override var isFlipped: Bool { true }
+    override var acceptsFirstResponder: Bool { true }
+    override func resetCursorRects() { addCursorRect(bounds, cursor: .resizeUpDown) }
     override func draw(_ dirtyRect: NSRect) {
-        NSGradient(colors: [.white, NSColor(srgbRed: 0.18, green: 0.43, blue: 0.64, alpha: 1)])?.draw(in: bounds, angle: 0)
-        NSGradient(starting: .clear, ending: .black)?.draw(in: bounds, angle: -90)
+        WorkspaceStyle.divider.setFill()
+        NSRect(x: 0, y: bounds.midY.rounded(), width: bounds.width, height: 1).fill()
+        NSColor.tertiaryLabelColor.setFill()
+        NSBezierPath(roundedRect: NSRect(x: bounds.midX - 14, y: bounds.midY - 1.5, width: 28, height: 3), xRadius: 1.5, yRadius: 1.5).fill()
     }
+    override func mouseDragged(with event: NSEvent) {
+        guard let parent = superview else { return }
+        moved?(parent.convert(event.locationInWindow, from: nil).y)
+    }
+    override func keyDown(with event: NSEvent) {
+        if event.keyCode == 126 { step?(-12) } else if event.keyCode == 125 { step?(12) } else { super.keyDown(with: event) }
+    }
+    override func accessibilityRole() -> NSAccessibility.Role? { .splitter }
+    override func accessibilityPerformIncrement() -> Bool { step?(-12); return true }
+    override func accessibilityPerformDecrement() -> Bool { step?(12); return true }
 }
 
+/// Right panel: a row of equal mode buttons, then (Edit mode) the selected layer's
+/// properties on top and the always-visible Layers | History list below a splitter.
 @MainActor
 final class SidebarView: SurfaceView {
     let pageSelector = NSPopUpButton()
     private(set) var pageButtons: [NSButton] = []
+    /// Mode description; shown as the mode buttons' tooltip rather than as a text row.
     let pageHelp = NSTextField(wrappingLabelWithString: "")
-    private let headerHeight: CGFloat = 129
+    static let headerHeight: CGFloat = 40
     private let editingBody = SurfaceView()
     private var pages: [NSView] = []
     var pageChanged: ((Int) -> Void)?
     var selectedPage: Int { pageSelector.indexOfSelectedItem }
     let collapseButton: WorkspaceButton
+    /// Bottom region tabs: 0 = Layers, 1 = History.
     let inspectorTabs: NSSegmentedControl
+    /// Properties region message (no document / no editable layer selected).
     let inspectorMessage: NSTextField
+    /// Layers/History region message (no layers / no history).
+    let listMessage: NSTextField
     var collapse: (() -> Void)?
     var placeImage: (() -> Void)?
     private let localization: L10n
-    private let colorTitle: NSTextField
-    private let colorPreview = ColorPreviewView()
+    private let propertiesTitle: NSTextField
+    /// Shown in the colour popover opened from the tools rail, not in this panel.
     let colorControls:ColorControlsView
     let contentControls:ContentControlsView
     let adjustmentControls:AdjustmentControlsView
     var editContent:((UUID)->Void)?
-    private let colorFields: [NSView]
-    private let layersTitle: NSTextField
     let layerList = LayerSelectionList(frame: .zero)
     private var document: PhotoDocument?
     private var histogramPipeline: ImagePipeline?
-    private let layersMessage: NSTextField
-    private let blend = NSPopUpButton()
     private let opacityTitle: NSTextField
     private let opacity = NSTextField(string: "100 %")
     let opacitySlider = TransactionSlider()
     let historyList = HistoryListView(frame: .zero)
     private let layerActions: [NSButton]
     private var ownsOpacitySession = false
-    private var dividerY: [CGFloat] = []
+    let splitter = PanelSplitter()
+    /// Share of the edit body given to Layers/History; kept for the session.
+    private(set) var listFraction: CGFloat = 0.42
+    /// Until the user drags the splitter, the list only takes the rows it shows (at least
+    /// two), so a short window does not hide the curve behind an almost empty list.
+    private(set) var listSizedByUser = false
+    private var shownLayerCount = 0
 
     init(localization: L10n) {
         self.localization = localization
         adjustmentControls=AdjustmentControlsView(localization:localization);colorControls=ColorControlsView(localization:localization);contentControls=ContentControlsView(localization:localization)
-        colorTitle = WorkspaceStyle.label(localization.text("panel.color"))
-        layersTitle = WorkspaceStyle.label(localization.text("panel.layers"))
+        propertiesTitle = WorkspaceStyle.label(localization.text("panel.properties"), size: WorkspaceStyle.TextSize.heading)
+        propertiesTitle.font = .systemFont(ofSize: WorkspaceStyle.TextSize.heading, weight: .semibold)
         collapseButton = WorkspaceButton(title: localization.text("workspace.collapsePanels"), symbol: "chevron.right.2")
-        inspectorTabs = NSSegmentedControl(labels: ["panel.properties", "panel.layers", "panel.history"].map { localization.text($0) }, trackingMode: .selectOne, target: nil, action: nil)
+        inspectorTabs = NSSegmentedControl(labels: ["panel.layers", "panel.history"].map { localization.text($0) }, trackingMode: .selectOne, target: nil, action: nil)
         inspectorMessage = NSTextField(wrappingLabelWithString: localization.text("panel.noLayer"))
-        layersMessage = NSTextField(wrappingLabelWithString: localization.text("panel.noLayers"))
+        listMessage = NSTextField(wrappingLabelWithString: localization.text("panel.noLayers"))
         opacityTitle = WorkspaceStyle.label(localization.text("layer.opacity"), size: 11)
-        colorFields = ["R", "G", "B"].flatMap { channel -> [NSView] in
-            let field = NSTextField(string: "0")
-            field.isEnabled = false; field.font = .systemFont(ofSize: 11)
-            field.setAccessibilityLabel(localization.text("color." + channel))
-            return [WorkspaceStyle.label(channel, size: 11), field]
-        }
         layerActions = [("layer.add", "plus"), ("layer.rename", "pencil"), ("layer.up", "arrow.up"), ("layer.down", "arrow.down"), ("layer.duplicate", "square.on.square"), ("layer.delete", "trash")].map { key, symbol in
             let button = WorkspaceButton(title: localization.text(key), symbol: symbol)
             button.isEnabled = false; button.toolTip = localization.text("feature.noDocument")
@@ -72,30 +92,36 @@ final class SidebarView: SurfaceView {
         contentControls.editContent={ [weak self] id in self?.editContent?(id) }
         layerList.editContent={ [weak self] id in self?.editContent?(id) }
         addSubview(editingBody)
-        pageSelector.addItems(withTitles: ["workspace.edit", "utility.ocrTitle", "utility.sheetTitle", "utility.privacyTitle", "idphoto.title"].map { localization.text($0) })
+        let keys = ["workspace.edit","utility.ocrTitle","utility.sheetTitle","utility.privacyTitle","idphoto.title"]
+        pageSelector.addItems(withTitles: keys.map { localization.text($0) })
         pageSelector.target = self; pageSelector.action = #selector(selectPage)
         pageSelector.setAccessibilityIdentifier("workspace.panelPage")
         pageSelector.isHidden = true
-        for (i,key) in ["workspace.edit","utility.ocrTitle","utility.sheetTitle","utility.privacyTitle","idphoto.title"].enumerated() {
-            let button = NSButton(title:localization.text(key),target:self,action:#selector(selectPageButton(_:)))
-            button.tag = i; button.bezelStyle = .regularSquare; button.setButtonType(.pushOnPushOff)
-            button.font = .systemFont(ofSize:11,weight:.medium)
-            button.image = NSImage(systemSymbolName:["slider.horizontal.3","text.viewfinder","rectangle.grid.2x2","eye.slash","person.crop.rectangle"][i],accessibilityDescription:nil)
-            button.imagePosition = .imageLeading; button.imageScaling = .scaleProportionallyDown
+        let helps = ["workspace.editHelp","ocr.pageHelp","sheet.pageHelp","privacy.pageHelp","idphoto.pageHelp"]
+        for (i,key) in keys.enumerated() {
+            // Same accent selection as the tools rail; a system push-on button is barely
+            // distinguishable when on in Dark Mode or in an inactive window.
+            let button = WorkspaceButton(title:localization.text(key),symbol:["slider.horizontal.3","text.viewfinder","rectangle.grid.2x2","eye.slash","person.crop.rectangle"][i],
+                                         target:self,action:#selector(selectPageButton(_:)))
+            button.tag = i; button.imageScaling = .scaleProportionallyDown
+            button.toolTip = localization.text(key) + " — " + localization.text(helps[i])
             button.identifier = .init("workspace.page."+["edit","ocr","sheet","privacy","idphoto"][i])
-            button.setAccessibilityLabel(localization.text(key)); pageButtons.append(button); addSubview(button)
+            button.setAccessibilityLabel(localization.text(key)); button.setAccessibilityHelp(localization.text(helps[i]))
+            pageButtons.append(button); addSubview(button)
         }
-        pageHelp.font = .systemFont(ofSize:10); pageHelp.textColor = .secondaryLabelColor
-        pageHelp.identifier = .init("workspace.pageHelp"); addSubview(pageHelp)
+        pageHelp.font = .systemFont(ofSize:WorkspaceStyle.TextSize.caption); pageHelp.textColor = .secondaryLabelColor
+        pageHelp.identifier = .init("workspace.pageHelp"); pageHelp.isHidden = true; addSubview(pageHelp)
         addSubview(collapseButton)
         showPage(0)
-        editingBody.addSubview(colorControls);editingBody.addSubview(contentControls);editingBody.addSubview(adjustmentControls)
-        layerList.isHidden = true; historyList.isHidden = true
+        editingBody.addSubview(contentControls);editingBody.addSubview(adjustmentControls)
+        historyList.isHidden = true
+        layerList.autohidesScrollers = true
         for (index, button) in layerActions.enumerated() { button.tag = index; button.target = self; button.action = #selector(layerAction(_:)) }
         opacity.target = self; opacity.action = #selector(changeOpacity)
         opacitySlider.minValue = 0; opacitySlider.maxValue = 100; opacitySlider.isContinuous = true
         opacitySlider.target = self; opacitySlider.action = #selector(slideOpacity)
         opacitySlider.setAccessibilityLabel(localization.text("layer.opacity"))
+        opacitySlider.controlSize = .small
         opacitySlider.begin = { [weak self] in self?.beginOpacity() }
         opacitySlider.end = { [weak self] in
             guard let self, ownsOpacitySession else { return }
@@ -105,25 +131,20 @@ final class SidebarView: SurfaceView {
         collapseButton.identifier = .init("sidebar.collapse")
         collapseButton.toolTip = localization.text("workspace.collapsePanels")
         inspectorTabs.target = self; inspectorTabs.action = #selector(changeInspector)
-        inspectorTabs.selectedSegment = 0; inspectorTabs.segmentStyle = .texturedSquare
-        inspectorTabs.controlSize = .small
+        inspectorTabs.selectedSegment = 0; inspectorTabs.segmentStyle = .rounded
+        inspectorTabs.controlSize = .small; inspectorTabs.segmentDistribution = .fillEqually
         inspectorTabs.setAccessibilityLabel(localization.text("panel.inspector"))
         inspectorTabs.identifier = .init("sidebar.inspectorTabs")
-        for message in [inspectorMessage, layersMessage] {
+        for message in [inspectorMessage, listMessage] {
             message.font = .systemFont(ofSize: 12); message.textColor = .secondaryLabelColor
             message.alignment = .center
         }
-        colorPreview.isHidden=true;colorFields.forEach{$0.isHidden=true}
-        colorPreview.setAccessibilityElement(false)
-        colorPreview.setAccessibilityRole(.image)
-        colorPreview.setAccessibilityLabel(localization.text("color.preview"))
-        colorPreview.toolTip = localization.text("feature.unavailable")
-        blend.addItem(withTitle: localization.text("layer.normal")); blend.isEnabled = false
-        blend.controlSize = .small; blend.setAccessibilityLabel(localization.text("layer.blendMode"))
         opacity.isEnabled = false; opacity.font = .systemFont(ofSize: 11)
         opacity.setAccessibilityLabel(localization.text("layer.opacity"))
-        for child in [colorTitle, colorPreview, inspectorTabs, inspectorMessage,
-                      layersTitle, layersMessage, layerList, historyList, blend, opacityTitle, opacity, opacitySlider] + colorFields + layerActions { editingBody.addSubview(child) }
+        splitter.setAccessibilityLabel(localization.text("panel.layers"))
+        splitter.moved = { [weak self] y in self?.moveSplitter(to: y) }
+        splitter.step = { [weak self] delta in guard let self else { return }; moveSplitter(to: splitter.frame.midY + delta) }
+        for child in [propertiesTitle, inspectorMessage, splitter, inspectorTabs, listMessage, layerList, historyList, opacityTitle, opacity, opacitySlider] + layerActions { editingBody.addSubview(child) }
     }
     required init?(coder: NSCoder) { fatalError("Use init(localization:)") }
     func installPages(_ views: [NSView]) {
@@ -144,30 +165,39 @@ final class SidebarView: SurfaceView {
         if selectedPage != old { pageChanged?(selectedPage) }
     }
     @objc private func collapsePanels() { collapse?() }
+    private func moveSplitter(to y: CGFloat) {
+        let height = editingBody.bounds.height
+        guard height > 0 else { return }
+        listFraction = min(0.75, max(0.2, (height - y) / height)); listSizedByUser = true; needsLayout = true
+    }
+    /// Default list height: opacity row, the layer rows (2…n), the action bar. Never above
+    /// the fraction share nor below a usable 160 pt.
+    static func fittedListHeight(layers: Int, body height: CGFloat, fraction: CGFloat) -> CGFloat {
+        let content = 58 + CGFloat(max(2, layers)) * 44 + 4 + 28 + 6
+        return min(height - 200, max(160, min(content, height * fraction)))
+    }
     @objc func changeInspector() {
-        historyList.isHidden = document == nil || inspectorTabs.selectedSegment != 2
-        inspectorMessage.isHidden = !historyList.isHidden
-        if let document, inspectorTabs.selectedSegment == 0 {
-            inspectorMessage.stringValue = String(format: localization.text("document.properties"), locale: Locale.current, document.model.canvas.width, document.model.canvas.height, document.model.ppi, document.model.layers.count)
-        } else { inspectorMessage.stringValue = localization.text(inspectorTabs.selectedSegment == 0 ? "panel.noLayer" : "panel.noHistory") }
         contentControls.refresh(document)
-        if inspectorTabs.selectedSegment != 0{contentControls.isHidden=true}
         adjustmentControls.refresh(document,pipeline:histogramPipeline)
-        if inspectorTabs.selectedSegment != 0 || !contentControls.isHidden {adjustmentControls.isHidden=true}
-        if !contentControls.isHidden || !adjustmentControls.isHidden{inspectorMessage.isHidden=true}
-        let showLayers = inspectorTabs.selectedSegment == 1
-        for view in [layersTitle,blend,opacityTitle,opacity,opacitySlider]+layerActions { view.isHidden = !showLayers }
+        if !contentControls.isHidden { adjustmentControls.isHidden = true }
+        inspectorMessage.isHidden = !contentControls.isHidden || !adjustmentControls.isHidden
+        if let document {
+            inspectorMessage.stringValue = String(format: localization.text("document.properties"), locale: Locale.current, document.model.canvas.width, document.model.canvas.height, document.model.ppi, document.model.layers.count)
+        } else { inspectorMessage.stringValue = localization.text("panel.noLayer") }
+        let showLayers = inspectorTabs.selectedSegment != 1
+        // Without a document every layer control would be disabled; show only the message.
+        for view in [opacityTitle,opacity,opacitySlider]+layerActions { view.isHidden = !showLayers || document == nil }
         layerList.isHidden = !showLayers || document?.model.layers.isEmpty != false
-        layersMessage.isHidden = !showLayers || !layerList.isHidden
-        let showColor = inspectorTabs.selectedSegment == 0
-        colorTitle.isHidden = !showColor; colorControls.isHidden = !showColor
-        if inspectorTabs.selectedSegment == 1 { inspectorMessage.isHidden = true }
+        historyList.isHidden = showLayers || document == nil
+        listMessage.stringValue = localization.text(showLayers ? "panel.noLayers" : "panel.noHistory")
+        listMessage.isHidden = showLayers ? !layerList.isHidden : !historyList.isHidden
         needsLayout = true
     }
-
     func display(_ document: PhotoDocument?, pipeline: ImagePipeline? = nil) {
         if histogramPipeline == nil, let pipeline { histogramPipeline = ImagePipeline(decodedCacheLimit:64*1024*1024,renderResources:pipeline.renderResources) }
         self.document = document;colorControls.refresh(document); layerList.update(document, localization: localization, pipeline: pipeline)
+        let layers = document?.model.layers.count ?? 0
+        if layers != shownLayerCount { shownLayerCount = layers; if !listSizedByUser { needsLayout = true } }
         historyList.update(document, localization: localization)
         let editable = document?.canEditSelection == true
         opacity.isEnabled = editable; if !opacitySlider.trackingGesture {opacitySlider.isEnabled = editable}
@@ -176,8 +206,6 @@ final class SidebarView: SurfaceView {
         for (index, button) in layerActions.enumerated() {
             button.isEnabled = document != nil && document?.isInteractionLocked == false && (index == 0 || (index == 4 ? document?.selectedLayer != nil : editable))
         }
-        layerList.isHidden = document == nil || document?.model.layers.isEmpty == true
-        layersMessage.isHidden = !layerList.isHidden
         for button in layerActions { button.toolTip = button.isEnabled ? button.accessibilityLabel() : localization.text(document == nil ? "feature.noDocument" : "layer.invalid") }
         changeInspector()
     }
@@ -220,46 +248,42 @@ final class SidebarView: SurfaceView {
     override func layout() {
         super.layout()
         guard bounds.width >= 100, bounds.height >= 100 else { return }
-        let buttonWidth = (bounds.width-22)/2
+        let header = Self.headerHeight, gap: CGFloat = 4, collapseWidth: CGFloat = 28
+        let buttonWidth = max(28, (bounds.width - 16 - collapseWidth - gap * CGFloat(pageButtons.count)) / CGFloat(pageButtons.count))
         for (i,button) in pageButtons.enumerated() {
-            button.frame = NSRect(x:8+CGFloat(i%2)*(buttonWidth+6),y:4+CGFloat(i/2)*29,width:i == 4 ? bounds.width-16:buttonWidth,height:26)
+            button.frame = NSRect(x: 8 + CGFloat(i) * (buttonWidth + gap), y: 6, width: buttonWidth, height: 28)
         }
-        collapseButton.frame = NSRect(x:bounds.width-30,y:96,width:26,height:25)
-        pageHelp.frame = NSRect(x:10,y:93,width:bounds.width-50,height:32)
-        editingBody.frame = NSRect(x:0,y:headerHeight,width:bounds.width,height:bounds.height-headerHeight)
+        collapseButton.frame = NSRect(x: bounds.width - collapseWidth - 6, y: 7, width: collapseWidth, height: 26)
+        pageHelp.frame = .zero
+        editingBody.frame = NSRect(x: 0, y: header, width: bounds.width, height: bounds.height - header)
         for page in pages { page.frame = editingBody.frame }
-        let width = editingBody.bounds.width, height = editingBody.bounds.height
-        let layerY: CGFloat = 34
-        dividerY = [34]
-        colorTitle.frame = NSRect(x:12,y:38,width:width-24,height:18)
-        colorControls.frame=NSRect(x:12,y:64,width:width-24,height:126)
-        contentControls.frame=NSRect(x:8,y:200,width:width-16,height:max(0,height-208))
-        adjustmentControls.frame=contentControls.frame
-        colorPreview.frame = NSRect(x: 12, y: 39, width: width - 24, height: 98)
-        for channel in 0..<3 {
-            let x = 12 + CGFloat(channel) * (width - 24) / 3
-            colorFields[channel * 2].frame = NSRect(x: x, y: 150, width: 14, height: 18)
-            colorFields[channel * 2 + 1].frame = NSRect(x: x + 16, y: 147, width: (width - 24) / 3 - 22, height: 22)
-        }
-        inspectorTabs.frame = NSRect(x:6,y:4,width:width-12,height:26)
-        inspectorMessage.frame = NSRect(x:20,y:inspectorTabs.selectedSegment == 0 ? 208:72,width:width-40,height:64)
-        historyList.frame = NSRect(x:8,y:38,width:width-16,height:max(0,height-44))
-        layersTitle.frame = NSRect(x: 12, y: layerY + 6, width: width - 24, height: 18)
-        let opacityWidth = max(50, opacityTitle.intrinsicContentSize.width)
-        blend.frame = NSRect(x: 8, y: layerY + 35, width: width - opacityWidth - 80, height: 24)
-        opacityTitle.frame = NSRect(x: blend.frame.maxX + 4, y: layerY + 40, width: opacityWidth, height: 18)
-        opacity.frame = NSRect(x: width - 62, y: layerY + 36, width: 54, height: 22)
-        opacitySlider.frame = NSRect(x: 12,y: layerY + 62,width: width-24,height: 18)
-        layerList.frame = NSRect(x: 8, y: layerY + 84, width: width - 16, height: max(0, height - layerY - 118))
-        layersMessage.frame = NSRect(x: 20, y: layerY + 90, width: width - 40, height: 58)
+        let width = editingBody.bounds.width, height = editingBody.bounds.height, margin: CGFloat = 12
+        // Properties on top, Layers | History below; neither region collapses below a usable size.
+        let listHeight = height < 420 ? height * 0.45 : listSizedByUser ? min(height - 200, max(190, height * listFraction))
+            : Self.fittedListHeight(layers: shownLayerCount, body: height, fraction: listFraction)
+        let split = (height - listHeight).rounded()
+        propertiesTitle.frame = NSRect(x: margin, y: 6, width: width - margin * 2, height: 18)
+        contentControls.frame = NSRect(x: 8, y: 28, width: width - 16, height: max(0, split - 32))
+        adjustmentControls.frame = contentControls.frame
+        inspectorMessage.frame = NSRect(x: 20, y: 40, width: width - 40, height: 64)
+        splitter.frame = NSRect(x: 0, y: split - 3, width: width, height: 7)
+        let top = split + 8
+        inspectorTabs.frame = NSRect(x: margin, y: top, width: width - margin * 2, height: 22)
+        let opacityWidth = max(48, opacityTitle.intrinsicContentSize.width)
+        opacityTitle.frame = NSRect(x: margin, y: top + 33, width: opacityWidth, height: 16)
+        opacity.frame = NSRect(x: width - margin - 54, y: top + 30, width: 54, height: 22)
+        opacitySlider.frame = NSRect(x: opacityTitle.frame.maxX + 8, y: top + 32, width: max(40, opacity.frame.minX - opacityTitle.frame.maxX - 16), height: 18)
+        let actionsHeight: CGFloat = 28
+        layerList.frame = NSRect(x: 8, y: top + 58, width: width - 16, height: max(0, height - top - 58 - actionsHeight - 6))
         for (index, button) in layerActions.enumerated() {
-            button.frame = NSRect(x: width - CGFloat(layerActions.count - index) * 32 - 8, y: height - 28, width: 28, height: 26)
+            button.frame = NSRect(x: width - CGFloat(layerActions.count - index) * 30 - 8, y: layerList.frame.maxY + 3, width: 28, height: 26)
         }
-        needsDisplay = true
+        historyList.frame = NSRect(x: 8, y: top + 30, width: width - 16, height: max(0, height - top - 36))
+        listMessage.frame = NSRect(x: 20, y: top + 64, width: width - 40, height: 48)
     }
     override func draw(_ dirtyRect: NSRect) {
         super.draw(dirtyRect)
         WorkspaceStyle.divider.setFill()
-        for y in (selectedPage == 0 ? dividerY : []) { NSRect(x: 0, y: y + headerHeight, width: bounds.width, height: 1).fill() }
+        NSRect(x: 0, y: Self.headerHeight - 1, width: bounds.width, height: 1).fill()
     }
 }

@@ -160,7 +160,17 @@ final class WelcomeCanvasView: SurfaceView {
     private func updatePaintCursorVisibility() {
         paintCursor.isHidden = !showsBrushOutline || spaceHeld || (document.map { !$0.activeTool.isPaint } ?? true)
     }
-    var canvasAppearance = CanvasAppearance() { didSet { if canvasAppearance != oldValue { surfaceColor = document == nil ? WorkspaceStyle.settings : NSColor(white:canvasAppearance.background.gray,alpha:1); requestRender() } } }
+    var canvasAppearance = CanvasAppearance() { didSet { if canvasAppearance != oldValue { surfaceColor = document == nil ? WorkspaceStyle.settings : NSColor(white:resolvedAppearance.background.gray,alpha:1); requestRender() } } }
+    /// `canvasAppearance` with `.automatic` resolved against this view's theme.
+    var resolvedAppearance: CanvasAppearance {
+        canvasAppearance.resolved(dark: effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua)
+    }
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        guard canvasAppearance.background == .automatic else { return }
+        if document != nil { surfaceColor = NSColor(white: resolvedAppearance.background.gray, alpha: 1) }
+        requestRender()
+    }
     private var requestedKey: RenderKey?
     private var panStart: NSPoint?
     private var lastPointer: NSPoint?
@@ -213,7 +223,7 @@ final class WelcomeCanvasView: SurfaceView {
         self.document = document; self.pipeline = pipeline
         welcome.isHidden = document != nil
         welcomeArtwork.isHidden = document != nil
-        surfaceColor = document == nil ? WorkspaceStyle.settings : NSColor(white: canvasAppearance.background.gray, alpha: 1)
+        surfaceColor = document == nil ? WorkspaceStyle.settings : NSColor(white: resolvedAppearance.background.gray, alpha: 1)
         if switched { renderQueue.cancel(); selecting.cancel(); painting.reset(); livePerspectiveTask?.cancel(); livePerspectiveKey = nil; requestedKey = nil; settleTask?.cancel(); contentEditing.reset(); perspectiveEditing.reset(); cropping.reset(); editing.resetPointer(); spaceHeld = false; panStart = nil; lastPointer = nil; dragCursor = nil; cursorPoint = nil; metal.image = nil; metal.texture = nil; metal.isHidden = true; overlay.isHidden = true; presentedViewport = nil; presentedModel = nil; presentedIsInteractive = false }
         resizeViewport(); updateCropOverlay(); updatePerspectiveOverlay(); updateLivePerspective(); updatePaintCursorVisibility(); contentEditing.refresh(); requestRender(interactive:document?.hasSession == true)
         window?.invalidateCursorRects(for: self)
@@ -352,7 +362,7 @@ final class WelcomeCanvasView: SurfaceView {
         // At Retina scale, continuous interaction evaluates one pixel per point.
         // Geometry/overlays stay in the original viewport; only sampling changes.
         let samplingScale = interactive ? previewPreference.samplingScale(backingScale: viewport.backingScale) : 1
-        let key = RenderKey(model:model,viewport:viewport,selectedID:selectedID,handles:handles,samplingScale:samplingScale,lightweightClip:interactive,appearance:canvasAppearance)
+        let key = RenderKey(model:model,viewport:viewport,selectedID:selectedID,handles:handles,samplingScale:samplingScale,lightweightClip:interactive,appearance:resolvedAppearance)
         guard requestedKey != key else { return }
         requestedKey = key; settleTask?.cancel()
         if interactive {

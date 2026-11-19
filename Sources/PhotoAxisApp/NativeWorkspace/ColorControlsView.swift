@@ -10,10 +10,15 @@ import PhotoAxisCore
     let channels=(0..<3).map{_ in NSTextField(string:"0")}
     let foreground=NSColorWell(),background=NSColorWell()
     private var labels:[NSTextField]=[]
+    private let recentLabel:NSTextField
+    /// Natural height of the controls (popover content).
+    static let preferredHeight: CGFloat = 148
     private weak var document:PhotoDocument?
     private let localization:L10n
     init(localization:L10n) {
-        self.localization=localization;super.init()
+        self.localization=localization;recentLabel=WorkspaceStyle.label(localization.text("color.recent"),size:10,secondary:true);super.init()
+        // Bordered wells: a white background colour stays visible on a light panel.
+        foreground.colorWellStyle = .default; background.colorWellStyle = .default; addSubview(recentLabel)
         for (control,key) in [(foreground,"color.foreground"),(background,"color.background"),(hex,"color.hex"),(alpha,"color.alpha")]+zip(channels,["color.R","color.G","color.B"]).map({($0.0 as NSControl,$0.1)}) {
             control.setAccessibilityLabel(localization.text(key));control.toolTip=localization.text(key);control.target=self;control.action=#selector(change(_:));control.font = .systemFont(ofSize:11);addSubview(control)
         }
@@ -69,7 +74,8 @@ import PhotoAxisCore
         foreground.frame=NSRect(x:0,y:19,width:w/2-8,height:28);background.frame=NSRect(x:w/2,y:19,width:w/2-2,height:28)
         labels[2].frame=NSRect(x:0,y:55,width:32,height:16);hex.frame=NSRect(x:35,y:52,width:93,height:24)
         labels[3].frame=NSRect(x:130,y:55,width:50,height:16);alpha.frame=NSRect(x:184,y:52,width:max(40,w-184),height:24)
-        for (i,b) in recent.enumerated() { b.frame = NSRect(x:CGFloat(i)*w/8,y:112,width:w/8-2,height:16) }
+        recentLabel.frame=NSRect(x:0,y:112,width:w,height:14)
+        for (i,b) in recent.enumerated() { b.frame = NSRect(x:CGFloat(i)*w/8,y:130,width:w/8-2,height:16) }
         for i in 0..<3{let x=CGFloat(i)*w/3;labels[i+4].frame=NSRect(x:x,y:88,width:16,height:17);channels[i].frame=NSRect(x:x+18,y:84,width:w/3-24,height:24)}
     }
 }

@@ -1,4 +1,5 @@
 import AppKit
+import ImageIO
 import PhotoAxisCore
 
 @MainActor final class ExportController: NSWindowController, NSTextFieldDelegate {
@@ -18,16 +19,17 @@ import PhotoAxisCore
         let root = SurfaceView(); panel.contentView = root; super.init(window:panel)
         preview.frame = NSRect(x:20,y:25,width:280,height:325); preview.imageScaling = .scaleProportionallyUpOrDown
         preview.setAccessibilityLabel(localization.text("export.preview")); root.addSubview(preview)
-        format.addItems(withTitles:["PNG","JPEG"]); format.target = self; format.action = #selector(optionsChanged)
+        format.addItems(withTitles:ExportFormat.allCases.map(\.title)); format.target = self; format.action = #selector(optionsChanged)
         widthField.stringValue = String(snapshot.model.canvas.width); heightField.stringValue = String(snapshot.model.canvas.height)
         ppiField.stringValue = DocumentNumber.format(snapshot.model.ppi,language:Locale.current.identifier); qualityField.stringValue = String(defaults.validated().jpegQuality)
         format.selectItem(at:defaults.exportJPEG ? 1:0)
         let fields: [(String,NSControl)] = [("export.format",format),("document.width",widthField),("document.height",heightField),("document.ppi",ppiField),("export.quality",qualityField),("export.matte",matte)]
-        for (index,pair) in fields.enumerated() {
-            let label = WorkspaceStyle.label(localization.text(pair.0)); label.frame = NSRect(x:315,y:25+index*43,width:170,height:28); root.addSubview(label)
-            pair.1.frame = NSRect(x:490,y:23+index*43,width:170,height:28); pair.1.setAccessibilityLabel(localization.text(pair.0)); root.addSubview(pair.1)
+        for pair in fields {
+            pair.1.setAccessibilityLabel(localization.text(pair.0))
             if let text = pair.1 as? NSTextField { text.delegate = self }
         }
+        let grid = WorkspaceStyle.formGrid(fields.map { (localization.text($0.0), $0.1) }, controlWidth: 170, rowSpacing: 15)
+        grid.frame = NSRect(x:315,y:23,width:345,height:CGFloat(fields.count)*43-15); root.addSubview(grid)
         link.title = localization.text("transform.link"); link.state = defaults.linkExportDimensions ? .on:.off; link.frame = NSRect(x:315,y:290,width:345,height:24); root.addSubview(link)
         alpha.title = localization.text("export.alpha"); alpha.state = .on; alpha.target = self; alpha.action = #selector(optionsChanged)
         alpha.frame = NSRect(x:315,y:322,width:345,height:24); root.addSubview(alpha)
@@ -47,7 +49,7 @@ import PhotoAxisCore
     func usePreset(_ value:QuickExportPreset) {
         guard let options = try? value.options(canvas:snapshot.model.canvas,ppi:snapshot.model.ppi) else { return }
         preset.selectItem(at:(QuickExportPreset.allCases.firstIndex(of:value) ?? 0)+1)
-        format.selectItem(at:options.format == .png ? 0:1); widthField.stringValue = String(options.size.width); heightField.stringValue = String(options.size.height)
+        format.selectItem(at:ExportFormat.allCases.firstIndex(of:options.format) ?? 0); widthField.stringValue = String(options.size.width); heightField.stringValue = String(options.size.height)
         ppiField.stringValue = DocumentNumber.format(options.ppi,language:Locale.current.identifier); qualityField.stringValue = String(options.quality); alpha.state = options.transparency ? .on:.off; link.state = .on
         validateAndPreview()
     }
@@ -55,10 +57,10 @@ import PhotoAxisCore
     func validated() throws -> ExportOptions {
         guard let width = Int(widthField.stringValue), let height = Int(heightField.stringValue),
               let ppi = DocumentNumber.parse(ppiField.stringValue,language:Locale.current.identifier),
-              let quality = format.indexOfSelectedItem == 1 ? Int(qualityField.stringValue) : 90,
+              let quality = selectedFormat.isLossy ? Int(qualityField.stringValue) : 90,
               let color = matte.color.usingColorSpace(.sRGB) else { throw DocumentError.invalidValue }
         var options = ExportOptions(size:try CanvasSize(width:width,height:height),ppi:ppi)
-        options.format = format.indexOfSelectedItem == 0 ? .png : .jpeg; options.transparency = alpha.state == .on; options.quality = quality
+        options.format = selectedFormat; options.transparency = selectedFormat.supportsTransparency && alpha.state == .on; options.quality = quality
         options.matte = RGBAColor(red:color.redComponent,green:color.greenComponent,blue:color.blueComponent)
         try options.validate(); return options
     }
@@ -72,23 +74,42 @@ import PhotoAxisCore
     @objc func optionsChanged() { preset.selectItem(at:0); validateAndPreview() }
     func validateAndPreview() {
         generation += 1; let requested = generation; previewTask?.cancel()
-        qualityField.isEnabled = format.indexOfSelectedItem == 1; alpha.isEnabled = format.indexOfSelectedItem == 0
-        matte.isEnabled = format.indexOfSelectedItem == 1 || alpha.state == .off
+        qualityField.isEnabled = selectedFormat.isLossy; alpha.isEnabled = selectedFormat.supportsTransparency
+        matte.isEnabled = !selectedFormat.supportsTransparency || alpha.state == .off
         do {
             let options = try validated(); exportButton.isEnabled = true; notice.textColor = .secondaryLabelColor
-            notice.stringValue = "\(options.format.rawValue.uppercased()) · \(options.size.width) × \(options.size.height) px · \(DocumentNumber.format(options.ppi,language:Locale.current.identifier)) PPI\n"+localization.text("export.help")
+            notice.stringValue = summary(options) + "\n" + localization.text("export.help")
             previewTask = Task { [weak self] in
                 guard let self else { return }
                 do {
                     let image = try await pipeline.exportImage(snapshot:snapshot,options:options,previewEdge:512)
                     guard !Task.isCancelled, generation == requested else { return }
                     preview.image = NSImage(cgImage:image,size:NSSize(width:image.width,height:image.height))
+                    if let estimate = Self.estimatedBytes(preview:image,options:options) {
+                        notice.stringValue = summary(options) + " · " + String(format:localization.text("export.estimate"),
+                            ByteCountFormatter.string(fromByteCount:Int64(estimate),countStyle:.file)) + "\n" + localization.text("export.help")
+                    }
                 } catch is CancellationError {} catch {
                     guard generation == requested else { return }; exportButton.isEnabled = false
                     notice.stringValue = localization.text("export.previewError"); notice.textColor = .systemRed
                 }
             }
         } catch { exportButton.isEnabled = false; preview.image = nil; notice.textColor = .systemRed; notice.stringValue = localization.text("export.invalid") }
+    }
+    var selectedFormat: ExportFormat { ExportFormat.allCases.indices.contains(format.indexOfSelectedItem) ? ExportFormat.allCases[format.indexOfSelectedItem] : .png }
+    private func summary(_ options: ExportOptions) -> String {
+        "\(options.format.title) · \(options.size.width) × \(options.size.height) px · \(DocumentNumber.format(options.ppi,language:Locale.current.identifier)) PPI"
+    }
+    /// Rough output size: encode the 512 px preview with the same format/quality and scale
+    /// by the pixel ratio. Shown as an estimate only.
+    nonisolated static func estimatedBytes(preview: CGImage, options: ExportOptions) -> Int? {
+        let data = NSMutableData()
+        let type = switch options.format { case .png: "public.png"; case .jpeg: "public.jpeg"; case .heic: "public.heic" }
+        guard let destination = CGImageDestinationCreateWithData(data, type as CFString, 1, nil) else { return nil }
+        CGImageDestinationAddImage(destination, preview, (options.format.isLossy ? [kCGImageDestinationLossyCompressionQuality: Double(options.quality)/100] : [:]) as CFDictionary)
+        guard CGImageDestinationFinalize(destination), preview.width > 0, preview.height > 0 else { return nil }
+        let ratio = Double(options.size.pixelCount) / Double(preview.width * preview.height)
+        return Int(Double(data.length) * ratio)
     }
     @objc func confirm() {
         guard let options = try? validated(), exportButton.isEnabled else { return }

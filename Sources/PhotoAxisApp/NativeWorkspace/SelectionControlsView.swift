@@ -12,7 +12,7 @@ import PhotoAxisCore
         mode.addItems(withTitles:PixelSelection.Operation.allCases.map { localization.text("selection."+$0.rawValue) });mode.target=self;mode.action=#selector(changeSelectionMode);mode.identifier = .init("selection.mode");mode.setAccessibilityLabel(localization.text("selection.mode"));addArrangedSubview(mode)
         addArrangedSubview(WorkspaceStyle.label(localization.text("selection.feather"),size:11))
         feather.widthAnchor.constraint(equalToConstant:42).isActive=true;feather.delegate=self;feather.target=self;feather.action=#selector(commitFeather);feather.identifier = .init("selection.feather");feather.setAccessibilityLabel(localization.text("selection.feather"));addArrangedSubview(feather)
-        addArrangedSubview(WorkspaceStyle.label("px",size:10))
+        addArrangedSubview(WorkspaceStyle.label("px",size:WorkspaceStyle.TextSize.small,secondary:true))
         for (key,action) in [("selection.invert",#selector(invert)),("selection.clear",#selector(clear))] {
             let b=NSButton(title:localization.text(key),target:self,action:action);b.bezelStyle = .rounded;b.controlSize = .small;addArrangedSubview(b)
         }

@@ -1,0 +1,77 @@
+{
+  "createdAt": "2026-11-19T17:40:00+07:00",
+  "rule": "docs/HUONG_DAN_BUILD.md — Quy tắc bàn giao local từ 10/11/2026: chỉ giữ một app đã kiểm tại /Applications/PhotoAxis.app",
+  "sourceCommit": "544f367a7f7063cda25917d3d0b55ea212a88e14",
+  "sourceDirty": true,
+  "sourceNote": "Chưa commit theo yêu cầu người dùng. So với build 24: ảnh Bảng ảnh tựa đáy ô ngay trên chú thích; danh sách ảnh 2 dòng (tên + chú thích/kích thước) căn giữa hàng; CURRENT_PROJECT_VERSION 24→25.",
+  "installedPath": "/Applications/PhotoAxis.app",
+  "previous": {
+    "version": "1.0.0",
+    "build": "24",
+    "appTreeSHA256": "22f5c8a3130ebfcafdfc774fa3f2c7b09ab93499bdf1ec8e6daba390f1b7eaf5",
+    "matchedPreviousReceipt": "local-install-receipt-build24.json",
+    "temporaryBackup": "$BUILD_ROOT/InstalledBackups/2026-11-19-173711-build24-before25/PhotoAxis.app (hash khớp receipt 24 trước khi thay; đã xóa sau khi build 25 được xác minh và chạy)"
+  },
+  "release": {
+    "version": "1.0.0",
+    "build": "25",
+    "bundleID": "local.photoaxis.development",
+    "uuid": "DC1F381A-C24F-331C-AEFC-45AE48D3DB81",
+    "binarySHA256": "3d29a0c711420a192ae06960d1fb029ade3f3ffdce7bcd47bbf57dbc771ac729",
+    "coreFrameworkSHA256": "5033a6679838885510cdb3b700be4528bb6e3fa3a1d11473c799c18f40608c8c",
+    "appTreeSHA256": "ee7d8cecd6518f3da320478c4c18d85cb86c1fbaef67149ce7e7781250d98018",
+    "regularFiles": 11,
+    "appRegularFileBytes": 5718880,
+    "executableBytes": 3557168,
+    "metallibPresent": true,
+    "testBundleInsideApp": false,
+    "signature": "codesign --verify --deep --strict PASS (ad-hoc local)"
+  },
+  "installed": {
+    "version": "1.0.0",
+    "build": "25",
+    "appTreeSHA256": "ee7d8cecd6518f3da320478c4c18d85cb86c1fbaef67149ce7e7781250d98018",
+    "signature": "PASS",
+    "launchServices": "lsregister -f PASS"
+  },
+  "treeAndBinaryMatch": true,
+  "treeHashAlgorithm": "Như receipt build 23/24",
+  "verification": {
+    "checkSh": "Core 25/25; App 256 ca = 246 PASS / 10 SKIP (có từ trước) / 0 FAIL; 0 cảnh báo constraint",
+    "benchmarkSh": "6/6 Release, không skip (cùng mã build 25)",
+    "buildSh": "Release BUILD SUCCEEDED",
+    "testResult": "$BUILD_ROOT/test-results/PhotoAxis-20261119-173130-1898.xcresult"
+  },
+  "launchVerified": true,
+  "launchNote": "Mở từ Applications: màn hình chào tiếng Việt; Giới thiệu 'Phiên bản 1.0.0 (25)' (ảnh 40). Thoát bình thường; không tài liệu mở, không force quit; interface.language giữ vi.",
+  "cleanup": {
+    "deleted": [
+      {
+        "path": "$BUILD_ROOT/InstalledBackups/2026-11-19-173711-build24-before25/PhotoAxis.app",
+        "build": "24",
+        "bytes": 5718768,
+        "reason": "backup tạm"
+      },
+      {
+        "path": "$BUILD_ROOT/DerivedData/Build/Products/Release/PhotoAxis.app",
+        "build": "25",
+        "bytes": 5718880,
+        "reason": "bản trùng"
+      },
+      {
+        "path": "$BUILD_ROOT/DerivedData/Build/Products/Debug/PhotoAxis.app",
+        "build": "25",
+        "bytes": 15716301,
+        "reason": "bản Debug trùng"
+      },
+      {
+        "path": "scratchpad/build/DD-Debug + bản chép repo tạm",
+        "reason": "bản QA tạm của test chụp hình; đã gỡ đăng ký LaunchServices"
+      }
+    ],
+    "deletedBytesLogical": 27153949,
+    "finalScan": "Trên đĩa và trong LaunchServices chỉ còn /Applications/PhotoAxis.app",
+    "packages": "Không tạo DMG/gói mã nguồn"
+  },
+  "publicReady": false
+}

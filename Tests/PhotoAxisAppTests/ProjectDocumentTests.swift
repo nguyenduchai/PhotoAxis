@@ -78,7 +78,8 @@ import PhotoAxisCore
         try Data(contentsOf:fixture).write(to:external)
         coordinator.startImport([.file(external)],into:nil); await coordinator.importTask?.value
         let d = try XCTUnwrap(coordinator.active); XCTAssertFalse(d.isDocumentEdited)
-        XCTAssertEqual(d.fileURL,external);XCTAssertEqual(d.saveFormat,.jpeg,"Content type, not a misleading extension, determines the opened format")
+        // PhotoDocument stores the symlink-resolved URL (e.g. /tmp → /private/tmp).
+        XCTAssertEqual(d.fileURL,external.resolvingSymlinksInPath());XCTAssertEqual(d.saveFormat,.jpeg,"Content type, not a misleading extension, determines the opened format")
         let url = try output("standalone-source.paxis")
         let saved = await coordinator.save(d,saveAs:true,destination:url); XCTAssertTrue(saved); XCTAssertFalse(d.isDocumentEdited)
         let expected = d.model; coordinator.remove(d.model.id); try FileManager.default.removeItem(at:external)

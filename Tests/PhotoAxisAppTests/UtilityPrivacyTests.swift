@@ -28,7 +28,7 @@ import PhotoAxisCore
     }
     private func fixture(_ coordinator: DocumentCoordinator) async throws -> PhotoDocument {
         let size = try CanvasSize(width: 100, height: 80), image = try picture(size)
-        let data = try InvestigationSharing.pngBytes(image, ppi: 72)
+        let data = try ImageFiles.pngBytes(image, ppi: 72)
         let asset = try await coordinator.pipeline.prepare(.clipboard(data, name: "Synthetic.png"), budget: ImportBudget())
         let document = PhotoDocument(model: try PhotoDocumentModel(name: "Ảnh tổng hợp", canvas: size, ppi: 72), localization: loc)
         try document.place(asset, recordHistory: false); try coordinator.add(document); return document
@@ -41,11 +41,11 @@ import PhotoAxisCore
     private func entry(_ name: String = "Private.jpg", caption: String = "", color: RGBAColor = .white) throws -> PhotoSheetEntry {
         let size = try CanvasSize(width: 80, height: 40), c = try ContentRasterizer.context(size)
         c.setFillColor(ContentRasterizer.color(color)); c.fill(CGRect(x: 0, y: 0, width: 80, height: 40))
-        return PhotoSheetEntry(name: name, pixels: size, data: try InvestigationSharing.pngBytes(XCTUnwrap(c.makeImage()), ppi: 72), caption: caption)
+        return PhotoSheetEntry(name: name, pixels: size, data: try ImageFiles.pngBytes(XCTUnwrap(c.makeImage()), ppi: 72), caption: caption)
     }
     func testProductionSidebarContainsIntegratedUtilitiesAndScrollControlsFit() throws {
         for language in [InterfaceLanguage.vietnamese, .english] {
-            let coordinator = DocumentCoordinator(localization: L10n(choice: language), opensLegacyProjectsAsCopies: true)
+            let coordinator = DocumentCoordinator(localization: L10n(choice: language))
             let preferences = WorkspacePreferences(defaults: UserDefaults(suiteName: "PhotoAxis.UtilityLayout." + UUID().uuidString)!)
             let window = WorkspaceWindowController(preferences: preferences, localization: L10n(choice: language), restoreFrame: false)
             defer { window.close() }
@@ -198,7 +198,10 @@ import PhotoAxisCore
             XCTAssertEqual(page.width > page.height, landscape)
         } }
         let fit = PhotoSheetEngine.imageRect(source: try CanvasSize(width: 800, height: 200), cell: CGRect(x: 10, y: 20, width: 100, height: 200))
-        XCTAssertEqual(fit.width / fit.height, 4, accuracy: 0.0001); XCTAssertEqual(fit.midX, 60); XCTAssertEqual(fit.midY, 120)
+        // Centred across, resting on the caption edge (cell bottom, y up) rather than floating mid-cell.
+        XCTAssertEqual(fit.width / fit.height, 4, accuracy: 0.0001); XCTAssertEqual(fit.midX, 60); XCTAssertEqual(fit.minY, 20)
+        let tall = PhotoSheetEngine.imageRect(source: try CanvasSize(width: 100, height: 400), cell: CGRect(x: 10, y: 20, width: 100, height: 200))
+        XCTAssertEqual(tall.minY, 20); XCTAssertEqual(tall.height, 200); XCTAssertEqual(tall.midX, 60)
     }
     func testPhotoSheetPDFHasA4PagesAndNoSelectableTextOrHiddenOriginal() throws {
         let entries = try [entry("SECRET-SOURCE-NAME.jpg", caption: "HỌ TÊN ĐÃ CHE", color: .black), entry("Original.jpg"), entry("Third.jpg")]
@@ -286,18 +289,18 @@ import PhotoAxisCore
         controller.cancelOCR(); XCTAssertTrue(controller.ocrText.isEditable)
         try coordinator.create(name: "Other", size: CanvasSize(width: 20, height: 20), ppi: 72, background: .white); controller.synchronizeActiveDocument()
         release.signal(); await fulfillment(of: [ended], timeout: 5); try await Task.sleep(for: .milliseconds(100))
-        XCTAssertTrue(controller.ocrText.string.isEmpty); XCTAssertNil(document.model.investigation)
+        XCTAssertTrue(controller.ocrText.string.isEmpty)
     }
     func testLegacyProjectOpensAsDetachedEditableCopyAndCannotOverwriteArchive() async throws {
         let root = try temporary(); defer { try? FileManager.default.removeItem(at: root) }
-        let coordinator = DocumentCoordinator(localization: loc, opensLegacyProjectsAsCopies: true), document = try await fixture(coordinator)
-        var legacy = document.model; legacy.investigation = .init(caseID: UUID(), itemID: document.model.id)
-        let url = root.appendingPathComponent("Legacy.paxis"), snapshot = ProjectSnapshot(model: legacy, assets: document.assets, stateID: UUID())
+        let coordinator = DocumentCoordinator(localization: loc), document = try await fixture(coordinator)
+        // A project kept inside an old case archive opens as an unsaved copy.
+        let archive = root.appendingPathComponent("Old.paxcase"); try FileManager.default.createDirectory(at: archive, withIntermediateDirectories: true)
+        let url = archive.appendingPathComponent("Legacy.paxis"), snapshot = ProjectSnapshot(model: document.model, assets: document.assets, stateID: UUID())
         try await coordinator.projectStore.save(snapshot, to: url); let original = try Data(contentsOf: url)
         coordinator.remove(document.model.id); coordinator.startImport([.file(url)], into: nil); await coordinator.importTask?.value
-        let copy = try XCTUnwrap(coordinator.active); XCTAssertNil(copy.model.investigation); XCTAssertNil(copy.fileURL); XCTAssertFalse(copy.isInteractionLocked); XCTAssertTrue(copy.isDocumentEdited)
+        let copy = try XCTUnwrap(coordinator.active); XCTAssertNil(copy.fileURL); XCTAssertFalse(copy.isInteractionLocked); XCTAssertTrue(copy.isDocumentEdited)
         XCTAssertEqual(copy.assets.mapValues(\.data), snapshot.assets.mapValues(\.data)); XCTAssertEqual(try Data(contentsOf: url), original)
-        let archive = root.appendingPathComponent("Old.paxcase"); try FileManager.default.createDirectory(at: archive, withIntermediateDirectories: true)
         let alias = root.appendingPathComponent("Alias"); try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: archive)
         for destination in [archive.appendingPathComponent("overwrite.paxis"), alias.appendingPathComponent("overwrite.png")] { XCTAssertThrowsError(try DocumentCoordinator.protectLegacyDestination(destination)) }
         let blocked = await coordinator.save(copy, saveAs: true, destination: archive.appendingPathComponent("overwrite.paxis")); XCTAssertFalse(blocked)
@@ -312,7 +315,7 @@ import PhotoAxisCore
             snapshot = try await coordinator.projectStore.open(URL(fileURLWithPath: path))
         }
         let image = try await coordinator.pipeline.renderDocument(model: snapshot.model, assets: snapshot.assets)
-        let png = try InvestigationSharing.pngBytes(image, ppi: snapshot.model.ppi)
+        let png = try ImageFiles.pngBytes(image, ppi: snapshot.model.ppi)
         let source = try XCTUnwrap(CGImageSourceCreateWithData(png as CFData, nil))
         let properties = try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any])
         XCTAssertNil(properties[kCGImagePropertyGPSDictionary])
@@ -339,7 +342,7 @@ import PhotoAxisCore
         let entry = PhotoSheetEntry(name: "PRIVATE-ORIGINAL.png", pixels: snapshot.model.canvas, data: png, caption: "Ảnh đã che")
         let settings = PhotoSheetSettings(title: "BẢNG ẢNH KIỂM THỬ", perPage: 1)
         let sheet = try PhotoSheetEngine.page(entries: [entry], settings: settings, index: 0, dpi: 300, language: "vi")
-        let sheetPNG = try InvestigationSharing.pngBytes(sheet, ppi: 300)
+        let sheetPNG = try ImageFiles.pngBytes(sheet, ppi: 300)
         let pdf = try PhotoSheetEngine.pdf(entries: [entry], settings: settings, language: "vi")
         let parsed = try XCTUnwrap(PDFDocument(data: pdf)); XCTAssertEqual(parsed.pageCount, 1); XCTAssertTrue((parsed.page(at: 0)?.string ?? "").isEmpty)
         for original in snapshot.assets.values { XCTAssertNil(pdf.range(of: original.data)); XCTAssertNil(sheetPNG.range(of: original.data)) }

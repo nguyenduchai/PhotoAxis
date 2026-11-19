@@ -16,7 +16,7 @@ import PhotoAxisCore
         return try IDPhotoEngine.image(bytes,size:size)
     }
     private func asset(_ image:CGImage) throws -> EmbeddedImage {
-        let data = try InvestigationSharing.pngBytes(image,ppi:72)
+        let data = try ImageFiles.pngBytes(image,ppi:72)
         return .init(descriptor:.init(id:ImagePipeline.digest(data),size:try CanvasSize(width:image.width,height:image.height)),data:data,name:"Synthetic green portrait",ppi:72,convertedToSDR:false)
     }
     private func fixture() throws -> (DocumentCoordinator,PhotoDocument,CGImage) {
@@ -134,7 +134,7 @@ import PhotoAxisCore
             XCTAssertEqual(doc.model.canvas,size.pixels);XCTAssertEqual(doc.model.ppi,300);XCTAssertFalse(doc.model.layers[1].isVisible);XCTAssertEqual(doc.assets[original.descriptor.id]?.data,original.data)
             let t=doc.selectedLayer!.transform.coefficients;XCTAssertEqual(t[0],t[4]);XCTAssertGreaterThanOrEqual(t[0]*Double(image.width),Double(size.pixels.width));XCTAssertGreaterThanOrEqual(t[4]*Double(image.height),Double(size.pixels.height))
             try doc.perform(.move){try $0.setTransform(doc.selectedLayerID!,ProjectiveTransform([t[0],0,9999,0,t[4],9999,0,0,1]))}
-            let png=try InvestigationSharing.pngBytes(await ImagePipeline().renderDocument(model:doc.model,assets:doc.assets),ppi:doc.model.ppi)
+            let png=try ImageFiles.pngBytes(await ImagePipeline().renderDocument(model:doc.model,assets:doc.assets),ppi:doc.model.ppi)
             let parsed=try XCTUnwrap(CGImageSourceCreateWithData(png as CFData,nil)),props=try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(parsed,0,nil) as? [CFString:Any])
             XCTAssertEqual((props[kCGImagePropertyDPIWidth] as? NSNumber)?.doubleValue ?? 0,300,accuracy:0.01)
             let pixels=try IDPhotoEngine.pixels(XCTUnwrap(CGImageSourceCreateImageAtIndex(parsed,0,nil)));XCTAssertEqual(Array(pixels.prefix(4)),[70,153,229,255])
@@ -175,10 +175,10 @@ import PhotoAxisCore
         XCTAssertGreaterThan(opaque,100);XCTAssertGreaterThan(clear,100);XCTAssertGreaterThan(partial,10)
         if let path=ProcessInfo.processInfo.environment["PHOTOAXIS_IDPHOTO_EVIDENCE"] {
             let root=URL(fileURLWithPath:path);try FileManager.default.createDirectory(at:root,withIntermediateDirectories:true)
-            try InvestigationSharing.pngBytes(output,ppi:300).write(to:root.appendingPathComponent("vision-transparent.png"))
-            s.background = .blue;let blue=try await engine.render(image,settings:s,preview:false);try InvestigationSharing.pngBytes(blue,ppi:300).write(to:root.appendingPathComponent("vision-blue.png"))
+            try ImageFiles.pngBytes(output,ppi:300).write(to:root.appendingPathComponent("vision-transparent.png"))
+            s.background = .blue;let blue=try await engine.render(image,settings:s,preview:false);try ImageFiles.pngBytes(blue,ppi:300).write(to:root.appendingPathComponent("vision-blue.png"))
             s.background = .custom;s.backgroundColor=RGBAColor(red:0,green:1,blue:0)
-            let green=try await engine.render(image,settings:s,preview:false);try InvestigationSharing.pngBytes(green,ppi:300).write(to:root.appendingPathComponent("vision-green-fixture.png"))
+            let green=try await engine.render(image,settings:s,preview:false);try ImageFiles.pngBytes(green,ppi:300).write(to:root.appendingPathComponent("vision-green-fixture.png"))
             try JSONSerialization.data(withJSONObject:["opaquePreserved":opaque,"transparent":clear,"partial":partial,"width":image.width,"height":image.height],options:.prettyPrinted).write(to:root.appendingPathComponent("vision-pixel-audit.json"))
         }
     }

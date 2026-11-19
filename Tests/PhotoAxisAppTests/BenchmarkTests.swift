@@ -186,7 +186,7 @@ import PhotoAxisCore
         let image = try await p.exportImage(snapshot: snapshot,options: ExportOptions(size: size,ppi: 72),previewEdge: 2000)
         let privacy = PrivacyEngine(), sheet = PhotoSheetPreviewRenderer()
         let regions = (0..<5).map { EvidenceRegion(x: 100+$0*800,y: 200,width: 650,height: 500) }
-        let bytes = try InvestigationSharing.pngBytes(image,ppi: 72), entrySize = try CanvasSize(width: image.width,height: image.height)
+        let bytes = try ImageFiles.pngBytes(image,ppi: 72), entrySize = try CanvasSize(width: image.width,height: image.height)
         var entries = (0..<6).map { PhotoSheetEntry(name: "Fixture \($0)",pixels: entrySize,data: bytes,caption: "Ảnh kiểm thử") }
         let settings = PhotoSheetSettings(perPage: 6)
         var sheetCold: [Double] = [], sheetWarm: [Double] = [], privacyTimes: [Double] = [], roiTimes: [Double] = [], fullTimes: [Double] = []

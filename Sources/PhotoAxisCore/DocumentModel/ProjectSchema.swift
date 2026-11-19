@@ -36,7 +36,9 @@ public struct ProjectSchema: Codable, Sendable {
     public var revision: UInt64
     public var sources: [SourceDescriptor]
     public var layers: [Layer]
-    public var investigation: InvestigationReference?
+    /// Case link of version-2 projects from the former investigation feature: validated
+    /// on read, then dropped (the project opens as an ordinary document); never written.
+    public var investigation: LegacyCaseLink?
 
     public struct Layer: Codable, Sendable {
         public var id: UUID
@@ -105,8 +107,8 @@ public struct ProjectSchema: Codable, Sendable {
 
     public init(_ model: PhotoDocumentModel) {
         id = model.id; name = model.name; canvas = model.canvas; ppi = model.ppi; revision = model.revision
-        formatVersion = model.layers.contains(where: { $0.mask != nil || $0.adjustments.hasEssential || { if case .paint(let p) = $0.content { return p.strokes.contains { $0.selection?.isExtended == true } }; return false }($0) }) ? 6 : model.layers.contains(where: { $0.adjustments.hasLevels || { if case .paint(let p) = $0.content { return p.strokes.contains { $0.kind == .erase || $0.selection != nil } }; return false }($0) }) ? 5 : model.layers.contains(where: { if case .paint = $0.content { return true }; return false }) ? 4 : model.layers.contains(where: { $0.scan != nil }) ? 3 : (model.investigation == nil ? 1 : 2)
-        sources = model.sources.values.sorted { $0.id < $1.id }; layers = model.layers.map(Layer.init); investigation = model.investigation
+        formatVersion = model.layers.contains(where: { $0.mask != nil || $0.adjustments.hasEssential || { if case .paint(let p) = $0.content { return p.strokes.contains { $0.selection?.isExtended == true } }; return false }($0) }) ? 6 : model.layers.contains(where: { $0.adjustments.hasLevels || { if case .paint(let p) = $0.content { return p.strokes.contains { $0.kind == .erase || $0.selection != nil } }; return false }($0) }) ? 5 : model.layers.contains(where: { if case .paint = $0.content { return true }; return false }) ? 4 : model.layers.contains(where: { $0.scan != nil }) ? 3 : 1
+        sources = model.sources.values.sorted { $0.id < $1.id }; layers = model.layers.map(Layer.init); investigation = nil
     }
     public func model() throws -> PhotoDocumentModel {
         guard formatIdentifier == "photoaxis.document" else { throw ProjectError.invalidDocument }
@@ -125,7 +127,6 @@ public struct ProjectSchema: Codable, Sendable {
               layers.reduce(0, { $0 + $1.clip.reduce(0, { $0 + $1.count }) }) <= 16_384,
               sources.reduce(0, { $0 + $1.size.pixelCount }) <= DocumentLimits.maximumUniqueSourcePixels else { throw ProjectError.resourceLimit }
         var result = try PhotoDocumentModel(id: id, name: name, canvas: canvas, ppi: ppi)
-        result.investigation = investigation
         result.sources = Dictionary(uniqueKeysWithValues: sources.map { ($0.id, $0) })
         result.layers = try layers.map { try $0.model() }; result.revision = revision
         var used = Set<String>()

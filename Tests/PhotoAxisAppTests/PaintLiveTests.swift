@@ -99,26 +99,6 @@ import PhotoAxisCore
         for (a,b) in zip(try pixel(decoded,150,100),try pixel(before,150,100)) { XCTAssertEqual(a,b,accuracy:1.0/255) }
         d.cancelSession()
     }
-    func testCaseCloneUnsavedRestartAuditRollbackAndTamper() async throws {
-        let builder = InvestigationWorkflowTests(), (store,c) = try builder.context(), (item,d) = try await builder.add(store,c)
-        let original = d.model, bytes = try Data(contentsOf:store.originalURL(item)), sample = try await c.pipeline.cloneSnapshot(d.snapshot(),name:"Sample")
-        d.activeTool = .cloneStamp
-        try d.startPaint(at:.init(x:400,y:300),source:sample,offset:.init(x:-350,y:-240))
-        store.beforeManifestCommit = { throw POSIXError(.ENOSPC) }; d.finishPaint()
-        XCTAssertEqual(d.model,original); XCTAssertNotNil(d.paintSession)
-        let derived = store.root.appendingPathComponent("derived").appendingPathComponent(sample.descriptor.id)
-        XCTAssertFalse(FileManager.default.fileExists(atPath:derived.path))
-        store.beforeManifestCommit = nil; d.finishPaint(); XCTAssertNil(d.paintSession)
-        XCTAssertEqual(store.value.events.last?.payload.operation,"cloneStamp")
-        let copy = try root().appendingPathComponent("Restart.paxcase"); try FileManager.default.copyItem(at:store.root,to:copy)
-        let restarted = try InvestigationCaseStore(root:copy), reopened = try await restarted.openSnapshot(item.id,projects:c.projectStore)
-        XCTAssertEqual(reopened.model,d.model); XCTAssertEqual(reopened.assets[sample.descriptor.id]?.data,sample.data)
-        d.undoManager?.undo(); XCTAssertEqual(d.model,original); d.undoManager?.redo()
-        let redo = try await store.openSnapshot(item.id,projects:c.projectStore); XCTAssertEqual(redo.model,d.model)
-        XCTAssertEqual(try Data(contentsOf:store.originalURL(item)),bytes); try await store.verifyOriginal(item)
-        try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:derived.path); try Data("tampered".utf8).write(to:derived)
-        do { _ = try await store.openSnapshot(item.id,projects:c.projectStore); XCTFail("Tampered clone was accepted") } catch { XCTAssertEqual(error as? InvestigationError,.integrity) }
-    }
     func testNativeOptionClickAlignedAndUnalignedCloneAndBrushEscape() async throws {
         let (d,p) = try await fixture(), c = DocumentCoordinator(localization:L10n(choice:.english),pipeline:p); try c.add(d)
         let host = WorkspaceWindowController(preferences:WorkspacePreferences(defaults:UserDefaults(suiteName:UUID().uuidString)!),localization:L10n(choice:.english),restoreFrame:false)

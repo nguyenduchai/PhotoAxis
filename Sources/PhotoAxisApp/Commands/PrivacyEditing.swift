@@ -22,7 +22,7 @@ extension PhotoDocument {
         selectedLayerID = selection
         guard commit(next, command: .privacy) else {
             assetsRestoreAfterFailedPrivacy(previousAssets, selected: previousSelection)
-            throw InvestigationError.auditUnavailable
+            throw DocumentError.invalidValue
         }
     }
 }

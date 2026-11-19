@@ -25,7 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         launchLanguage = preferences.language
         localization = L10n(choice: launchLanguage)
         preferences.interfaceAppearance.apply()
-        documents = DocumentCoordinator(localization: localization, preferences: preferences, opensLegacyProjectsAsCopies: true)
+        documents = DocumentCoordinator(localization: localization, preferences: preferences)
         utilities = DocumentUtilitiesController(coordinator: documents, localization: localization)
         showWorkspace()
         connectDocuments()
@@ -72,6 +72,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         workspace.window?.delegate = self
         let root = workspace.workspaceView
         utilities?.attach(to: root)
+        // A brush point only changes pixels: redraw the canvas, refresh panels on commit.
+        documents.canvasChanged = { [weak root] in root?.canvas.requestRender(interactive: true) }
         documents.changed = { [weak self] in
             guard let self else { return }
             root.refreshDocuments(documents)
@@ -124,16 +126,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         guard !documents.isClosing, sender.attachedSheet == nil else { return false }
         Task { if await documents.requestCloseAll() { sender.orderOut(nil) } }; return false
     }
-    @objc private func saveProject() { guard let document = documents.active, utilities?.prepareDocumentOutput() != false else { return }; Task { _ = await documents.save(document,saveAs:false) } }
-    @objc private func saveProjectAs() { guard let document = documents.active, utilities?.prepareDocumentOutput() != false else { return }; Task { _ = await documents.save(document,saveAs:true) } }
+    /// Runs an output action once no uncommitted utility preview blocks it.
+    private func whenOutputReady(_ action: @escaping @MainActor () -> Void) {
+        guard let utilities else { action(); return }
+        utilities.whenOutputReady(in: workspace?.window, action)
+    }
+    @objc private func saveProject() { save(as: false) }
+    @objc private func saveProjectAs() { save(as: true) }
+    private func save(as saveAs: Bool) {
+        guard documents.active != nil else { return }
+        whenOutputReady { [weak self] in
+            guard let self, let document = documents.active else { return }
+            Task { _ = await self.documents.save(document,saveAs:saveAs) }
+        }
+    }
     @objc private func exportImage() { showExport(preset:nil) }
     @objc private func printDocument() {
         if workspace?.workspaceView.sidebar.selectedPage == 2 {
             guard !documents.isSaving, !documents.isImporting, !documents.isClosing else { return }
             utilities?.printPhotoSheet(); return
         }
+        guard documents.active != nil else { return }
+        whenOutputReady { [weak self] in self?.presentPrint() }
+    }
+    private func presentPrint() {
         guard let document = documents.active, !documents.isSaving, !documents.isImporting, !documents.isClosing,
-              utilities?.prepareDocumentOutput() != false,
               !document.isInteractionLocked, document.resolveSession(), let window = workspace?.window,
               window.attachedSheet == nil, printSheet == nil else { return }
         let sheet = PrintController(snapshot: document.snapshot(), pipeline: documents.backgroundPipeline, localization: localization, defaults: preferences.printDefaults); printSheet = sheet
@@ -142,7 +159,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         }
     }
     private func showExport(preset:QuickExportPreset?) {
-        guard let document = documents.active, !documents.isSaving, !documents.isImporting, utilities?.prepareDocumentOutput() != false,
+        guard documents.active != nil else { return }
+        whenOutputReady { [weak self] in self?.presentExport(preset: preset) }
+    }
+    private func presentExport(preset:QuickExportPreset?) {
+        guard let document = documents.active, !documents.isSaving, !documents.isImporting,
               document.resolveSession(), let window = workspace?.window, exportSheet == nil else { return }
         let sheet = ExportController(snapshot:document.snapshot(),pipeline:documents.pipeline,localization:localization,defaults:preferences.files)
         if let preset { sheet.usePreset(preset) }
@@ -234,8 +255,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
     }
     @objc private func fitCanvas() { workspace?.workspaceView.canvas.fit() }
     @objc private func actualPixels() { workspace?.workspaceView.canvas.zoom(to: 1) }
-    @objc private func zoomIn() { if let zoom = documents.active?.viewport.zoom { workspace?.workspaceView.canvas.zoom(to: zoom * 2) } }
-    @objc private func zoomOut() { if let zoom = documents.active?.viewport.zoom { workspace?.workspaceView.canvas.zoom(to: zoom / 2) } }
+    @objc private func zoomIn() { if let zoom = documents.active?.viewport.zoom { workspace?.workspaceView.canvas.zoom(to: ViewportState.zoomStep(from: zoom, up: true)) } }
+    @objc private func zoomOut() { if let zoom = documents.active?.viewport.zoom { workspace?.workspaceView.canvas.zoom(to: ViewportState.zoomStep(from: zoom, up: false)) } }
 
     @objc private func showSettings() {
         if settings == nil {

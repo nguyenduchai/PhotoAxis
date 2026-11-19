@@ -39,6 +39,8 @@ import PhotoAxisCore
     let softness = NSSlider(value:10,minValue:1,maxValue:40,target:nil,action:nil)
     let spill = NSSlider(value:0,minValue:0,maxValue:100,target:nil,action:nil)
     let apply = NSButton(), create = NSButton(), cancelButton = NSButton()
+    /// Labels of controls that only apply to some methods; hidden with their control.
+    private var labels: [NSView: NSTextField] = [:]
     private let coordinator: DocumentCoordinator, localization:L10n
     let engine:IDPhotoEngine
     private weak var workspace:WorkspaceView?
@@ -47,6 +49,7 @@ import PhotoAxisCore
     private(set) var ready = false
     private var applying = false
     var hasUncommittedPreview: Bool { snapshot != nil }
+    var isApplying: Bool { applying }
     init(coordinator:DocumentCoordinator,localization:L10n,engine:IDPhotoEngine = IDPhotoEngine()) {
         self.coordinator = coordinator; self.localization = localization; self.engine = engine
         super.init()
@@ -59,18 +62,21 @@ import PhotoAxisCore
         option("idphoto.method",method,IDPhotoSettings.Method.allCases.map { "idphoto.method."+$0.rawValue })
         option("idphoto.background",background,IDPhotoSettings.Background.allCases.map { "idphoto.background."+$0.rawValue }); background.selectItem(at:1)
         for (key,control) in [("idphoto.keyColor",keyColor),("idphoto.backgroundColor",backgroundColor)] {
-            panel.note(localization.text(key)); control.target=self;control.action=#selector(changed)
+            labels[control] = panel.note(localization.text(key)); control.target=self;control.action=#selector(changed)
             control.setAccessibilityIdentifier(key);control.setAccessibilityLabel(localization.text(key));panel.append(control)
         }
         keyColor.color = .green; backgroundColor.color = NSColor(srgbRed:70.0/255,green:153.0/255,blue:229.0/255,alpha:1)
         for (key,slider) in [("idphoto.tolerance",tolerance),("idphoto.softness",softness),("idphoto.spill",spill)] {
-            panel.note(localization.text(key)); slider.isContinuous=true;slider.target=self;slider.action=#selector(changed)
+            labels[slider] = panel.note(localization.text(key)); slider.isContinuous=true;slider.target=self;slider.action=#selector(changed)
             slider.setAccessibilityIdentifier(key);slider.setAccessibilityLabel(localization.text(key));panel.append(slider)
         }
         for (key,button,action) in [("idphoto.apply",apply,#selector(applyToLayer)),("idphoto.cancel",cancelButton,#selector(cancelEdit))] {
             button.title=localization.text(key);button.target=self;button.action=action;button.bezelStyle = .rounded
-            button.setAccessibilityIdentifier(key);panel.append(button)
+            button.setAccessibilityIdentifier(key)
         }
+        UtilityPanel.prominent(apply)
+        let actions = AdaptiveButtonRow([cancelButton,apply])
+        panel.append(actions)
         option("idphoto.size",preset,["idphoto.size.threeByFour","idphoto.size.fourBySix"])
         create.title=localization.text("idphoto.create");create.target=self;create.action=#selector(createPhoto);create.bezelStyle = .rounded
         create.setAccessibilityIdentifier("idphoto.create");panel.append(create)
@@ -130,6 +136,10 @@ import PhotoAxisCore
         for c in [method,background,preset] { c.isEnabled=active }
         for c in [tolerance,softness,spill] { c.isEnabled=active && !automatic }
         keyColor.isEnabled=active && method.indexOfSelectedItem == 3;backgroundColor.isEnabled=active && background.indexOfSelectedItem == 3
+        // Show only the controls the chosen method uses (automatic needs no key colour or thresholds).
+        let visible: [(NSView, Bool)] = [(keyColor, method.indexOfSelectedItem == 3), (backgroundColor, background.indexOfSelectedItem == 3),
+                                         (tolerance, !automatic), (softness, !automatic), (spill, !automatic)]
+        for (control, shown) in visible { control.isHidden = !shown; labels[control]?.isHidden = !shown }
         let canApply = coordinator.active.map { $0.model.layers.count < DocumentLimits.maximumLayers &&
             $0.model.uniqueSourcePixels + (image.map { $0.width*$0.height } ?? 0) <= DocumentLimits.maximumUniqueSourcePixels } ?? false
         apply.isEnabled=active && ready && canApply

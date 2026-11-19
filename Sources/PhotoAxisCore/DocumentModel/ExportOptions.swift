@@ -1,6 +1,14 @@
 import Foundation
 
-public enum ExportFormat: String, CaseIterable, Sendable { case png, jpeg }
+public enum ExportFormat: String, CaseIterable, Sendable {
+    case png, jpeg, heic
+    /// JPEG and HEIC take a quality setting; PNG is lossless.
+    public var isLossy: Bool { self != .png }
+    /// HEIC and PNG keep transparency; JPEG is always flattened on the matte.
+    public var supportsTransparency: Bool { self != .jpeg }
+    public var fileExtension: String { switch self { case .png: "png"; case .jpeg: "jpg"; case .heic: "heic" } }
+    public var title: String { switch self { case .png: "PNG"; case .jpeg: "JPEG"; case .heic: "HEIC" } }
+}
 
 public struct ExportOptions: Equatable, Sendable {
     public var format: ExportFormat = .png

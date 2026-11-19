@@ -34,8 +34,8 @@
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
-			<key>CFBundleTypeName</key><string>PhotoAxis Investigation Case</string>
-			<key>CFBundleTypeRole</key><string>Editor</string>
+			<key>CFBundleTypeName</key><string>PhotoAxis Legacy Case</string>
+			<key>CFBundleTypeRole</key><string>Viewer</string>
 			<key>LSHandlerRank</key><string>Owner</string>
 			<key>LSTypeIsPackage</key><true/>
 			<key>LSItemContentTypes</key><array><string>$(PHOTOAXIS_CASE_UTI)</string></array>
@@ -57,7 +57,7 @@
 	<array>
 		<dict>
 			<key>UTTypeIdentifier</key><string>$(PHOTOAXIS_CASE_UTI)</string>
-			<key>UTTypeDescription</key><string>PhotoAxis Investigation Case</string>
+			<key>UTTypeDescription</key><string>PhotoAxis Legacy Case</string>
 			<key>UTTypeConformsTo</key><array><string>com.apple.package</string><string>public.directory</string></array>
 			<key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>paxcase</string></array></dict>
 		</dict>

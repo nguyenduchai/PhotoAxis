@@ -55,16 +55,23 @@ enum RulerUnit: String, Codable, CaseIterable, Sendable {
 
 struct CanvasAppearance: Codable, Equatable, Sendable {
     enum Background: String, Codable, CaseIterable, Sendable {
-        case dark, medium, light
-        var gray: Double { switch self { case .dark: 30.0/255; case .medium: 0.28; case .light: 0.78 } }
+        /// Follows the interface: dark gray in Dark Mode, light gray in Light Mode.
+        case automatic, dark, medium, light
+        /// `.automatic` must be resolved first; it falls back to dark gray.
+        var gray: Double { switch self { case .automatic, .dark: 30.0/255; case .medium: 0.28; case .light: 0.78 } }
     }
     enum GridSize: String, Codable, CaseIterable, Sendable {
         case small, medium, large
         var points: Double { switch self { case .small: 4; case .medium: 8; case .large: 16 } }
     }
-    var background: Background = .dark
+    var background: Background = .automatic
     var gridSize: GridSize = .medium
     var showsTransparency = true
+    /// Concrete appearance for drawing: resolves `.automatic` against the interface theme.
+    func resolved(dark: Bool) -> CanvasAppearance {
+        guard background == .automatic else { return self }
+        var value = self; value.background = dark ? .dark : .light; return value
+    }
 }
 
 enum InterfaceLanguage: String, CaseIterable, Sendable {

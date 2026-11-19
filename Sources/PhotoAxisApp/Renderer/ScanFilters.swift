@@ -27,7 +27,10 @@ final class ScanFilters {
             output = SharpenFilters.apply(output, amount: settings.sharpness, radius: 1)
         }
         if settings.curveX != 0 || settings.curveY != 0 {
-            guard let warped = curve.apply(extent: extent, roiCallback: { _, _ in extent }, image: output,
+            // The kernel displaces a destination point by at most 0.12·|curve|·size per axis,
+            // so a tile only needs that halo (plus one pixel for bilinear sampling).
+            let haloX = abs(settings.curveX) * extent.width * 0.12 + 2, haloY = abs(settings.curveY) * extent.height * 0.12 + 2
+            guard let warped = curve.apply(extent: extent, roiCallback: { _, rect in rect.insetBy(dx: -haloX, dy: -haloY).intersection(extent) }, image: output,
                                            arguments: [extent.width, extent.height, settings.curveX, settings.curveY]) else { throw ImageImportError.unreadable }
             output = warped
         }
