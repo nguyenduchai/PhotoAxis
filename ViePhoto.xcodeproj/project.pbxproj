@@ -1,0 +1,2121 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		8592533CC3B13A0AD2158C7E = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.xcconfig";
+			path = "Config/Debug.xcconfig";
+			sourceTree = "SOURCE_ROOT";
+		};
+		02B7D5B3482BD93E0B267E4F = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.xcconfig";
+			path = "Config/Release.xcconfig";
+			sourceTree = "SOURCE_ROOT";
+		};
+		409F3A1F84F226165540E2C6 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.strings";
+			name = "en";
+			path = "Sources/ViePhotoApp/Localization/en.lproj/Localizable.strings";
+			sourceTree = "SOURCE_ROOT";
+		};
+		315BA9927BD8135ECC191FC0 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.strings";
+			name = "vi";
+			path = "Sources/ViePhotoApp/Localization/vi.lproj/Localizable.strings";
+			sourceTree = "SOURCE_ROOT";
+		};
+		E967D16DAE74A49B5E0E0512 = {
+			isa = "PBXVariantGroup";
+			children = ("409F3A1F84F226165540E2C6", "315BA9927BD8135ECC191FC0");
+			name = "Localizable.strings";
+			sourceTree = "<group>";
+		};
+		02A58F60AA9AD06A9639BC40 = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.framework";
+			path = "ViePhotoCore.framework";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+			includeInIndex = 0;
+		};
+		0FAE9507B96C5D136D2C0445 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/BoundedZIP.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		5C5F44ADC28C5AD3E9E49DCE = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/CanvasSize.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		CD3EE69BE58180C48D447C85 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/ContentOperations.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		3D164796888276FE16E5E0E9 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/DocumentHistory.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		2DC5F77BB294E55D581CF0FF = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/ExportOptions.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		A33942D83DCA1C342D9685FF = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/IDPhotoSettings.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		C1E65024304EDC72C36577EA = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/ImageAdjustments.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		5D7454DC1D5436D42C3055FD = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/ImageLayerMask.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		F7D14212C17E487F40F8D323 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/ImageRegion.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		9B21F0B8A3B28499E2194AB1 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/LayerOperations.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		F782F97C880F19E1CC14D675 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/PaintContent.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		BB797FDE5D609BF2DE6B7A54 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/PhotoDocumentModel.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		D4ACF2B2F2B907D64F5B2EBE = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/PixelSelection.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		D87D3BCBAFB16377EB388555 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/PrivacyOperations.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		C1FB298CF23A62201E66D7AC = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/ProjectSchema.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		F722614ED5790B884A14A7BE = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/DocumentModel/ScanSettings.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		6955F59D11D1E720811DC336 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/Geometry/DocumentGeometry.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		7D8F9682E2BA9A038CFEC918 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/Geometry/LayerGeometry.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		AABC6938EA2EB8BAB6FD10AE = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/Geometry/PerspectiveGeometry.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		93C0B4B72466536B6C34090F = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/Geometry/ProjectiveTransform.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		2E8CBAAFAD5E65ECB29191ED = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/Geometry/ViewportState.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		07D7D666A6930FF41F7C64B5 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoCore/Geometry/ViewportTransform.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		39A2B924C1A2F391BA8E735B = {
+			isa = "PBXGroup";
+			children = ("0FAE9507B96C5D136D2C0445", "5C5F44ADC28C5AD3E9E49DCE", "CD3EE69BE58180C48D447C85", "3D164796888276FE16E5E0E9", "2DC5F77BB294E55D581CF0FF", "A33942D83DCA1C342D9685FF", "C1E65024304EDC72C36577EA", "5D7454DC1D5436D42C3055FD", "F7D14212C17E487F40F8D323", "9B21F0B8A3B28499E2194AB1", "F782F97C880F19E1CC14D675", "BB797FDE5D609BF2DE6B7A54", "D4ACF2B2F2B907D64F5B2EBE", "D87D3BCBAFB16377EB388555", "C1FB298CF23A62201E66D7AC", "F722614ED5790B884A14A7BE", "6955F59D11D1E720811DC336", "7D8F9682E2BA9A038CFEC918", "AABC6938EA2EB8BAB6FD10AE", "93C0B4B72466536B6C34090F", "2E8CBAAFAD5E65ECB29191ED", "07D7D666A6930FF41F7C64B5");
+			name = "ViePhotoCore";
+			sourceTree = "<group>";
+		};
+		93D4398F94673A82F97CD15D = {
+			isa = "PBXBuildFile";
+			fileRef = "0FAE9507B96C5D136D2C0445";
+		};
+		FD9AAB9F561E371565891E27 = {
+			isa = "PBXBuildFile";
+			fileRef = "5C5F44ADC28C5AD3E9E49DCE";
+		};
+		96D27F7FB18E820C2F5075C6 = {
+			isa = "PBXBuildFile";
+			fileRef = "CD3EE69BE58180C48D447C85";
+		};
+		AA9F57393D3045C1E4AA1F02 = {
+			isa = "PBXBuildFile";
+			fileRef = "3D164796888276FE16E5E0E9";
+		};
+		04C18ADC296E93E6324B7770 = {
+			isa = "PBXBuildFile";
+			fileRef = "2DC5F77BB294E55D581CF0FF";
+		};
+		8E0D6ED60F2225C4F3A47F6B = {
+			isa = "PBXBuildFile";
+			fileRef = "A33942D83DCA1C342D9685FF";
+		};
+		1D69FF48C5696D9D1E0B6973 = {
+			isa = "PBXBuildFile";
+			fileRef = "C1E65024304EDC72C36577EA";
+		};
+		78975BF6FEAD4986F70CCDAC = {
+			isa = "PBXBuildFile";
+			fileRef = "5D7454DC1D5436D42C3055FD";
+		};
+		2C0DAC04AEF4E8B9D3017692 = {
+			isa = "PBXBuildFile";
+			fileRef = "F7D14212C17E487F40F8D323";
+		};
+		51C2C9C577DCE96CC094F965 = {
+			isa = "PBXBuildFile";
+			fileRef = "9B21F0B8A3B28499E2194AB1";
+		};
+		4EC37690951A9A94C1664807 = {
+			isa = "PBXBuildFile";
+			fileRef = "F782F97C880F19E1CC14D675";
+		};
+		F7A3CC759623516B63C49DB1 = {
+			isa = "PBXBuildFile";
+			fileRef = "BB797FDE5D609BF2DE6B7A54";
+		};
+		ED9A7DC3E108BE8D06FB8E03 = {
+			isa = "PBXBuildFile";
+			fileRef = "D4ACF2B2F2B907D64F5B2EBE";
+		};
+		2052519144C3DABE42B35604 = {
+			isa = "PBXBuildFile";
+			fileRef = "D87D3BCBAFB16377EB388555";
+		};
+		46086EB01AE461D57A260168 = {
+			isa = "PBXBuildFile";
+			fileRef = "C1FB298CF23A62201E66D7AC";
+		};
+		5D23A6DB7C7EEBF3A0CCAD18 = {
+			isa = "PBXBuildFile";
+			fileRef = "F722614ED5790B884A14A7BE";
+		};
+		26CB361A5C75B6D881B3ABEE = {
+			isa = "PBXBuildFile";
+			fileRef = "6955F59D11D1E720811DC336";
+		};
+		1E8E860B01F2E91F565388D4 = {
+			isa = "PBXBuildFile";
+			fileRef = "7D8F9682E2BA9A038CFEC918";
+		};
+		1F16546F1CA6FB0021CB1F2A = {
+			isa = "PBXBuildFile";
+			fileRef = "AABC6938EA2EB8BAB6FD10AE";
+		};
+		7BF326A3D1017ABD7D471160 = {
+			isa = "PBXBuildFile";
+			fileRef = "93C0B4B72466536B6C34090F";
+		};
+		F027CD0DF61086A8215CB909 = {
+			isa = "PBXBuildFile";
+			fileRef = "2E8CBAAFAD5E65ECB29191ED";
+		};
+		B79945B6F3B985218E7F51A7 = {
+			isa = "PBXBuildFile";
+			fileRef = "07D7D666A6930FF41F7C64B5";
+		};
+		265D57C31780F037B3E1EF34 = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = ("93D4398F94673A82F97CD15D", "FD9AAB9F561E371565891E27", "96D27F7FB18E820C2F5075C6", "AA9F57393D3045C1E4AA1F02", "04C18ADC296E93E6324B7770", "8E0D6ED60F2225C4F3A47F6B", "1D69FF48C5696D9D1E0B6973", "78975BF6FEAD4986F70CCDAC", "2C0DAC04AEF4E8B9D3017692", "51C2C9C577DCE96CC094F965", "4EC37690951A9A94C1664807", "F7A3CC759623516B63C49DB1", "ED9A7DC3E108BE8D06FB8E03", "2052519144C3DABE42B35604", "46086EB01AE461D57A260168", "5D23A6DB7C7EEBF3A0CCAD18", "26CB361A5C75B6D881B3ABEE", "1E8E860B01F2E91F565388D4", "1F16546F1CA6FB0021CB1F2A", "7BF326A3D1017ABD7D471160", "F027CD0DF61086A8215CB909", "B79945B6F3B985218E7F51A7");
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0D21425A9DCD0F814FC728EB = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B698623EB0018129E035F47D = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VIEPHOTO_CORE_BUNDLE_ID)";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@loader_path/../Frameworks");
+				DEFINES_MODULE = "YES";
+				SKIP_INSTALL = "YES";
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+			};
+		};
+		A5FFC2D21F5C57D994AF4743 = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VIEPHOTO_CORE_BUNDLE_ID)";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@loader_path/../Frameworks");
+				DEFINES_MODULE = "YES";
+				SKIP_INSTALL = "YES";
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+			};
+		};
+		50DA522DBBC6D0154C3BA573 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = ("B698623EB0018129E035F47D", "A5FFC2D21F5C57D994AF4743");
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		D3D6789170A26DFBC3CC09C0 = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = "50DA522DBBC6D0154C3BA573";
+			buildPhases = ("265D57C31780F037B3E1EF34", "0D21425A9DCD0F814FC728EB");
+			buildRules = ();
+			dependencies = ();
+			name = "ViePhotoCore";
+			productName = "ViePhotoCore";
+			productReference = "02A58F60AA9AD06A9639BC40";
+			productType = "com.apple.product-type.framework";
+		};
+		90FCF166097E735704410EED = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.application";
+			path = "ViePhoto.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+			includeInIndex = 0;
+		};
+		B2F189A5F555A41BB18BD3FC = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/AppDelegate.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		6F20FEBFE330450BDEFC5DC5 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/AdjustmentEditing.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		5D06DF450FFEF3A690A9622C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/ContentEditing.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		11B6D5A1C7C822CD80EC2B5C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/CropEditing.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		C3601D5121AF7C5D99BD7442 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/DocumentFileFormat.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		7682A676CED081B08DB95D84 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/ExportStore.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		C3F74D9C4EB6F5903A10FEEF = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/ICCEmbedding.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		1793D2692626A84D61CF692A = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/IDPhotoEditing.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		033A70F6BAFB8CE6C80ACC42 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/LegacyMigration.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		695A83BA8C6B93B2E8171DFE = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/MaskEditing.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		12A91FC6E797AF1614B25331 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/PaintEditing.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		951F02F56848DE3205FF3761 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/PerspectiveEditing.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		6E4073254038713DFF6FF095 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/PhotoDocument.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		B55FB3D95414BFC51C6922DF = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/PrivacyEditing.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		8ED5AD4D68FC95F212B41484 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/ProjectStore.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		CF616A61F416D9527F699172 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/RecoveryCrashFixture.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		57F5C6FA3C7B5D8E210B23DD = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/RecoveryStore.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		D3CE18FB5ABAE722EAD07465 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Commands/TransformEditing.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		735729FEF0B98CCF75B7401D = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Localization/L10n.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		02DD462B865307FA42640044 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/AdjustmentControlsView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		C5A3D168C92239F8BD9E8023 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/AdjustmentLibrary.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		1635A49CB739612271BF2406 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/CanvasCursor.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		6982549A791726A7A450B0A3 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/CanvasEditing.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		31557DEF08558DEC2685EF24 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/ColorControlsView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		F91FE55D02F137348ADAE773 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/ContentControlsView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		22751C3CD534E643C0E2157E = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/ContentInteraction.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		9CED8937576EAD03BCB65410 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/CropInteraction.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		1D1D2B0C8740074BEAD6210B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/CropOptionsView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		F1F4C096BE5CFB50819A1802 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/CurveControlView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		170943391080C61A58833A99 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/DocumentCanvasView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		354D691922C23F89F72364C0 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/DocumentControls.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		0477D489C9889C0D72FBB893 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/DocumentCoordinator.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		8669837714FAC9DC41505AEA = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/DocumentSizeController.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		53376CA79B27C2B531BAB11C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/ExportController.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		AF74A497E26EB8A816B3D294 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/GlassSurface.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		8C1FAA3BEB7C7AFA3615BCB2 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/HomeView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		771C7488CE3E174B970C4D93 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/LatestWorkQueue.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		7B875D5E6936DA945B499869 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/LayerListView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		B297DD34B91FD20893E243BC = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/NativeTextEditor.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		AA4E90DD00177596136CB89A = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/OptionsBarView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		FA7C7C6A2CBED7EE5907BA1A = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/PaintInteraction.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		40ED27DF7642E95DB13BEC0B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/PerspectiveInteraction.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		FEAAA9AC39363A45255DAEF0 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/PerspectiveLivePreview.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		DEB99081AA040670AA4F1DE0 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/PerspectiveOptionsView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		39DACF709A6537AF84881886 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/PixelSelectionInteraction.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		D598CB02A6051CA3754DB969 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/PrintController.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		5FB99A6246123DF415C26595 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/PrintLayout.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		1AEBB2CBFD7DA3069C9F5E10 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/RecentDocuments.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		642CD656A2AA3320A32563A3 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/RecoveryController.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		EBB5EB54078F8F8F31CDDE64 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/RulerView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		48295A94DA1D5C0EA9CAE26A = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/SelectionControlsView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		0AAFA48CE7D7F49B1D4242CB = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/SettingsWindowController.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		7B504BAF19151C108D73075C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/SidebarView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		D04150664E689B50573E2DF2 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/ToolsRailView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		F135BAB42DF019EB0C048E88 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/TransformOptionsView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		305545224C214E3F8664AE82 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/WelcomeArtworkView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		45A49A2F4C3F112DF683183B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/WorkspaceControls.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		1C1E6B0F08F2F804E75B3DEC = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/WorkspacePreferences.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		81746A2EDA49F7DB57889F31 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/NativeWorkspace/WorkspaceWindowController.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		24A311DA1F818F4947BD6359 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Renderer/AdjustmentFilters.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		D280A660D01219D4064CE925 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Renderer/BoundedRasterCache.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		193CA8E1CC1F4CCA462A090B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Renderer/CanvasPerformanceTrace.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		1A4764EDC2FBEE241B743E2B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Renderer/ContentRasterizer.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		BC45430CD9EBF2ACF64F6F08 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Renderer/IDPhotoEngine.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		599F4EBE312106BD44C3F8D8 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Renderer/ImageMaskRasterizer.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		1372FCE6CEE1BE14D4317DFA = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Renderer/ImagePipeline.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		382DE40507C4BC724F9F05B0 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Renderer/PaintRasterizer.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		521BB7F5ADC7A43EB7162E65 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Renderer/PrivacyEngine.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		46579B9B56A44C8FD52DFD5A = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Renderer/ScanFilters.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		36A9FFE4B7AE7C2B381992BC = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Renderer/SelectionRasterizer.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		0A80E1770E0221BCE06A0DDC = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Renderer/SharpenFilters.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		7FB9B77574F15DE56649C2EF = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Scan/ScanBatchStore.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		E935017515AE0D12D32F35AD = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Scan/ScanController.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		12FD8B6B301A0E23B752E1AC = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Scan/ScanEngine.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		76A6409CEA0DE02E1C76B9E8 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Tools/ToolKind.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		79AC8B5E91F75C90144FF0BD = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Utilities/DocumentUtilitiesController.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		1A8EB9FD8971615D6070D2FA = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Utilities/IDPhotoController.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		BF6D1EE645617D89509996F8 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Utilities/ImageFiles.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		2BE1C8CAB6A0DA2EF6C61FA2 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Utilities/OCREngine.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		5746FAF2548EAE0B275A8FC3 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Utilities/OCRExecution.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		205ABDE3C1746016BD122B01 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Utilities/PhotoSheetEngine.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		345A6AC9D9F0DDF13CE74461 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Utilities/PhotoSheetPresets.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		C25551D8813D31AC7E8A87DE = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Utilities/PhotoSheetPreviewRenderer.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		ABED6367FA3802F0413B4D8B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Utilities/PhotoSheetPrinting.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		523759855262FC8BA6ECCDA1 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/Utilities/UtilityViews.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		47252302757B3FC17FF4263F = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Sources/ViePhotoApp/main.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		52010369E88E33B14CF86944 = {
+			isa = "PBXGroup";
+			children = ("B2F189A5F555A41BB18BD3FC", "6F20FEBFE330450BDEFC5DC5", "5D06DF450FFEF3A690A9622C", "11B6D5A1C7C822CD80EC2B5C", "C3601D5121AF7C5D99BD7442", "7682A676CED081B08DB95D84", "C3F74D9C4EB6F5903A10FEEF", "1793D2692626A84D61CF692A", "033A70F6BAFB8CE6C80ACC42", "695A83BA8C6B93B2E8171DFE", "12A91FC6E797AF1614B25331", "951F02F56848DE3205FF3761", "6E4073254038713DFF6FF095", "B55FB3D95414BFC51C6922DF", "8ED5AD4D68FC95F212B41484", "CF616A61F416D9527F699172", "57F5C6FA3C7B5D8E210B23DD", "D3CE18FB5ABAE722EAD07465", "735729FEF0B98CCF75B7401D", "02DD462B865307FA42640044", "C5A3D168C92239F8BD9E8023", "1635A49CB739612271BF2406", "6982549A791726A7A450B0A3", "31557DEF08558DEC2685EF24", "F91FE55D02F137348ADAE773", "22751C3CD534E643C0E2157E", "9CED8937576EAD03BCB65410", "1D1D2B0C8740074BEAD6210B", "F1F4C096BE5CFB50819A1802", "170943391080C61A58833A99", "354D691922C23F89F72364C0", "0477D489C9889C0D72FBB893", "8669837714FAC9DC41505AEA", "53376CA79B27C2B531BAB11C", "AF74A497E26EB8A816B3D294", "8C1FAA3BEB7C7AFA3615BCB2", "771C7488CE3E174B970C4D93", "7B875D5E6936DA945B499869", "B297DD34B91FD20893E243BC", "AA4E90DD00177596136CB89A", "FA7C7C6A2CBED7EE5907BA1A", "40ED27DF7642E95DB13BEC0B", "FEAAA9AC39363A45255DAEF0", "DEB99081AA040670AA4F1DE0", "39DACF709A6537AF84881886", "D598CB02A6051CA3754DB969", "5FB99A6246123DF415C26595", "1AEBB2CBFD7DA3069C9F5E10", "642CD656A2AA3320A32563A3", "EBB5EB54078F8F8F31CDDE64", "48295A94DA1D5C0EA9CAE26A", "0AAFA48CE7D7F49B1D4242CB", "7B504BAF19151C108D73075C", "D04150664E689B50573E2DF2", "F135BAB42DF019EB0C048E88", "305545224C214E3F8664AE82", "45A49A2F4C3F112DF683183B", "1C1E6B0F08F2F804E75B3DEC", "81746A2EDA49F7DB57889F31", "24A311DA1F818F4947BD6359", "D280A660D01219D4064CE925", "193CA8E1CC1F4CCA462A090B", "1A4764EDC2FBEE241B743E2B", "BC45430CD9EBF2ACF64F6F08", "599F4EBE312106BD44C3F8D8", "1372FCE6CEE1BE14D4317DFA", "382DE40507C4BC724F9F05B0", "521BB7F5ADC7A43EB7162E65", "46579B9B56A44C8FD52DFD5A", "36A9FFE4B7AE7C2B381992BC", "0A80E1770E0221BCE06A0DDC", "7FB9B77574F15DE56649C2EF", "E935017515AE0D12D32F35AD", "12FD8B6B301A0E23B752E1AC", "76A6409CEA0DE02E1C76B9E8", "79AC8B5E91F75C90144FF0BD", "1A8EB9FD8971615D6070D2FA", "BF6D1EE645617D89509996F8", "2BE1C8CAB6A0DA2EF6C61FA2", "5746FAF2548EAE0B275A8FC3", "205ABDE3C1746016BD122B01", "345A6AC9D9F0DDF13CE74461", "C25551D8813D31AC7E8A87DE", "ABED6367FA3802F0413B4D8B", "523759855262FC8BA6ECCDA1", "47252302757B3FC17FF4263F", "474FC2DA1E1536DECCD00228", "5C57B5915D2D05BA54554BB7");
+			name = "ViePhoto";
+			sourceTree = "<group>";
+		};
+		4F80231AAEC27D13FBCBADD4 = {
+			isa = "PBXBuildFile";
+			fileRef = "B2F189A5F555A41BB18BD3FC";
+		};
+		1229F7F409DE439D08D5F850 = {
+			isa = "PBXBuildFile";
+			fileRef = "6F20FEBFE330450BDEFC5DC5";
+		};
+		E53636877CB228999CFF6373 = {
+			isa = "PBXBuildFile";
+			fileRef = "5D06DF450FFEF3A690A9622C";
+		};
+		DD3E90E3ABAFBAE5AAFB1F7D = {
+			isa = "PBXBuildFile";
+			fileRef = "11B6D5A1C7C822CD80EC2B5C";
+		};
+		58050FB6478A60832CE47BE3 = {
+			isa = "PBXBuildFile";
+			fileRef = "C3601D5121AF7C5D99BD7442";
+		};
+		64D687AE094ACF1E860FD409 = {
+			isa = "PBXBuildFile";
+			fileRef = "7682A676CED081B08DB95D84";
+		};
+		48630D2BE2B8CAA34A2B1689 = {
+			isa = "PBXBuildFile";
+			fileRef = "C3F74D9C4EB6F5903A10FEEF";
+		};
+		1332A276DCB8653EDC3953FB = {
+			isa = "PBXBuildFile";
+			fileRef = "1793D2692626A84D61CF692A";
+		};
+		40B2C3E2CD369BDF2EF1DC33 = {
+			isa = "PBXBuildFile";
+			fileRef = "033A70F6BAFB8CE6C80ACC42";
+		};
+		B91AD343C13D5CD409EDC253 = {
+			isa = "PBXBuildFile";
+			fileRef = "695A83BA8C6B93B2E8171DFE";
+		};
+		E8D39DCDF4484A33E382F03F = {
+			isa = "PBXBuildFile";
+			fileRef = "12A91FC6E797AF1614B25331";
+		};
+		3CFB92E90C982E8ED906FEA8 = {
+			isa = "PBXBuildFile";
+			fileRef = "951F02F56848DE3205FF3761";
+		};
+		EDCF99334E951182A6870B70 = {
+			isa = "PBXBuildFile";
+			fileRef = "6E4073254038713DFF6FF095";
+		};
+		ACE509F95A8395CF895AF50D = {
+			isa = "PBXBuildFile";
+			fileRef = "B55FB3D95414BFC51C6922DF";
+		};
+		ACC0E317108D2C8B29362193 = {
+			isa = "PBXBuildFile";
+			fileRef = "8ED5AD4D68FC95F212B41484";
+		};
+		1FB0E8375BFB723F48ECCD5F = {
+			isa = "PBXBuildFile";
+			fileRef = "CF616A61F416D9527F699172";
+		};
+		C910CA3B65F5F01C6636BA18 = {
+			isa = "PBXBuildFile";
+			fileRef = "57F5C6FA3C7B5D8E210B23DD";
+		};
+		FFBBE9CF2201CAEF2BD0CCB5 = {
+			isa = "PBXBuildFile";
+			fileRef = "D3CE18FB5ABAE722EAD07465";
+		};
+		334AC2F533C2CF6BCA54AE5D = {
+			isa = "PBXBuildFile";
+			fileRef = "735729FEF0B98CCF75B7401D";
+		};
+		7B349EB0A8F82C80C0390242 = {
+			isa = "PBXBuildFile";
+			fileRef = "02DD462B865307FA42640044";
+		};
+		7486F93BD3FD40D2682CD7A2 = {
+			isa = "PBXBuildFile";
+			fileRef = "C5A3D168C92239F8BD9E8023";
+		};
+		75D3B9803DE816000CE07D2B = {
+			isa = "PBXBuildFile";
+			fileRef = "1635A49CB739612271BF2406";
+		};
+		DD1F98442178477CF3FC8425 = {
+			isa = "PBXBuildFile";
+			fileRef = "6982549A791726A7A450B0A3";
+		};
+		845059EAEC7F3DBCC848B860 = {
+			isa = "PBXBuildFile";
+			fileRef = "31557DEF08558DEC2685EF24";
+		};
+		AA82CDDD77A7DCC999561C9A = {
+			isa = "PBXBuildFile";
+			fileRef = "F91FE55D02F137348ADAE773";
+		};
+		E55851508D136546E849C8E9 = {
+			isa = "PBXBuildFile";
+			fileRef = "22751C3CD534E643C0E2157E";
+		};
+		9187E05D38795F4221B9D2E5 = {
+			isa = "PBXBuildFile";
+			fileRef = "9CED8937576EAD03BCB65410";
+		};
+		FC9C5BC220EFAF294AD81AF5 = {
+			isa = "PBXBuildFile";
+			fileRef = "1D1D2B0C8740074BEAD6210B";
+		};
+		F90DAA2D2B490764F5104433 = {
+			isa = "PBXBuildFile";
+			fileRef = "F1F4C096BE5CFB50819A1802";
+		};
+		78D0ED30F1A619A2A1B96382 = {
+			isa = "PBXBuildFile";
+			fileRef = "170943391080C61A58833A99";
+		};
+		DE1B7DDB61550C9B17E63E42 = {
+			isa = "PBXBuildFile";
+			fileRef = "354D691922C23F89F72364C0";
+		};
+		0D7254A8739270462AA1CF0D = {
+			isa = "PBXBuildFile";
+			fileRef = "0477D489C9889C0D72FBB893";
+		};
+		641D697298054495A4F2C206 = {
+			isa = "PBXBuildFile";
+			fileRef = "8669837714FAC9DC41505AEA";
+		};
+		A5DD2DC081D4E1B500089E50 = {
+			isa = "PBXBuildFile";
+			fileRef = "53376CA79B27C2B531BAB11C";
+		};
+		74FAF91C008E4BB5C0594DBB = {
+			isa = "PBXBuildFile";
+			fileRef = "AF74A497E26EB8A816B3D294";
+		};
+		982A636C09A06D624D704852 = {
+			isa = "PBXBuildFile";
+			fileRef = "8C1FAA3BEB7C7AFA3615BCB2";
+		};
+		66A0BE33E70264EED32E520E = {
+			isa = "PBXBuildFile";
+			fileRef = "771C7488CE3E174B970C4D93";
+		};
+		4FCB140FDC28EB6958FFACC0 = {
+			isa = "PBXBuildFile";
+			fileRef = "7B875D5E6936DA945B499869";
+		};
+		DC48CB7ACED1A728CF34EB95 = {
+			isa = "PBXBuildFile";
+			fileRef = "B297DD34B91FD20893E243BC";
+		};
+		6F3B7E517B27FAF12179CD7C = {
+			isa = "PBXBuildFile";
+			fileRef = "AA4E90DD00177596136CB89A";
+		};
+		42578DD8BFCABAF8CB4C15BD = {
+			isa = "PBXBuildFile";
+			fileRef = "FA7C7C6A2CBED7EE5907BA1A";
+		};
+		39946560211368469F432773 = {
+			isa = "PBXBuildFile";
+			fileRef = "40ED27DF7642E95DB13BEC0B";
+		};
+		0D276295B9DF2EF0C6FEF31B = {
+			isa = "PBXBuildFile";
+			fileRef = "FEAAA9AC39363A45255DAEF0";
+		};
+		2C587C5D03A79FDFF8215729 = {
+			isa = "PBXBuildFile";
+			fileRef = "DEB99081AA040670AA4F1DE0";
+		};
+		6FA2F06923C2BF3CFC5CA104 = {
+			isa = "PBXBuildFile";
+			fileRef = "39DACF709A6537AF84881886";
+		};
+		2B0D97EE0B9856189BDB4B98 = {
+			isa = "PBXBuildFile";
+			fileRef = "D598CB02A6051CA3754DB969";
+		};
+		D3A9053FBA50017A5D464903 = {
+			isa = "PBXBuildFile";
+			fileRef = "5FB99A6246123DF415C26595";
+		};
+		0A2D249F074CD9E624A70853 = {
+			isa = "PBXBuildFile";
+			fileRef = "1AEBB2CBFD7DA3069C9F5E10";
+		};
+		851662388268E25709934FC1 = {
+			isa = "PBXBuildFile";
+			fileRef = "642CD656A2AA3320A32563A3";
+		};
+		EC0528CB4247A1E14339733D = {
+			isa = "PBXBuildFile";
+			fileRef = "EBB5EB54078F8F8F31CDDE64";
+		};
+		6C87B24D312CC3EFBB88243C = {
+			isa = "PBXBuildFile";
+			fileRef = "48295A94DA1D5C0EA9CAE26A";
+		};
+		17B1104512675CAE4401AFD6 = {
+			isa = "PBXBuildFile";
+			fileRef = "0AAFA48CE7D7F49B1D4242CB";
+		};
+		467D53C5BCB4E508E6B62BE1 = {
+			isa = "PBXBuildFile";
+			fileRef = "7B504BAF19151C108D73075C";
+		};
+		923166F0EFD1CAF04C9EEC79 = {
+			isa = "PBXBuildFile";
+			fileRef = "D04150664E689B50573E2DF2";
+		};
+		EB76E8FB0F3B789B41153DA8 = {
+			isa = "PBXBuildFile";
+			fileRef = "F135BAB42DF019EB0C048E88";
+		};
+		E319B1095B9C011B389CABF8 = {
+			isa = "PBXBuildFile";
+			fileRef = "305545224C214E3F8664AE82";
+		};
+		99F4028DC97A1BB1B72E957D = {
+			isa = "PBXBuildFile";
+			fileRef = "45A49A2F4C3F112DF683183B";
+		};
+		A343E102844353D46EB13FC2 = {
+			isa = "PBXBuildFile";
+			fileRef = "1C1E6B0F08F2F804E75B3DEC";
+		};
+		2E0412547CFCA095E39582A5 = {
+			isa = "PBXBuildFile";
+			fileRef = "81746A2EDA49F7DB57889F31";
+		};
+		47CC92402D7FB293C886252A = {
+			isa = "PBXBuildFile";
+			fileRef = "24A311DA1F818F4947BD6359";
+		};
+		D067430B089815ADD5660622 = {
+			isa = "PBXBuildFile";
+			fileRef = "D280A660D01219D4064CE925";
+		};
+		B6764EA4D48A922174A10E39 = {
+			isa = "PBXBuildFile";
+			fileRef = "193CA8E1CC1F4CCA462A090B";
+		};
+		5CA3A65E2556373623B5559A = {
+			isa = "PBXBuildFile";
+			fileRef = "1A4764EDC2FBEE241B743E2B";
+		};
+		9F170E6595F35BD53209EC45 = {
+			isa = "PBXBuildFile";
+			fileRef = "BC45430CD9EBF2ACF64F6F08";
+		};
+		224613A065603DAEB329871D = {
+			isa = "PBXBuildFile";
+			fileRef = "599F4EBE312106BD44C3F8D8";
+		};
+		3BA942CB5973CC4A292A1C6B = {
+			isa = "PBXBuildFile";
+			fileRef = "1372FCE6CEE1BE14D4317DFA";
+		};
+		649C6560EFBA97BFD8BC0CCB = {
+			isa = "PBXBuildFile";
+			fileRef = "382DE40507C4BC724F9F05B0";
+		};
+		AAEAA77BB6FD82932966C7A2 = {
+			isa = "PBXBuildFile";
+			fileRef = "521BB7F5ADC7A43EB7162E65";
+		};
+		30E15CD559D39D633607C66D = {
+			isa = "PBXBuildFile";
+			fileRef = "46579B9B56A44C8FD52DFD5A";
+		};
+		11D9466596172D1122EBDCF3 = {
+			isa = "PBXBuildFile";
+			fileRef = "36A9FFE4B7AE7C2B381992BC";
+		};
+		273373CDFE51338349F0DEA7 = {
+			isa = "PBXBuildFile";
+			fileRef = "0A80E1770E0221BCE06A0DDC";
+		};
+		13E238926A14562ED724729B = {
+			isa = "PBXBuildFile";
+			fileRef = "7FB9B77574F15DE56649C2EF";
+		};
+		0F4D3DA238DDDB4C3F11DC0F = {
+			isa = "PBXBuildFile";
+			fileRef = "E935017515AE0D12D32F35AD";
+		};
+		254DF6795BB953DFADDD3261 = {
+			isa = "PBXBuildFile";
+			fileRef = "12FD8B6B301A0E23B752E1AC";
+		};
+		3BB669176EE1C196EB7E48F0 = {
+			isa = "PBXBuildFile";
+			fileRef = "76A6409CEA0DE02E1C76B9E8";
+		};
+		27B408B99E1AABCE58CB163D = {
+			isa = "PBXBuildFile";
+			fileRef = "79AC8B5E91F75C90144FF0BD";
+		};
+		BC3977825E4D1EC19AB7DD42 = {
+			isa = "PBXBuildFile";
+			fileRef = "1A8EB9FD8971615D6070D2FA";
+		};
+		9E32158357884A3197516694 = {
+			isa = "PBXBuildFile";
+			fileRef = "BF6D1EE645617D89509996F8";
+		};
+		43A9B398DDD173B4878B66E1 = {
+			isa = "PBXBuildFile";
+			fileRef = "2BE1C8CAB6A0DA2EF6C61FA2";
+		};
+		8026EA876333481530169F0E = {
+			isa = "PBXBuildFile";
+			fileRef = "5746FAF2548EAE0B275A8FC3";
+		};
+		489CEA01639F73D30283A239 = {
+			isa = "PBXBuildFile";
+			fileRef = "205ABDE3C1746016BD122B01";
+		};
+		C8544FFEDFBC1F0BD6731D14 = {
+			isa = "PBXBuildFile";
+			fileRef = "345A6AC9D9F0DDF13CE74461";
+		};
+		C06B5D8553804A17551FBF89 = {
+			isa = "PBXBuildFile";
+			fileRef = "C25551D8813D31AC7E8A87DE";
+		};
+		8E80059D1E3C241CAD5452F9 = {
+			isa = "PBXBuildFile";
+			fileRef = "ABED6367FA3802F0413B4D8B";
+		};
+		90CF27ED43CEB5A6055BB011 = {
+			isa = "PBXBuildFile";
+			fileRef = "523759855262FC8BA6ECCDA1";
+		};
+		7366271A9E71DD9ED8F8227A = {
+			isa = "PBXBuildFile";
+			fileRef = "47252302757B3FC17FF4263F";
+		};
+		526A1913F1816823896873CD = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = ("4F80231AAEC27D13FBCBADD4", "1229F7F409DE439D08D5F850", "E53636877CB228999CFF6373", "DD3E90E3ABAFBAE5AAFB1F7D", "58050FB6478A60832CE47BE3", "64D687AE094ACF1E860FD409", "48630D2BE2B8CAA34A2B1689", "1332A276DCB8653EDC3953FB", "40B2C3E2CD369BDF2EF1DC33", "B91AD343C13D5CD409EDC253", "E8D39DCDF4484A33E382F03F", "3CFB92E90C982E8ED906FEA8", "EDCF99334E951182A6870B70", "ACE509F95A8395CF895AF50D", "ACC0E317108D2C8B29362193", "1FB0E8375BFB723F48ECCD5F", "C910CA3B65F5F01C6636BA18", "FFBBE9CF2201CAEF2BD0CCB5", "334AC2F533C2CF6BCA54AE5D", "7B349EB0A8F82C80C0390242", "7486F93BD3FD40D2682CD7A2", "75D3B9803DE816000CE07D2B", "DD1F98442178477CF3FC8425", "845059EAEC7F3DBCC848B860", "AA82CDDD77A7DCC999561C9A", "E55851508D136546E849C8E9", "9187E05D38795F4221B9D2E5", "FC9C5BC220EFAF294AD81AF5", "F90DAA2D2B490764F5104433", "78D0ED30F1A619A2A1B96382", "DE1B7DDB61550C9B17E63E42", "0D7254A8739270462AA1CF0D", "641D697298054495A4F2C206", "A5DD2DC081D4E1B500089E50", "74FAF91C008E4BB5C0594DBB", "982A636C09A06D624D704852", "66A0BE33E70264EED32E520E", "4FCB140FDC28EB6958FFACC0", "DC48CB7ACED1A728CF34EB95", "6F3B7E517B27FAF12179CD7C", "42578DD8BFCABAF8CB4C15BD", "39946560211368469F432773", "0D276295B9DF2EF0C6FEF31B", "2C587C5D03A79FDFF8215729", "6FA2F06923C2BF3CFC5CA104", "2B0D97EE0B9856189BDB4B98", "D3A9053FBA50017A5D464903", "0A2D249F074CD9E624A70853", "851662388268E25709934FC1", "EC0528CB4247A1E14339733D", "6C87B24D312CC3EFBB88243C", "17B1104512675CAE4401AFD6", "467D53C5BCB4E508E6B62BE1", "923166F0EFD1CAF04C9EEC79", "EB76E8FB0F3B789B41153DA8", "E319B1095B9C011B389CABF8", "99F4028DC97A1BB1B72E957D", "A343E102844353D46EB13FC2", "2E0412547CFCA095E39582A5", "47CC92402D7FB293C886252A", "D067430B089815ADD5660622", "B6764EA4D48A922174A10E39", "5CA3A65E2556373623B5559A", "9F170E6595F35BD53209EC45", "224613A065603DAEB329871D", "3BA942CB5973CC4A292A1C6B", "649C6560EFBA97BFD8BC0CCB", "AAEAA77BB6FD82932966C7A2", "30E15CD559D39D633607C66D", "11D9466596172D1122EBDCF3", "273373CDFE51338349F0DEA7", "13E238926A14562ED724729B", "0F4D3DA238DDDB4C3F11DC0F", "254DF6795BB953DFADDD3261", "3BB669176EE1C196EB7E48F0", "27B408B99E1AABCE58CB163D", "BC3977825E4D1EC19AB7DD42", "9E32158357884A3197516694", "43A9B398DDD173B4878B66E1", "8026EA876333481530169F0E", "489CEA01639F73D30283A239", "C8544FFEDFBC1F0BD6731D14", "C06B5D8553804A17551FBF89", "8E80059D1E3C241CAD5452F9", "90CF27ED43CEB5A6055BB011", "7366271A9E71DD9ED8F8227A");
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1BF9519CF8BA13B3652D095F = {
+			isa = "PBXBuildFile";
+			fileRef = "02A58F60AA9AD06A9639BC40";
+		};
+		3197DC017F759022CBBA37BC = {
+			isa = "PBXContainerItemProxy";
+			containerPortal = "985959785319747668373CC6";
+			proxyType = 1;
+			remoteGlobalIDString = "D3D6789170A26DFBC3CC09C0";
+			remoteInfo = "ViePhotoCore";
+		};
+		B18D73FED174DDC44DC6B14F = {
+			isa = "PBXTargetDependency";
+			target = "D3D6789170A26DFBC3CC09C0";
+			targetProxy = "3197DC017F759022CBBA37BC";
+		};
+		C7F8A1844CF57576648D0330 = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ("1BF9519CF8BA13B3652D095F");
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		474FC2DA1E1536DECCD00228 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.metal";
+			path = "Sources/ViePhotoApp/Renderer/Perspective.ci.metal";
+			sourceTree = "SOURCE_ROOT";
+		};
+		51503C2492BDF84DA711D67B = {
+			isa = "PBXShellScriptBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			name = "Compile Core Image kernel";
+			inputPaths = ("$(SRCROOT)/Sources/ViePhotoApp/Renderer/Perspective.ci.metal");
+			outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Perspective.metallib");
+			shellPath = "/bin/bash";
+			shellScript = "set -euo pipefail\nmkdir -p \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\" \"$TEMP_DIR/PerspectiveKernel\"\nxcrun -sdk macosx metal -fcikernel -c -mmacosx-version-min=\"$MACOSX_DEPLOYMENT_TARGET\" \"$SCRIPT_INPUT_FILE_0\" -o \"$TEMP_DIR/PerspectiveKernel/Perspective.air\"\nxcrun metallib -cikernel \"$TEMP_DIR/PerspectiveKernel/Perspective.air\" -o \"$TEMP_DIR/PerspectiveKernel/Perspective.metallib\"\ncp \"$TEMP_DIR/PerspectiveKernel/Perspective.metallib\" \"$SCRIPT_OUTPUT_FILE_0\"\n";
+		};
+		5C57B5915D2D05BA54554BB7 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "image.icns";
+			path = "Sources/ViePhotoApp/Resources/ViePhoto.icns";
+			sourceTree = "SOURCE_ROOT";
+		};
+		153346415E1312334F930DB7 = {
+			isa = "PBXBuildFile";
+			fileRef = "E967D16DAE74A49B5E0E0512";
+		};
+		03E6C20028943FA15CF9AF13 = {
+			isa = "PBXBuildFile";
+			fileRef = "5C57B5915D2D05BA54554BB7";
+		};
+		A80F98CB544B0E7C8E0C9865 = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = ("153346415E1312334F930DB7", "03E6C20028943FA15CF9AF13");
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E7658283FBF567D56DBB7A75 = {
+			isa = "PBXBuildFile";
+			fileRef = "02A58F60AA9AD06A9639BC40";
+			settings = {
+				ATTRIBUTES = ("CodeSignOnCopy", "RemoveHeadersOnCopy");
+			};
+		};
+		CD96BBD08A8994A749C93EE2 = {
+			isa = "PBXCopyFilesBuildPhase";
+			buildActionMask = 2147483647;
+			files = ("E7658283FBF567D56DBB7A75");
+			runOnlyForDeploymentPostprocessing = 0;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			name = "Embed Frameworks";
+		};
+		DC36E793DFA79C84BFBBE6A7 = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VIEPHOTO_APP_BUNDLE_ID)";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@loader_path/../Frameworks");
+				INFOPLIST_FILE = "Config/Info.plist";
+				GENERATE_INFOPLIST_FILE = "NO";
+			};
+		};
+		A3AA46B75F755F3875562753 = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VIEPHOTO_APP_BUNDLE_ID)";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@loader_path/../Frameworks");
+				INFOPLIST_FILE = "Config/Info.plist";
+				GENERATE_INFOPLIST_FILE = "NO";
+			};
+		};
+		2C66D930054A46F50CF28E84 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = ("DC36E793DFA79C84BFBBE6A7", "A3AA46B75F755F3875562753");
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		E1128B3F9B96F6964D17DC1C = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = "2C66D930054A46F50CF28E84";
+			buildPhases = ("526A1913F1816823896873CD", "C7F8A1844CF57576648D0330", "51503C2492BDF84DA711D67B", "A80F98CB544B0E7C8E0C9865", "CD96BBD08A8994A749C93EE2");
+			buildRules = ();
+			dependencies = ("B18D73FED174DDC44DC6B14F");
+			name = "ViePhoto";
+			productName = "ViePhoto";
+			productReference = "90FCF166097E735704410EED";
+			productType = "com.apple.product-type.application";
+		};
+		10AF1D1749DFF3CE8EBF14CB = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.cfbundle";
+			path = "ViePhotoCoreTests.xctest";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+			includeInIndex = 0;
+		};
+		A115F4FDDD26F79988847CC8 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/BasicToolsTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		6BBE4A4BFDB96DFDC5485287 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/ContentTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		820ED7E62AFE1714E51E1F96 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/CropGeometryTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		0D74A5B47DEB1392150C847B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/DocumentTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		10A2E76898FC17486046B5DB = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/EssentialToolsTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		D405C9C2AFF2F43301C7544C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/ExportOptionsTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		120AD764A98683CD628F66D2 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/FoundationTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		17662368C4DF8F873630F90B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/ImageAdjustmentTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		42986BA86E87E88B1F7A871F = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/LayerHistoryTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		16C030D16C7E41C676F2E23E = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/MultiLayerGeometryTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		BD30D012C7CAD7A0A3F845C8 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/PaintTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		B03BBB13C1D66F5B1363D785 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/PerspectiveGeometryTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		3F3201D9E2707651851156B1 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/ProjectFormatTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		DB919C96B39BCB8405AF0D6C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoCoreTests/ScanTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		81FDEA9759CBB063B4ABC8DE = {
+			isa = "PBXGroup";
+			children = ("A115F4FDDD26F79988847CC8", "6BBE4A4BFDB96DFDC5485287", "820ED7E62AFE1714E51E1F96", "0D74A5B47DEB1392150C847B", "10A2E76898FC17486046B5DB", "D405C9C2AFF2F43301C7544C", "120AD764A98683CD628F66D2", "17662368C4DF8F873630F90B", "42986BA86E87E88B1F7A871F", "16C030D16C7E41C676F2E23E", "BD30D012C7CAD7A0A3F845C8", "B03BBB13C1D66F5B1363D785", "3F3201D9E2707651851156B1", "DB919C96B39BCB8405AF0D6C");
+			name = "ViePhotoCoreTests";
+			sourceTree = "<group>";
+		};
+		C06E9C57803EAB1160A1D9C0 = {
+			isa = "PBXBuildFile";
+			fileRef = "A115F4FDDD26F79988847CC8";
+		};
+		CA28711354DF70B95BDAC265 = {
+			isa = "PBXBuildFile";
+			fileRef = "6BBE4A4BFDB96DFDC5485287";
+		};
+		E4C73C359B87AAE134F0937C = {
+			isa = "PBXBuildFile";
+			fileRef = "820ED7E62AFE1714E51E1F96";
+		};
+		3A2921BB856BD3CF1B55730F = {
+			isa = "PBXBuildFile";
+			fileRef = "0D74A5B47DEB1392150C847B";
+		};
+		A74E56FE782A658931CCCF5F = {
+			isa = "PBXBuildFile";
+			fileRef = "10A2E76898FC17486046B5DB";
+		};
+		C10D6116D92EF4541A696155 = {
+			isa = "PBXBuildFile";
+			fileRef = "D405C9C2AFF2F43301C7544C";
+		};
+		7A6A6C43DF1AF80AC83FF694 = {
+			isa = "PBXBuildFile";
+			fileRef = "120AD764A98683CD628F66D2";
+		};
+		D54266BA1E8AD5E832A363CA = {
+			isa = "PBXBuildFile";
+			fileRef = "17662368C4DF8F873630F90B";
+		};
+		C3C7A0E21B130E54C2D7FBDB = {
+			isa = "PBXBuildFile";
+			fileRef = "42986BA86E87E88B1F7A871F";
+		};
+		BE3DE0400326409DD62CF662 = {
+			isa = "PBXBuildFile";
+			fileRef = "16C030D16C7E41C676F2E23E";
+		};
+		E3CA8221ECE67C3804DBA1A8 = {
+			isa = "PBXBuildFile";
+			fileRef = "BD30D012C7CAD7A0A3F845C8";
+		};
+		DA0ACC732700AE4FE9A5F05A = {
+			isa = "PBXBuildFile";
+			fileRef = "B03BBB13C1D66F5B1363D785";
+		};
+		5D412B2AC432523AA664D633 = {
+			isa = "PBXBuildFile";
+			fileRef = "3F3201D9E2707651851156B1";
+		};
+		17E0E61AD890E6085131E037 = {
+			isa = "PBXBuildFile";
+			fileRef = "DB919C96B39BCB8405AF0D6C";
+		};
+		E8DDC80BCEB7D1C82327403B = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = ("C06E9C57803EAB1160A1D9C0", "CA28711354DF70B95BDAC265", "E4C73C359B87AAE134F0937C", "3A2921BB856BD3CF1B55730F", "A74E56FE782A658931CCCF5F", "C10D6116D92EF4541A696155", "7A6A6C43DF1AF80AC83FF694", "D54266BA1E8AD5E832A363CA", "C3C7A0E21B130E54C2D7FBDB", "BE3DE0400326409DD62CF662", "E3CA8221ECE67C3804DBA1A8", "DA0ACC732700AE4FE9A5F05A", "5D412B2AC432523AA664D633", "17E0E61AD890E6085131E037");
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C04A88AC9E5E2B4A5158A0F3 = {
+			isa = "PBXBuildFile";
+			fileRef = "02A58F60AA9AD06A9639BC40";
+		};
+		B5E81F441236B8F91618A879 = {
+			isa = "PBXContainerItemProxy";
+			containerPortal = "985959785319747668373CC6";
+			proxyType = 1;
+			remoteGlobalIDString = "D3D6789170A26DFBC3CC09C0";
+			remoteInfo = "ViePhotoCore";
+		};
+		DE76862D05E4B32DFC484F65 = {
+			isa = "PBXTargetDependency";
+			target = "D3D6789170A26DFBC3CC09C0";
+			targetProxy = "B5E81F441236B8F91618A879";
+		};
+		C5539882BAAB9A177D619B13 = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ("C04A88AC9E5E2B4A5158A0F3");
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE760BFB44C0797ACC90AE02 = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "local.viephoto.tests";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@loader_path/../Frameworks");
+				SKIP_INSTALL = "YES";
+				SWIFT_EMIT_LOC_STRINGS = "NO";
+			};
+		};
+		D26205D6DE9CE69D8E63B1B3 = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "local.viephoto.tests";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@loader_path/../Frameworks");
+				SKIP_INSTALL = "YES";
+				SWIFT_EMIT_LOC_STRINGS = "NO";
+			};
+		};
+		4B20317927A33E4DD9778284 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = ("DE760BFB44C0797ACC90AE02", "D26205D6DE9CE69D8E63B1B3");
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		651422D0E4CD0ED583ADD41A = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = "4B20317927A33E4DD9778284";
+			buildPhases = ("E8DDC80BCEB7D1C82327403B", "C5539882BAAB9A177D619B13");
+			buildRules = ();
+			dependencies = ("DE76862D05E4B32DFC484F65");
+			name = "ViePhotoCoreTests";
+			productName = "ViePhotoCoreTests";
+			productReference = "10AF1D1749DFF3CE8EBF14CB";
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		34364AA18B4A69CABC07B0E8 = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.cfbundle";
+			path = "ViePhotoAppTests.xctest";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+			includeInIndex = 0;
+		};
+		23C2DCC9BEFE1F5A55EA98C7 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/AcceptanceWorkflowTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		120B2456764CF651642459E6 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/BasicToolsLiveTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		2414E3539899E66F88DBA931 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/BasicToolsWorkspaceTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		BE16D18DB45545CCE49498F5 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/BenchmarkTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		59AFA1B88063C8C482A26CC2 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/ContentEditingTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		6155ECBA8BCA3C7A0F212366 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/CropEditingTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		2C24ED0A8A158B9F59A5B43B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/DocumentTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		B79993ADD2528532F50380A5 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/EssentialToolsLiveTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		E717C85DCADB4815461E10ED = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/ExportTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		38CB34EC3AE6D514638132FF = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/HomePageTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		50DBD12778EA2D0D02D5D789 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/IDPhotoTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		1116076E7BC5825EB7FF2EBB = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/ImageAdjustmentTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		40E5893BB0C7A3AB707CC040 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/LayerEditingTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		CB5336F6E1151F647964DDB1 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/LayoutQualityTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		C7DDB57DFF4B98A0AC1F1EBA = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/MultiLayerPerspectiveTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		D59AC1371AC942BD8D7BE7A3 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/OpenFileBenchmarkTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		931619BAD67B54AE4A377C2A = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/OpenFileRegressionTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		5298F505CE34CF82C71AB588 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/OpenImageCursorTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		5BB046DEB10889E100679103 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/PaintLiveTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		5966A2FD320579ED4F462ACB = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/PanelRedesignTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		993BC6561EA7DD548B2E08B5 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/PerformanceRegressionTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		4B56A5984C94F4206DF3558C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/PerspectiveEditingTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		66ECA3123CE92E66D16F7E86 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/PolishTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		1137D9DF5DE505B19C4B82BF = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/PreferencesAppearanceTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		5560093E2D0DDBEEE5D3782D = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/PresentedFrameReadback.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		8F97CD59FA41B0FF7F53D9BA = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/PrintTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		B007619CDEE7E512DEEEBEE0 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/ProjectDocumentTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		E137604E38E0B6E8A27D3E2E = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/RecoveryTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		82C1CA0A27874367B0C36B47 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/RenderOptimizationTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		12FA3E44BCCEA12B7D62C570 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/SaveFormatTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		8A714336815CBA69AC9EEF0D = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/ScanTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		3D7806C709F7542E85712786 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/SettingsRedesignTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		38D75617B4128C52A9CAB864 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/UtilityPrivacyTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		3B2D29B404AA5993E3A7569B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/UtilityRefinementTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		C0221CC781E6ECF7FEAC031E = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/ViewportSamplingTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		B86384B80C8F54BC60E76D1C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/WorkspaceRefinementTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		E27D058E7B462BEC578477C3 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Tests/ViePhotoAppTests/WorkspaceTests.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		EED3730D2DC8A3818748C6E4 = {
+			isa = "PBXGroup";
+			children = ("23C2DCC9BEFE1F5A55EA98C7", "120B2456764CF651642459E6", "2414E3539899E66F88DBA931", "BE16D18DB45545CCE49498F5", "59AFA1B88063C8C482A26CC2", "6155ECBA8BCA3C7A0F212366", "2C24ED0A8A158B9F59A5B43B", "B79993ADD2528532F50380A5", "E717C85DCADB4815461E10ED", "38CB34EC3AE6D514638132FF", "50DBD12778EA2D0D02D5D789", "1116076E7BC5825EB7FF2EBB", "40E5893BB0C7A3AB707CC040", "CB5336F6E1151F647964DDB1", "C7DDB57DFF4B98A0AC1F1EBA", "D59AC1371AC942BD8D7BE7A3", "931619BAD67B54AE4A377C2A", "5298F505CE34CF82C71AB588", "5BB046DEB10889E100679103", "5966A2FD320579ED4F462ACB", "993BC6561EA7DD548B2E08B5", "4B56A5984C94F4206DF3558C", "66ECA3123CE92E66D16F7E86", "1137D9DF5DE505B19C4B82BF", "5560093E2D0DDBEEE5D3782D", "8F97CD59FA41B0FF7F53D9BA", "B007619CDEE7E512DEEEBEE0", "E137604E38E0B6E8A27D3E2E", "82C1CA0A27874367B0C36B47", "12FA3E44BCCEA12B7D62C570", "8A714336815CBA69AC9EEF0D", "3D7806C709F7542E85712786", "38D75617B4128C52A9CAB864", "3B2D29B404AA5993E3A7569B", "C0221CC781E6ECF7FEAC031E", "B86384B80C8F54BC60E76D1C", "E27D058E7B462BEC578477C3", "0BBC603710BD0E24F2A14BBE", "06D92DD447786EF55856CE2B", "F784B65F3D7CE1F3F2FB4635", "720984B8681E6D40E7A90C97");
+			name = "ViePhotoAppTests";
+			sourceTree = "<group>";
+		};
+		E37D88A87D44E32535DC1424 = {
+			isa = "PBXBuildFile";
+			fileRef = "23C2DCC9BEFE1F5A55EA98C7";
+		};
+		DE87A305564E49D0DD99464B = {
+			isa = "PBXBuildFile";
+			fileRef = "120B2456764CF651642459E6";
+		};
+		FA6F4043B853D6DD22C95136 = {
+			isa = "PBXBuildFile";
+			fileRef = "2414E3539899E66F88DBA931";
+		};
+		09E08C761902C17548F7B8AD = {
+			isa = "PBXBuildFile";
+			fileRef = "BE16D18DB45545CCE49498F5";
+		};
+		654F86C9C71A09863E128475 = {
+			isa = "PBXBuildFile";
+			fileRef = "59AFA1B88063C8C482A26CC2";
+		};
+		DC28027192007D708EEEC9C2 = {
+			isa = "PBXBuildFile";
+			fileRef = "6155ECBA8BCA3C7A0F212366";
+		};
+		7D0534BAFC48E1E5C7BEDFF6 = {
+			isa = "PBXBuildFile";
+			fileRef = "2C24ED0A8A158B9F59A5B43B";
+		};
+		529D80177DA7848ABEB652CC = {
+			isa = "PBXBuildFile";
+			fileRef = "B79993ADD2528532F50380A5";
+		};
+		D1D91366DA53B27BD6A26D93 = {
+			isa = "PBXBuildFile";
+			fileRef = "E717C85DCADB4815461E10ED";
+		};
+		A2459EEB4ACB4BC0024AFF36 = {
+			isa = "PBXBuildFile";
+			fileRef = "38CB34EC3AE6D514638132FF";
+		};
+		E2105C70C7FDD514037301FC = {
+			isa = "PBXBuildFile";
+			fileRef = "50DBD12778EA2D0D02D5D789";
+		};
+		59C1D766F540DE1117869DC9 = {
+			isa = "PBXBuildFile";
+			fileRef = "1116076E7BC5825EB7FF2EBB";
+		};
+		387F161D027191A76C43B489 = {
+			isa = "PBXBuildFile";
+			fileRef = "40E5893BB0C7A3AB707CC040";
+		};
+		24FF5F962D1269FFA8F3ECE8 = {
+			isa = "PBXBuildFile";
+			fileRef = "CB5336F6E1151F647964DDB1";
+		};
+		FB4C3AFE1A5FCC2E5CEBA79B = {
+			isa = "PBXBuildFile";
+			fileRef = "C7DDB57DFF4B98A0AC1F1EBA";
+		};
+		75D0AD346DB6CEC6EB590826 = {
+			isa = "PBXBuildFile";
+			fileRef = "D59AC1371AC942BD8D7BE7A3";
+		};
+		73F0E357638251170DD04AD3 = {
+			isa = "PBXBuildFile";
+			fileRef = "931619BAD67B54AE4A377C2A";
+		};
+		694596134B7C4B7367EB69CD = {
+			isa = "PBXBuildFile";
+			fileRef = "5298F505CE34CF82C71AB588";
+		};
+		5C605196D649B240442B14C7 = {
+			isa = "PBXBuildFile";
+			fileRef = "5BB046DEB10889E100679103";
+		};
+		B935CE13577816AFC1F4E126 = {
+			isa = "PBXBuildFile";
+			fileRef = "5966A2FD320579ED4F462ACB";
+		};
+		138A8CCA8A826668542BF2C3 = {
+			isa = "PBXBuildFile";
+			fileRef = "993BC6561EA7DD548B2E08B5";
+		};
+		164DF229A074E26944AA3678 = {
+			isa = "PBXBuildFile";
+			fileRef = "4B56A5984C94F4206DF3558C";
+		};
+		81A4F80925C788DF64945B9C = {
+			isa = "PBXBuildFile";
+			fileRef = "66ECA3123CE92E66D16F7E86";
+		};
+		901D1DDAFE0700BF48C9E6B5 = {
+			isa = "PBXBuildFile";
+			fileRef = "1137D9DF5DE505B19C4B82BF";
+		};
+		203EDF80970BF14FB9DB8390 = {
+			isa = "PBXBuildFile";
+			fileRef = "5560093E2D0DDBEEE5D3782D";
+		};
+		E2BB4C44891DEB6B625930B5 = {
+			isa = "PBXBuildFile";
+			fileRef = "8F97CD59FA41B0FF7F53D9BA";
+		};
+		3805E04D81BE95F1D43275D8 = {
+			isa = "PBXBuildFile";
+			fileRef = "B007619CDEE7E512DEEEBEE0";
+		};
+		41145A93A3847A64D698F74F = {
+			isa = "PBXBuildFile";
+			fileRef = "E137604E38E0B6E8A27D3E2E";
+		};
+		B410751CCF32D9392229BAA3 = {
+			isa = "PBXBuildFile";
+			fileRef = "82C1CA0A27874367B0C36B47";
+		};
+		EE6E38226130F1671DD577DB = {
+			isa = "PBXBuildFile";
+			fileRef = "12FA3E44BCCEA12B7D62C570";
+		};
+		1992B1FE98911DEFF87F2A65 = {
+			isa = "PBXBuildFile";
+			fileRef = "8A714336815CBA69AC9EEF0D";
+		};
+		2F48E3E5F7201C5446E5A67D = {
+			isa = "PBXBuildFile";
+			fileRef = "3D7806C709F7542E85712786";
+		};
+		5C72385DFEF714B50A434E32 = {
+			isa = "PBXBuildFile";
+			fileRef = "38D75617B4128C52A9CAB864";
+		};
+		68BFF32131526BCA2DE773E2 = {
+			isa = "PBXBuildFile";
+			fileRef = "3B2D29B404AA5993E3A7569B";
+		};
+		7358FFB474A001A152F27814 = {
+			isa = "PBXBuildFile";
+			fileRef = "C0221CC781E6ECF7FEAC031E";
+		};
+		1991AE3B5E08F35E30A0A120 = {
+			isa = "PBXBuildFile";
+			fileRef = "B86384B80C8F54BC60E76D1C";
+		};
+		45F40C95B31193D635A1F7B6 = {
+			isa = "PBXBuildFile";
+			fileRef = "E27D058E7B462BEC578477C3";
+		};
+		C9E2793D6778AC9F4DC75804 = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = ("E37D88A87D44E32535DC1424", "DE87A305564E49D0DD99464B", "FA6F4043B853D6DD22C95136", "09E08C761902C17548F7B8AD", "654F86C9C71A09863E128475", "DC28027192007D708EEEC9C2", "7D0534BAFC48E1E5C7BEDFF6", "529D80177DA7848ABEB652CC", "D1D91366DA53B27BD6A26D93", "A2459EEB4ACB4BC0024AFF36", "E2105C70C7FDD514037301FC", "59C1D766F540DE1117869DC9", "387F161D027191A76C43B489", "24FF5F962D1269FFA8F3ECE8", "FB4C3AFE1A5FCC2E5CEBA79B", "75D0AD346DB6CEC6EB590826", "73F0E357638251170DD04AD3", "694596134B7C4B7367EB69CD", "5C605196D649B240442B14C7", "B935CE13577816AFC1F4E126", "138A8CCA8A826668542BF2C3", "164DF229A074E26944AA3678", "81A4F80925C788DF64945B9C", "901D1DDAFE0700BF48C9E6B5", "203EDF80970BF14FB9DB8390", "E2BB4C44891DEB6B625930B5", "3805E04D81BE95F1D43275D8", "41145A93A3847A64D698F74F", "B410751CCF32D9392229BAA3", "EE6E38226130F1671DD577DB", "1992B1FE98911DEFF87F2A65", "2F48E3E5F7201C5446E5A67D", "5C72385DFEF714B50A434E32", "68BFF32131526BCA2DE773E2", "7358FFB474A001A152F27814", "1991AE3B5E08F35E30A0A120", "45F40C95B31193D635A1F7B6");
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		64E693FB8E02AE63AE129445 = {
+			isa = "PBXBuildFile";
+			fileRef = "02A58F60AA9AD06A9639BC40";
+		};
+		37EB4842930681563D4914D0 = {
+			isa = "PBXContainerItemProxy";
+			containerPortal = "985959785319747668373CC6";
+			proxyType = 1;
+			remoteGlobalIDString = "D3D6789170A26DFBC3CC09C0";
+			remoteInfo = "ViePhotoCore";
+		};
+		35C2B2280FD7688B18E92746 = {
+			isa = "PBXTargetDependency";
+			target = "D3D6789170A26DFBC3CC09C0";
+			targetProxy = "37EB4842930681563D4914D0";
+		};
+		8703E0A6A1B0DEC28F2F1264 = {
+			isa = "PBXContainerItemProxy";
+			containerPortal = "985959785319747668373CC6";
+			proxyType = 1;
+			remoteGlobalIDString = "E1128B3F9B96F6964D17DC1C";
+			remoteInfo = "ViePhoto";
+		};
+		E4680D91D17BA29AED286048 = {
+			isa = "PBXTargetDependency";
+			target = "E1128B3F9B96F6964D17DC1C";
+			targetProxy = "8703E0A6A1B0DEC28F2F1264";
+		};
+		0FB51CBFAA12359285D519BA = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ("64E693FB8E02AE63AE129445");
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0BBC603710BD0E24F2A14BBE = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder";
+			path = "Fixtures/P02";
+			sourceTree = "SOURCE_ROOT";
+		};
+		67388E1D25DC0D7B49FDD360 = {
+			isa = "PBXBuildFile";
+			fileRef = "0BBC603710BD0E24F2A14BBE";
+		};
+		06D92DD447786EF55856CE2B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder";
+			path = "Fixtures/P09";
+			sourceTree = "SOURCE_ROOT";
+		};
+		0C13A6B93A46139CBB7C1E20 = {
+			isa = "PBXBuildFile";
+			fileRef = "06D92DD447786EF55856CE2B";
+		};
+		F784B65F3D7CE1F3F2FB4635 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder";
+			path = "Fixtures/P10";
+			sourceTree = "SOURCE_ROOT";
+		};
+		DC00E240A0CA886A3E1D5FA4 = {
+			isa = "PBXBuildFile";
+			fileRef = "F784B65F3D7CE1F3F2FB4635";
+		};
+		720984B8681E6D40E7A90C97 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder";
+			path = "Fixtures/P17";
+			sourceTree = "SOURCE_ROOT";
+		};
+		4DAB2A7BDB94BE5EF977658A = {
+			isa = "PBXBuildFile";
+			fileRef = "720984B8681E6D40E7A90C97";
+		};
+		947E227A4181302D94DC9C91 = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = ("67388E1D25DC0D7B49FDD360", "0C13A6B93A46139CBB7C1E20", "DC00E240A0CA886A3E1D5FA4", "4DAB2A7BDB94BE5EF977658A");
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B029E3E746D3AC3D0A66972E = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "local.viephoto.apptests";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@loader_path/../Frameworks");
+				SKIP_INSTALL = "YES";
+				SWIFT_EMIT_LOC_STRINGS = "NO";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ViePhoto.app/Contents/MacOS/ViePhoto";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+		};
+		957D7F8C2D0209F556ECDF7D = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "local.viephoto.apptests";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@loader_path/../Frameworks");
+				SKIP_INSTALL = "YES";
+				SWIFT_EMIT_LOC_STRINGS = "NO";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ViePhoto.app/Contents/MacOS/ViePhoto";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+		};
+		C10C401C06D8D25B9EF439EE = {
+			isa = "XCConfigurationList";
+			buildConfigurations = ("B029E3E746D3AC3D0A66972E", "957D7F8C2D0209F556ECDF7D");
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		2E3A514559C34D4C5D851423 = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = "C10C401C06D8D25B9EF439EE";
+			buildPhases = ("C9E2793D6778AC9F4DC75804", "0FB51CBFAA12359285D519BA", "947E227A4181302D94DC9C91");
+			buildRules = ();
+			dependencies = ("35C2B2280FD7688B18E92746", "E4680D91D17BA29AED286048");
+			name = "ViePhotoAppTests";
+			productName = "ViePhotoAppTests";
+			productReference = "34364AA18B4A69CABC07B0E8";
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		433548979C024CC63B5F3B8D = {
+			isa = "XCBuildConfiguration";
+			baseConfigurationReference = "8592533CC3B13A0AD2158C7E";
+			buildSettings = {
+			};
+			name = "Debug";
+		};
+		B800A40FDE6F0A0218D9BCD2 = {
+			isa = "XCBuildConfiguration";
+			baseConfigurationReference = "02B7D5B3482BD93E0B267E4F";
+			buildSettings = {
+			};
+			name = "Release";
+		};
+		67F98A53B3601D59AC990BA8 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = ("433548979C024CC63B5F3B8D", "B800A40FDE6F0A0218D9BCD2");
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		4EDC8BFAFC6BD936B849F38C = {
+			isa = "PBXGroup";
+			children = ("02A58F60AA9AD06A9639BC40", "90FCF166097E735704410EED", "10AF1D1749DFF3CE8EBF14CB", "34364AA18B4A69CABC07B0E8");
+			name = "Products";
+			sourceTree = "<group>";
+		};
+		BB46FAA54206ABCCC287A42B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.xcconfig";
+			path = "Config/Base.xcconfig";
+			sourceTree = "SOURCE_ROOT";
+		};
+		6AE27F664CD0832AD1AAA396 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.xml";
+			path = "Config/Info.plist";
+			sourceTree = "SOURCE_ROOT";
+		};
+		87E89ABB4C1C551FE08D355D = {
+			isa = "PBXGroup";
+			children = ("8592533CC3B13A0AD2158C7E", "02B7D5B3482BD93E0B267E4F", "BB46FAA54206ABCCC287A42B", "6AE27F664CD0832AD1AAA396");
+			name = "Config";
+			sourceTree = "<group>";
+		};
+		EB814BE3CA3B78C0734C5605 = {
+			isa = "PBXGroup";
+			children = ("39A2B924C1A2F391BA8E735B", "52010369E88E33B14CF86944", "81FDEA9759CBB063B4ABC8DE", "EED3730D2DC8A3818748C6E4", "E967D16DAE74A49B5E0E0512", "87E89ABB4C1C551FE08D355D", "4EDC8BFAFC6BD936B849F38C");
+			sourceTree = "<group>";
+		};
+		985959785319747668373CC6 = {
+			isa = "PBXProject";
+			attributes = {
+				BuildIndependentTargetsInParallel = "YES";
+				LastUpgradeCheck = "1600";
+			};
+			buildConfigurationList = "67F98A53B3601D59AC990BA8";
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "en";
+			hasScannedForEncodings = 0;
+			knownRegions = ("en", "vi", "Base");
+			mainGroup = "EB814BE3CA3B78C0734C5605";
+			productRefGroup = "4EDC8BFAFC6BD936B849F38C";
+			projectDirPath = "";
+			projectRoot = "";
+			targets = ("D3D6789170A26DFBC3CC09C0", "E1128B3F9B96F6964D17DC1C", "651422D0E4CD0ED583ADD41A", "2E3A514559C34D4C5D851423");
+		};
+	};
+	rootObject = "985959785319747668373CC6";
+}

@@ -7,8 +7,8 @@ parser=argparse.ArgumentParser()
 parser.add_argument('stage');parser.add_argument('--test-log',required=True);parser.add_argument('--release-log',required=True)
 parser.add_argument('--qa-app',action='append',default=[]);parser.add_argument('--artifact',action='append',default=[])
 args=parser.parse_args();repo=Path(__file__).resolve().parent.parent
-build_root=Path.home()/'Library/Developer/PhotoAxisBuilds'/hashlib.sha256(str(repo).encode()).hexdigest()[:12]
-app=build_root/'DerivedData/Build/Products/Release/PhotoAxis.app'
+build_root=Path.home()/'Library/Developer/ViePhotoBuilds'/hashlib.sha256(str(repo).encode()).hexdigest()[:12]
+app=build_root/'DerivedData/Build/Products/Release/ViePhoto.app'
 evidence=repo/'docs/bao-cao/bang-chung'/args.stage;evidence.mkdir(parents=True,exist_ok=True)
 env=dict(os.environ,DEVELOPER_DIR='/Applications/Xcode.app/Contents/Developer')
 def run(command):
@@ -33,21 +33,21 @@ checks=[]
 for script in ['generate-project.py','check-localization.py']:
  output=run(['python3',str(repo/'scripts'/script)]+(['--check'] if script.startswith('generate') else []))
  checks.append(output);(evidence/(script.replace('.py','')+'.log')).write_text(clean(output))
-binary=app/'Contents/MacOS/PhotoAxis';uuid=run(['xcrun','dwarfdump','--uuid',str(binary)]).split()[1]
-core=app/'Contents/Frameworks/PhotoAxisCore.framework/Versions/A/PhotoAxisCore'
+binary=app/'Contents/MacOS/ViePhoto';uuid=run(['xcrun','dwarfdump','--uuid',str(binary)]).split()[1]
+core=app/'Contents/Frameworks/ViePhotoCore.framework/Versions/A/ViePhotoCore'
 core_hash=hashlib.sha256(core.read_bytes()).hexdigest()
 commands=[['codesign','--verify','--deep','--strict',str(app)],['codesign','-dv','--verbose=4',str(app)],['file',str(binary)],['xcrun','vtool','-show-build',str(binary)],['xcrun','dwarfdump','--uuid',str(binary)]]
 qa=[]
 for path_string in args.qa_app:
- path=Path(path_string);qa_binary=path/'Contents/MacOS/PhotoAxis'
+ path=Path(path_string);qa_binary=path/'Contents/MacOS/ViePhoto'
  qa_uuid=run(['xcrun','dwarfdump','--uuid',str(qa_binary)]).split()[1]
  commands.append(['codesign','--verify','--deep','--strict',str(path)])
- qa_core=path/'Contents/Frameworks/PhotoAxisCore.framework/Versions/A/PhotoAxisCore'
+ qa_core=path/'Contents/Frameworks/ViePhotoCore.framework/Versions/A/ViePhotoCore'
  qa_core_hash=hashlib.sha256(qa_core.read_bytes()).hexdigest()
  qa.append(dict(path=str(path),uuid=qa_uuid,sha256=hashlib.sha256(qa_binary.read_bytes()).hexdigest(),coreFrameworkSHA256=qa_core_hash,matchesReleaseCore=qa_core_hash==core_hash,matchesReleaseUUID=qa_uuid==uuid))
 (evidence/'binary-verification.log').write_text(''.join(clean('$ '+' '.join(c)+'\n'+run(c)) for c in commands))
 for source in args.artifact:shutil.copy2(source,evidence/Path(source).name)
-paths=sorted(p.relative_to(repo).as_posix() for folder in ['Sources','Tests','Config','scripts','PhotoAxis.xcodeproj','.github','Fixtures'] for p in (repo/folder).rglob('*') if p.is_file() and not any(x in p.parts for x in ['xcuserdata','__pycache__']))
+paths=sorted(p.relative_to(repo).as_posix() for folder in ['Sources','Tests','Config','scripts','ViePhoto.xcodeproj','.github','Fixtures'] for p in (repo/folder).rglob('*') if p.is_file() and not any(x in p.parts for x in ['xcuserdata','__pycache__']))
 fingerprint=hashlib.sha256()
 for path in paths:fingerprint.update(path.encode()+b'\0'+(repo/path).read_bytes()+b'\0')
 info=plistlib.loads((app/'Contents/Info.plist').read_bytes())

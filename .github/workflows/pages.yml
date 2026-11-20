@@ -1,4 +1,4 @@
-name: PhotoAxis website
+name: ViePhoto website
 on:
   workflow_dispatch:
   push:

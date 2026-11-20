@@ -1,4 +1,15 @@
-# Tồn đọng hiện tại — build 25, 19/11/2026
+# Tồn đọng hiện tại — build 30 (ViePhoto), 20/11/2026
+
+- **Kho từ xa** vẫn tên `nguyenduchai/PhotoAxis`; liên kết GitHub và website giữ tên cũ cho tới khi đổi tên kho.
+- **Dữ liệu cũ:** vùng cài đặt `local.photoaxis.development` được giữ lại sau khi đã chuyển sang ViePhoto. Các thư mục Application Support của bản QA cũ (`local.photoaxis.qa.*`) chưa xóa.
+- **Test quét bố cục** chỉ đo chữ một dòng và khoảng cách ngang giữa các control cùng cấp. Nhãn tự xuống dòng và chữ bị rút gọn có chủ đích (tên tệp) không tính là lỗi. Chế độ tối chỉ kiểm bằng mắt ở các đợt trước, vì bố cục không đổi theo theme.
+- Các mục Liquid Glass của build 26 bên dưới vẫn còn hiệu lực.
+
+---
+
+# Tồn đọng hiện tại — build 26 (Liquid Glass), 19/11/2026
+
+- **Liquid Glass:** nhánh macOS 14–25 (`NSVisualEffectView`) chưa chạy trên máy macOS 14 thật; thanh trên chưa phải `NSToolbar` có item nên không tùy biến được; độ trễ khung hình với canvas tràn viền chưa đo lại trên app thật. Test bố cục native 1440×900 bị bỏ qua khi màn hình đang thu phóng 1488×837. [Báo cáo](bao-cao/LIQUID_GLASS_2026-11-19.md).
 
 - **Cài local build 25 — DONE:** thay build 24 theo cùng quy trình; chỉ còn một app. [Receipt](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build25.json).
 - **Cài local build 24 — lịch sử:** version/build/cây file/strict signature khớp Release; mở từ Applications và thoát bình thường; chỉ còn một app. [Receipt](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build24.json).

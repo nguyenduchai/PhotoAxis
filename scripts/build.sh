@@ -7,7 +7,7 @@ if [[ "$configuration" != Debug && "$configuration" != Release ]]; then
   exit 2
 fi
 xcodebuild -checkFirstLaunchStatus
-xcodebuild -project PhotoAxis.xcodeproj -scheme PhotoAxis -configuration "$configuration" \
-  -destination 'platform=macOS,arch=arm64' -derivedDataPath "$PHOTOAXIS_BUILD_ROOT/DerivedData" \
+xcodebuild -project ViePhoto.xcodeproj -scheme ViePhoto -configuration "$configuration" \
+  -destination 'platform=macOS,arch=arm64' -derivedDataPath "$VIEPHOTO_BUILD_ROOT/DerivedData" \
   CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build
-echo "App: $PHOTOAXIS_BUILD_ROOT/DerivedData/Build/Products/$configuration/PhotoAxis.app"
+echo "App: $VIEPHOTO_BUILD_ROOT/DerivedData/Build/Products/$configuration/ViePhoto.app"

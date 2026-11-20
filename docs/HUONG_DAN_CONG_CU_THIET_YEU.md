@@ -1,4 +1,4 @@
-# Công cụ thiết yếu — PhotoAxis build 20
+# Công cụ thiết yếu — ViePhoto build 20
 
 Các công cụ nằm trong workspace native hiện có. Không có trang Điều tra mới, workspace thứ hai, tài khoản hoặc dịch vụ mạng.
 
@@ -9,7 +9,7 @@ Các công cụ nằm trong workspace native hiện có. Không có trang Điề
 - Thanh tùy chọn có **Thay vùng / Cộng vùng / Trừ vùng**, **Mềm mép 0–50 px**, **Đảo vùng**, **Bỏ chọn**. Cộng/trừ dùng cùng nhóm chữ nhật/elip/đa giác. Mềm mép cập nhật khi nhập số hợp lệ.
 - Chuyển sang Cọ/Tẩy: nét mới chỉ tác động trong vùng chọn. Vùng chọn được giữ trong từng nét; bỏ vùng chọn sau đó không làm nét cũ lan ra ngoài.
 - Các đường đứt thể hiện thành phần hình học; vùng cộng/trừ được tính theo thứ tự thao tác. Làm mềm mép dùng blur trên mask, không tự mở rộng canvas.
-- Giới hạn: 256 đỉnh/đa giác, 32 thành phần và 1.024 đỉnh/vùng. Vùng chọn chưa vẽ là trạng thái thao tác; không lưu như một mục độc lập trong `.paxis`.
+- Giới hạn: 256 đỉnh/đa giác, 32 thành phần và 1.024 đỉnh/vùng. Vùng chọn chưa vẽ là trạng thái thao tác; không lưu như một mục độc lập trong `.viephoto`.
 
 ## 2. Mặt nạ lớp ảnh
 
@@ -21,11 +21,11 @@ Các công cụ nằm trong workspace native hiện có. Không có trang Điề
 
 ### Sửa mép ảnh thẻ
 
-Mặt nạ có thể ẩn thêm viền thừa trên lớp ảnh tách nền. **Cọ trắng chỉ hiện dữ liệu có trong nguồn của lớp đó**: một lớp tách nền đã raster với alpha bằng 0 không tự chứa lại phần tóc bị loại. PhotoAxis giữ lớp/asset gốc để sửa thủ công mà không suy diễn chi tiết ảnh.
+Mặt nạ có thể ẩn thêm viền thừa trên lớp ảnh tách nền. **Cọ trắng chỉ hiện dữ liệu có trong nguồn của lớp đó**: một lớp tách nền đã raster với alpha bằng 0 không tự chứa lại phần tóc bị loại. ViePhoto giữ lớp/asset gốc để sửa thủ công mà không suy diễn chi tiết ảnh.
 
 Để hiện lại tóc/vai từ bản gốc: chọn lớp ảnh gốc được giữ lại → thêm mặt nạ trắng → **Đảo** để có mặt nạ đen → bật lớp gốc và đưa nó lên trên lớp kết quả → chọn thumbnail mặt nạ và dùng **cọ trắng** ở phần cần phục hồi. Tẩy cũng hiện lại; cọ đen thu gọn lại. Nét này dùng pixel gốc. Cần tự đánh giá nền/mép và màu của vùng phục hồi, nhất là khi bản kết quả đã xử lý spill hoặc màu.
 
-Mặt nạ phục vụ chỉnh ảnh/ghép ảnh. Công cụ **Làm mờ/che** hiện có vẫn dùng để che thông tin. `.paxis` chứa nguồn; chia sẻ tài liệu cần bảo mật bằng ảnh/PDF đã tổng hợp phù hợp.
+Mặt nạ phục vụ chỉnh ảnh/ghép ảnh. Công cụ **Làm mờ/che** hiện có vẫn dùng để che thông tin. `.viephoto` chứa nguồn; chia sẻ tài liệu cần bảo mật bằng ảnh/PDF đã tổng hợp phù hợp.
 
 ## 3. Curves, cân bằng trắng và làm nét
 

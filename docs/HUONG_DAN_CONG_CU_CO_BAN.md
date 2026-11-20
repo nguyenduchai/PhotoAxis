@@ -14,6 +14,6 @@
 
 **Màu:** I → chọn vùng lấy mẫu1×1,3×3,5×5 ở options bar, click ảnh đang mở. Các ô màu nhỏ trong bảng Màu là tám màu gần đây; click dùng lại.
 
-**Xuất nhanh:** menu ở góc phải options bar → chọn WebJPEG, PNGgốc hoặc PNGin300PPI. Sheet hiển thị định dạng, kích thước pixel, PPI và preview; chọn nơi lưu. PNGin chỉ thay metadataPPI, không sinh thêm pixel. WebJPEG dùng nền trắng khi có vùng trong suốt, quality85 và không phóng to ảnh nhỏ. Xuất làm phẳng lớp hiện và bỏ metadata nguồn như luồng xuất hiện có; lưu .paxis giữ lớp/nguồn và tham số để chỉnh tiếp.
+**Xuất nhanh:** menu ở góc phải options bar → chọn WebJPEG, PNGgốc hoặc PNGin300PPI. Sheet hiển thị định dạng, kích thước pixel, PPI và preview; chọn nơi lưu. PNGin chỉ thay metadataPPI, không sinh thêm pixel. WebJPEG dùng nền trắng khi có vùng trong suốt, quality85 và không phóng to ảnh nhỏ. Xuất làm phẳng lớp hiện và bỏ metadata nguồn như luồng xuất hiện có; lưu .viephoto giữ lớp/nguồn và tham số để chỉnh tiếp.
 
 Dự án dùng tẩy/vùng chọn trên nét hoặc Levels không trung tính dùng schema5 và cần build12 hoặc mới hơn. Dự án cũ1–4 vẫn mở được. Undo hiện tại không được lưu qua việc đóng/mở project; recovery chỉ chứa trạng thái đã chốt.

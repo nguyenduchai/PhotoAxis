@@ -22,7 +22,7 @@ Preflight cần R02 releaseReady, checkout sạch và nguồn/config không khá
 
 Notary log nguyên giữ ngoài Git; trước chia sẻ phải bỏ account/contact/path nếu có. Script không gửi ảnh/dự án cá nhân, chỉ artifact build đã nghiệm thu. Submission thất bại dừng; không đưa Accepted giả hoặc checksum cũ. Không chạy script signed khi config mẫu/RC blocked.
 
-Bundle ID/UTI mới tách Settings/Recovery/cache khỏi development namespace. Không tự chuyển recovery/preference cá nhân; chủ dự án cần migration có chủ đích và kiểm Finder association/save panel/Settings/Recovery trên signed build. `.paxis` schema/source bytes không đổi khi đổi UI/namespace.
+Bundle ID/UTI mới tách Settings/Recovery/cache khỏi development namespace. Không tự chuyển recovery/preference cá nhân; chủ dự án cần migration có chủ đích và kiểm Finder association/save panel/Settings/Recovery trên signed build. `.viephoto` schema/source bytes không đổi khi đổi UI/namespace.
 
 Sau ký: dùng máy/tài khoản sạch macOS14 và OSmới thật, tải qua trình duyệt giữ quarantine, copy Applications/mở Gatekeeper chuẩn, thử offline và source→Perspective→chữ Việt→Save/reopen→PNG/JPEG/Recovery. Bằng chứng phải từ app trong DMG đúng checksum, không lấy local Debug thế. Ghi cleanInstallVerified/offlineWorkflowVerified trong manifest chỉ sau có report/test thực.
 

@@ -1,6 +1,6 @@
-# Cài đặt PhotoAxis — build 19
+# Cài đặt ViePhoto — build 19
 
-Mở **PhotoAxis → Cài đặt…** bằng **⌘,**. Tìm kiếm nằm trên sidebar; có thể gõ tiếng Việt không dấu hoặc tiếng Anh, ví dụ `phuc hoi` / `recovery`. Xóa từ khóa để quay về nhóm đang chọn. Các giá trị hợp lệ tự lưu; **Đóng** đóng cửa sổ. **Đặt lại nhóm hiện tại** chỉ khôi phục các lựa chọn trong nhóm đang xem, không xóa tài liệu hoặc bản khôi phục.
+Mở **ViePhoto → Cài đặt…** bằng **⌘,**. Tìm kiếm nằm trên sidebar; có thể gõ tiếng Việt không dấu hoặc tiếng Anh, ví dụ `phuc hoi` / `recovery`. Xóa từ khóa để quay về nhóm đang chọn. Các giá trị hợp lệ tự lưu; **Đóng** đóng cửa sổ. **Đặt lại nhóm hiện tại** chỉ khôi phục các lựa chọn trong nhóm đang xem, không xóa tài liệu hoặc bản khôi phục.
 
 | Nhóm | Tùy chọn và tác dụng |
 |---|---|

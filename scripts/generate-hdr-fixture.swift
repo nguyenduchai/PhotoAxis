@@ -2,7 +2,7 @@ import Foundation
 import CoreImage
 import ImageIO
 import UniformTypeIdentifiers
-let root=URL(fileURLWithPath:CommandLine.arguments.count>1 ? CommandLine.arguments[1] : FileManager.default.temporaryDirectory.appendingPathComponent("PhotoAxis-HDR-QA").path)
+let root=URL(fileURLWithPath:CommandLine.arguments.count>1 ? CommandLine.arguments[1] : FileManager.default.temporaryDirectory.appendingPathComponent("ViePhoto-HDR-QA").path)
 try FileManager.default.createDirectory(at:root,withIntermediateDirectories:true)
 let linear=CGColorSpace(name:CGColorSpace.extendedLinearSRGB)!
 let floats=(0..<(64*64)).flatMap { _ -> [Float] in [3.0,1.2,0.4,1.0] }

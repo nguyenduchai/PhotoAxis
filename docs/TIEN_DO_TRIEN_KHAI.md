@@ -1,3 +1,22 @@
+# Đổi tên ViePhoto, trang chủ, rà bố cục và cài build 30 — DONE local, 19–20/11/2026
+
+**ViePhoto 1.0.0 (30) đã build, kiểm thử, cài và mở tại `/Applications/ViePhoto.app`; chỉ còn một app.**
+
+- **Phạm vi:** trang chủ mới; đổi tên toàn bộ sang ViePhoto (bundle ID, `.viephoto`, chuyển dữ liệu cũ); icon Liquid Glass; rà kích thước và khoảng cách (70 → 0 lỗi theo test quét); tên tệp dài hiển thị gọn trong tab và tiêu đề.
+- **Kiểm tra:** check.sh Core 27/27, App 264 = 253 PASS / 11 SKIP / 0 FAIL, 0 cảnh báo constraint; benchmark 6/6.
+- **Dọn:** đã xóa PhotoAxis.app (build 26), backup tạm build 28, bản trùng Debug/Release, `~/Library/Developer/PhotoAxisBuilds` (khoảng 16 GB, đã được đồng ý), cache cũ và các mục LaunchServices cũ.
+- `releaseReady=false`; chưa push.
+
+[Báo cáo bố cục](bao-cao/BO_CUC_KICH_THUOC_2026-11-20.md) · [Đổi tên](bao-cao/DOI_TEN_VIEPHOTO_2026-11-20.md) · [Trang chủ](bao-cao/TRANG_CHU_2026-11-19.md) · [Receipt](bao-cao/bang-chung/BO-CUC-20261120/local-install-receipt-build30.json).
+
+---
+
+# Liquid Glass native và cài build 26 — DONE local, 19/11/2026
+
+**PhotoAxis 1.0.0 (26) đã build, kiểm thử, cài và mở tại `/Applications/PhotoAxis.app`; chỉ còn một app.** Triển khai mockup Liquid Glass đã duyệt: cửa sổ full-size content, canvas tràn viền với vùng an toàn của viewport, các viên kính nổi (`GlassSurface`), độ rộng bảng phải mặc định 360 pt. check.sh App 257 = 246 PASS / 11 SKIP / 0 FAIL, Core 34/34, 0 cảnh báo constraint, benchmark 6/6. Mã nguồn chưa commit; `releaseReady=false`. [Báo cáo](bao-cao/LIQUID_GLASS_2026-11-19.md) · [Receipt](bao-cao/bang-chung/LIQUID-GLASS-20261119/local-install-receipt-build26.json).
+
+---
+
 # Đánh giá giao diện/thuật toán và cài build 25 — DONE local, 12–19/11/2026
 
 **PhotoAxis 1.0.0 (25) đã build, kiểm thử, cài và mở tại `/Applications/PhotoAxis.app`; chỉ còn một app.** Build 25 (19/11/2026, chiều): kiểm Bảng ảnh với ảnh và PDF thật, sửa vị trí ảnh so với chú thích và danh sách ảnh 2 dòng, chụp panel 420 pt. check.sh 256 = 246 PASS / 10 SKIP / 0 FAIL, benchmark 6/6. [Receipt cài 25](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build25.json).

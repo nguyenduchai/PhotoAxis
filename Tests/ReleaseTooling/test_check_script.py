@@ -36,7 +36,7 @@ exit "$CHECK_TEST_STATUS"
         for command in bin_dir.iterdir():
             command.chmod(0o755)
         env = dict(os.environ, PATH=str(bin_dir) + os.pathsep + os.environ['PATH'],
-                   CHECK_FIXTURE_ROOT=str(root), PHOTOAXIS_BUILD_ROOT=str(root / 'build'),
+                   CHECK_FIXTURE_ROOT=str(root), VIEPHOTO_BUILD_ROOT=str(root / 'build'),
                    CHECK_TEST_STATUS=str(test_status), CHECK_FIRST_LAUNCH_STATUS=str(first_launch_status))
         return subprocess.run(['/bin/bash', str(scripts / 'check.sh')], env=env,
                               text=True, capture_output=True)

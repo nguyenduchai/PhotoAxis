@@ -1,18 +1,18 @@
 # Điều chỉnh đã duyệt 11/10/2026 — Lưu đúng định dạng
 
-Người dùng yêu cầu: “khi phần mềm mở hoặc chỉnh sửa ở dạng file nào thì save dạng file đó luôn”. Lưu/⌘S ghi lại PNG/JPEG/HEIC/HEIF hoặc .paxis đang mở ở cùng đường dẫn; Lưu thành có bộ chọn định dạng và đổi đích cho các lần lưu tiếp theo. Tài liệu mới mặc định .paxis, clipboard mặc định PNG. Đây là ngoại lệ được người dùng ủy quyền đối với baseline chỉ lưu dự án/không ghi đè ảnh nguồn trên đĩa. Nguồn nhúng và schema dự án vẫn giữ nguyên; lưu ảnh là đầu ra tổng hợp. Không mở rộng sang PSD/TIFF/RAW/PDF editable. [Hướng dẫn](../HUONG_DAN_LUU_DUNG_DINH_DANG.md).
+Người dùng yêu cầu: “khi phần mềm mở hoặc chỉnh sửa ở dạng file nào thì save dạng file đó luôn”. Lưu/⌘S ghi lại PNG/JPEG/HEIC/HEIF hoặc .viephoto đang mở ở cùng đường dẫn; Lưu thành có bộ chọn định dạng và đổi đích cho các lần lưu tiếp theo. Tài liệu mới mặc định .viephoto, clipboard mặc định PNG. Đây là ngoại lệ được người dùng ủy quyền đối với baseline chỉ lưu dự án/không ghi đè ảnh nguồn trên đĩa. Nguồn nhúng và schema dự án vẫn giữ nguyên; lưu ảnh là đầu ra tổng hợp. Không mở rộng sang PSD/TIFF/RAW/PDF editable. [Hướng dẫn](../HUONG_DAN_LUU_DUNG_DINH_DANG.md).
 
 ---
 
-# Bối cảnh chung cho mọi prompt PhotoAxis
+# Bối cảnh chung cho mọi prompt ViePhoto
 
 ## Thẩm quyền và phạm vi
 
 Người dùng đã duyệt `docs/DAC_TA_V1.0.md`, bản **1.0-draft.3**, và yêu cầu bộ prompt xây dựng đến public. Kênh phát hành đã chọn là **tải trực tiếp từ website/GitHub Releases**. Không hỏi lại các quyết định này. Bản đặc tả ưu tiên hơn mockup, tài liệu định hướng cũ và ví dụ trong prompt khi có khác biệt.
 
-Mỗi lần thực hiện một prompt: đọc hướng dẫn repository nếu có, đặc tả, checklist, tài liệu phát hành và trạng thái thực hiện; kiểm tra checkout/Git thực tế trước khi sửa. Không khởi tạo lại repo, xóa thay đổi đang có hoặc giả định mã nguồn còn trống. Các đường dẫn trong bộ prompt tính từ gốc repo PhotoAxis, không phải từ thư mục `docs/prompts`.
+Mỗi lần thực hiện một prompt: đọc hướng dẫn repository nếu có, đặc tả, checklist, tài liệu phát hành và trạng thái thực hiện; kiểm tra checkout/Git thực tế trước khi sửa. Không khởi tạo lại repo, xóa thay đổi đang có hoặc giả định mã nguồn còn trống. Các đường dẫn trong bộ prompt tính từ gốc repo ViePhoto, không phải từ thư mục `docs/prompts`.
 
-**Bản sản phẩm:** PhotoAxis 1.0; **bản public đầu tiên:** 1.0.0; **mã đặc tả:** 1.0-draft.3; **schema `.paxis`:** version 1. Không dùng mã đặc tả làm số phiên bản ứng dụng.
+**Bản sản phẩm:** ViePhoto 1.0; **bản public đầu tiên:** 1.0.0; **mã đặc tả:** 1.0-draft.3; **schema `.viephoto`:** version 1. Không dùng mã đặc tả làm số phiên bản ứng dụng.
 
 Các phần mở rộng sau baseline đã được người dùng yêu cầu riêng: [Investigation](../DAC_TA_GOI_DIEU_TRA.md), [mở rộng điều tra](../DAC_TA_MO_RONG_DIEU_TRA.md), [Scan1](../DAC_TA_SCAN.md) và [Paint1/preview tự động](../DAC_TA_PAINT.md). Ngày03/10/2026, yêu cầu thêm Brush/Clone Stamp ghi đè ngoại lệ “không tự thêm brush” bên dưới trong đúng phạm vi Paint1. Build6 dùng schema4 khi có paint,3 khi Scan,2 khi working điều tra và1 cho baseline; reader1–4. Luôn đọc tiến độ/binary/checkout hiện tại, không suy schema/build hiện tại chỉ từ baseline lịch sử.
 
@@ -26,9 +26,9 @@ Ngày **10/10/2026**, người dùng giao chốt các tính năng cần thiết 
 
 ## Build và cài local — cập nhật theo yêu cầu 10/11/2026
 
-Người dùng yêu cầu “ghi nhớ: build và tự cài đặt vào Application bản mới nhất”. Sau khi hoàn tất thay đổi và kiểm tra phù hợp, build Release rồi tự cài/cập nhật `/Applications/PhotoAxis.app`, xác minh version/build, chữ ký và binary/cây file khớp bản đã kiểm; mở và kiểm tra app nếu phiên hiện hành cho phép. Đây là ủy quyền cài/cập nhật local thường xuyên, không cần hỏi lại chỉ vì thay app.
+Người dùng yêu cầu “ghi nhớ: build và tự cài đặt vào Application bản mới nhất”. Sau khi hoàn tất thay đổi và kiểm tra phù hợp, build Release rồi tự cài/cập nhật `/Applications/ViePhoto.app`, xác minh version/build, chữ ký và binary/cây file khớp bản đã kiểm; mở và kiểm tra app nếu phiên hiện hành cho phép. Đây là ủy quyền cài/cập nhật local thường xuyên, không cần hỏi lại chỉ vì thay app.
 
-Ngày **10/11/2026**, người dùng yêu cầu “dọn sạch các phiên bản cũ, chỉ để lại 1 phiên bản chính thức mới nhất” và ghi nhớ cho những lần build sau. **Chỉ giữ một app đã kiểm tại `/Applications/PhotoAxis.app` sau bàn giao.** Backup chỉ tồn tại tạm trong quá trình thay thế; khi bản mới đã được xác minh và chạy được, xóa backup cũ, bản QA/review/trung gian, app trùng và gói cài/mã nguồn đóng gói cũ. Nếu tạo bộ cài, chỉ giữ bộ cài của phiên bản hiện hành cùng mã nguồn/checksum tương ứng. Nếu bản mới lỗi, giữ hoặc khôi phục bản đang hoạt động; không xóa bản tốt trước khi xác minh xong. Quy tắc này thay yêu cầu giữ backup lâu dài trong các báo cáo trước. Giữ nguyên repository, Git history, mã nguồn, tài liệu người dùng và bằng chứng kiểm thử; các đường dẫn binary trong receipt lịch sử có thể đã được dọn theo chính sách mới. [Báo cáo dọn bản cũ](../bao-cao/DON_PHIEN_BAN_CU_2026-11-10.md).
+Ngày **10/11/2026**, người dùng yêu cầu “dọn sạch các phiên bản cũ, chỉ để lại 1 phiên bản chính thức mới nhất” và ghi nhớ cho những lần build sau. **Chỉ giữ một app đã kiểm tại `/Applications/ViePhoto.app` sau bàn giao.** Backup chỉ tồn tại tạm trong quá trình thay thế; khi bản mới đã được xác minh và chạy được, xóa backup cũ, bản QA/review/trung gian, app trùng và gói cài/mã nguồn đóng gói cũ. Nếu tạo bộ cài, chỉ giữ bộ cài của phiên bản hiện hành cùng mã nguồn/checksum tương ứng. Nếu bản mới lỗi, giữ hoặc khôi phục bản đang hoạt động; không xóa bản tốt trước khi xác minh xong. Quy tắc này thay yêu cầu giữ backup lâu dài trong các báo cáo trước. Giữ nguyên repository, Git history, mã nguồn, tài liệu người dùng và bằng chứng kiểm thử; các đường dẫn binary trong receipt lịch sử có thể đã được dọn theo chính sách mới. [Báo cáo dọn bản cũ](../bao-cao/DON_PHIEN_BAN_CU_2026-11-10.md).
 
 Không force quit hoặc bỏ tài liệu chưa lưu. Khi tài liệu chưa lưu cản cập nhật, bảo toàn phiên và chờ đóng an toàn. Đây là quy trình làm việc của trợ lý, không phải updater hay tác vụ xóa tự động trong sản phẩm, không thay quyền push/public hoặc gate Developer ID/notarization.
 
@@ -39,7 +39,7 @@ Không force quit hoặc bỏ tài liệu chưa lưu. Khi tài liệu chưa lưu
 - Offline, không tài khoản, không cloud/telemetry/AI/subscription/updater tự động. Trang phân phối nằm ngoài ứng dụng; tài khoản Apple/GitHub là của nhà phát triển, không phải yêu cầu đăng nhập cho người dùng app.
 - Layer ảnh/chữ/hình, Normal, chọn một layer; công cụ và giới hạn theo đặc tả. Không tự thêm PSD/RAW, brush, mask, Intel hoặc App Store.
 - Perspective Crop tác động toàn tài liệu, gồm layer ẩn/khóa; giữ nguồn, loại layer, ma trận và clip. Không flatten để né khó khăn. Layer mới sau crop dùng canvas đã nắn.
-- `.paxis` là một file ZIP có `document.json`, `assets/`, `preview.png`; lưu an toàn, nguồn nhúng. Không lẫn với DMG phân phối ứng dụng. PNG/JPEG là ảnh xuất.
+- `.viephoto` là một file ZIP có `document.json`, `assets/`, `preview.png`; lưu an toàn, nguồn nhúng. Không lẫn với DMG phân phối ứng dụng. PNG/JPEG là ảnh xuất.
 - Dữ liệu tối đa: cạnh 8000 px, 40 MP canvas/mỗi nguồn, 50 layer, 120 MP nguồn duy nhất/tài liệu, 5 tab; lịch sử 100 bước/128 MiB. Kiểm tra giới hạn trước cấp phát.
 
 ## Cách thực hiện một chặng

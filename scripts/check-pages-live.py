@@ -29,7 +29,7 @@ def fetch(path):
             'curl', '--disable', '--fail', '--silent', '--show-error', '--location',
             '--proto', '=https', '--proto-redir', '=https', '--max-time', '30',
             '--max-filesize', str(20 * 1024 * 1024), '--retry', '2',
-            '--user-agent', 'PhotoAxis-Deployment-Check/1',
+            '--user-agent', 'ViePhoto-Deployment-Check/1',
             '--header', 'Cache-Control: no-cache', '--output', str(body),
             '--write-out', '%{http_code} TLS:%{ssl_verify_result} URL:%{url_effective}',
             urljoin(base, path) + '?photoaxis_commit=' + args.commit,

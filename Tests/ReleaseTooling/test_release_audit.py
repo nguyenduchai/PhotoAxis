@@ -16,7 +16,7 @@ class PublicationAuditTests(unittest.TestCase):
         with self.assertRaises(a.dist.GateError):a.validate_public_manifest(m,{})
     def test_old_build_cannot_be_published_as_current_investigation_build(self):
         version,build=a.dist.version_build()
-        m={'status':'SIGNED_NOTARIZED_PENDING_INSTALL_TEST','artifact':'PhotoAxis-1.0.0-arm64.dmg','version':version,'build':str(int(build)-1),'architecture':'arm64','minimumOS':'14.0'}
+        m={'status':'SIGNED_NOTARIZED_PENDING_INSTALL_TEST','artifact':'ViePhoto-1.0.0-arm64.dmg','version':version,'build':str(int(build)-1),'architecture':'arm64','minimumOS':'14.0'}
         with self.assertRaisesRegex(a.dist.GateError,'version/build'):a.validate_public_manifest(m,{})
     def test_pass_without_real_evidence_or_path_outside_repository_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

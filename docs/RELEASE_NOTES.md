@@ -1,3 +1,36 @@
+# ViePhoto 1.0.0 (30): đổi tên, trang chủ mới, rà bố cục — 19–20/11/2026
+
+- **Đổi tên PhotoAxis → ViePhoto toàn bộ:**
+  - Bundle ID `local.viephoto.development`; project, scheme và module mới.
+  - Định dạng dự án mới `.viephoto`; tệp `.paxis` cũ vẫn mở và lưu được.
+  - Tự chuyển cài đặt và thư mục khôi phục từ PhotoAxis một lần.
+  - Icon Liquid Glass vẽ bằng vector.
+- **Trang chủ mới:** cột "Bắt đầu", Tạo nhanh, Gần đây (có ảnh thu nhỏ), Tiện ích.
+- **Rà kích thước và khoảng cách:** test quét mới kiểm chữ bị cắt và control sát nhau ở VI/EN, 1100×700 và 1280×800, trên trang chủ, 6 công cụ, 4 trang bảng phải và Cài đặt. Lần đầu tìm 70 lỗi, nay còn 0. Các chỗ đã sửa:
+  - Trang chủ co giãn theo bề rộng.
+  - Nút Hoàn tác/Làm lại và Cài đặt/Phím tắt cách nhau 8 pt; nhóm zoom cách 4 pt; nút trang cách 4 pt.
+  - Hàng nút lớp cách 6 pt; hàng lớp và hàng điều chỉnh thoáng hơn.
+  - Gợi ý Cọ chỉ hiện khi cần chú ý.
+  - Icon trong Cài đặt nằm thẳng một cột.
+- **Tên tệp dài:**
+  - Tab rút gọn ở giữa, giữ đuôi tệp, không còn chạy xuống dưới nút ×.
+  - Viên tiêu đề cũng rút gọn ở giữa; tooltip hiện tên hoặc đường dẫn đầy đủ.
+- **Sửa lỗi:** test chạy trong app không còn ghi vào kho khôi phục thật của người dùng.
+
+**Kiểm tra và cài:**
+- check.sh: Core 27/27; App 264 = 253 PASS / 11 SKIP / 0 FAIL; benchmark 6/6.
+- Release 30 đã cài; chỉ còn `/Applications/ViePhoto.app`. `releaseReady=false`.
+
+[Bố cục](bao-cao/BO_CUC_KICH_THUOC_2026-11-20.md) · [Đổi tên](bao-cao/DOI_TEN_VIEPHOTO_2026-11-20.md) · [Trang chủ](bao-cao/TRANG_CHU_2026-11-19.md) · [Receipt cài 30](bao-cao/bang-chung/BO-CUC-20261120/local-install-receipt-build30.json).
+
+---
+
+# PhotoAxis 1.0.0 (26) — Liquid Glass native, 19/11/2026
+
+Giao diện chuyển sang Liquid Glass theo mockup đã duyệt. Canvas tràn hết cửa sổ dưới titlebar trong suốt; thanh trên chia thành các viên kính (tên tệp + trạng thái · tùy chọn công cụ căn giữa · Hoàn tác/Làm lại · Xuất nhanh nhuộm màu nhấn). Rail công cụ 58 pt nút tròn; tab dạng viên; bảng phải nổi mặc định 360 pt; thanh trạng thái viên kính với −/+ và Vừa màn hình; thước là dải kính. "Vừa màn hình" và căn giữa dùng vùng không bị kính che. Chế độ tối: biểu tượng đang chọn sáng hơn, tab giữ chữ dễ đọc. macOS 26+ dùng kính hệ thống, macOS 14–25 dùng vật liệu mờ cùng bố cục. check.sh 257 = 246 PASS / 11 SKIP / 0 FAIL, Core 34/34, 0 cảnh báo constraint; benchmark 6/6. Release 26 đã cài, chỉ còn một app. Chưa commit; `releaseReady=false`. [Báo cáo](bao-cao/LIQUID_GLASS_2026-11-19.md) · [Receipt cài 26](bao-cao/bang-chung/LIQUID-GLASS-20261119/local-install-receipt-build26.json).
+
+---
+
 # PhotoAxis 1.0.0 (25) — Bảng ảnh, 19/11/2026
 
 Ảnh trên trang Bảng ảnh/PDF tựa vào đáy ô, nằm ngay trên chú thích của nó, thay vì căn giữa và để một khoảng trống lớn; các chú thích cùng hàng thẳng một dòng. Danh sách ảnh hiện 2 dòng căn giữa: tên tệp và chú thích (hoặc kích thước px). Đã kiểm với ảnh và PDF thật, panel 300/420 pt, sáng/tối, VI/EN. check.sh: Core 25/25, App 256 = 246 PASS / 10 SKIP / 0 FAIL; benchmark 6/6. Release 25 đã cài và mở từ Applications, chỉ còn một app. Chưa commit; `releaseReady=false`. [Báo cáo mục 13](bao-cao/DANH_GIA_GIAO_DIEN_THUAT_TOAN_2026-11-12.md) · [Receipt cài 25](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build25.json).

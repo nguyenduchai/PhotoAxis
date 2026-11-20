@@ -7,7 +7,7 @@ SWIFT_STRICT_CONCURRENCY = complete
 CLANG_ENABLE_MODULES = YES
 CLANG_ENABLE_OBJC_ARC = YES
 MARKETING_VERSION = 1.0.0
-CURRENT_PROJECT_VERSION = 25
+CURRENT_PROJECT_VERSION = 30
 // Local development only; P13 supplies the real identity and signing configuration.
 CODE_SIGN_IDENTITY = -
 CODE_SIGN_STYLE = Manual
@@ -18,7 +18,9 @@ ENABLE_HARDENED_RUNTIME = NO
 ENABLE_USER_SCRIPT_SANDBOXING = YES
 GENERATE_INFOPLIST_FILE = YES
 // Defaults for local development. P13 supplies publisher-owned namespaces per build.
-PHOTOAXIS_APP_BUNDLE_ID = local.photoaxis.development
-PHOTOAXIS_CORE_BUNDLE_ID = local.photoaxis.core
-PHOTOAXIS_DOCUMENT_UTI = com.photoaxis.document
-PHOTOAXIS_CASE_UTI = $(PHOTOAXIS_DOCUMENT_UTI).investigation
+VIEPHOTO_APP_BUNDLE_ID = local.viephoto.development
+VIEPHOTO_CORE_BUNDLE_ID = local.viephoto.core
+VIEPHOTO_DOCUMENT_UTI = com.viephoto.document
+// Files from before the ViePhoto rename (19/11/2026): opened as imported types, never written.
+VIEPHOTO_LEGACY_DOCUMENT_UTI = com.photoaxis.document
+VIEPHOTO_LEGACY_CASE_UTI = com.photoaxis.document.investigation
