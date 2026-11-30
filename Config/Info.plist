@@ -45,13 +45,6 @@
 			<key>LSHandlerRank</key><string>Owner</string>
 			<key>LSItemContentTypes</key><array><string>$(VIEPHOTO_LEGACY_DOCUMENT_UTI)</string></array>
 		</dict>
-		<dict>
-			<key>CFBundleTypeName</key><string>PhotoAxis Legacy Case</string>
-			<key>CFBundleTypeRole</key><string>Viewer</string>
-			<key>LSHandlerRank</key><string>Owner</string>
-			<key>LSTypeIsPackage</key><true/>
-			<key>LSItemContentTypes</key><array><string>$(VIEPHOTO_LEGACY_CASE_UTI)</string></array>
-		</dict>
 	</array>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
@@ -73,12 +66,6 @@
 			<key>UTTypeDescription</key><string>PhotoAxis Project (legacy)</string>
 			<key>UTTypeConformsTo</key><array><string>public.data</string><string>public.content</string></array>
 			<key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>paxis</string></array></dict>
-		</dict>
-		<dict>
-			<key>UTTypeIdentifier</key><string>$(VIEPHOTO_LEGACY_CASE_UTI)</string>
-			<key>UTTypeDescription</key><string>PhotoAxis Legacy Case</string>
-			<key>UTTypeConformsTo</key><array><string>com.apple.package</string><string>public.directory</string></array>
-			<key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>paxcase</string></array></dict>
 		</dict>
 	</array>
 </dict>

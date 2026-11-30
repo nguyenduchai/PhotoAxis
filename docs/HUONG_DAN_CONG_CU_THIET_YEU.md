@@ -33,8 +33,7 @@ Chọn lớp ảnh → **Thuộc tính**; cuộn trong bảng khi cần.
 
 - **Đường cong RGB tổng hợp**: kéo năm điểm ở các mức đầu vào 0 / 25 / 50 / 75 / 100%; điểm thay mức đầu ra. Có Đặt lại, Tương phản nhẹ, Sáng trung gian. Một lần kéo ghi một bước Undo; trong phiên có thể dùng Hủy/Áp dụng hiện có. Không có chỉnh riêng R/G/B hoặc adjustment layer mới.
 - **Nhiệt độ màu**: âm làm lạnh, dương làm ấm. **Tint** chỉnh cân bằng xanh lá–đỏ tím. Giá trị tương đối −100…100, không phải Kelvin.
-- **Lấy mẫu giấy/vùng xám**: bấm nút, rồi bấm vùng trung tính trên lớp đang chọn. App lấy mẫu 5×5 từ lớp chưa áp dụng điều chỉnh màu, giữ hình học/Scan/mặt nạ. Tránh đen, trắng cháy hoặc vùng trong suốt; Esc hủy lấy mẫu. Nguồn có ám quá mạnh có thể vượt giới hạn ±100 nên cần xem và chỉnh thêm.
-- **Mức làm nét 0–200%**, **Bán kính 0,1–10 px**, **Ngưỡng 0–100**: dùng Unsharp chung với Scan. 0% không làm nét. Ngưỡng chọn thay đổi tương phản đủ lớn, không phải ngưỡng OCR. Không khôi phục chữ/chi tiết đã mất. Tránh làm nét chồng cả Scan và lớp ảnh nếu không cần.
+- **Mức làm nét 0–200%**: Unsharp với bán kính 1 px cố định (từ build 31 bỏ hai thanh Bán kính và Ngưỡng). 0% không làm nét. Không khôi phục chữ/chi tiết đã mất. Tránh làm nét chồng cả Scan và lớp ảnh nếu không cần.
 - **Xem trước điều chỉnh (Trước)** bật/tắt để so sánh ở cùng zoom/pan/hình học. Chỉ bỏ qua các điều chỉnh màu của lớp đang chọn; không bỏ Scan, Crop hay mặt nạ. Đây là trạng thái xem, không ghi vào dự án; Save/Export/In vẫn dùng bản chỉnh sửa đã áp dụng. Đổi thông số sẽ trở về Sau.
 
 Slider và đồ thị preview trực tiếp; khi kết thúc thao tác thì ghi một lệnh. Số chưa hợp lệ không được áp dụng; Escape/Cancel giữ bản đã commit. Giữ checkbox Điều chỉnh để bypass toàn nhóm hoặc Đặt lại để về giá trị gốc.

@@ -1,3 +1,26 @@
+# ViePhoto 1.0.0 (31): gỡ tính năng ít dùng — 30/11/2026
+
+Theo danh sách người dùng đã duyệt, đã gỡ hoàn toàn:
+
+- Xử lý scan hàng loạt.
+- Thiết lập chỉnh ảnh đã lưu và Sao chép/Dán chỉnh ảnh.
+- Lấy mẫu giấy/vùng xám.
+- Menu Văn bản.
+- Mục "Khôi phục tài liệu…" luôn bị mờ.
+- Trang Cài đặt › Hiệu năng (canvas luôn dùng chế độ Tự động).
+- Nhận diện hồ sơ `.paxcase` cũ.
+- Bán kính và Ngưỡng làm nét: chỉ còn Mức làm nét, bán kính cố định 1 px. Tệp cũ vẫn mở được.
+
+Scan một trang, Mặt nạ lớp và các công cụ còn lại giữ nguyên.
+
+**Kiểm tra và cài:**
+- check.sh: Core 27/27; App 261 = 251 PASS / 10 SKIP / 0 FAIL; benchmark 6/6.
+- Release 31 đã cài; chỉ còn `/Applications/ViePhoto.app`. `releaseReady=false`.
+
+[Báo cáo](bao-cao/GO_TINH_NANG_IT_DUNG_2026-11-30.md) · [Receipt cài 31](bao-cao/bang-chung/GO-TINH-NANG-20261130/local-install-receipt-build31.json).
+
+---
+
 # ViePhoto 1.0.0 (30): đổi tên, trang chủ mới, rà bố cục — 19–20/11/2026
 
 - **Đổi tên PhotoAxis → ViePhoto toàn bộ:**

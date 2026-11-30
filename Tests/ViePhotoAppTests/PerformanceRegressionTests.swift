@@ -75,25 +75,17 @@ final class PresentationMeasurementTests: XCTestCase {
         let actual = try await p.renderRegion(model: model, assets: assets, region: region)
         XCTAssertEqual(try pixels(actual), try pixels(expected))
     }
-    func testPreviewProfilesReduceInteractivePixelsAndKeepSettledOutputIdentical() async throws {
+    func testInteractivePreviewRendersOnePixelPerPointAndSettledOutputIsFull() async throws {
         let pipeline = ImagePipeline(); let (model, assets) = try await fixture(pipeline)
         var viewport = ViewportState(); viewport.resize(width: 1200, height: 800, backingScale: 2, canvas: model.canvas)
-        var timings: [PreviewPreference: [Double]] = [.automatic: [], .smooth: []]
-        var pixelCounts: [PreviewPreference: Int] = [:]
         let original = try await pipeline.render(model: model, assets: assets, viewport: viewport)
-        for round in 0..<12 {
-            for profile in (round % 2 == 0 ? [PreviewPreference.automatic, .smooth] : [.smooth, .automatic]) {
-                let start = ProcessInfo.processInfo.systemUptime
-                let image = try await pipeline.render(model: model, assets: assets, viewport: viewport, samplingScale: profile.samplingScale(backingScale: 2), lightweightClip: true)
-                if round > 1 { timings[profile]!.append((ProcessInfo.processInfo.systemUptime - start) * 1000) }
-                pixelCounts[profile] = image.width * image.height
-            }
-        }
-        XCTAssertEqual(Double(pixelCounts[.smooth]!) / Double(pixelCounts[.automatic]!), 0.5625, accuracy: 0.001)
+        XCTAssertEqual(WelcomeCanvasView.interactiveSamplingScale(backingScale: 2), 0.5)
+        XCTAssertEqual(WelcomeCanvasView.interactiveSamplingScale(backingScale: 1), 1)
+        XCTAssertEqual(WelcomeCanvasView.interactiveSamplingScale(backingScale: .nan), 1)
+        let interactive = try await pipeline.render(model: model, assets: assets, viewport: viewport, samplingScale: WelcomeCanvasView.interactiveSamplingScale(backingScale: 2), lightweightClip: true)
+        XCTAssertLessThan(interactive.width * interactive.height, original.width * original.height)
         let settled = try await pipeline.render(model: model, assets: assets, viewport: viewport)
         XCTAssertEqual(try pixels(settled), try pixels(original)); XCTAssertEqual(settled.width, 2400); XCTAssertEqual(settled.height, 1600)
-        let medians = timings.mapValues { values in values.sorted()[values.count / 2] }
-        print("SETTINGS_PREVIEW autoMedianMs=\(medians[.automatic]!) smoothMedianMs=\(medians[.smooth]!) autoPixels=\(pixelCounts[.automatic]!) smoothPixels=\(pixelCounts[.smooth]!)")
     }
     func testSharedRenderResourcesKeepConcurrentWorkersAndCacheClearsPixelCorrect() async throws {
         let p = ImagePipeline(), coordinator = DocumentCoordinator(localization: L10n(choice: .vietnamese), pipeline: p)

@@ -6,7 +6,7 @@ import ViePhotoCore
 
 /// Errors of the OCR / privacy / sheet utilities.
 enum UtilityError: Error, Equatable {
-    case ocrUnavailable, ocrBusy, invalidRegion, protectedDestination, integrity
+    case ocrUnavailable, ocrBusy, invalidRegion, integrity
     var localizationKey: String { "utility.error." + String(describing: self) }
 }
 

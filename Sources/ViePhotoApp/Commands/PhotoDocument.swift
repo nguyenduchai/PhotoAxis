@@ -11,7 +11,7 @@ final class PhotoDocument: NSDocument {
     var viewport = ViewportState()
     var initialZoom: InitialZoom?
     var selectedLayerID: UUID?
-    var activeTool: ToolKind = .hand { didSet { if activeTool != .eyedropper { neutralSampleArmed=false };if activeTool == .cloneStamp { maskEditingLayerID=nil } } }
+    var activeTool: ToolKind = .hand { didSet { if activeTool == .cloneStamp { maskEditingLayerID=nil } } }
     var autoSelect = true
     var showTransformControls = true
     var linkedProportions = true
@@ -35,7 +35,6 @@ final class PhotoDocument: NSDocument {
     var polygonDraft: [Point2D] = []
     var maskEditingLayerID: UUID?
     var showsBeforeAdjustments = false
-    var neutralSampleArmed = false
     var smartGuides = true
     var activeGuides: GuideSnap?
     var eyedropperSize = 1
@@ -94,7 +93,7 @@ final class PhotoDocument: NSDocument {
     }
     func selectLayer(_ id: UUID) {
         guard model.layer(id) != nil, id == selectedLayerID || resolveSession() else { return }
-        if selectedLayerID != id { maskEditingLayerID=nil;showsBeforeAdjustments=false;neutralSampleArmed=false }
+        if selectedLayerID != id { maskEditingLayerID=nil;showsBeforeAdjustments=false }
         selectedLayerID = id; changed?()
     }
     func perform(_ command: DocumentCommand, _ operation: (inout PhotoDocumentModel) throws -> Void) throws {

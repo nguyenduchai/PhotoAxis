@@ -14,24 +14,10 @@ Có từ bản phát triển ViePhoto1.0.0(4). [Đặc tả/phạm vi](DAC_TA_SC
 
 ## Nhiều trang
 
-Vào **Ảnh → Xử lý scan hàng loạt…** (English: **Image → Batch Document Scan…**), chọn1–50ảnh PNG/JPEG/HEIC/HEIF. Hộp Scan ghi tên **Trang mẫu**; preview chỉ minh họa trang này. Danh sách trang có nút lên/xuống để quyết định thứ tự PNG/project/PDF. Các checkbox phát hiện trang/căn thẳng chữ áp dụng riêng cho từng trang, không sao chép góc phát hiện từ trang mẫu.
-
-Đặt tham số chung, xem kết quả tự cập nhật rồi **Chạy hàng loạt**, chọn thư mục cha. App tạo thư mục mới `ViePhoto-Scan-UUID`; không ghi đè input. Controls khóa khi xử lý. Cancel được kiểm giữa các tác vụ framework; một thao tác Vision/GPU/Image I/O đang chạy có thể cần kết thúc trước khi nhận hủy.
-
-```text
-ViePhoto-Scan-UUID/
-  pages/0001.png …        ảnh sRGB đục, kích thước/PPI đã chọn
-  projects/0001.viephoto …   project riêng, chứa byte nguồn và tham số
-  pages.pdf              một trang/ảnh theo pixel ÷ PPI × 72 point
-  manifest.json          tham số, thứ tự, góc, cảnh báo và SHA-256
-```
-
-Rà soát **mọi trang** trước sử dụng. Manifest ghi `requiresReview=true` kể cả khi Vision có confidence cao. Cảnh báo không tìm thấy trang/góc cần kiểm crop/góc và kết quả bằng mắt. Lỗi hoặc Cancel không công bố lô dở dang; crash/mất điện có thể để lại `.ViePhoto-Scan-UUID` ẩn chưa hoàn tất, không xem là đầu ra thành công.
+Từ build 31 (30/11/2026), **Xử lý scan hàng loạt** đã bỏ theo yêu cầu người dùng vì ít dùng. Xử lý từng trang bằng **Ảnh → Xử lý bản scan…**, rồi Xuất hoặc dùng Bảng ảnh khi cần ghép nhiều trang.
 
 ## Bảo toàn và chia sẻ
 
-`.viephoto` giữ byte nguồn, có thể chứa GPS và pixel đã crop. Crop/làm trắng không xóa dữ liệu nguồn nhúng. PNG/PDF batch là bản raster làm việc; chưa phải bản hồ sơ đã che/rà soát. Không chia sẻ project hoặc manifest như bản đã loại dữ liệu riêng tư.
-
-Trong hồ sơ `.paxcase`, Scan trên ảnh working được ghi command/model vào nhật ký; sửa model làm rà soát và chuẩn đo trước đó không còn phù hợp. Dùng luồng **bản chia sẻ PNG/PDF A4 đã rà soát** của gói điều tra khi cần che dữ liệu. Batch ngoài hồ sơ không thay intake/chain-of-custody. [Hướng dẫn điều tra](HUONG_DAN_DIEU_TRA.md).
+`.viephoto` giữ byte nguồn, có thể chứa GPS và pixel đã crop. Crop/làm trắng không xóa dữ liệu nguồn nhúng. Không chia sẻ project như bản đã loại dữ liệu riêng tư; dùng Làm mờ/che rồi Xuất khi cần.
 
 File không Scan vẫn schema1/2; file có Scan là schema3. Build3 trở về trước từ chối schema3 để tránh mất hiệu ứng khi mở/lưu. Undo History không lưu qua lần mở lại; metadata Scan vẫn được giữ.

@@ -127,7 +127,7 @@ final class WorkspaceView: SurfaceView {
         optionsBar = OptionsBarView(localization: localization)
         tools = ToolsRailView(localization: localization)
         sidebar = SidebarView(localization: localization)
-        sidebar.adjustmentControls.preferences = preferences; sidebar.colorControls.preferences = preferences
+        sidebar.colorControls.preferences = preferences
         canvas = WelcomeCanvasView(localization: localization)
         tabLabel = WorkspaceStyle.label(localization.text("workspace.empty"), size: 11, secondary: true)
         statusLabel = WorkspaceStyle.label(localization.text("workspace.empty"), size: 12, secondary: true)
@@ -325,7 +325,6 @@ final class WorkspaceView: SurfaceView {
         rulerUnitLabel.toolTip = localization.text("settings.rulerHelp")
         canvas.canvasAppearance = preferences.canvasAppearance
         canvas.showsBrushOutline = preferences.showsBrushOutline
-        canvas.previewPreference = preferences.previewPreference
         tools.showsTooltips = preferences.showsTooltips
     }
 

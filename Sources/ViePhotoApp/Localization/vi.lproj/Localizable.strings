@@ -18,13 +18,11 @@
 "menu.edit" = "Chỉnh sửa";
 "menu.image" = "Ảnh";
 "menu.layer" = "Lớp";
-"menu.type" = "Văn bản";
 "menu.view" = "Xem";
 "menu.help" = "Trợ giúp";
 "action.place" = "Nhúng ảnh…";
 "action.saveAs" = "Lưu thành…";
 "action.export" = "Xuất ảnh…";
-"action.recovery" = "Khôi phục tài liệu…";
 "action.undo" = "Hoàn tác";
 "action.redo" = "Làm lại";
 "action.cut" = "Cắt";
@@ -98,7 +96,6 @@
 "options.grid" = "Hiện lưới";
 "options.preview" = "Xem trước";
 "type.edit" = "Sửa văn bản";
-"type.font" = "Phông chữ…";
 "type.size" = "Cỡ chữ…";
 "help.title" = "Trợ giúp ViePhoto";
 "help.body" = "Sắp xếp không gian làm việc từ menu Cửa sổ hoặc kéo đường chia cạnh bảng bên phải. Nhấn Tab khi vùng vẽ có focus để ẩn hoặc hiện công cụ và các bảng. Chọn ngôn ngữ giao diện trong Cài đặt, rồi mở lại ứng dụng để áp dụng. Các lệnh chỉnh ảnh và tài liệu đang được phát triển.";
@@ -324,7 +321,6 @@
 // Document scan extension
 "command.scan" = "Xử lý bản scan";
 "scan.title" = "Xử lý bản scan…";
-"scan.batch" = "Xử lý scan hàng loạt…";
 "scan.before" = "Trước xử lý · vùng cam là trang được nhận diện";
 "scan.after" = "Sau xử lý · kiểm tra chữ và mép trang trước khi áp dụng";
 "scan.enabled" = "Bật làm sạch ảnh";
@@ -349,9 +345,7 @@
 "scan.a4Landscape" = "A4 ngang · 297 × 210 mm";
 "scan.letter" = "Letter · 8,5 × 11 inch";
 "scan.customSize" = "Tùy chỉnh pixel";
-"scan.autoPage" = "Hàng loạt: nhận diện riêng từng trang";
-"scan.autoDeskew" = "Hàng loạt: dò dòng chữ khi không thấy mép";
-"scan.help" = "Nguồn giữ nguyên. Góc và nền là ước lượng: kiểm tra dấu, chữ ký và nét mảnh. Cong dùng mô hình hai chiều có giới hạn, không phục hồi nội dung bị che. Viền thêm trong dự án trong suốt; xuất hàng loạt có nền trắng. Preview hàng loạt chỉ đại diện trang đầu; rà soát từng trang và manifest sau xuất.";
+"scan.help" = "Nguồn giữ nguyên. Góc và nền là ước lượng: kiểm tra dấu, chữ ký và nét mảnh. Cong dùng mô hình hai chiều có giới hạn, không phục hồi nội dung bị che. Viền thêm trong dự án trong suốt.";
 "scan.preview" = "Xem trước";
 "scan.needsPreview" = "Thông số đã đổi. Bấm Xem trước để kiểm tra và bật Áp dụng.";
 "scan.processing" = "Đang xử lý trên máy…";
@@ -359,17 +353,8 @@
 "scan.noPage" = "Chưa tìm được mép trang đủ rõ. Giữ ảnh hiện tại; dùng Cắt xén phối cảnh để đặt bốn góc thủ công.";
 "scan.noAngle" = "Chưa có ít nhất ba dòng chữ đồng thuận để chỉnh nghiêng. Nhập góc thủ công hoặc nắn bốn góc.";
 "scan.error" = "Không hoàn tất xử lý scan. Kiểm tra ảnh, giới hạn kích thước/PPI, phiên chỉnh sửa và quyền ghi thư mục. Không công bố kết quả hàng loạt dở dang.";
-"scan.cancelled" = "Đã hủy; thư mục kết quả dở dang đã được dọn. Có thể xem trước lại hoặc đóng cửa sổ.";
-"scan.cancelling" = "Đang hủy; chờ tác vụ ảnh hiện tại kết thúc và dọn thư mục tạm…";
-"scan.runBatch" = "Xuất cả bộ scan…";
-"scan.outputFolder" = "Chọn thư mục cha. ViePhoto tạo thư mục kết quả mới gồm PNG, dự án giữ nguồn, PDF và manifest. Không ghi đè ảnh gốc.";
-"scan.progress" = "Trang %d/%d · %@";
+"scan.cancelled" = "Đã hủy. Có thể xem trước lại hoặc đóng cửa sổ.";
 "scan.selectImage" = "Chọn một layer ảnh không khóa và hoàn tất phiên chỉnh hiện tại để xử lý scan.";
-"scan.chooseBatch" = "Chọn tối đa 50 ảnh PNG/JPEG/HEIC theo thứ tự trang. Ảnh quá giới hạn phải được thu nhỏ riêng trước; không tự giảm chất lượng.";
-"scan.sample" = "Trang mẫu: %@";
-"scan.pageOrder" = "Thứ tự trang xuất · chọn trang để di chuyển";
-"scan.pageUp" = "Đưa trang lên";
-"scan.pageDown" = "Đưa trang xuống";
 "workspace.edit" = "Chỉnh sửa";
 "workspace.sources" = "Nguồn";
 "workspace.analysis" = "Phân tích";
@@ -487,7 +472,6 @@
 "utility.error" = "Không thể hoàn tất.";
 "utility.exported" = "Đã xuất tệp thành công.";
 "utility.preparing" = "Đang chuẩn bị bản xem trước…";
-"utility.legacyCase" = "ViePhoto hiện chỉ giữ OCR tiếng Việt và bảng ảnh. Hồ sơ .paxcase cũ được giữ nguyên; có thể mở tệp .viephoto bên trong dưới dạng bản sao để chỉnh sửa và lưu sang vị trí khác.";
 "ocr.pageHelp" = "Lấy chữ từ ảnh đang mở, toàn ảnh hoặc vùng chọn.";
 "ocr.help" = "Đọc chữ tiếng Việt từ ảnh đang mở. Có thể chọn vùng, kiểm tra và sửa kết quả trước khi sao chép hoặc lưu TXT.";
 "ocr.selectRegion" = "Chọn vùng đọc chữ";
@@ -572,12 +556,6 @@
 "adjustment.gamma" = "Trung gian";
 "adjustment.whitePoint" = "Điểm trắng";
 "adjustment.histogram" = "Histogram độ sáng nguồn · mẫu ≤512px";
-"adjustment.presets" = "Thiết lập đã lưu…";
-"adjustment.copy" = "Sao chép chỉnh ảnh";
-"adjustment.paste" = "Dán chỉnh ảnh";
-"adjustment.savePreset" = "Lưu thiết lập có tên…";
-"adjustment.deletePreset" = "Xóa thiết lập…";
-"adjustment.presetName" = "Tên duy nhất, tối đa 64 ký tự";
 "export.quick" = "Xuất nhanh";
 "export.custom" = "Tùy chỉnh";
 "export.preset.webJPEG" = "Web · JPEG ≤2048px · 85%";
@@ -680,7 +658,6 @@
 // Build 19: Settings redesign.
 "settings.tools" = "Công cụ";
 "settings.output" = "Xuất & In";
-"settings.performance" = "Hiệu năng";
 "settings.shortcutPage" = "Phím tắt";
 "settings.search" = "Tìm cài đặt…";
 "settings.searchEmpty" = "Không tìm thấy cài đặt phù hợp.";
@@ -707,25 +684,19 @@
 "settings.marginRange" = "0–50 mm. Vùng in còn phụ thuộc máy in.";
 "settings.gapRange" = "0–20 mm. Dấu cắt có thể cần khoảng cách lớn hơn.";
 "settings.printError" = "Lề cần từ 0 đến 50 mm; khoảng cách từ 0 đến 20 mm. Giá trị sai không được lưu.";
-"settings.preview" = "Preview khi thao tác";
-"settings.preview.auto" = "Tự động (khuyến nghị)";
-"settings.preview.smooth" = "Ưu tiên độ mượt";
-"settings.previewHelp" = "Ưu tiên độ mượt giảm độ phân giải preview trong lúc kéo/chỉnh. Khi dừng, ảnh trở lại đầy đủ. Xuất và In giữ nguyên chất lượng.";
 "settings.shortcutsHelp" = "Phím tắt lấy từ menu ứng dụng. Chưa hỗ trợ gán lại phím.";
 "settings.pageHelp.0" = "Diện mạo và ngôn ngữ của ViePhoto.";
 "settings.pageHelp.1" = "Sắp xếp bảng công cụ, thước và nền vùng ảnh.";
 "settings.pageHelp.2" = "Mặc định cho cọ và phản hồi con trỏ.";
 "settings.pageHelp.3" = "Bảo vệ phiên làm việc và cách mở ảnh.";
 "settings.pageHelp.4" = "Mặc định cho các hộp thoại Xuất và In mới.";
-"settings.pageHelp.5" = "Cân bằng độ mượt và độ nét khi chỉnh ảnh.";
-"settings.pageHelp.6" = "Tra cứu các phím tắt hiện hành của ứng dụng.";
+"settings.pageHelp.5" = "Tra cứu các phím tắt hiện hành của ứng dụng.";
 "settings.effect.0" = "Ngôn ngữ cần mở lại ứng dụng. Theme và gợi ý áp dụng ngay.";
 "settings.effect.1" = "Áp dụng ngay cho không gian làm việc; không đổi nội dung ảnh.";
 "settings.effect.2" = "Vòng cọ áp dụng ngay. Mặc định cọ dùng khi tạo hoặc mở tài liệu tiếp theo.";
 "settings.effect.3" = "Chu kỳ dùng từ lượt chờ phục hồi tiếp theo. Zoom dùng cho tab mở tiếp theo.";
 "settings.effect.4" = "Dùng cho hộp thoại Xuất/In mới; vẫn chỉnh được trước khi xuất.";
-"settings.effect.5" = "Áp dụng cho preview khi thao tác. Xuất và In luôn dùng độ phân giải đầy đủ.";
-"settings.effect.6" = "Các phím tắt lấy từ menu ứng dụng; giữ tổ hợp hiện hành.";
+"settings.effect.5" = "Các phím tắt lấy từ menu ứng dụng; giữ tổ hợp hiện hành.";
 
 /* Essential work tools */
 "tool.polygonSelection" = "Vùng chọn đa giác";
@@ -754,10 +725,6 @@
 "adjustment.temperature" = "Nhiệt độ màu";
 "adjustment.tint" = "Sắc xanh/lục";
 "adjustment.sharpenAmount" = "Mức làm nét";
-"adjustment.sharpenRadius" = "Bán kính làm nét";
-"adjustment.sharpenThreshold" = "Ngưỡng làm nét";
-"adjustment.neutralSample" = "Lấy mẫu giấy/vùng xám";
-"adjustment.neutralHelp" = "Bấm vùng xám trung tính trên lớp ảnh. Tránh vùng đen hoặc trắng cháy.";
 "sheet.presets" = "Mẫu bố cục";
 "sheet.customLayout" = "Bố cục hiện tại";
 "sheet.savePreset" = "Lưu bố cục thành mẫu…";
@@ -784,7 +751,6 @@
 "export.estimate" = "ước tính ≈ %@";
 "utility.error.ocrUnavailable" = "Vision trên hệ điều hành này chưa hỗ trợ OCR tiếng Việt chính xác. Tính năng bị tắt; không thay bằng kết quả ngôn ngữ khác.";
 "utility.error.invalidRegion" = "Vùng chọn không hợp lệ.";
-"utility.error.protectedDestination" = "Không ghi vào bên trong hồ sơ .paxcase cũ. Hãy chọn nơi lưu khác.";
 "utility.error.integrity" = "Tệp đầu ra không đạt kiểm tra siêu dữ liệu (GPS/EXIF nguồn). Đã dừng ghi.";
 "utility.error.ocrBusy" = "Yêu cầu OCR trước đang dừng trong macOS. Bạn có thể tiếp tục chỉnh sửa; thử nhận dạng lại sau khi yêu cầu đó kết thúc.";
 

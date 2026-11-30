@@ -146,7 +146,6 @@ def verify_signed(app, values, log):
     if core_info['CFBundleIdentifier']!=values['coreBundleID']: raise GateError('Framework namespace mismatch')
     utis=info['UTExportedTypeDeclarations']
     if utis[0]['UTTypeIdentifier']!=values['documentUTI'] or info['CFBundleDocumentTypes'][0]['LSItemContentTypes']!=[values['documentUTI']]: raise GateError('Document association mismatch')
-    if utis[1]['UTTypeIdentifier']!=values['documentUTI']+'.investigation' or info['CFBundleDocumentTypes'][1]['LSItemContentTypes']!=[values['documentUTI']+'.investigation']: raise GateError('Investigation association mismatch')
     for item in [app/'Contents/Frameworks/ViePhotoCore.framework',app]:
         run(['codesign','--verify','--strict',item],log)
         detail=run(['codesign','-dv','--verbose=4',item],log)

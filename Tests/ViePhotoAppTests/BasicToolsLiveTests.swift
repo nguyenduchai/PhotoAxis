@@ -65,22 +65,17 @@ import ViePhotoCore
         d.selectLayer(id); try d.previewAdjustment(.gamma,value:2); XCTAssertTrue(d.hasAdjustmentSession); d.cancelSession()
         XCTAssertEqual(d.model.layer(id)?.adjustments.gamma,1.4)
     }
-    func testPresetPersistenceFilteringCopyApplyUndoAndLock() async throws {
+    func testApplyAdjustmentsUndoLockAndRecentColors() async throws {
         let suite = "Tools-"+UUID().uuidString, defaults = UserDefaults(suiteName:suite)!
         defer { defaults.removePersistentDomain(forName:suite) }
         let prefs = WorkspacePreferences(defaults:defaults); var a = ImageAdjustments(); a.gamma = 1.7; a.blackPoint = 20
-        prefs.adjustmentPresets = [.init(name:"Scan sáng",settings:a)]; prefs.copiedAdjustments = a
-        let reopened = WorkspacePreferences(defaults:defaults)
-        XCTAssertEqual(reopened.adjustmentPresets.first?.settings,a); XCTAssertEqual(reopened.copiedAdjustments,a)
         let (d,_) = try await PaintLiveTests().fixture(), before = d.model
-        try d.applyAdjustments(XCTUnwrap(reopened.copiedAdjustments)); XCTAssertEqual(d.history.entries.count,1)
+        try d.applyAdjustments(a); XCTAssertEqual(d.history.entries.count,1)
         d.undoManager?.undo(); XCTAssertEqual(d.model,before); d.undoManager?.redo()
         let id = d.selectedLayerID!; try d.perform(.lock) { try $0.setLock(id,true) }
         XCTAssertThrowsError(try d.applyAdjustments(a))
         prefs.rememberColor(.white); prefs.rememberColor(.black); prefs.rememberColor(.white)
         XCTAssertEqual(prefs.recentColors,[.white,.black])
-        defaults.set(Data("[{\"name\":\"Bad\",\"settings\":{\"gamma\":0}}]".utf8),forKey:"adjustment.presets.v1")
-        XCTAssertTrue(reopened.adjustmentPresets.isEmpty)
     }
     func testHistogramBoundsAndAverageEyedropper() async throws {
         let (d,p) = try await PaintLiveTests().fixture(), asset = try XCTUnwrap(d.assets.values.first)

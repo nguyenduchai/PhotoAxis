@@ -12,13 +12,13 @@ import ViePhotoCore
     func testNewPreferencesPersistAndCorruptValuesFallBackWithoutChangingLegacyData() {
         let (p,d,name) = fixture(); defer { d.removePersistentDomain(forName: name) }
         p.files = FilePreferences(recoverySeconds: 30, exportJPEG: true, jpegQuality: 74, linkExportDimensions: false)
-        p.language = .vietnamese; p.showsTooltips = false; p.initialZoom = .actual; p.previewPreference = .smooth
+        p.language = .vietnamese; p.showsTooltips = false; p.initialZoom = .actual
         p.printDefaults = PrintDefaults(paper: 2, landscape: true, marginMM: 12.5, gapMM: 4)
         let restored = WorkspacePreferences(defaults: UserDefaults(suiteName: name)!)
         XCTAssertEqual(restored.files, p.files); XCTAssertEqual(restored.language, .vietnamese)
-        XCTAssertFalse(restored.showsTooltips); XCTAssertEqual(restored.initialZoom, .actual); XCTAssertEqual(restored.previewPreference, .smooth); XCTAssertEqual(restored.printDefaults, p.printDefaults)
-        d.set("unknown", forKey: WorkspacePreferences.zoomKey); d.set("unknown", forKey: WorkspacePreferences.previewKey); d.set(Data("{}".utf8), forKey: WorkspacePreferences.printKey)
-        XCTAssertEqual(p.initialZoom, .fit); XCTAssertEqual(p.previewPreference, .automatic); XCTAssertEqual(p.printDefaults, PrintDefaults()); XCTAssertEqual(p.files, restored.files)
+        XCTAssertFalse(restored.showsTooltips); XCTAssertEqual(restored.initialZoom, .actual); XCTAssertEqual(restored.printDefaults, p.printDefaults)
+        d.set("unknown", forKey: WorkspacePreferences.zoomKey); d.set(Data("{}".utf8), forKey: WorkspacePreferences.printKey)
+        XCTAssertEqual(p.initialZoom, .fit); XCTAssertEqual(p.printDefaults, PrintDefaults()); XCTAssertEqual(p.files, restored.files)
     }
     func testSearchIsAccentInsensitiveBilingualAndDoesNotModifyPreferences() {
         let (p,d,name) = fixture(); defer { d.removePersistentDomain(forName: name) }
@@ -34,14 +34,14 @@ import ViePhotoCore
     }
     func testPrintValidationAndSectionResetPreserveOtherGroups() {
         let (p,d,name) = fixture(); defer { d.removePersistentDomain(forName: name) }
-        p.files.recoverySeconds = 60; p.initialZoom = .actual; p.showsTooltips = false; p.previewPreference = .smooth
+        p.files.recoverySeconds = 60; p.initialZoom = .actual; p.showsTooltips = false
         let s = SettingsWindowController(preferences: p, localization: L10n(choice: .english)); defer { s.close() }
         s.printPaper.selectItem(at: 2); s.printOrientation.selectItem(at: 1); s.printMargin.stringValue = DocumentNumber.format(12.5, language: Locale.current.identifier); s.printGap.stringValue = "4"; s.changePrint()
         XCTAssertEqual(p.printDefaults, PrintDefaults(paper: 2, landscape: true, marginMM: 12.5, gapMM: 4))
         for invalid in ["-1", "51", "NaN", ""] { s.printMargin.stringValue = invalid; s.changePrint(); XCTAssertEqual(p.printDefaults.marginMM, 12.5); XCTAssertFalse(s.printValidation.isHidden) }
         s.selectCategory(SettingsCategory.output.rawValue); s.resetSection()
-        XCTAssertEqual(p.printDefaults, PrintDefaults()); XCTAssertEqual(p.files.recoverySeconds, 60); XCTAssertEqual(p.initialZoom, .actual); XCTAssertFalse(p.showsTooltips); XCTAssertEqual(p.previewPreference, .smooth)
-        s.selectCategory(SettingsCategory.files.rawValue); s.resetSection(); XCTAssertEqual(p.initialZoom, .fit); XCTAssertEqual(p.files.recoverySeconds, 10); XCTAssertEqual(p.previewPreference, .smooth)
+        XCTAssertEqual(p.printDefaults, PrintDefaults()); XCTAssertEqual(p.files.recoverySeconds, 60); XCTAssertEqual(p.initialZoom, .actual); XCTAssertFalse(p.showsTooltips)
+        s.selectCategory(SettingsCategory.files.rawValue); s.resetSection(); XCTAssertEqual(p.initialZoom, .fit); XCTAssertEqual(p.files.recoverySeconds, 10)
     }
     func testNewPrintDialogUsesDefaultsAndLeavesExistingDialogAndDocumentUnchanged() throws {
         let model = try PhotoDocumentModel(name: "Print defaults", canvas: CanvasSize(width: 354, height: 472), ppi: 300)

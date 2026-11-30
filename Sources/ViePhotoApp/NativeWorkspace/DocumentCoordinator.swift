@@ -18,8 +18,6 @@ final class DocumentCoordinator {
     var progressChanged: ((String?) -> Void)?
     var report: ((String) -> Void)?
     var confirmResize: ((ImageImportError) -> Bool)?
-    /// Refuses destinations inside an old `.paxcase` archive (former investigation cases).
-    var protectDestination: ((URL) throws -> Void)? = DocumentCoordinator.protectLegacyDestination
     private let preferences: WorkspacePreferences?
     let pipeline: ImagePipeline
     let utilityPipeline: ImagePipeline
@@ -50,32 +48,6 @@ final class DocumentCoordinator {
         exportStore = ExportStore(pipeline:backgroundPipeline)
         recoveryStore = RecoveryStore(root:recoveryRoot ?? RecoveryStore.defaultRoot,pipeline:backgroundPipeline)
     }
-    /// Cases are no longer supported. Never write into an old case archive, including a
-    /// destination reached through a symlink.
-    nonisolated static func protectLegacyDestination(_ destination: URL) throws {
-        func inspect(_ value: URL) throws {
-            var path = value
-            while path.path != "/" {
-                guard path.pathExtension.lowercased() != "paxcase" else { throw UtilityError.protectedDestination }
-                path.deleteLastPathComponent()
-            }
-        }
-        try inspect(destination.standardizedFileURL)
-        // Foundation may not resolve a parent symlink if the final file does not
-        // exist yet. Resolve the nearest existing ancestor before adding the tail.
-        var ancestor = destination.standardizedFileURL, tail: [String] = []
-        while ancestor.path != "/", !FileManager.default.fileExists(atPath: ancestor.path) {
-            tail.append(ancestor.lastPathComponent); ancestor.deleteLastPathComponent()
-        }
-        var resolved = ancestor.resolvingSymlinksInPath().standardizedFileURL
-        for component in tail.reversed() { resolved.appendPathComponent(component) }
-        try inspect(resolved)
-    }
-
-    /// A project inside an old `.paxcase` opens as an unsaved copy, so a later Save asks
-    /// for a new location instead of writing into the archive.
-    nonisolated static func isInsideLegacyCase(_ url: URL) -> Bool { (try? protectLegacyDestination(url)) == nil }
-
     func add(_ document: PhotoDocument) throws {
         guard documents.count < DocumentLimits.maximumDocuments else { throw CocoaError(.validationMultipleErrors) }
         if let preferences { document.brushSettings = preferences.brushDefaults; document.initialZoom = preferences.initialZoom }
@@ -237,7 +209,6 @@ final class DocumentCoordinator {
         let snapshot = document.snapshot()
         let expectedRevision: FileSaveRevision?
         do {
-            try protectDestination?(url)
             guard !documents.contains(where:{$0 !== document && $0.fileURL?.resolvingSymlinksInPath().standardizedFileURL == url.standardizedFileURL}) else { throw DocumentSaveError.otherOpenDocument }
             if document.fileURL?.standardizedFileURL == url.standardizedFileURL { expectedRevision=document.saveFileRevision }
             else { expectedRevision=try FileSaveRevision.capture(url) }
@@ -281,7 +252,6 @@ final class DocumentCoordinator {
             guard response == .OK, let selected = panel.url else { return false }; url = selected
         }
         progressChanged?(String(format:localization.text("export.progress"),snapshot.model.name))
-        do { try protectDestination?(url) } catch { report?(localization.text(UtilityError.protectedDestination.localizationKey)); return false }
         let task = Task { [weak self] () -> Bool in
             guard let self else { return false }; defer { projectTask = nil; progressChanged?(nil); changed?() }
             do { try await exportStore.write(snapshot,options:options,to:url); return true }
@@ -315,16 +285,15 @@ final class DocumentCoordinator {
                 do {
                     if case .file(let url) = input, DocumentFileFormat.forExtension(url.pathExtension) == .project, targetID == nil {
                         let snapshot = try await projectStore.open(url)
-                        let detached = Self.isInsideLegacyCase(url)
                         guard !Task.isCancelled, importID == job else { break }
                         if let existing = documents.first(where: { $0.model.id == snapshot.model.id }) {
-                            if detached || existing.fileURL?.standardizedFileURL == url.standardizedFileURL { select(existing.model.id) }
+                            if existing.fileURL?.standardizedFileURL == url.standardizedFileURL { select(existing.model.id) }
                             else { throw ProjectError.invalidDocument }
                         } else {
-                            let document = PhotoDocument(loaded:snapshot,url:detached ? nil : url,localization:localization)
+                            let document = PhotoDocument(loaded:snapshot,url:url,localization:localization)
                             try add(document)
                         }
-                        if !detached { recents?.note(url) }
+                        recents?.note(url)
                         let missing = snapshot.model.layers.compactMap { layer -> String? in
                             if case .text(let text) = layer.content, ContentRasterizer.missingFont(text) { return text.fontName }; return nil
                         }

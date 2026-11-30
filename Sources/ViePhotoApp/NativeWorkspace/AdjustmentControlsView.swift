@@ -10,16 +10,14 @@ import ViePhotoCore
     let histogram = HistogramView()
     let histogramLabel = WorkspaceStyle.label("",size:10,secondary:true)
     let curve=CurveControlView(),curvePreset=NSPopUpButton(),maskActions=NSPopUpButton()
-    let before=NSButton(checkboxWithTitle:"",target:nil,action:nil),editMask=NSButton(checkboxWithTitle:"",target:nil,action:nil),neutral=NSButton()
+    let before=NSButton(checkboxWithTitle:"",target:nil,action:nil),editMask=NSButton(checkboxWithTitle:"",target:nil,action:nil)
     let curveLabel=WorkspaceStyle.label("",size:11),curveHelp=WorkspaceStyle.label("",size:10,secondary:true)
-    let presets = NSPopUpButton(), copySettings = NSButton(), pasteSettings = NSButton()
-    var preferences = WorkspacePreferences()
     private var histogramTask: Task<Void,Never>?, histogramToken = UUID(), histogramSource: String?
     private let body=SurfaceView(color: .clear)
     private var rows:[AdjustmentRow]=[]
     /// Collapsible groups: Curves & Levels, Light, Colour, Detail (row indices into `rows`).
     private(set) var sections:[SectionHeader]=[]
-    private let sectionRows:[[Int]]=[[4,5,6],[0,1,2],[3,7,8],[9,10,11]]
+    private let sectionRows:[[Int]]=[[4,5,6],[0,1,2],[3,7,8],[9]]
     private weak var document:PhotoDocument?
     private weak var gestureOwner:PhotoDocument?
     private let localization:L10n
@@ -35,12 +33,7 @@ import ViePhotoCore
         histogramLabel.stringValue = localization.text("adjustment.histogram")
         histogram.setAccessibilityLabel(histogramLabel.stringValue)
         histogram.isHidden = true; histogramLabel.isHidden = true
-        presets.target = self; presets.action = #selector(selectPreset); presets.identifier = .init("adjustment.presets")
-        presets.setAccessibilityLabel(localization.text("adjustment.presets"))
-        for (button,key,action) in [(copySettings,"adjustment.copy",#selector(copyValues)),(pasteSettings,"adjustment.paste",#selector(pasteValues))] {
-            button.title = localization.text(key); button.target = self; button.action = action; button.bezelStyle = .rounded; button.controlSize = .small; button.setAccessibilityLabel(button.title); button.identifier = .init(key)
-        }
-        [histogram,histogramLabel,presets,copySettings,pasteSettings].forEach { body.addSubview($0) }
+        [histogram,histogramLabel].forEach { body.addSubview($0) }
         before.title=localization.text("adjustment.before");before.target=self;before.action=#selector(compareBefore);before.identifier = .init("adjustment.before")
         before.setAccessibilityLabel(before.title)
         editMask.title=localization.text("mask.edit");editMask.target=self;editMask.action=#selector(toggleMaskEdit);editMask.identifier = .init("mask.edit");editMask.setAccessibilityLabel(editMask.title)
@@ -51,8 +44,7 @@ import ViePhotoCore
         curveHelp.stringValue=localization.text("curve.help");curveHelp.lineBreakMode = .byWordWrapping;curveHelp.maximumNumberOfLines=3;curveHelp.toolTip=curveHelp.stringValue
         curveHelp.cell?.wraps=true;curve.toolTip=localization.text("adjustment.histogram")
         curve.begin={ [weak self] in self?.beginGesture() };curve.change={ [weak self] values in do { try self?.document?.previewCurve(values) } catch { NSSound.beep() } };curve.end={ [weak self] in self?.endGesture() }
-        neutral.title=localization.text("adjustment.neutralSample");neutral.target=self;neutral.action=#selector(armNeutralSample);neutral.bezelStyle = .rounded;neutral.identifier = .init("adjustment.neutralSample");neutral.setAccessibilityLabel(neutral.title)
-        [before,editMask,maskActions,curve,curveLabel,curvePreset,curveHelp,neutral].forEach { body.addSubview($0) }
+        [before,editMask,maskActions,curve,curveLabel,curvePreset,curveHelp].forEach { body.addSubview($0) }
         message.font = .systemFont(ofSize:11);message.textColor = .secondaryLabelColor
         for (index,parameter) in ImageAdjustmentField.allCases.enumerated() {
             let label=localization.text(parameter.localizationKey),slider=sliders[index],field=fields[index]
@@ -62,7 +54,7 @@ import ViePhotoCore
             slider.begin={ [weak self] in self?.beginGesture() };slider.end={ [weak self] in self?.endGesture() }
             field.tag=index;field.target=self;field.action=#selector(commitNumber(_:));field.delegate=self;field.cell?.sendsActionOnEndEditing=false
             field.font = .systemFont(ofSize:11);field.identifier = .init(parameter.localizationKey);field.setAccessibilityLabel(label)
-            let row=AdjustmentRow(label:WorkspaceStyle.label(label,size:11),field:field,slider:slider,unit:WorkspaceStyle.label(parameter == .exposure ? "EV" : parameter == .gamma ? "γ" : parameter == .sharpenRadius ? "px" : [.blackPoint,.whitePoint,.sharpenThreshold].contains(parameter) ? "":"%",size:11,secondary:true))
+            let row=AdjustmentRow(label:WorkspaceStyle.label(label,size:11),field:field,slider:slider,unit:WorkspaceStyle.label(parameter == .exposure ? "EV" : parameter == .gamma ? "γ" : [.blackPoint,.whitePoint].contains(parameter) ? "":"%",size:11,secondary:true))
             rows.append(row);body.addSubview(row)
         }
         for (index,key) in ["adjustment.sectionTone","adjustment.sectionLight","adjustment.sectionColor","adjustment.sectionDetail"].enumerated() {
@@ -80,10 +72,6 @@ import ViePhotoCore
         isHidden=false
         let editable=d.canEditSelection && (!d.hasSession || d.hasAdjustmentSession)
         enable.isEnabled=editable;reset.isEnabled=editable
-        copySettings.isEnabled = !d.hasSession; pasteSettings.isEnabled = editable && preferences.copiedAdjustments != nil
-        presets.isEnabled = editable
-        let titles = [localization.text("adjustment.presets")]+preferences.adjustmentPresets.map(\.name)+[localization.text("adjustment.savePreset"),localization.text("adjustment.deletePreset")]
-        if presets.itemTitles != titles { presets.removeAllItems(); presets.addItems(withTitles:titles) }
         if case .image(let id) = layer.content, let asset = d.assets[id], let pipeline, histogramSource != id {
             histogramSource = id; histogramTask?.cancel(); histogramToken = UUID(); let token = histogramToken
             histogram.bins = []; curve.histogram = []
@@ -100,7 +88,6 @@ import ViePhotoCore
         editMask.isEnabled=editable && layer.mask?.enabled == true && !d.hasSession
         editMask.state=d.maskEditingLayerID == layer.id ? .on:.off
         curve.values=layer.adjustments.curve;curve.editable=editable;curvePreset.isEnabled=editable
-        neutral.isEnabled=editable && !d.hasSession
         enable.state=layer.adjustments.enabled ? .on:.off
         for (index,parameter) in ImageAdjustmentField.allCases.enumerated() {
             let value=layer.adjustments[parameter]
@@ -176,45 +163,11 @@ import ViePhotoCore
         settings.curve=curvePreset.indexOfSelectedItem == 2 ? [0,0.18,0.5,0.82,1] : curvePreset.indexOfSelectedItem == 3 ? [0,0.34,0.62,0.84,1] : [0,0.25,0.5,0.75,1]
         do { try d.applyAdjustments(settings) } catch { NSSound.beep() }
     }
-    @objc private func armNeutralSample() {
-        guard let d=document,!d.hasSession else { return };d.neutralSampleArmed=true;d.showsBeforeAdjustments=false;d.activeTool = .eyedropper;d.changed?()
-        neutral.toolTip=localization.text("adjustment.neutralHelp")
-    }
     @objc private func toggleEnabled() {
         guard let d=document else {return}
         do {try d.setAdjustmentsEnabled(enable.state == .on)} catch {NSSound.beep()}
     }
     @objc private func resetValues() {do {try document?.resetAdjustments()} catch {NSSound.beep()}}
-    @objc private func copyValues() {
-        guard let d = document, !d.hasSession, let layer = d.selectedLayer, case .image = layer.content else { return }
-        preferences.copiedAdjustments = layer.adjustments; refresh(d)
-    }
-    @objc private func pasteValues() { do { if let settings = preferences.copiedAdjustments { try document?.applyAdjustments(settings) } } catch { NSSound.beep() } }
-    @objc private func selectPreset() {
-        let index = presets.indexOfSelectedItem, values = preferences.adjustmentPresets
-        defer { presets.selectItem(at:0) }
-        guard index > 0, let d = document else { return }
-        do {
-            if index <= values.count { try d.applyAdjustments(values[index-1].settings) }
-            else if index == values.count+1 {
-                guard values.count < 20, d.resolveSession(), let layer = d.selectedLayer else { NSSound.beep(); return }
-                let alert = NSAlert(); alert.messageText = localization.text("adjustment.savePreset")
-                let name = NSTextField(frame:NSRect(x:0,y:0,width:240,height:24)); name.placeholderString = localization.text("adjustment.presetName"); alert.accessoryView = name
-                alert.addButton(withTitle:localization.text("action.save")); alert.addButton(withTitle:localization.text("action.cancel"))
-                guard alert.runModal() == .alertFirstButtonReturn else { return }
-                let title = name.stringValue.trimmingCharacters(in:.whitespacesAndNewlines)
-                guard !title.isEmpty, title.count <= 64, !values.contains(where: { $0.name == title }) else { NSSound.beep(); return }
-                preferences.adjustmentPresets = values+[AdjustmentPreset(name:title,settings:layer.adjustments)]; refresh(d)
-            } else {
-                let menu = NSMenu()
-                for (i,value) in values.enumerated() { let item = menu.addItem(withTitle:value.name,action:#selector(deletePreset(_:)),keyEquivalent:""); item.tag = i; item.target = self }
-                menu.popUp(positioning:nil,at:NSPoint(x:0,y:presets.bounds.height),in:presets)
-            }
-        } catch { NSSound.beep() }
-    }
-    @objc private func deletePreset(_ item:NSMenuItem) {
-        var values = preferences.adjustmentPresets; guard values.indices.contains(item.tag) else { return }; values.remove(at:item.tag); preferences.adjustmentPresets = values; refresh(document)
-    }
     override func layout() {
         super.layout();guard contentSize.width>=100 else {return}
         let width=contentSize.width-8
@@ -222,11 +175,9 @@ import ViePhotoCore
         before.frame=NSRect(x:4,y:28,width:width,height:24)
         editMask.frame=NSRect(x:4,y:56,width:width,height:24)
         maskActions.frame=NSRect(x:4,y:82,width:width,height:26)
-        presets.frame=NSRect(x:4,y:114,width:width,height:26)
-        copySettings.frame=NSRect(x:4,y:144,width:width/2-4,height:24);pasteSettings.frame=NSRect(x:width/2+4,y:144,width:width/2-4,height:24)
         histogramLabel.frame = .zero; histogram.frame = .zero
-        var y: CGFloat = 178
-        let toneViews: [NSView] = [curveLabel,curvePreset,curve,curveHelp,neutral]
+        var y: CGFloat = 116
+        let toneViews: [NSView] = [curveLabel,curvePreset,curve,curveHelp]
         for (index,header) in sections.enumerated() {
             header.frame=NSRect(x:0,y:y,width:width+4,height:24); y += 28
             let open = header.expanded
@@ -237,7 +188,6 @@ import ViePhotoCore
                     curve.frame=NSRect(x:4,y:y,width:width,height:160); y += 164
                     let help=curveHelp.sizeThatFits(NSSize(width:width,height:60)).height
                     curveHelp.frame=NSRect(x:4,y:y,width:width,height:max(16,help)); y += max(16,help)+6
-                    neutral.frame=NSRect(x:4,y:y,width:width,height:26); y += 34
                 }
                 curveLabel.frame = .zero
             }

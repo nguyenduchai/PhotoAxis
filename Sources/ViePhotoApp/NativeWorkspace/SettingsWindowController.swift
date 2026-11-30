@@ -20,9 +20,9 @@ final class SettingsThemeButton: NSButton {
 }
 
 enum SettingsCategory: Int, CaseIterable {
-    case interface, workspace, tools, files, output, performance, shortcuts
-    var key: String { ["settings.interface", "settings.workspace", "settings.tools", "settings.files", "settings.output", "settings.performance", "settings.shortcutPage"][rawValue] }
-    var symbol: String { ["paintpalette", "rectangle.3.group", "paintbrush.pointed", "folder", "printer", "speedometer", "keyboard"][rawValue] }
+    case interface, workspace, tools, files, output, shortcuts
+    var key: String { ["settings.interface", "settings.workspace", "settings.tools", "settings.files", "settings.output", "settings.shortcutPage"][rawValue] }
+    var symbol: String { ["paintpalette", "rectangle.3.group", "paintbrush.pointed", "folder", "printer", "keyboard"][rawValue] }
     var helpKey: String { "settings.pageHelp.\(rawValue)" }
     var effectKey: String { "settings.effect.\(rawValue)" }
 }
@@ -45,7 +45,7 @@ final class SettingsWindowController: NSWindowController, NSSearchFieldDelegate 
     let jpegQuality = NSTextField(string: "")
     let exportLinked = NSButton(checkboxWithTitle: "", target: nil, action: nil)
     let fileValidation = NSTextField(wrappingLabelWithString: "")
-    let printPaper = NSPopUpButton(), printOrientation = NSPopUpButton(), previewChoice = NSPopUpButton()
+    let printPaper = NSPopUpButton(), printOrientation = NSPopUpButton()
     let printMargin = NSTextField(string: ""), printGap = NSTextField(string: "")
     let printValidation = NSTextField(wrappingLabelWithString: "")
     let searchField = NSSearchField()
@@ -234,8 +234,6 @@ final class SettingsWindowController: NSWindowController, NSSearchFieldDelegate 
         popup(printOrientation, ["print.portrait", "print.landscape"], key: "print.orientation", action: #selector(changePrint)); number(printMargin, key: "print.marginMM"); number(printGap, key: "print.gapMM")
         printValidation.stringValue = localization.text("settings.printError")
         addSection(.output, "settings.printDefaults", [entry("print.paper", printPaper), entry("print.orientation", printOrientation), entry("print.marginMM", printMargin, help: "settings.marginRange"), entry("print.gapMM", printGap, help: "settings.gapRange", notice: printValidation)])
-        popup(previewChoice, ["settings.preview.auto", "settings.preview.smooth"], key: "settings.preview", action: #selector(changePreview))
-        addSection(.performance, "settings.preview", [entry("settings.preview", previewChoice, help: "settings.previewHelp")])
         var shortcuts: [Entry] = []
         func visit(_ menu: NSMenu) {
             for item in menu.items {
@@ -303,7 +301,6 @@ final class SettingsWindowController: NSWindowController, NSSearchFieldDelegate 
     }
     @objc func changeTooltips() { preferences.showsTooltips = tooltips.state == .on; layoutChanged?() }
     @objc func changeInitialZoom() { preferences.initialZoom = initialZoom.indexOfSelectedItem == 1 ? .actual : .fit }
-    @objc func changePreview() { preferences.previewPreference = previewChoice.indexOfSelectedItem == 1 ? .smooth : .automatic; layoutChanged?() }
     @objc func changePrint() {
         var defaults = preferences.printDefaults
         var valid = true
@@ -358,7 +355,6 @@ final class SettingsWindowController: NSWindowController, NSSearchFieldDelegate 
         case .tools: preferences.brushDefaults = BrushSettings(); preferences.showsBrushOutline = true
         case .files: var files = preferences.files; files.recoverySeconds = 10; preferences.files = files; preferences.initialZoom = .fit
         case .output: var files = preferences.files; files.exportJPEG = false; files.jpegQuality = 90; files.linkExportDimensions = true; preferences.files = files; preferences.printDefaults = PrintDefaults()
-        case .performance: preferences.previewPreference = .automatic
         case .shortcuts: return
         }
         refreshLayoutControls(); layoutChanged?()
@@ -377,7 +373,7 @@ final class SettingsWindowController: NSWindowController, NSSearchFieldDelegate 
         for button in themeButtons { button.state = button.tag == appearanceChoices.selectedSegment ? .on : .off; button.needsDisplay = true }
         let files = preferences.files; recoveryInterval.selectItem(at: [10, 30, 60].firstIndex(of: files.recoverySeconds) ?? 0); exportFormat.selectItem(at: files.exportJPEG ? 1 : 0); exportLinked.state = files.linkExportDimensions ? .on : .off; jpegQuality.isEnabled = files.exportJPEG
         if jpegQuality.currentEditor() == nil { jpegQuality.stringValue = String(files.jpegQuality) }
-        initialZoom.selectItem(at: preferences.initialZoom == .actual ? 1 : 0); previewChoice.selectItem(at: preferences.previewPreference == .smooth ? 1 : 0)
+        initialZoom.selectItem(at: preferences.initialZoom == .actual ? 1 : 0)
         let printDefaults = preferences.printDefaults; printPaper.selectItem(at: printDefaults.paper); printOrientation.selectItem(at: printDefaults.landscape ? 1 : 0)
         if printMargin.currentEditor() == nil { printMargin.stringValue = DocumentNumber.format(printDefaults.marginMM, language: Locale.current.identifier) }; if printGap.currentEditor() == nil { printGap.stringValue = DocumentNumber.format(printDefaults.gapMM, language: Locale.current.identifier) }
         for notice in [validationNotice, brushValidation, fileValidation, printValidation] { notice.isHidden = true }

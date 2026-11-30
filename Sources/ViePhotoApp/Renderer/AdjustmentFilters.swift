@@ -30,7 +30,7 @@ enum AdjustmentFilters {
             for i in 0..<5 { parameters["inputPoint"+String(i)]=CIVector(x:Double(i)/4,y:adjustments.curve[i]) }
             image=image.applyingFilter("CIToneCurve",parameters:parameters)
         }
-        image=SharpenFilters.apply(image,amount:adjustments.sharpenAmount/100,radius:adjustments.sharpenRadius,threshold:adjustments.sharpenThreshold)
+        image=SharpenFilters.apply(image,amount:adjustments.sharpenAmount/100,radius:ImageAdjustments.sharpenRadius,threshold:ImageAdjustments.sharpenThreshold)
         return image.cropped(to:source.extent)
     }
 }

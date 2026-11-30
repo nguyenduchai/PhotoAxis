@@ -8,8 +8,6 @@
 
 **Levels:** chọn lớp ảnh → Thuộc tính. Dùng Điểm đen/Trung gian/Điểm trắng, nhìn trực tiếp trên canvas. Black phải nhỏ hơn White. Bỏ Bật chỉnh ảnh để so sánh nguồn chưa chỉnh; Reset trả toàn bộ chỉnh ảnh về mặc định. Histogram là độ sáng nguồn, mẫu cạnh tối đa512px, không phải histogram hậu chỉnh và không phải biểu đồ riêng từng kênh RGB. Kéo slider chốt một Undo khi thả; nhập số xem ngay, Return chốt, Escape hủy.
 
-**Dùng lại thiết lập:** Sao chép chỉnh ảnh trên lớp ảnh đã chốt, chuyển sang lớp ảnh khác và Dán. Menu Thiết lập đã lưu → Lưu thiết lập có tên; tên duy nhất, tối đa64ký tự, tối đa20preset. Chọn preset để áp dụng một Undo; Xóa thiết lập để xóa mục đã lưu. Preset chỉ chứa thông số chỉnh ảnh, không chứa ảnh hay nội dung tài liệu.
-
 **Căn:** V là Move. Bật Đường căn để bắt cạnh/tâm của lớp vào cạnh/tâm canvas; giữ Option để di chuyển tự do. Menu Căn theo canvas có Trái/Phải/Trên/Dưới; nút Căn giữa đưa lớp về tâm. Khi options bar thiếu chỗ, dùng nút … để tìm các lựa chọn này. Không hỗ trợ chọn nhiều lớp/distribute.
 
 **Màu:** I → chọn vùng lấy mẫu1×1,3×3,5×5 ở options bar, click ảnh đang mở. Các ô màu nhỏ trong bảng Màu là tám màu gần đây; click dùng lại.

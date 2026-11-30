@@ -291,22 +291,6 @@ import ViePhotoCore
         release.signal(); await fulfillment(of: [ended], timeout: 5); try await Task.sleep(for: .milliseconds(100))
         XCTAssertTrue(controller.ocrText.string.isEmpty)
     }
-    func testLegacyProjectOpensAsDetachedEditableCopyAndCannotOverwriteArchive() async throws {
-        let root = try temporary(); defer { try? FileManager.default.removeItem(at: root) }
-        let coordinator = DocumentCoordinator(localization: loc), document = try await fixture(coordinator)
-        // A project kept inside an old case archive opens as an unsaved copy.
-        let archive = root.appendingPathComponent("Old.paxcase"); try FileManager.default.createDirectory(at: archive, withIntermediateDirectories: true)
-        let url = archive.appendingPathComponent("Legacy.paxis"), snapshot = ProjectSnapshot(model: document.model, assets: document.assets, stateID: UUID())
-        try await coordinator.projectStore.save(snapshot, to: url); let original = try Data(contentsOf: url)
-        coordinator.remove(document.model.id); coordinator.startImport([.file(url)], into: nil); await coordinator.importTask?.value
-        let copy = try XCTUnwrap(coordinator.active); XCTAssertNil(copy.fileURL); XCTAssertFalse(copy.isInteractionLocked); XCTAssertTrue(copy.isDocumentEdited)
-        XCTAssertEqual(copy.assets.mapValues(\.data), snapshot.assets.mapValues(\.data)); XCTAssertEqual(try Data(contentsOf: url), original)
-        let alias = root.appendingPathComponent("Alias"); try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: archive)
-        for destination in [archive.appendingPathComponent("overwrite.paxis"), alias.appendingPathComponent("overwrite.png")] { XCTAssertThrowsError(try DocumentCoordinator.protectLegacyDestination(destination)) }
-        let blocked = await coordinator.save(copy, saveAs: true, destination: archive.appendingPathComponent("overwrite.paxis")); XCTAssertFalse(blocked)
-        XCTAssertFalse(FileManager.default.fileExists(atPath: archive.appendingPathComponent("overwrite.paxis").path))
-        let saved = await coordinator.save(copy, saveAs: true, destination: root.appendingPathComponent("Copy.paxis")); XCTAssertTrue(saved)
-    }
     func testCommittedPrivacyExportAndPhotoSheetExcludeOriginalsAndMetadata() async throws {
         let coordinator = DocumentCoordinator(localization: loc), document = try await fixture(coordinator)
         try document.applyPrivacy([.init(region: .init(x: 7, y: 11, width: 31, height: 17), asset: nil)], style: .cover)

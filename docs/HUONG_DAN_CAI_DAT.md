@@ -9,7 +9,6 @@ Mở **ViePhoto → Cài đặt…** bằng **⌘,**. Tìm kiếm nằm trên si
 | Công cụ | Vòng kích thước cọ áp dụng ngay. Mặc định cỡ cọ 1–1000 px, độ cứng/độ đậm 0–100%, Clone Stamp giữ độ lệch áp dụng khi tạo/mở tab tiếp theo. |
 | Tệp & Phục hồi | Bản khôi phục mỗi 10/30/60 giây. Zoom ban đầu **Vừa cửa sổ / 100%** chỉ dùng khi mở/tạo tab tiếp theo, giữ zoom của tab hiện tại. |
 | Xuất & In | PNG/JPEG, chất lượng JPEG 1–100, giữ tỷ lệ. Giấy A4/Letter/ảnh 4×6 inch, chiều giấy, lề 0–50 mm, khoảng cách 0–20 mm dùng cho hộp thoại In mới. |
-| Hiệu năng | **Tự động / Ưu tiên độ mượt**. Ưu tiên độ mượt giảm độ phân giải preview trong lúc thao tác; khi ngừng, preview được hoàn thiện ở chất lượng đầy đủ. Xuất/In giữ chất lượng đầy đủ. |
 | Phím tắt | Tra cứu tổ hợp lấy từ menu ứng dụng; có thể tìm tên thao tác. Chưa hỗ trợ gán lại phím. Các tác vụ hệ thống Fn/Globe không được liệt kê thành phím chữ sai. |
 
 Màn hình mới mở dùng nền đồ họa native: tông than xanh khi tối, nền sáng khi sáng, và tự theo macOS khi chọn Theo hệ thống. Nền này chỉ xuất hiện khi chưa mở tài liệu, không thành một lớp và không đi vào ảnh xuất/in.

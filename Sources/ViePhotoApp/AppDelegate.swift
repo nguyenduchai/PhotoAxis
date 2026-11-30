@@ -128,11 +128,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         showWorkspace(); openURLs(urls)
     }
     private func openURLs(_ urls: [URL]) {
-        for url in urls where url.pathExtension.lowercased() == "paxcase" {
-            showImportReport(localization.text("utility.legacyCase"))
-        }
-        let images = urls.filter { $0.pathExtension.lowercased() != "paxcase" }
-        if !images.isEmpty { documents.startImport(images.map { .file($0) }, into: nil) }
+        if !urls.isEmpty { documents.startImport(urls.map { .file($0) }, into: nil) }
     }
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard let documents else { return .terminateNow }
@@ -247,28 +243,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
             window.beginSheet(sheet.window!) { [weak self] _ in self?.scanSheet = nil; self?.workspace?.window?.makeFirstResponder(self?.workspace?.workspaceView.canvas) }
         } catch { showImportReport(localization.text("scan.selectImage")) }
     }
-    @objc private func scanBatch() {
-        showWorkspace()
-        guard let window = workspace?.window, window.attachedSheet == nil, scanSheet == nil else { return }
-        let panel = NSOpenPanel(); panel.canChooseDirectories = false; panel.allowsMultipleSelection = true
-        panel.allowedContentTypes = [.png,.jpeg,.heic,.heif]; panel.message = localization.text("scan.chooseBatch")
-        panel.beginSheetModal(for: window) { [weak self] response in
-            guard let self, response == .OK, !panel.urls.isEmpty, panel.urls.count <= 50 else { return }
-            let files = panel.urls
-            Task { [weak self] in
-                guard let self else { return }
-                do {
-                    let pipeline = ImagePipeline(), asset = try await pipeline.prepare(.file(files[0]), budget: ImportBudget())
-                    let document = PhotoDocument(model: try PhotoDocumentModel(name: asset.name, canvas: asset.descriptor.size, ppi: asset.ppi), localization: localization)
-                    try document.place(asset, recordHistory: false)
-                    guard window.attachedSheet == nil, scanSheet == nil else { return }
-                    let sheet = try ScanController(document: document, pipeline: pipeline, localization: localization, batchFiles: files)
-                    scanSheet = sheet
-                    window.beginSheet(sheet.window!) { [weak self] _ in self?.scanSheet = nil }
-                } catch { showImportReport(localization.text("scan.error")) }
-            }
-        }
-    }
     @objc private func canvasSize(){showSize(canvas:true)}
     private func showSize(canvas:Bool) {
         guard let document=documents.active,!documents.isImporting,document.resolveSession(),let window=workspace?.window,sizeSheet==nil else{return}
@@ -333,7 +307,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         do { try document.startTransform(); workspace?.window?.makeFirstResponder(workspace?.workspaceView.canvas) } catch { NSSound.beep() }
     }
 
-    @objc private func editType(){guard let id=documents.active?.selectedLayerID else{return};workspace?.workspaceView.canvas.contentEditing.edit(id)}
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
         if menuItem.action == #selector(idPhoto) {
             guard let doc=documents.active,let layer=doc.selectedLayer,case .image=layer.content else{return false}
@@ -343,7 +316,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
             guard let document = documents.active, let layer = document.selectedLayer, case .image = layer.content else { return false }
             return !layer.isLocked && !document.isInteractionLocked && workspace?.window?.attachedSheet == nil
         }
-        if menuItem.action == #selector(scanBatch) { return !documents.isImporting && workspace?.window?.attachedSheet == nil }
         if documents.isClosing || workspace?.window?.attachedSheet != nil { return false }
         switch menuItem.action {
         case #selector(printDocument):
@@ -358,7 +330,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
             let manager = editingText ? NSApp.keyWindow?.firstResponder?.undoManager : documents.active?.undoManager
             menuItem.title = manager?.canRedo == true ? String(format: localization.text("action.redoNamed"), manager!.redoActionName) : localization.text("action.redo")
             return manager?.canRedo == true && !documents.isImporting
-        case #selector(editType):return documents.active?.selectedLayer?.content.isText==true && documents.active?.canEditSelection==true
         case #selector(imageSize),#selector(canvasSize),#selector(geometryAction(_:)):return documents.active != nil && !documents.isImporting
         case #selector(duplicateLayer): return !editingText && documents.active?.selectedLayer != nil && !documents.isImporting && (documents.active?.model.layers.count ?? 50) < 50
         case #selector(deleteLayer), #selector(transformLayer): return !editingText && documents.active?.canEditSelection == true
@@ -390,7 +361,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
             let entry = parent.addItem(withTitle: localization.text(key), action: action, keyEquivalent: shortcut)
             entry.keyEquivalentModifierMask = modifiers
             if owned { entry.target = self }
-            if action == nil { entry.isEnabled = false; entry.toolTip = localization.text("feature.unavailable") }
         }
         let app = submenu("ViePhoto")
         item(app, "menu.about", #selector(NSApplication.orderFrontStandardAboutPanel(_:)))
@@ -407,7 +377,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         item(file, "action.save", #selector(saveProject), "s", owned:true)
         item(file, "action.saveAs", #selector(saveProjectAs), "s", modifiers: [.command, .shift], owned:true)
         item(file, "action.export", #selector(exportImage), "s", modifiers: [.command, .shift, .option], owned:true)
-        item(file, "action.recovery", nil)
         file.addItem(.separator())
         item(file, "print.title", #selector(printDocument), "p", owned: true)
         file.addItem(.separator())
@@ -421,15 +390,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         item(edit, "action.selectAll", #selector(NSText.selectAll(_:)), "a")
         let image = submenu("menu.image")
         item(image,"image.size",#selector(imageSize),owned:true);item(image,"image.canvasSize",#selector(canvasSize),owned:true)
-        item(image,"idphoto.menu",#selector(idPhoto),owned:true);item(image,"scan.title",#selector(scanDocument),owned:true);item(image,"scan.batch",#selector(scanBatch),owned:true)
+        item(image,"idphoto.menu",#selector(idPhoto),owned:true);item(image,"scan.title",#selector(scanDocument),owned:true)
         for (tag,key) in ["image.rotate90","image.rotate180","image.rotate270","image.flipH","image.flipV"].enumerated() {
             item(image,key,#selector(geometryAction(_:)),owned:true);image.items.last?.tag=tag
         }
         let layer = submenu("menu.layer")
         item(layer, "layer.duplicate", #selector(duplicateLayer), "j", owned: true); item(layer, "layer.delete", #selector(deleteLayer), owned: true)
         item(layer, "layer.transform", #selector(transformLayer), "t", owned: true)
-        let type = submenu("menu.type")
-        item(type,"type.edit",#selector(editType)); for key in ["type.font", "type.size"] { item(type,key,#selector(editType)) }
         let view = submenu("menu.view")
         item(view, "view.fit", #selector(fitCanvas), "0", owned: true); item(view, "view.actual", #selector(actualPixels), "1", owned: true)
         item(view, "view.zoomIn", #selector(zoomIn), "+", owned: true); item(view, "view.zoomOut", #selector(zoomOut), "-", owned: true)

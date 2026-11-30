@@ -10,14 +10,6 @@ enum InterfaceAppearance: String, CaseIterable, Sendable {
 
 enum InitialZoom: String, CaseIterable, Sendable { case fit, actual }
 
-enum PreviewPreference: String, CaseIterable, Sendable {
-    case automatic, smooth
-    func samplingScale(backingScale: Double) -> Double {
-        let scale = backingScale.isFinite && backingScale > 0 ? backingScale : 1
-        return max(0.25, min(1, (self == .smooth ? 0.75 : 1) / scale))
-    }
-}
-
 struct PrintDefaults: Codable, Equatable, Sendable {
     var paper = 0
     var landscape = false
@@ -117,7 +109,6 @@ final class WorkspacePreferences {
     static let tooltipsKey = "tools.tooltips.v1"
     static let zoomKey = "workspace.initialZoom.v1"
     static let printKey = "print.defaults.v1"
-    static let previewKey = "canvas.previewPreference.v1"
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) { self.defaults = defaults }
@@ -131,10 +122,6 @@ final class WorkspacePreferences {
     var initialZoom: InitialZoom {
         get { InitialZoom(rawValue: defaults.string(forKey: Self.zoomKey) ?? "fit") ?? .fit }
         set { defaults.set(newValue.rawValue, forKey: Self.zoomKey) }
-    }
-    var previewPreference: PreviewPreference {
-        get { PreviewPreference(rawValue: defaults.string(forKey: Self.previewKey) ?? "automatic") ?? .automatic }
-        set { defaults.set(newValue.rawValue, forKey: Self.previewKey) }
     }
     var printDefaults: PrintDefaults {
         get { (defaults.data(forKey: Self.printKey).flatMap { try? JSONDecoder().decode(PrintDefaults.self, from: $0) } ?? PrintDefaults()).validated() }

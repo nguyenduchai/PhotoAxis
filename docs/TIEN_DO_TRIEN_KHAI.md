@@ -1,3 +1,15 @@
+# Gỡ tính năng ít dùng và cài build 31 — DONE local, 30/11/2026
+
+**ViePhoto 1.0.0 (31) đã build, kiểm thử, cài và mở tại `/Applications/ViePhoto.app`; chỉ còn một app.**
+
+- **Đã gỡ** theo duyệt của người dùng: A1 scan hàng loạt; A4 thiết lập đã lưu và sao chép/dán chỉnh ảnh; A5 lấy mẫu vùng xám; A6 menu Văn bản; A7 mục Khôi phục luôn mờ; A8 trang Hiệu năng; A9 nhận diện `.paxcase`; B6 bán kính và ngưỡng làm nét.
+- **Kiểm tra:** check.sh Core 27/27, App 261 = 251 PASS / 10 SKIP / 0 FAIL; benchmark 6/6; công cụ phát hành 18/18.
+- `releaseReady=false`; chưa push.
+
+[Báo cáo](bao-cao/GO_TINH_NANG_IT_DUNG_2026-11-30.md) · [Receipt](bao-cao/bang-chung/GO-TINH-NANG-20261130/local-install-receipt-build31.json).
+
+---
+
 # Đổi tên ViePhoto, trang chủ, rà bố cục và cài build 30 — DONE local, 19–20/11/2026
 
 **ViePhoto 1.0.0 (30) đã build, kiểm thử, cài và mở tại `/Applications/ViePhoto.app`; chỉ còn một app.**

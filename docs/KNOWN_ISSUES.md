@@ -1,3 +1,12 @@
+# Tồn đọng hiện tại — build 31, 30/11/2026
+
+- **Làm nét:** dự án cũ từng lưu bán kính hoặc ngưỡng làm nét khác mặc định vẫn mở được, nhưng nay làm nét với bán kính 1 px và ngưỡng 0, nên kết quả có thể khác một chút so với lúc lưu.
+- **Cài đặt cũ không còn dùng:** các khóa `adjustment.presets.v1`, `adjustment.copy.v1` và `canvas.previewPreference.v1` có thể còn trong cài đặt máy nhưng app không đọc nữa.
+- **Tệp `.paxcase` cũ:** nay chỉ là thư mục thường; dự án bên trong mở và lưu như tệp bình thường, không còn bị chặn ghi.
+- Các mục của build 30 bên dưới vẫn còn hiệu lực.
+
+---
+
 # Tồn đọng hiện tại — build 30 (ViePhoto), 20/11/2026
 
 - **Kho từ xa** vẫn tên `nguyenduchai/PhotoAxis`; liên kết GitHub và website giữ tên cũ cho tới khi đổi tên kho.

@@ -62,7 +62,11 @@ final class EssentialToolsTests:XCTestCase {
         var (m,id)=try model();let neutral=ImageAdjustments()
         XCTAssertFalse(neutral.hasEssential);XCTAssertTrue(neutral.isNeutral)
         let old=try JSONDecoder().decode(ImageAdjustments.self,from:Data("{}".utf8));XCTAssertEqual(old,neutral)
-        for field in [ImageAdjustmentField.temperature,.tint,.sharpenAmount,.sharpenRadius,.sharpenThreshold] {
+        // Files written before build 31 may carry sharpen radius/threshold: still open, keys ignored.
+        var legacy=try JSONDecoder().decode(ImageAdjustments.self,from:Data(#"{"sharpenAmount":40,"sharpenRadius":3,"sharpenThreshold":5}"#.utf8))
+        XCTAssertEqual(legacy.sharpenAmount,40);legacy.sharpenAmount=0;XCTAssertEqual(legacy,neutral)
+        XCTAssertFalse(String(decoding:try JSONEncoder().encode(neutral),as:UTF8.self).contains("sharpenRadius"))
+        for field in [ImageAdjustmentField.temperature,.tint,.sharpenAmount] {
             for invalid in [Double.nan,.infinity,field.range.upperBound+1,field.range.lowerBound-1] {
                 var a=neutral;a[field]=invalid;let before=m;XCTAssertThrowsError(try m.setAdjustments(id,a));XCTAssertEqual(m,before)
             }

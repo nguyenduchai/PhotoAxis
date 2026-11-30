@@ -3,7 +3,7 @@ import Vision
 import CoreGraphics
 import ViePhotoCore
 
-enum ScanError: Error, Equatable { case noPage, noTextAngle, invalidOptions, tooManyFiles }
+enum ScanError: Error, Equatable { case noPage, noTextAngle, invalidOptions }
 
 struct ScanRecipe: Sendable {
     var settings = ScanSettings()
@@ -25,24 +25,6 @@ struct ScanRecipe: Sendable {
 
 actor ScanDetector {
     struct Page: Sendable { let quad: PerspectiveQuad; let confidence: Float }
-    struct Analysis: Sendable {
-        let recipe: ScanRecipe
-        let pageConfidence: Float?
-        let warnings: [String]
-    }
-    func analyze(_ recipe: ScanRecipe, image: CGImage, canvas: CanvasSize, autoPage: Bool, autoDeskew: Bool) throws -> Analysis {
-        var result = recipe; result.quad = nil
-        var confidence: Float?, warnings: [String] = []
-        if autoPage {
-            do { let page = try page(in:image,canvas:canvas); result.quad = page.quad; confidence = page.confidence }
-            catch ScanError.noPage { warnings.append("page-not-detected") }
-        }
-        if autoDeskew, result.quad == nil, abs(result.degrees) < 0.001 {
-            do { result.degrees = try deskew(in:image) }
-            catch ScanError.noTextAngle { warnings.append("text-angle-not-detected") }
-        }
-        return Analysis(recipe:result,pageConfidence:confidence,warnings:warnings)
-    }
     func page(in image: CGImage, canvas: CanvasSize) throws -> Page {
         let request = VNDetectRectanglesRequest()
         request.revision = VNDetectRectanglesRequestRevision1

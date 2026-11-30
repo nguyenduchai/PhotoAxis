@@ -114,7 +114,7 @@ import ViePhotoCore
     func testMaskAdjustmentsProjectRecoveryExportPNGJPEGAndPrint() async throws {
         let (d,p)=try await fixture(),root=try helper.root(),sourceBytes=d.assets.mapValues(\.data)
         try d.createMask();d.brushSettings.diameter=60;d.brushSettings.hardness=1;try d.startPaint(at:.init(x:100,y:100));d.finishPaint()
-        var a=ImageAdjustments();a.curve=[0,0.28,0.55,0.8,1];a.temperature=20;a.tint = -15;a.sharpenAmount=50;a.sharpenRadius=1.2;a.sharpenThreshold=4
+        var a=ImageAdjustments();a.curve=[0,0.28,0.55,0.8,1];a.temperature=20;a.tint = -15;a.sharpenAmount=50
         try d.applyAdjustments(a);let snapshot=d.snapshot(),url=root.appendingPathComponent("essential.paxis")
         try await ProjectStore(pipeline:p).save(snapshot,to:url);let opened=try await ProjectStore(pipeline:p).open(url)
         XCTAssertEqual(opened.model,d.model);XCTAssertEqual(opened.assets.mapValues(\.data),sourceBytes)
@@ -143,16 +143,6 @@ import ViePhotoCore
         try d.perform(.lock) { try $0.setLock(id,true) };d.showsBeforeAdjustments=true
         let lockedBefore=try await p.renderDocument(model:d.presentedModel,assets:d.assets);XCTAssertEqual(bytes(lockedBefore),bytes(plain))
     }
-    func testNeutralWhiteBalanceRejectsClippedSampleAndMakesKnownCastNeutral() async throws {
-        let (d,_)=try await fixture()
-        try d.applyNeutralSample(.init(red:0.6,green:0.5,blue:0.4))
-        let c=CIImage(color:CIColor(red:0.6,green:0.5,blue:0.4)).cropped(to:CGRect(x:0,y:0,width:4,height:4))
-        let result=try AdjustmentFilters.apply(d.selectedLayer!.adjustments,to:c)
-        let cg=try XCTUnwrap(CIContext().createCGImage(result,from:result.extent,format:.RGBA8,colorSpace:CGColorSpace(name:CGColorSpace.extendedLinearSRGB)))
-        let pixel=try helper.pixel(cg,1,1);XCTAssertEqual(pixel[0],pixel[1],accuracy:0.01);XCTAssertEqual(pixel[1],pixel[2],accuracy:0.01)
-        for color in [RGBAColor.white,.black,.clear] { XCTAssertThrowsError(try d.applyNeutralSample(color)) }
-        XCTAssertEqual(d.history.entries.count,1)
-    }
     func testCurvesWhiteBalanceSharpenPreserveAlphaAndDisableMatchesOriginal() async throws {
         let (d,p)=try await helper.fixture("alpha-edges.png")
         let before=try await p.renderDocument(model:d.model,assets:d.assets)
@@ -160,7 +150,7 @@ import ViePhotoCore
             var a=ImageAdjustments()
             if mode == 0 { a.curve=[0,0.4,0.6,0.8,1] }
             if mode == 1 { a.temperature=70;a.tint = -40 }
-            if mode == 2 { a.sharpenAmount=150;a.sharpenRadius=3;a.sharpenThreshold=5 }
+            if mode == 2 { a.sharpenAmount=150 }
             try d.applyAdjustments(a);let after=try await p.renderDocument(model:d.model,assets:d.assets)
             for y in stride(from:10,to:470,by:31) { for x in stride(from:10,to:630,by:37) { XCTAssertEqual(try helper.pixel(before,x,y)[3],try helper.pixel(after,x,y)[3],accuracy:1.0/255) } }
             let (effect,p2)=try await helper.fixture("grid-corners.png")
@@ -229,7 +219,7 @@ import ViePhotoCore
             try d.createMask();let controls=host.workspaceView.sidebar.adjustmentControls;controls.refresh(d,pipeline:p)
             for width in [260.0,300,420] {
                 var layout=prefs.layout;layout.panelWidth=width;prefs.layout=layout;host.reloadLayout();controls.layoutSubtreeIfNeeded()
-                for view in [controls.curve,controls.curvePreset,controls.maskActions,controls.editMask,controls.neutral,controls.before] { XCTAssertGreaterThan(view.frame.width,80);XCTAssertTrue(view.superview!.bounds.contains(view.frame)) }
+                for view in [controls.curve,controls.curvePreset,controls.maskActions,controls.editMask,controls.before] { XCTAssertGreaterThan(view.frame.width,80);XCTAssertTrue(view.superview!.bounds.contains(view.frame)) }
             }
             controls.before.performClick(nil);XCTAssertTrue(d.showsBeforeAdjustments);controls.before.performClick(nil);XCTAssertFalse(d.showsBeforeAdjustments)
             XCTAssertEqual(d.model.layers.count,1);XCTAssertEqual(d.history.entries.count,1)

@@ -2,7 +2,6 @@ import AppKit
 import XCTest
 import ImageIO
 import UniformTypeIdentifiers
-import PDFKit
 import ViePhotoCore
 @testable import ViePhoto
 
@@ -164,21 +163,13 @@ import ViePhotoCore
             XCTAssertEqual(document.model,applied)
         }
     }
-    func testNativeBatchOrderAndInvalidSizeCannotApply() async throws {
-        let document = try await fixture("batch-preview.png",image())
-        let files = [evidence.appendingPathComponent("First.png"),evidence.appendingPathComponent("Second.png")]
-        let sheet = try ScanController(document:document,pipeline:pipeline,localization:L10n(choice:.vietnamese),batchFiles:files)
+    func testInvalidCustomSizeCannotApplyAndForeignTextEditsKeepPreview() async throws {
+        let document = try await fixture("custom-size.png",image())
+        let sheet = try ScanController(document:document,pipeline:pipeline,localization:L10n(choice:.vietnamese))
         sheet.showWindow(nil); defer { sheet.cancel(); sheet.close() }
         try await waitForPreview(sheet)
         XCTAssertEqual(sheet.width.accessibilityLabel(),L10n(choice:.vietnamese).text("document.width"))
-        XCTAssertEqual(sheet.numberOfRows(in:sheet.pageList),2)
-        sheet.pageList.selectRowIndexes(IndexSet(integer:0),byExtendingSelection:false); sheet.movePageDown()
-        let first = sheet.tableView(sheet.pageList,viewFor:nil,row:0) as? NSTextField
-        XCTAssertEqual(first?.stringValue,"1. Second.png")
-        sheet.movePageUp()
-        let restored = sheet.tableView(sheet.pageList,viewFor:nil,row:0) as? NSTextField
-        XCTAssertEqual(restored?.stringValue,"1. First.png")
-        // A folder picker's text notification must not invalidate a ready scan recipe.
+        // A text field in another window must not invalidate a ready scan recipe.
         NotificationCenter.default.post(name:NSControl.textDidChangeNotification,object:NSTextField())
         XCTAssertTrue(sheet.applyButton.isEnabled)
         sheet.paperSize.selectItem(at:4); sheet.width.stringValue = "8001"; sheet.changed(); sheet.preview()
@@ -186,38 +177,5 @@ import ViePhotoCore
         XCTAssertNil(document.model.layers[0].scan)
         sheet.width.stringValue = "600"; sheet.height.stringValue = "800"; sheet.changed(); sheet.preview()
         try await waitForPreview(sheet); XCTAssertTrue(sheet.applyButton.isEnabled)
-    }
-    func testBatchOutputsPageOrderHashesPDFAndRollback() async throws {
-        try FileManager.default.createDirectory(at:evidence,withIntermediateDirectories:true)
-        let parent = evidence.appendingPathComponent("batch-"+UUID().uuidString); try FileManager.default.createDirectory(at:parent,withIntermediateDirectories:false)
-        let input = evidence.appendingPathComponent("batch-source.png"); try write(image(),input)
-        let original = try Data(contentsOf:input), store = ScanBatchStore()
-        var recipe = ScanRecipe(); recipe.settings.mode = .gray; recipe.size = try CanvasSize(width:300,height:400); recipe.ppi = 100
-        let result = try await store.run([input,input],recipe:recipe,autoPage:false,autoDeskew:false,parent:parent)
-        let pdf = try XCTUnwrap(PDFDocument(url:result.appendingPathComponent("pages.pdf")))
-        XCTAssertEqual(pdf.pageCount,2); XCTAssertEqual(pdf.page(at:0)!.bounds(for:.mediaBox).width,216,accuracy:0.01)
-        let receipt = try XCTUnwrap(JSONSerialization.jsonObject(with:Data(contentsOf:result.appendingPathComponent("manifest.json"))) as? [String:Any])
-        XCTAssertEqual(receipt["applicationBuild"] as? String,Bundle.main.infoDictionary?["CFBundleVersion"] as? String)
-        XCTAssertNotNil(receipt["operatingSystem"] as? String)
-        XCTAssertEqual((receipt["targetCanvas"] as? [String:Int])?["width"],300)
-        let pages = try XCTUnwrap(receipt["pages"] as? [[String:Any]]); XCTAssertEqual(pages.count,2)
-        for n in 1...2 {
-            let number = String(format:"%04d",n), png = result.appendingPathComponent("pages/"+number+".png"), project = result.appendingPathComponent("projects/"+number+".viephoto")
-            let source = try XCTUnwrap(CGImageSourceCreateWithURL(png as CFURL,nil)), props = try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(source,0,nil) as? [CFString:Any])
-            XCTAssertEqual(props[kCGImagePropertyPixelWidth] as? Int,300); XCTAssertEqual(props[kCGImagePropertyPixelHeight] as? Int,400)
-            XCTAssertEqual(props[kCGImagePropertyDPIWidth] as? Double,100); XCTAssertNil(props[kCGImagePropertyGPSDictionary])
-            let loaded = try await ProjectStore(pipeline:pipeline).open(project)
-            XCTAssertEqual(loaded.assets.values.first?.data,original)
-            XCTAssertEqual(pages[n-1]["pngSHA256"] as? String,ImagePipeline.digest(try Data(contentsOf:png)))
-        }
-        XCTAssertEqual(try Data(contentsOf:input),original)
-        let invalid = parent.appendingPathComponent("invalid.txt"); try Data("invalid".utf8).write(to:invalid)
-        let names = Set(try FileManager.default.contentsOfDirectory(atPath:parent.path))
-        do { _ = try await store.run([input,invalid],recipe:recipe,autoPage:false,autoDeskew:false,parent:parent); XCTFail("Must rollback failed batch") } catch {}
-        XCTAssertEqual(Set(try FileManager.default.contentsOfDirectory(atPath:parent.path)),names)
-        let task = Task { try await store.run([input],recipe:recipe,autoPage:false,autoDeskew:false,parent:parent) { _,_,_ in try? await Task.sleep(for:.seconds(5)) } }
-        try await Task.sleep(for:.milliseconds(100)); task.cancel()
-        do { _ = try await task.value; XCTFail("Must cancel") } catch is CancellationError {}
-        XCTAssertEqual(Set(try FileManager.default.contentsOfDirectory(atPath:parent.path)),names)
     }
 }

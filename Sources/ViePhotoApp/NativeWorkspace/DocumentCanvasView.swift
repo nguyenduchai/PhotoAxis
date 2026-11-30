@@ -154,8 +154,11 @@ final class WelcomeCanvasView: SurfaceView {
         let appearance: CanvasAppearance
     }
     var showsBrushOutline = true { didSet { updatePaintCursorVisibility() } }
-    var previewPreference: PreviewPreference = .automatic {
-        didSet { if previewPreference != oldValue { requestRender(interactive: document?.hasSession == true) } }
+    /// Interactive frames render at most one device pixel per point (full detail on 1× screens,
+    /// half density on Retina); the settled frame always renders at full resolution.
+    static func interactiveSamplingScale(backingScale: Double) -> Double {
+        let scale = backingScale.isFinite && backingScale > 0 ? backingScale : 1
+        return max(0.25, min(1, 1 / scale))
     }
     private func updatePaintCursorVisibility() {
         paintCursor.isHidden = !showsBrushOutline || spaceHeld || (document.map { !$0.activeTool.isPaint } ?? true)
@@ -377,7 +380,7 @@ final class WelcomeCanvasView: SurfaceView {
         let handles = document.canEditSelection && (document.toolSession?.command == .transform || (document.activeTool == .move && document.showTransformControls))
         // At Retina scale, continuous interaction evaluates one pixel per point.
         // Geometry/overlays stay in the original viewport; only sampling changes.
-        let samplingScale = interactive ? previewPreference.samplingScale(backingScale: viewport.backingScale) : 1
+        let samplingScale = interactive ? Self.interactiveSamplingScale(backingScale: viewport.backingScale) : 1
         let key = RenderKey(model:model,viewport:viewport,selectedID:selectedID,handles:handles,samplingScale:samplingScale,lightweightClip:interactive,appearance:resolvedAppearance)
         guard requestedKey != key else { return }
         requestedKey = key; settleTask?.cancel()
@@ -499,7 +502,6 @@ final class WelcomeCanvasView: SurfaceView {
         zoom(to: document.viewport.zoom * (1 + event.magnification), anchor: convert(event.locationInWindow, from: nil))
     }
     override func keyDown(with event: NSEvent) {
-        if event.keyCode == 53,document?.neutralSampleArmed == true { document?.neutralSampleArmed=false;document?.changed?();return }
         if document?.activeTool == .polygonSelection,[36,76].contains(event.keyCode) { selecting.closePolygon();return }
         if event.charactersIgnoringModifiers?.lowercased() == "l",!event.modifierFlags.contains(.command) { selectTool(.polygonSelection);return }
         if event.modifierFlags.contains(.command), event.charactersIgnoringModifiers?.lowercased() == "d" { selecting.cancel();document?.pixelSelection = nil;document?.polygonDraft=[]; document?.changed?(); return }

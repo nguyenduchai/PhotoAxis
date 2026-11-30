@@ -284,7 +284,7 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
     @objc private func saveOCR() {
         guard !ocrText.string.isEmpty, let url = destination("OCR.txt", type: .plainText) else { return }
         let text = ocrText.string
-        Task { do { try coordinator.protectDestination?(url); try await ImageFiles.write(Data(text.utf8), to: url); ocrPanel.status.stringValue = localization.text("utility.exported") } catch { failure(error, panel: ocrPanel) } }
+        Task { do { try await ImageFiles.write(Data(text.utf8), to: url); ocrPanel.status.stringValue = localization.text("utility.exported") } catch { failure(error, panel: ocrPanel) } }
     }
     private func prepareCapture(privacy: Bool) {
         guard canUseImage, let document = coordinator.active else { return }
@@ -615,7 +615,6 @@ final class DocumentUtilitiesController: NSObject, NSTableViewDataSource, NSTabl
         sheetTask = Task { [weak self] in
             guard let self else { return }; defer { sheetBusy = false; sheetTask = nil; updateControls() }
             do {
-                try coordinator.protectDestination?(url)
                 let task = Task.detached(priority: .userInitiated) {
                     if png {
                         let image = try PhotoSheetEngine.page(entries: entries, settings: settings, index: page, dpi: 300, language: language)
