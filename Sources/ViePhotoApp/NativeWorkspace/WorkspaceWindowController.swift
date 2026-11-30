@@ -194,8 +194,10 @@ final class WorkspaceView: SurfaceView {
         updatePresentationPreferences()
         returnToEditor.target = self; returnToEditor.action = #selector(dismissPresentation)
         returnToEditor.setAccessibilityIdentifier("workspace.returnEditor")
+        returnToEditor.bezelStyle = .rounded; fitButton.bezelStyle = .rounded
+        #if compiler(>=6.2)
         if #available(macOS 26.0, *) { returnToEditor.bezelStyle = .glass; fitButton.bezelStyle = .glass }
-        else { returnToEditor.bezelStyle = .rounded; fitButton.bezelStyle = .rounded }
+        #endif
         presentationHost.addSubview(returnToEditor)
         zoomLabel.target = self; zoomLabel.action = #selector(changeZoom)
         zoomOutButton.target = self; zoomOutButton.action = #selector(zoomOut)

@@ -16,19 +16,27 @@ import AppKit
     var tint: NSColor? { didSet { applyShape() } }
     private let effect: NSView
 
+    // System glass needs the macOS 26 SDK (Swift 6.2, Xcode 26+). Older toolchains (CI on
+    // Xcode 16) build the blur fallback only.
     static var usesSystemGlass: Bool {
+        #if compiler(>=6.2)
         if #available(macOS 26.0, *) { return true }
+        #endif
         return false
     }
 
     init(cornerRadius: CGFloat, identifier: String? = nil) {
         self.cornerRadius = cornerRadius
+        var system: NSView?
+        #if compiler(>=6.2)
         if #available(macOS 26.0, *) {
             let glass = NSGlassEffectView()
             glass.style = .regular
             glass.contentView = content
-            effect = glass
-        } else {
+            system = glass
+        }
+        #endif
+        if let system { effect = system } else {
             let blur = NSVisualEffectView()
             blur.material = .popover; blur.blendingMode = .withinWindow; blur.state = .active
             blur.wantsLayer = true
@@ -56,11 +64,13 @@ import AppKit
         applyShape()
     }
     private func applyShape() {
+        #if compiler(>=6.2)
         if #available(macOS 26.0, *), let glass = effect as? NSGlassEffectView {
             glass.cornerRadius = cornerRadius
             glass.tintColor = tint
             return
         }
+        #endif
         content.wantsLayer = true
         effectiveAppearance.performAsCurrentDrawingAppearance {
             content.layer?.backgroundColor = tint?.withAlphaComponent(0.28).cgColor
