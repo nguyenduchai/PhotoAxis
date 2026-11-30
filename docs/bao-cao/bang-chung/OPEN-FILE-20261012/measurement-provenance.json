@@ -1,0 +1,15 @@
+{
+  "baselineApplicationSource": "37bbe5a",
+  "baselineBuild": "22",
+  "optimizedApplicationSource": "e958c03",
+  "initialOptimizationSource": "7d97bdd",
+  "optimizedBuild": "23",
+  "measurementHarness": "Tests/PhotoAxisAppTests/OpenFileBenchmarkTests.swift",
+  "measurementHarnessSHA256": "566243b4c661bafcbad856619f0597235fa97a6eb5979d03c2148ce47aa8433f",
+  "fixtureLocation": "$BUILD_ROOT/open-file-20261012/measurements",
+  "fixtureHashesMatch": true,
+  "samplesPerPath": 5,
+  "initialFixtureDiagnostic": "First setup exceeded32768points per layer; fixed to four valid layers totaling131072points without changing limits. Not a valid baseline or product regression.",
+  "cacheRegressionDiagnostic": "One new provenance case failed with2assertions on7d97bdd. Fixed verified-cache markers and project/import reuse guard; case passed in final full Debug e958c03.",
+  "comparisonScope": "Warm filesystem/GPU worker open through completed bitmap, validated project reader, repeated import with bounded decoded cache, tab-ready callback count. No cold-disk/desktop-presentation timing."
+}

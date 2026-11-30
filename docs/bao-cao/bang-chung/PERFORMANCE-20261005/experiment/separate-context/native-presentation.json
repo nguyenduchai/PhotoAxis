@@ -1,0 +1,35 @@
+{
+  "activeWindowFPS" : [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "activeWindows" : [
+    [
+      69582.468229083344,
+      69582.981514541665
+    ],
+    [
+      69583.166865375009,
+      69583.678048791669
+    ],
+    [
+      69583.864165666673,
+      69584.381705874999
+    ],
+    [
+      69584.572683083345,
+      69585.098325583342
+    ],
+    [
+      69585.290373416676,
+      69585.79814775
+    ]
+  ],
+  "count" : 0,
+  "gpuPreviewEnabled" : true,
+  "presentationAvailable" : false,
+  "scope" : "Native MTKView drawable presentation from synthetic pan requests; NOT physical mouse latency or M1\/16GB qualification"
+}

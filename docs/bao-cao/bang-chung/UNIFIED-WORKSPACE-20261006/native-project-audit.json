@@ -1,0 +1,15 @@
+{
+  "project": "$BUILD_ROOT/UnifiedWorkspaceQA/Outputs/unified-workspace.paxis",
+  "sourceFixture": "$BUILD_ROOT/BasicToolsQA/Outputs/native-tools.paxis",
+  "sha256": "7fb9970eea4cd7cc4982268f4a2abfe4dc7e45a7ad995226680c9d07bb682752",
+  "schemaVersion": 5,
+  "zipCRC": "PASS",
+  "unchangedProjectBytes": true,
+  "unchangedModel": true,
+  "unchangedEmbeddedAssetBytes": true,
+  "assetSHA256": {
+    "assets/95191611cce1572bf63b2dbc3743c65a5ef29a3de3662f9f3372b4df1e45501d": "95191611cce1572bf63b2dbc3743c65a5ef29a3de3662f9f3372b4df1e45501d"
+  },
+  "layers": 2,
+  "scope": "Synthetic project opened in VI and EN. VI duplicate layer then Undo restored Saved; no save required. Input .paxis and original fixture bytes remain identical."
+}

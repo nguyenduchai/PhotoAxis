@@ -13,7 +13,7 @@ def sha(path):
     return h.hexdigest()
 
 def validate_public_manifest(manifest,plan):
-    if manifest.get('status')!='SIGNED_NOTARIZED_PENDING_INSTALL_TEST' or manifest.get('artifact')!='PhotoAxis-1.0.0-arm64.dmg': raise dist.GateError('Only the final Developer ID/notarized public DMG is eligible; local unsigned artifacts are blocked')
+    if manifest.get('status')!='SIGNED_NOTARIZED_PENDING_INSTALL_TEST' or manifest.get('artifact')!='ViePhoto-1.0.0-arm64.dmg': raise dist.GateError('Only the final Developer ID/notarized public DMG is eligible; local unsigned artifacts are blocked')
     version,build=dist.version_build()
     if manifest.get('version')!=version or manifest.get('build')!=build or manifest.get('architecture')!='arm64' or manifest.get('minimumOS')!='14.0': raise dist.GateError('Distribution version/build/architecture/minOS mismatch')
     if manifest.get('sourceDirty') is not False: raise dist.GateError('Distribution was not built from a clean source checkout')
@@ -60,7 +60,7 @@ def preflight(config_path,plan_path,ledger_path):
             if values:
                 for key in ['teamID','developerIDIdentity','appBundleID']:
                     if manifest.get(key)!=values[key]:raise dist.GateError('Distribution/config identity mismatch: '+key)
-                app=file.parent/'PhotoAxis.app'
+                app=file.parent/'ViePhoto.app'
                 if dist.tree_hash(app)!=manifest.get('appTreeSHA256'):raise dist.GateError('App tree differs from the final distribution manifest')
                 log=dist.BUILD/'P15-preflight-signature.log';dist.BUILD.mkdir(parents=True,exist_ok=True)
                 dist.verify_signed(app,values,log)
@@ -72,7 +72,7 @@ def preflight(config_path,plan_path,ledger_path):
     if website.get('publicReady') is not True:errors.append('R09: website is still a preview with disabled download')
     if values and not errors:
         prefix='https://github.com/'+values['distributionRepository']+'/releases/'
-        expected=prefix+'download/v1.0.0/PhotoAxis-1.0.0-arm64.dmg'
+        expected=prefix+'download/v1.0.0/ViePhoto-1.0.0-arm64.dmg'
         if website.get('artifactURL')!=expected or website.get('sha256')!=plan.get('artifactSHA256'):errors.append('R09: versioned asset URL/checksum mismatch')
         if website.get('releaseURL')!=prefix+'tag/v1.0.0' or website.get('checksumURL')!=prefix+'download/v1.0.0/SHA256SUMS.txt':errors.append('R09: release/checksum URL mismatch')
     return {'status':'READY_FOR_TARGET_PERMISSION_AND_CI_CHECK' if not errors else 'BLOCKED_EXTERNAL','publicReady':not errors,'mutationPerformed':False,'results':results,'blockingReasons':errors,'scope':'read-only local release gates; GitHub permissions/CI/tag/draft/publish and HTTPS/native postcheck remain separate actual operations'}
@@ -85,7 +85,7 @@ class HTTPSOnlyRedirect(urllib.request.HTTPRedirectHandler):
 def anonymous_download(url,destination,expected_sha=None,max_bytes=1024*1024*1024):
     if urllib.parse.urlsplit(url).scheme!='https':raise dist.GateError('Public checks require HTTPS')
     opener=urllib.request.build_opener(HTTPSOnlyRedirect())
-    request=urllib.request.Request(url,headers={'User-Agent':'PhotoAxis-Release-Verification/1.0'})
+    request=urllib.request.Request(url,headers={'User-Agent':'ViePhoto-Release-Verification/1.0'})
     with opener.open(request,timeout=30) as response:
         if response.status!=200 or urllib.parse.urlsplit(response.url).scheme!='https':raise dist.GateError('Anonymous HTTPS request did not return 200')
         declared=response.headers.get('Content-Length')
@@ -117,12 +117,12 @@ def postcheck(config_path,plan_path,ledger_path):
     for link in [status['artifactURL'],status['releaseURL'],status['checksumURL']]:
         if link not in vi:raise dist.GateError('Public website does not contain the planned versioned release links')
     sums=anonymous_download(status['checksumURL'],out/'SHA256SUMS.txt',max_bytes=65536)
-    required=plan['artifactSHA256']+'  PhotoAxis-1.0.0-arm64.dmg'
+    required=plan['artifactSHA256']+'  ViePhoto-1.0.0-arm64.dmg'
     if required not in (out/'SHA256SUMS.txt').read_text().splitlines():raise dist.GateError('Public checksum file disagrees with manifest')
-    asset=anonymous_download(status['artifactURL'],out/'PhotoAxis-1.0.0-arm64.dmg',plan['artifactSHA256'])
-    dmg=out/'PhotoAxis-1.0.0-arm64.dmg'
+    asset=anonymous_download(status['artifactURL'],out/'ViePhoto-1.0.0-arm64.dmg',plan['artifactSHA256'])
+    dmg=out/'ViePhoto-1.0.0-arm64.dmg'
     dist.run(['codesign','--verify','--strict',dmg],log);dist.run(['xcrun','stapler','validate',dmg],log);dist.run(['spctl','--assess','--type','open','--context','context:primary-signature','--verbose=4',dmg],log)
-    original=Path(plan['distributionManifest']).parent/'PhotoAxis.app'
+    original=Path(plan['distributionManifest']).parent/'ViePhoto.app'
     app_tree=dist.inspect_dmg(dmg,original,log,source_commit=plan['sourceCommit'])
     result={'status':'PUBLIC_HTTP_HASH_SIGNATURE_PAYLOAD_PASS_NATIVE_INSTALL_PENDING','website':site,'checksum':sums,'asset':asset,'appTreeSHA256':app_tree,'sourceCommit':plan['sourceCommit'],'distributionTargetCommit':plan['distributionTargetCommit'],'websiteCommit':plan['websiteCommit'],'nativeInstallFromDownloadedAssetVerified':False,'offlineWorkflowFromDownloadedAssetVerified':False,'scope':'downloaded public bytes verified; no app execution or quarantine change, browser installation/native workflow and remote tag/CI still required'}
     (out/'postcheck.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({'artifactDirectory':str(out),'result':result},indent=2))

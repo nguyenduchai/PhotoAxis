@@ -1,0 +1,108 @@
+Window: "Personal ID photo — PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường Personal ID photo — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên Description: Quick Export, ID: export.quick
+	2 text Hand
+	3 nút Fit on Screen
+	4 nút 100%
+	5 text Drag or scroll to pan the canvas
+	6 nút (disabled) Cancel, Help: No editing session to apply or cancel., ID: options.cancel
+	7 nút (disabled) Apply, Help: No editing session to apply or cancel., ID: options.apply
+	8 nút Description: Switch Tools between one and two columns, ID: tools.columns
+	9 nút Description: Move (V), ID: tool.move
+	10 nút Description: Selection, Help: Drag to select · Shift: equal sides · ⌘D: deselect, ID: tool.marqueeRectangle
+	11 nút Description: Crop Tools, Help: Crop (C). Drag corners/edges or move the crop; Return applies, Escape cancels., ID: tool.crop
+	12 nút Description: Brush (B), ID: tool.brush
+	13 nút Description: Eraser (E), ID: tool.eraser
+	14 nút Description: Clone Stamp (S), ID: tool.cloneStamp
+	15 nút Description: Eyedropper (I), ID: tool.eyedropper
+	16 nút Description: Type (T), ID: tool.type
+	17 nút Description: Shape Tools, Help: Drag to draw; Shift constrains. Edit Fill/Stroke in Properties. Return applies., ID: tool.rectangle
+	18 nút Description: Hand (H), ID: tool.hand
+	19 nút Description: Zoom (Z), ID: tool.zoom
+	20 bảng màu Description: Background Color, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	21 bảng màu Description: Foreground Color, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	22 nút chuyển đổi nasa-S69-31741.jpg, Value: off
+	23 nút Close tab
+	24 nút chuyển đổi Personal ID photo, Value: on
+	25 nút Close tab
+	26 trường văn bản (settable) Description: Zoom, Value: 170,38 %
+	27 text Value: 472 × 709 px · 300,00 PPI · Saved sRGB px, ID: workspace.taskStatus
+	28 bảng màu Description: Foreground Color, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	29 bảng màu Description: Background Color, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	30 trường văn bản (settable) Description: HEX, Value: #000000
+	31 trường văn bản (settable) Description: Alpha %, Value: 100
+	32 trường văn bản (settable) Description: Red, Value: 0
+	33 trường văn bản (settable) Description: Green, Value: 0
+	34 trường văn bản (settable) Description: Blue, Value: 0
+	35 nút Description: Recent color #000000, Help: #000000
+	36 text Foreground Color Background Color HEX Alpha % R G B
+	37 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+		38 hộp kiểm Image Adjustments, Value: 1, ID: adjustment.enabled, Help: Exposure −4…+4 EV; color −100…+100%; Levels 0–255, gamma 0.1–10, black below white. Return commits, Escape cancels; toggle to compare.
+		39 nút Reset, Description: Reset Image Adjustments, ID: adjustment.reset, Help: Exposure −4…+4 EV; color −100…+100%; Levels 0–255, gamma 0.1–10, black below white. Return commits, Escape cancels; toggle to compare.
+		40 text Exposure −4…+4 EV; color −100…+100%; Levels 0–255, gamma 0.1–10, black below white. Return commits, Escape cancels; toggle to compare. Source brightness histogram · sample ≤512px
+		41 nút bật lên Description: Saved presets…, ID: adjustment.presets
+		42 nút Copy adjustments, ID: adjustment.copy
+		43 nút (disabled) Paste adjustments, ID: adjustment.paste
+		44 text Exposure
+		45 trường văn bản (settable) Description: Exposure, Value: 0, ID: adjustment.exposure
+		46 thanh trượt (settable, float) Description: Exposure, Value: 0, ID: adjustment.exposure.slider, Help: Exposure −4…+4 EV; color −100…+100%; Levels 0–255, gamma 0.1–10, black below white. Return commits, Escape cancels; toggle to compare.
+			47 chỉ báo giá trị (settable, float) 0
+		48 text EV Brightness
+		49 trường văn bản (settable) Description: Brightness, Value: 0, ID: adjustment.brightness
+		50 thanh trượt (settable, float) Description: Brightness, Value: 0, ID: adjustment.brightness.slider, Help: Exposure −4…+4 EV; color −100…+100%; Levels 0–255, gamma 0.1–10, black below white. Return commits, Escape cancels; toggle to compare.
+			51 chỉ báo giá trị (settable, float) 0
+		52 text % Contrast
+		53 trường văn bản (settable) Description: Contrast, Value: 0, ID: adjustment.contrast
+		54 thanh trượt (settable, float) Description: Contrast, Value: 0, ID: adjustment.contrast.slider, Help: Exposure −4…+4 EV; color −100…+100%; Levels 0–255, gamma 0.1–10, black below white. Return commits, Escape cancels; toggle to compare.
+			55 chỉ báo giá trị (settable, float) 0
+		56 text % Saturation
+		57 trường văn bản (settable) Description: Saturation, Value: 0, ID: adjustment.saturation
+		58 thanh trượt (settable, float) Description: Saturation, Value: 0, ID: adjustment.saturation.slider, Help: Exposure −4…+4 EV; color −100…+100%; Levels 0–255, gamma 0.1–10, black below white. Return commits, Escape cancels; toggle to compare.
+			59 chỉ báo giá trị (settable, float) 0
+		60 text % Black point
+		61 trường văn bản (settable) Description: Black point, Value: 0, ID: adjustment.blackPoint
+		62 thanh trượt (settable, float) Description: Black point, Value: 0, ID: adjustment.blackPoint.slider, Help: Exposure −4…+4 EV; color −100…+100%; Levels 0–255, gamma 0.1–10, black below white. Return commits, Escape cancels; toggle to compare.
+			63 chỉ báo giá trị (settable, float) 0
+		64 text Midtone gamma
+		65 trường văn bản (settable) Description: Midtone gamma, Value: 1, ID: adjustment.gamma
+		66 thanh trượt (settable, float) Description: Midtone gamma, Value: 1, ID: adjustment.gamma.slider, Help: Exposure −4…+4 EV; color −100…+100%; Levels 0–255, gamma 0.1–10, black below white. Return commits, Escape cancels; toggle to compare.
+			67 chỉ báo giá trị (settable, float) 1
+		68 text γ White point
+		69 trường văn bản (settable) Description: White point, Value: 255, ID: adjustment.whitePoint
+		70 thanh trượt (settable, float) Description: White point, Value: 255, ID: adjustment.whitePoint.slider, Help: Exposure −4…+4 EV; color −100…+100%; Levels 0–255, gamma 0.1–10, black below white. Return commits, Escape cancels; toggle to compare.
+			71 chỉ báo giá trị (settable, float) 255
+		72 thanh cuộn (settable, float) 0
+			73 chỉ báo giá trị (settable, float) 0
+			74 nút mũi tên tăng dần
+			75 nút mũi tên giảm dần
+			76 nút trang tăng dần
+			77 nút trang giảm dần
+	78 text Color
+	79 Description: Properties, Layers and History, ID: sidebar.inspectorTabs
+		80 nút radio Description: Properties, Value: 1
+		81 nút radio Description: Layers, Value: 0
+		82 nút radio Description: History, Value: 0
+	83 nút chuyển đổi Edit, Value: on, ID: workspace.page.edit
+	84 nút chuyển đổi OCR (VI), Value: off, ID: workspace.page.ocr
+	85 nút chuyển đổi Photo sheet, Value: off, ID: workspace.page.sheet
+	86 nút chuyển đổi Blur / cover, Value: off, ID: workspace.page.privacy
+	87 nút chuyển đổi ID photo, Value: off, ID: workspace.page.idphoto
+	88 text Value: Layers, color and editing history., ID: workspace.pageHelp
+	89 nút Description: Collapse Panels, ID: sidebar.collapse
+	90 bộ chia tách Description: Panel Width, Help: Drag to resize panels. Use arrow keys when focused., Value: 300, Secondary Actions: Increment, Decrement
+	91 nút đóng
+	92 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	93 nút thu nhỏ
+	94 text Personal ID photo — PhotoAxis
+95 menu bar
+	96 PhotoAxis
+	97 File
+	98 Edit
+	99 Image
+	100 Layer
+	101 Type
+	102 View
+	103 Window
+	104 Help
+
+The focused UI element is 0 cửa sổ thông thường Personal ID photo — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

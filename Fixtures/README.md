@@ -1,4 +1,4 @@
-# Fixture PhotoAxis
+# Fixture ViePhoto
 
 Dữ liệu trong bộ này tự tạo bằng `scripts/generate-fixtures.swift`, không lấy ảnh/file của người dùng. Chạy từ gốc repo bằng `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun swift scripts/generate-fixtures.swift`. Kết quả ở `Fixtures/Generated/` (không commit file sinh lớn), có manifest kích thước/profile/orientation/SHA-256 để cố định tập của từng lần thử. Byte encoder có thể khác giữa các SDK; khi benchmark phải dùng đúng manifest đã ghi, không sinh lại giữa các lượt.
 
@@ -15,7 +15,7 @@ Dữ liệu trong bộ này tự tạo bằng `scripts/generate-fixtures.swift`,
 | HEIC, grayscale, HDR/depth cao | Kế hoạch P02/P10 | Sinh bằng Image I/O khi encoder SDK hỗ trợ; lưu manifest/nguồn/profile và kỳ vọng chuyển SDR; A05/A33 |
 | Tập 24 MP/10 layer và tập giới hạn | Kế hoạch P12 | 6000×4000 tự tạo, overlay ≤4 MP, 4 text + 4 shape; canvas 40 MP/50 layer/nguồn ≤120 MP. Sinh có chủ đích khi đo, không commit binary lớn; A35–A37 |
 
-Metadata generator kiểm tra được không đồng nghĩa PhotoAxis đã đọc/xuất các định dạng đó. P00 chưa có đường nhập ảnh. Fixture nhiều layer phải dùng schema/model thật khi có; không tạo `.paxis` giả để đánh dấu hoàn thành.
+Metadata generator kiểm tra được không đồng nghĩa ViePhoto đã đọc/xuất các định dạng đó. P00 chưa có đường nhập ảnh. Fixture nhiều layer phải dùng schema/model thật khi có; không tạo `.paxis` giả để đánh dấu hoàn thành.
 
 Mọi fixture mới cần mô tả nguồn/quyền sử dụng, kích thước, profile/alpha/orientation, giá trị kỳ vọng và ca Axx. File hỏng sinh trong thư mục thử riêng; không sửa file tài liệu người dùng. Log/ảnh bằng chứng phải tránh dữ liệu cá nhân.
 

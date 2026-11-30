@@ -1,0 +1,11 @@
+{
+  "decoder" : "Apple ImageIO into premultiplied RGBA8 sRGB; verifies exported PNG independently of mask implementation",
+  "height" : 1325,
+  "maximumOpaqueChannelDifference" : 0,
+  "opaquePixels" : 579713,
+  "opaquePixelsChanged" : 0,
+  "partialPixels" : 38210,
+  "passed" : true,
+  "transparentPixels" : 761402,
+  "width" : 1041
+}

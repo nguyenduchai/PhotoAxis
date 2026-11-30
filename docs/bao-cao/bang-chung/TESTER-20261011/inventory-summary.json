@@ -1,0 +1,18 @@
+{
+  "sourceCommit": "ae5f965d1cc90b8012793952f7671dcddb1f355d",
+  "totalUniqueCases": 325,
+  "finalResults": {
+    "Passed": 324,
+    "Failed": 1,
+    "Skipped": 0
+  },
+  "debug": {
+    "Passed": 318,
+    "Skipped": 6,
+    "Failed": 1
+  },
+  "releaseBenchmarkCases": 6,
+  "newRegressionCases": 2,
+  "licensedPortraitExecuted": true,
+  "countingRule": "Join by target + identifier; benchmark execution replaces Debug SKIP, reruns never added."
+}

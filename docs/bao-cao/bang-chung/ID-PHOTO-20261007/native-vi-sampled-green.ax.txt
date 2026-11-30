@@ -1,0 +1,85 @@
+Window: "vision-green-fixture.png — PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường vision-green-fixture.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên Description: Xuất nhanh, ID: export.quick
+	2 text Bàn tay
+	3 nút Vừa màn hình
+	4 nút 100%
+	5 text Kéo hoặc cuộn để di chuyển canvas
+	6 nút (disabled) Hủy, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.cancel
+	7 nút (disabled) Áp dụng, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.apply
+	8 nút Description: Đổi công cụ giữa một và hai cột, ID: tools.columns
+	9 nút Description: Di chuyển (V), ID: tool.move
+	10 nút Description: Vùng chọn, Help: Kéo chọn · Shift: hình cân đối · ⌘D: bỏ chọn, ID: tool.marqueeRectangle
+	11 nút Description: Nhóm cắt xén, Help: Cắt xén (C). Kéo góc/cạnh hoặc di chuyển khung; Return áp dụng, Escape hủy., ID: tool.crop
+	12 nút Description: Cọ vẽ (B), ID: tool.brush
+	13 nút Description: Tẩy (E), ID: tool.eraser
+	14 nút Description: Đóng dấu sao chép (S), ID: tool.cloneStamp
+	15 nút Description: Lấy mẫu màu (I), ID: tool.eyedropper
+	16 nút Description: Văn bản (T), ID: tool.type
+	17 nút Description: Nhóm hình dạng, Help: Kéo để vẽ; Shift ràng buộc. Sửa màu/viền trong Thuộc tính. Return áp dụng., ID: tool.rectangle
+	18 nút Description: Bàn tay (H), ID: tool.hand
+	19 nút Description: Thu phóng (Z), ID: tool.zoom
+	20 bảng màu Description: Màu nền, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	21 bảng màu Description: Màu tiền cảnh, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	22 nút chuyển đổi nasa-S69-31741.jpg, Value: off
+	23 nút Đóng tab
+	24 nút chuyển đổi vision-green-fixture.png •, Value: on
+	25 nút Đóng tab
+	26 trường văn bản (settable) Description: Thu phóng, Value: 91,17 %
+	27 text Value: 1.041 × 1.325 px · 300,00 PPI · Chưa lưu sRGB px, ID: workspace.taskStatus
+	28 nút chuyển đổi Chỉnh sửa, Value: off, ID: workspace.page.edit
+	29 nút chuyển đổi OCR tiếng Việt, Value: off, ID: workspace.page.ocr
+	30 nút chuyển đổi Bảng ảnh, Value: off, ID: workspace.page.sheet
+	31 nút chuyển đổi Làm mờ/che, Value: off, ID: workspace.page.privacy
+	32 nút chuyển đổi Ảnh thẻ, Value: on, ID: workspace.page.idphoto
+	33 text Value: Tách nền, lọc phông xanh và tạo ảnh thẻ., ID: workspace.pageHelp
+	34 nút Description: Thu gọn các bảng, ID: sidebar.collapse
+	35 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+		36 text Ảnh thẻ Dùng lớp ảnh đang chọn. Xem trước trực tiếp; ảnh gốc được giữ lại. Nhấn vào ảnh bên trái để lấy màu phông. Cách tách nền
+		37 nút bật lên Description: Cách tách nền, Value: Màu phông đã lấy mẫu, ID: idphoto.method
+		38 text Nền kết quả
+		39 nút bật lên Description: Nền kết quả, Value: Xanh ảnh thẻ, ID: idphoto.background
+		40 text Màu phông cần loại bỏ
+		41 bảng màu Description: Màu phông cần loại bỏ, Value: rgb 0 1 0 1, ID: idphoto.keyColor, Secondary Actions: Hiển thị bảng màu
+		42 text Màu nền tùy chọn
+		43 bảng màu (disabled) Description: Màu nền tùy chọn, Value: rgb 0.27451 0.6 0.898039 1, ID: idphoto.backgroundColor, Secondary Actions: Hiển thị bảng màu
+		44 text Ngưỡng loại phông
+		45 thanh trượt (settable, float) Description: Ngưỡng loại phông, Value: 40.5, ID: idphoto.tolerance
+			46 chỉ báo giá trị (settable, float) 40.5
+		47 text Độ mềm mép
+		48 thanh trượt (settable, float) Description: Độ mềm mép, Value: 10, ID: idphoto.softness
+			49 chỉ báo giá trị (settable, float) 10
+		50 text Giảm viền xanh ở mép
+		51 thanh trượt (settable, float) Description: Giảm viền xanh ở mép, Value: 0, ID: idphoto.spill
+			52 chỉ báo giá trị (settable, float) 0
+		53 nút Chốt tách nền vào lớp, Help: Chờ xem trước hoàn tất hoặc chọn lớp ảnh phù hợp., ID: idphoto.apply
+		54 nút Hủy tách nền, ID: idphoto.cancel
+		55 text Kích thước ảnh thẻ mới
+		56 nút bật lên Description: Kích thước ảnh thẻ mới, Value: 3 × 4 cm · 354 × 472 px, ID: idphoto.size
+		57 nút Tạo tài liệu ảnh thẻ mới, ID: idphoto.create, Help: 300 PPI. Khung xanh là phần cắt giữa cho ảnh thẻ mới; giữ đúng tỷ lệ. Sau khi tạo, dùng Di chuyển để căn đầu/vai rồi xuất PNG/JPEG. Nút chốt lớp giữ kích thước tài liệu hiện tại.
+		58 text 300 PPI. Khung xanh là phần cắt giữa cho ảnh thẻ mới; giữ đúng tỷ lệ. Sau khi tạo, dùng Di chuyển để căn đầu/vai rồi xuất PNG/JPEG. Nút chốt lớp giữ kích thước tài liệu hiện tại. Xử lý trên máy, không tái tạo khuôn mặt. Kiểm tra tóc và mép áo trước khi chốt. Phông xanh có thể loại cả quần áo cùng màu; hãy dùng Tự động khi cần. Bản gốc giữ trong lớp ẩn; kết quả là lớp ảnh raster mới. Xem trước đã sẵn sàng. Kiểm tra mép tóc/áo trước khi chốt.
+		59 thanh cuộn (settable, float) 0
+			60 chỉ báo giá trị (settable, float) 0
+			61 nút mũi tên tăng dần
+			62 nút mũi tên giảm dần
+			63 nút trang tăng dần
+			64 nút trang giảm dần
+	65 bộ chia tách Description: Độ rộng bảng, Help: Kéo để đổi độ rộng bảng. Dùng phím mũi tên khi có focus., Value: 300, Secondary Actions: Increment, Decrement
+	66 nút Quay lại chỉnh sửa, ID: workspace.returnEditor
+	67 text Ảnh gốc · nhấn để lấy màu phông Kết quả xem trước · khung cắt ảnh thẻ
+	68 nút đóng
+	69 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	70 nút thu nhỏ
+	71 text vision-green-fixture.png — PhotoAxis
+72 menu bar
+	73 PhotoAxis
+	74 Tệp
+	75 Chỉnh sửa
+	76 Ảnh
+	77 Lớp
+	78 Văn bản
+	79 Xem
+	80 Cửa sổ
+	81 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường vision-green-fixture.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

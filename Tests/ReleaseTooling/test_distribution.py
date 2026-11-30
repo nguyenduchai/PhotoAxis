@@ -3,7 +3,7 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('distribution',Path(__file__).resolve().parents[2]/'scripts/distribution.py'); d=importlib.util.module_from_spec(spec);spec.loader.exec_module(d)
 class ReleasePolicyTests(unittest.TestCase):
     def valid(self):
-        c={k:None for k in d.FIELDS};c.update(publisher='QA fixture publisher',appBundleID='org.photoaxisqa.application',coreBundleID='org.photoaxisqa.core',documentUTI='org.photoaxisqa.project',teamID='QA12345678',developerIDIdentity='Developer ID Application: QA fixture (QA12345678)',notaryKeychainProfile='QA-fixture-profile')
+        c={k:None for k in d.FIELDS};c.update(publisher='QA fixture publisher',appBundleID='org.viephotoqa.application',coreBundleID='org.viephotoqa.core',documentUTI='org.viephotoqa.project',teamID='QA12345678',developerIDIdentity='Developer ID Application: QA fixture (QA12345678)',notaryKeychainProfile='QA-fixture-profile')
         return c
     def check(self,c,public=False):
         with tempfile.TemporaryDirectory() as tmp:
@@ -18,7 +18,7 @@ class ReleasePolicyTests(unittest.TestCase):
     def test_no_secret_fields_and_no_development_namespace(self):
         c=self.valid();c['password']='synthetic forbidden field'
         with self.assertRaises(d.GateError):self.check(c)
-        c=self.valid();c['appBundleID']='local.photoaxis.development'
+        c=self.valid();c['appBundleID']='local.viephoto.development'
         with self.assertRaises(d.GateError):self.check(c)
     def test_distinct_namespaces_and_missing_public_target(self):
         c=self.valid();c['documentUTI']=c['appBundleID']

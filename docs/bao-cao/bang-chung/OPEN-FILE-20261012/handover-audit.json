@@ -1,0 +1,36 @@
+{
+  "verificationDate": "2026-10-14",
+  "testAndInstallationEvidenceDate": "2026-10-12",
+  "sourceCommit": "e958c035bf4a166fd88e3074b89b774c584232f9",
+  "sourceFingerprintMatches": true,
+  "installedReleaseVersionExecutableCoreTreeSignatureMatch": true,
+  "installedBuild": "23",
+  "releaseUUID": "7CFB4D22-14C7-31CD-9814-4DDA8BCBB0BC",
+  "backupBuild22AndInterim23Verified": true,
+  "nativeFinalScopeAndLaunchEvidenceVerified": true,
+  "currentVerificationIsReadOnly": true,
+  "noCurrentUserSessionInteraction": true,
+  "totalUniqueCases": 341,
+  "finalResults": {
+    "Passed": 334,
+    "Failed": 0,
+    "Skipped": 7
+  },
+  "fullDebug": {
+    "Passed": 332,
+    "Failed": 0,
+    "Skipped": 9
+  },
+  "releaseExecutedCases": 2,
+  "newFunctionalRegressionCasesPassed": 6,
+  "sameFixtureHashesAndFiveSamplesVerified": true,
+  "comparisonCalculationsVerified": true,
+  "cacheFailureBeforeAndPassAfterPreserved": true,
+  "markdownLinksChecked": 353,
+  "missingLinks": 0,
+  "historicalSectionsByteExact": true,
+  "historicalAcceptanceTicksPreserved": 19,
+  "allReadinessEvidencePathsExist": true,
+  "releaseReady": false,
+  "localIdentifiersSanitized": true
+}

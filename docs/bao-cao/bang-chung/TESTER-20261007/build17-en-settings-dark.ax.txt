@@ -1,0 +1,36 @@
+Window: "Settings…", App: PhotoAxis.
+0 cửa sổ thông thường Settings…, ID: settings.window, Secondary Actions: Raise
+	1 text PhotoAxis Settings
+	2 nút chuyển đổi General, Value: off, ID: settings.general
+	3 nút chuyển đổi Interface, Value: on, ID: settings.interface
+	4 nút chuyển đổi Workspace, Value: off, ID: settings.workspace
+	5 nút chuyển đổi Canvas, Value: off, ID: settings.canvas
+	6 nút chuyển đổi Brush Defaults, Value: off, ID: settings.brush
+	7 nút chuyển đổi File Handling, Value: off, ID: settings.files
+	8 text Interface
+	9 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+		10 text Color Theme
+		11 Description: Color Theme, ID: settings.theme
+			12 nút radio Description: Use System, Value: 0
+			13 nút radio Description: Dark, Value: 1
+			14 nút radio Description: Light, Value: 0
+		15 text Applies immediately to windows, panels, toolbars and dialogs. Use System follows macOS appearance changes. Display and Image Color The interface theme is independent of the canvas surround and transparency grid. Display preferences do not change image pixels, edit history or exported colors.
+		16 thanh cuộn (disabled, settable, float) 0
+	17 nút Reset This Section, ID: settings.resetSection
+	18 text Valid preferences are saved automatically.
+	19 nút Close, ID: settings.done
+	20 nút đóng
+	21 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	22 text Settings…
+23 menu bar
+	24 PhotoAxis Tester en
+	25 File
+	26 Edit
+	27 Image
+	28 Layer
+	29 Type
+	30 View
+	31 Window
+	32 Help
+
+The focused UI element is 0 cửa sổ thông thường Settings…, ID: settings.window, Secondary Actions: Raise

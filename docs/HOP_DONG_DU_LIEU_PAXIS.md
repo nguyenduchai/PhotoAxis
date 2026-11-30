@@ -1,3 +1,11 @@
+# Ngoại lệ Lưu ảnh đã duyệt 11/10/2026
+
+Lưu/⌘S trên PNG/JPEG/HEIC/HEIF ghi lại tệp ngoài theo yêu cầu mới của người dùng. Điều này không sửa asset nguồn nhúng trong model hoặc schema .paxis. Lưu thành PhotoAxis tiếp tục giữ lớp, mặt nạ, tham số và asset nguyên byte. Ảnh tổng hợp mở lại không chứa các lớp. [Hướng dẫn](HUONG_DAN_LUU_DUNG_DINH_DANG.md).
+
+---
+
+> **Cập nhật build 20:** reader schema 1–6; lớp ảnh có mask và điều chỉnh thiết yếu, nét cọ có vùng chọn mở rộng. Hợp đồng giữ nguồn/hình học bên dưới tiếp tục áp dụng; xem [format hiện tại](DINH_DANG_PAXIS.md).
+
 # Hợp đồng dữ liệu editable bàn giao P09
 
 Chốt từ model và kiểm thử P07 theo đặc tả 1.0-draft.3. Đây là hợp đồng bảo toàn dữ liệu khi triển khai `.paxis` schema 1; P09 đã triển khai Save/Open, định nghĩa field/reader ở [DINH_DANG_PAXIS](DINH_DANG_PAXIS.md); nghiệm thu A20 còn Export P10. Tên trường JSON cụ thể và reader/writer được triển khai ở P09; không suy diễn có thể mở file chỉ từ tài liệu này.

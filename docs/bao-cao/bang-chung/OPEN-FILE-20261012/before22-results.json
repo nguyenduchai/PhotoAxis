@@ -1,0 +1,112 @@
+{
+  "coordinatorJPEG24MP" : {
+    "tabReadyExcludingDesktopPresentation" : {
+      "maximumSeconds" : 0.096332583332696231,
+      "medianSeconds" : 0.073971124998934101,
+      "samplesSeconds" : [
+        0.096332583332696231,
+        0.075977666667313315,
+        0.073452583332255017,
+        0.07347108333487995,
+        0.073971124998934101
+      ]
+    },
+    "workspaceChangedCallbacks" : [
+      5,
+      5,
+      5,
+      5,
+      5
+    ]
+  },
+  "jpeg24MP" : {
+    "encodedBytes" : 2102290,
+    "fixtureSHA256" : "a72af49f16aae3ca478d926ccbf4b61bd99dc3e13f33fedde11b80410a7a8611",
+    "prepare" : {
+      "maximumSeconds" : 0.083883833336585667,
+      "medianSeconds" : 0.07419020833549439,
+      "samplesSeconds" : [
+        0.074320541665656492,
+        0.07419020833549439,
+        0.073585541667853249,
+        0.083883833336585667,
+        0.073190083334338851
+      ]
+    },
+    "repeatedSameSource" : {
+      "maximumSeconds" : 0.078991541668074206,
+      "medianSeconds" : 0.075411916666780598,
+      "samplesSeconds" : [
+        0.078991541668074206,
+        0.074171749998640735,
+        0.075411916666780598,
+        0.073684375001903391,
+        0.075738374998763902
+      ]
+    },
+    "throughUsableViewportBitmap" : {
+      "maximumSeconds" : 0.11961908333250904,
+      "medianSeconds" : 0.10039145833434304,
+      "samplesSeconds" : [
+        0.11961908333250904,
+        0.10039145833434304,
+        0.096628250001231208,
+        0.10664429166718037,
+        0.097336875001929002
+      ]
+    }
+  },
+  "noisyPNG24MP" : {
+    "encodedBytes" : 83383107,
+    "fixtureSHA256" : "e02dfadf7daf3871c5d02ebdc99f728f48d0a85a5f98eb22b461107847160eca",
+    "prepare" : {
+      "maximumSeconds" : 0.79710129166778643,
+      "medianSeconds" : 0.78218154166825116,
+      "samplesSeconds" : [
+        0.7816314166666416,
+        0.77236945833283244,
+        0.78218154166825116,
+        0.79710129166778643,
+        0.78297150000071269
+      ]
+    },
+    "repeatedSameSource" : {
+      "maximumSeconds" : 0.78975275000266265,
+      "medianSeconds" : 0.78605383333342616,
+      "samplesSeconds" : [
+        0.78975275000266265,
+        0.78552570833198843,
+        0.77837758333407692,
+        0.78972116666773218,
+        0.78605383333342616
+      ]
+    },
+    "throughUsableViewportBitmap" : {
+      "maximumSeconds" : 0.83152241666903137,
+      "medianSeconds" : 0.8103990416675515,
+      "samplesSeconds" : [
+        0.81250912499672268,
+        0.80341799999951036,
+        0.80716400000164867,
+        0.83152241666903137,
+        0.8103990416675515
+      ]
+    }
+  },
+  "project131072Points" : {
+    "encodedBytes" : 3941846,
+    "fixtureSHA256" : "7bd530ad47d0029fab98cc11cd2315f09118f916cf1d9199484ef27a1f59cde1",
+    "validatedProjectOpen" : {
+      "maximumSeconds" : 0.76189024999985122,
+      "medianSeconds" : 0.75120445833454141,
+      "samplesSeconds" : [
+        0.76189024999985122,
+        0.75740704166673822,
+        0.75120445833454141,
+        0.74951237500135903,
+        0.73903791666816687
+      ]
+    }
+  },
+  "scope" : "Release arm64; 5 measured runs, warm filesystem\/GPU after warm-up; same immutable synthetic fixtures. No file-dialog latency, physical presentation, cold-disk or target-machine qualification."
+}

@@ -1,0 +1,98 @@
+{
+  "canvasPixels" : 40000000,
+  "completedRecoveryFiveTabsSeconds" : 10.548338166667236,
+  "cycles" : [
+    {
+      "cycle" : 0,
+      "decodedCacheAfterClose" : 0,
+      "decodedCacheBeforeClose" : 160000000,
+      "memoryAfterClose" : {
+        "metalCurrentAllocatedBytes" : 1484914688,
+        "processHighWaterRSSBytes" : 2676785152,
+        "residentBytes" : 2488778752
+      },
+      "memoryBeforeClose" : {
+        "metalCurrentAllocatedBytes" : 2202484736,
+        "processHighWaterRSSBytes" : 2676785152,
+        "residentBytes" : 2521989120
+      },
+      "seconds" : 21.905255000001489
+    },
+    {
+      "cycle" : 1,
+      "decodedCacheAfterClose" : 0,
+      "decodedCacheBeforeClose" : 160000000,
+      "memoryAfterClose" : {
+        "metalCurrentAllocatedBytes" : 1495810048,
+        "processHighWaterRSSBytes" : 2842755072,
+        "residentBytes" : 2412969984
+      },
+      "memoryBeforeClose" : {
+        "metalCurrentAllocatedBytes" : 1510129664,
+        "processHighWaterRSSBytes" : 2842755072,
+        "residentBytes" : 2451816448
+      },
+      "seconds" : 9.6086237083327433
+    },
+    {
+      "cycle" : 2,
+      "decodedCacheAfterClose" : 0,
+      "decodedCacheBeforeClose" : 160000000,
+      "memoryAfterClose" : {
+        "metalCurrentAllocatedBytes" : 1495810048,
+        "processHighWaterRSSBytes" : 2842755072,
+        "residentBytes" : 2416820224
+      },
+      "memoryBeforeClose" : {
+        "metalCurrentAllocatedBytes" : 1510129664,
+        "processHighWaterRSSBytes" : 2842755072,
+        "residentBytes" : 2454142976
+      },
+      "seconds" : 9.5642625833315833
+    },
+    {
+      "cycle" : 3,
+      "decodedCacheAfterClose" : 0,
+      "decodedCacheBeforeClose" : 160000000,
+      "memoryAfterClose" : {
+        "metalCurrentAllocatedBytes" : 1495810048,
+        "processHighWaterRSSBytes" : 2842755072,
+        "residentBytes" : 2415804416
+      },
+      "memoryBeforeClose" : {
+        "metalCurrentAllocatedBytes" : 1510129664,
+        "processHighWaterRSSBytes" : 2842755072,
+        "residentBytes" : 2453192704
+      },
+      "seconds" : 9.5201571249999688
+    },
+    {
+      "cycle" : 4,
+      "decodedCacheAfterClose" : 0,
+      "decodedCacheBeforeClose" : 160000000,
+      "memoryAfterClose" : {
+        "metalCurrentAllocatedBytes" : 1500004352,
+        "processHighWaterRSSBytes" : 2842755072,
+        "residentBytes" : 2414166016
+      },
+      "memoryBeforeClose" : {
+        "metalCurrentAllocatedBytes" : 1514323968,
+        "processHighWaterRSSBytes" : 2842755072,
+        "residentBytes" : 2453864448
+      },
+      "seconds" : 9.4677154583332594
+    }
+  ],
+  "fixtureSHA256" : [
+    "825a063578103feeeec9ebc15a28aa57d938545c558265b40a6039154a8b9f2e",
+    "d9f2eec9035610ea555fe56940cb2f018d04a763e0bbaac45586d087814d38da",
+    "1c6ceb677b62dcf696284d8843b17dc6933fd8c28055fc9c3d3bc32db3e052b5"
+  ],
+  "full40MPPNGExportSeconds" : 1.403572625000379,
+  "layersPerDocument" : 50,
+  "recoveryGoalMet" : true,
+  "recoveryGoalSeconds" : 30,
+  "scope" : "real Image I\/O\/renderer\/ZIP\/atomic writes, five separately reopened projects; screenshots\/physical input and macOS14 not covered. Memory samples include allocator\/driver retention; high-water RSS is cumulative, Metal allocated size is a sampled API value, not a GPU peak trace.",
+  "tabs" : 5,
+  "uniqueSourcePixelsPerDocument" : 120000000
+}

@@ -1,0 +1,16 @@
+{
+  "stage": "LOCAL-INSTALL-20261007",
+  "build": "13",
+  "sourceCommit": "40e1fbc9a1de837f4b6e267f86b8d874fc135514",
+  "installedPath": "/Applications/PhotoAxis.app",
+  "status": "PASS_LOCAL_BUILD_INSTALL_LAUNCH",
+  "signing": "local-ad-hoc",
+  "publicReady": false,
+  "evidenceSHA256": {
+    "README.md": "aec923d04e337096f488ad1bd7188a8622d54a9e467b72a142ebbc22197aea70",
+    "install-release-build.log": "8a46e046e9008da7225104413a6601fed42aaf0ba75b48aa170a930f298d1f1c",
+    "installed-app.ax.txt": "94bc458e0145790183a2dd98a297e53fc6efce0b534578135c8a5d859aa7c913",
+    "installed-app.png": "b3f042fca84cad54fbd2e2d9c325b00e7c0bf9a6e661723de8e630a608dc7ece",
+    "local-install-receipt.json": "cd9fa49fdca1d893c5836e8a6c3279b39af346dc91b2701a3051ecf8ad2530fb"
+  }
+}

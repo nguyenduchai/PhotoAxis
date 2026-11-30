@@ -1,0 +1,33 @@
+{
+  "createdAt": "2026-10-07T21:13:34.263911+07:00",
+  "sourceCommit": "e91fd0d978fe1875ccac009c1ae8704c970ef859",
+  "installedPath": "/Applications/PhotoAxis.app",
+  "backupPath": "$BUILD_ROOT/InstalledBackups/2026-10-07-build17-before18-5CCE4C25/PhotoAxis.app",
+  "previous": {
+    "version": "1.0.0",
+    "build": "17",
+    "uuid": "5CCE4C25-61C5-3EE4-9CEF-7C07609F52CF",
+    "binarySHA256": "3ced773eafdaa35af6fc0fc470f17527650eadfddd129931ea0fc312544a5a5c",
+    "coreFrameworkSHA256": "b8d43810ebc1573fc869a33b5c46e1896cce3f6091d778b9363f4b7e51cab70d",
+    "appTreeSHA256": "17d4ceaed8aa26bd886410e5e3efb5c37c356febce73596080671e82b3fc41f9"
+  },
+  "release": {
+    "version": "1.0.0",
+    "build": "18",
+    "uuid": "DC942D3B-4555-34D0-B945-C3C028E0430B",
+    "binarySHA256": "277b9e87d5cac7dd10a0b7ad80eaac3dc87022cd3a07d264109dced29fb3ca6f",
+    "coreFrameworkSHA256": "e68b8cc7229799ed5387137d557f427ccb8d32b13e327d139199f42966a8f1d5",
+    "appTreeSHA256": "592cc7d442cacc7434ce384011687b14f1f1d73aa457c5f2039a8ef719bced40"
+  },
+  "installed": {
+    "version": "1.0.0",
+    "build": "18",
+    "uuid": "DC942D3B-4555-34D0-B945-C3C028E0430B",
+    "binarySHA256": "277b9e87d5cac7dd10a0b7ad80eaac3dc87022cd3a07d264109dced29fb3ca6f",
+    "coreFrameworkSHA256": "e68b8cc7229799ed5387137d557f427ccb8d32b13e327d139199f42966a8f1d5",
+    "appTreeSHA256": "592cc7d442cacc7434ce384011687b14f1f1d73aa457c5f2039a8ef719bced40"
+  },
+  "treeAndBinaryMatch": true,
+  "safeClose": "Only QA fixtures opened; standard Close/DoNotSave for synthetic OCR fixture/normal Quit; process absent before update",
+  "publicReady": false
+}

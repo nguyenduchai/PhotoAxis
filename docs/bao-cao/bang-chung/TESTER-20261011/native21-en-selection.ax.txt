@@ -1,0 +1,82 @@
+Window: "grid-corners.png — PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường grid-corners.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên Description: Quick Export, ID: export.quick
+	2 text Polygon selection
+	3 nút bật lên Description: Selection mode, Value: Replace, ID: selection.mode
+	4 text Feather
+	5 trường văn bản (settable) Description: Feather, Value: 0, ID: selection.feather
+	6 text px
+	7 nút Invert
+	8 nút Deselect
+	9 text Description: Click points; click the first point or Enter to close. Esc cancels., Value: ⓘ
+	10 nút (disabled) Cancel, Help: No editing session to apply or cancel., ID: options.cancel
+	11 nút (disabled) Apply, Help: No editing session to apply or cancel., ID: options.apply
+	12 nút Description: Switch Tools between one and two columns, ID: tools.columns
+	13 nút Description: Move (V), ID: tool.move
+	14 nút Description: Selection, Help: Drag to select · Shift: equal sides · ⌘D: deselect, ID: tool.marqueeRectangle
+	15 nút Description: Crop Tools, Help: Crop (C). Drag corners/edges or move the crop; Return applies, Escape cancels., ID: tool.crop
+	16 nút Description: Brush (B), ID: tool.brush
+	17 nút Description: Eraser (E), ID: tool.eraser
+	18 nút Description: Clone Stamp (S), ID: tool.cloneStamp
+	19 nút Description: Eyedropper (I), ID: tool.eyedropper
+	20 nút Description: Type (T), ID: tool.type
+	21 nút Description: Shape Tools, Help: Drag to draw; Shift constrains. Edit Fill/Stroke in Properties. Return applies., ID: tool.rectangle
+	22 nút Description: Hand (H), ID: tool.hand
+	23 nút Description: Zoom (Z), ID: tool.zoom
+	24 bảng màu Description: Background Color, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	25 bảng màu Description: Foreground Color, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	26 nút chuyển đổi grid-corners.png, Value: on
+	27 nút Close tab
+	28 trường văn bản (settable) Description: Zoom, Value: 251,67 %
+	29 text Value: 640 × 480 px · 72,00 PPI · Saved sRGB px, ID: workspace.taskStatus
+	30 bảng màu Description: Foreground Color, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	31 bảng màu Description: Background Color, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	32 trường văn bản (settable) Description: HEX, Value: #000000
+	33 trường văn bản (settable) Description: Alpha %, Value: 100
+	34 trường văn bản (settable) Description: Red, Value: 0
+	35 trường văn bản (settable) Description: Green, Value: 0
+	36 trường văn bản (settable) Description: Blue, Value: 0
+	37 nút Description: Recent color #000000, Help: #000000
+	38 text Foreground Color Background Color HEX Alpha % R G B
+	39 vùng cuộn
+		40 hộp kiểm (disabled) Fill, Value: 1, ID: shape.fill
+		41 text Fill Color
+		42 bảng màu (disabled) Description: Fill Color, Value: rgb 0 0 0 1, ID: shape.fillColor, Secondary Actions: Hiển thị bảng màu
+		43 text Stroke
+		44 bảng màu (disabled) Description: Stroke, Value: rgb 0 0 0 1, ID: shape.stroke, Secondary Actions: Hiển thị bảng màu
+		45 text Stroke (px)
+		46 trường văn bản (disabled) Description: Stroke (px), Value: 0, ID: shape.strokeWidth
+		47 text Width (px)
+		48 trường văn bản (disabled) Description: Width (px), Value: 164, ID: document.width
+		49 text Height (px)
+		50 trường văn bản (disabled) Description: Height (px), Value: 74, ID: document.height
+		51 text Drag to draw; Shift constrains. Edit Fill/Stroke in Properties. Return applies.
+	52 text Color
+	53 Description: Properties, Layers and History, ID: sidebar.inspectorTabs
+		54 nút radio Description: Properties, Value: 1
+		55 nút radio Description: Layers, Value: 0
+		56 nút radio Description: History, Value: 0
+	57 nút chuyển đổi Edit, Value: on, ID: workspace.page.edit
+	58 nút chuyển đổi OCR (VI), Value: off, ID: workspace.page.ocr
+	59 nút chuyển đổi Photo sheet, Value: off, ID: workspace.page.sheet
+	60 nút chuyển đổi Blur / cover, Value: off, ID: workspace.page.privacy
+	61 nút chuyển đổi ID photo, Value: off, ID: workspace.page.idphoto
+	62 text Value: Layers, color and editing history., ID: workspace.pageHelp
+	63 nút Description: Collapse Panels, ID: sidebar.collapse
+	64 bộ chia tách Description: Panel Width, Help: Drag to resize panels. Use arrow keys when focused., Value: 300, Secondary Actions: Increment, Decrement
+	65 nút đóng
+	66 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	67 nút thu nhỏ
+	68 text grid-corners.png — PhotoAxis
+69 menu bar
+	70 PhotoAxis
+	71 File
+	72 Edit
+	73 Image
+	74 Layer
+	75 Type
+	76 View
+	77 Window
+	78 Help
+
+The focused UI element is 0 cửa sổ thông thường grid-corners.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

@@ -1,0 +1,88 @@
+{
+  "shippingCodeChanged": false,
+  "compileAttemptFailed": "foreground-native.xcresult: helper captured self.framesPerSecond before initialization; fixed before tests ran",
+  "oldProbeObservation": {
+    "evidenceType": "transcription of raw JSON read before it was overwritten by the next run; xctest result retained separately",
+    "testPassed": true,
+    "presentedSamples": 0,
+    "activeWindowFPS": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "presentationAvailable": false
+  },
+  "attempts": [
+    {
+      "resultBundle": "$BUILD_ROOT/P12-RUNTIME-20261006/before-native.xcresult",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "resultBundle": "$BUILD_ROOT/P12-RUNTIME-20261006/foreground-native-fixed.xcresult",
+      "passed": 3,
+      "failed": 1,
+      "skipped": 0,
+      "failures": [
+        {
+          "failureText": "XCTAssertTrue failed - No full-quality drawable was presented; this run cannot measure native performance",
+          "targetName": "PhotoAxisAppTests",
+          "testIdentifier": 1,
+          "testIdentifierString": "BenchmarkTests/testNativePresentationProbe()",
+          "testIdentifierURL": "test://com.apple.xcode/PhotoAxis/PhotoAxisAppTests/BenchmarkTests/testNativePresentationProbe",
+          "testName": "testNativePresentationProbe()"
+        }
+      ]
+    },
+    {
+      "resultBundle": "$BUILD_ROOT/P12-RUNTIME-20261006/isolated-native.xcresult",
+      "passed": 3,
+      "failed": 1,
+      "skipped": 0,
+      "failures": [
+        {
+          "failureText": "XCTAssertTrue failed - No full-quality drawable was presented; this run cannot measure native performance",
+          "targetName": "PhotoAxisAppTests",
+          "testIdentifier": 1,
+          "testIdentifierString": "BenchmarkTests/testNativePresentationProbe()",
+          "testIdentifierURL": "test://com.apple.xcode/PhotoAxis/PhotoAxisAppTests/BenchmarkTests/testNativePresentationProbe",
+          "testName": "testNativePresentationProbe()"
+        }
+      ]
+    },
+    {
+      "resultBundle": "$BUILD_ROOT/P12-RUNTIME-20261006/observed-warmup-native.xcresult",
+      "passed": 3,
+      "failed": 1,
+      "skipped": 0,
+      "failures": [
+        {
+          "failureText": "XCTAssertTrue failed - At least one pan run produced no displayed frames; inspect foreground/occlusion diagnostics",
+          "targetName": "PhotoAxisAppTests",
+          "testIdentifier": 1,
+          "testIdentifierString": "BenchmarkTests/testNativePresentationProbe()",
+          "testIdentifierURL": "test://com.apple.xcode/PhotoAxis/PhotoAxisAppTests/BenchmarkTests/testNativePresentationProbe",
+          "testName": "testNativePresentationProbe()"
+        }
+      ]
+    },
+    {
+      "resultBundle": "$BUILD_ROOT/P12-RUNTIME-20261006/visible-native.xcresult",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "resultBundle": "$BUILD_ROOT/P12-RUNTIME-20261006/all-benchmarks.xcresult",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "failures": []
+    }
+  ]
+}

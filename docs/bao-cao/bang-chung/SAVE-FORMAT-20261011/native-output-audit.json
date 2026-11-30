@@ -1,0 +1,91 @@
+{
+  "build": "22",
+  "releaseUUID": "D0EE2156-D9CC-3997-AFE1-CEB64A234822",
+  "syntheticFixturesOnly": true,
+  "nativeLanguage": "vi",
+  "artifacts": [
+    {
+      "artifact": "native-output.png",
+      "sha256": "36ef5726d23fc62fa9c8eebc114334a97323dcfa91a28a3e9c859a4c2d47778c",
+      "imageIOPropertiesViaSips": {
+        "format": "png",
+        "pixelWidth": "640",
+        "pixelHeight": "480",
+        "dpiWidth": "72.000",
+        "dpiHeight": "72.000",
+        "hasAlpha": "yes"
+      },
+      "originalFixture": "Fixtures/P02/grid-corners.png",
+      "originalFixtureSHA256": "8edc84ccc6009f065b033ca26cc1bc25e13d5879571d1faffa6b64420105f765",
+      "differentFromOriginal": true
+    },
+    {
+      "artifact": "native-output.jpeg",
+      "sha256": "7ad98550d47f7c03c5369c3269e415f3afc15f0ae00586b8449569f3799bd33d",
+      "imageIOPropertiesViaSips": {
+        "format": "jpeg",
+        "pixelWidth": "480",
+        "pixelHeight": "640",
+        "dpiWidth": "72.000",
+        "dpiHeight": "72.000",
+        "hasAlpha": "no"
+      },
+      "originalFixture": "Fixtures/P02/grid-exif-6.jpg",
+      "originalFixtureSHA256": "f0322ef14d530ebfb9a236a7b0ae5cd7f93736bc760a3dc546f807ee7644d71c",
+      "differentFromOriginal": true
+    },
+    {
+      "artifact": "native-output.heic",
+      "sha256": "68a0592ada3ff5ef6a93170dd11da0f19fbf6050b32fe8fecebc811a75e1b0eb",
+      "imageIOPropertiesViaSips": {
+        "format": "heic",
+        "pixelWidth": "640",
+        "pixelHeight": "480",
+        "dpiWidth": "72.000",
+        "dpiHeight": "72.000",
+        "hasAlpha": "no"
+      },
+      "originalFixture": null,
+      "originalFixtureSHA256": null,
+      "differentFromOriginal": null
+    },
+    {
+      "artifact": "native-output.paxis",
+      "sha256": "1b02e4776089417d41afd006f047eb44cc11159c2872574c800bea0eaab005c5",
+      "zipIntegrity": "PASS",
+      "canvas": {
+        "height": 480,
+        "width": 640
+      },
+      "ppi": 72,
+      "layers": 1,
+      "exposure": -0.5,
+      "embeddedSourceSHA256": "8edc84ccc6009f065b033ca26cc1bc25e13d5879571d1faffa6b64420105f765",
+      "sourceByteExact": true,
+      "schemaVersion": 1
+    }
+  ],
+  "checks": {
+    "pngDirtyThenSaved": true,
+    "jpegDirtyThenSaved": true,
+    "heicDirtyThenSaved": true,
+    "pngSaveAsDefault": true,
+    "jpegSaveAsDefault": true,
+    "heicSaveAsDefault": true,
+    "saveAsCancelKeepsSavedPNG": true,
+    "projectReopenKeepsAdjustmentsAndWindowFilename": true,
+    "heicWindowFilenameUpdated": true
+  },
+  "notPerformed": [
+    "Native English Save dialogs (accessory localization covered automatically)",
+    "Full native/hardware/machine matrix",
+    "Release benchmarks for build22"
+  ],
+  "status": "PASS",
+  "installedApplication": {
+    "build": "22",
+    "launchVerified": true,
+    "receipt": "local-install-receipt.json",
+    "settingsVersionAndRetainedPreferencesVerified": true
+  }
+}

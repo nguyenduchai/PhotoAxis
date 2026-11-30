@@ -1,0 +1,53 @@
+{
+  "devicesAndConfigurations": [
+    {
+      "device": {
+        "architecture": "arm64",
+        "deviceName": "My Mac",
+        "modelName": "MacBook Pro",
+        "osBuildNumber": "26A434",
+        "osVersion": "27.0.1",
+        "platform": "macOS"
+      },
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "passedTests": 326,
+      "skippedTests": 8,
+      "testPlanConfiguration": {
+        "configurationId": "1",
+        "configurationName": "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription": "PhotoAxis · Built with macOS 27.0.1",
+  "expectedFailures": 0,
+  "failedTests": 0,
+  "finishTime": 1791726857.41,
+  "passedTests": 326,
+  "result": "Passed",
+  "runtimeWarnings": [
+    {
+      "issueType": "Runtime Warning",
+      "message": "[Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions",
+      "sourceURL": "file://$REPO/Tests/PhotoAxisAppTests/ExportTests.swift"
+    },
+    {
+      "issueType": "Runtime Warning",
+      "message": "[Internal] Thread running at User-interactive quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions",
+      "sourceURL": "file://$REPO/Tests/PhotoAxisAppTests/MultiLayerPerspectiveTests.swift"
+    }
+  ],
+  "skippedTests": 8,
+  "startTime": 1791726769.397,
+  "statistics": [],
+  "testFailures": [],
+  "title": "Test - PhotoAxis",
+  "topInsights": [
+    {
+      "category": "Longest Test Runs",
+      "impact": "31% of duration",
+      "text": "5 longest test runs with outlier durations exceeding 2.54s (three standard deviations)"
+    }
+  ],
+  "totalTestCount": 334
+}

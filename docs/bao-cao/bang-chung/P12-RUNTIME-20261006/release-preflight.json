@@ -1,0 +1,247 @@
+{
+  "status": "BLOCKED_EXTERNAL",
+  "publicReady": false,
+  "mutationPerformed": false,
+  "results": {
+    "R01": {
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "Source repository nguyenduchai/PhotoAxis/public, GitHub Pages HTTPS, GPL-3.0-only and GitHub Issues confirmed by owner and configured. Legal publisher/namespace/Team/Developer ID/notary remain missing.",
+      "evidence": [
+        "docs/bao-cao/P13.md",
+        "docs/bao-cao/GITHUB_PAGES_DMG_2026-10-03.md"
+      ]
+    },
+    "R02": {
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "Build12 production/source83bf7fb unchanged; P12 runtime tooling4da0a0b fixes zero-frame falsePASS/measurement setup, full258:251PASS/1knownTelexFAIL/6opt-inSKIP;3newregressionsPASS/18toolingPASS/6ReleasebenchmarksPASS. Floating hosted synthetic148samples/51.50-55.55FPS/p9539.41ms; scoped nativeVI Open/pan/cancel/clipboard/SaveAs/WebJPEG/reopen11layers and ZIP/source/ICC/PPI auditPASS. No nativephysicalinput trace/fullA39/IME qualification; ABCselected with Telex/VNIenabled not active-confirmed. Baseline19/43 historicalbuild3. Target/IME/fullacceptance/MetalQoS/fullquota/signing/install/remoteCI gates remain open.",
+      "evidence": [
+        "docs/MA_TRAN_NGHIEM_THU.md",
+        "docs/RELEASE_CANDIDATE.json",
+        "docs/bao-cao/P15-native.md",
+        "docs/bao-cao/GOI_DIEU_TRA.md",
+        "docs/bao-cao/MO_RONG_DIEU_TRA.md",
+        "docs/bao-cao/TONG_TIEN_DO_VA_PUBLIC_2026-10-02.md",
+        "docs/bao-cao/P12-native2.md",
+        "docs/bao-cao/bang-chung/P12-native2/manifest.json",
+        "docs/bao-cao/GITHUB_PAGES_DMG_2026-10-03.md",
+        "docs/bao-cao/SCAN_2026-10-03.md",
+        "docs/bao-cao/HOP_NHAT_WORKSPACE_2026-10-03.md",
+        "docs/bao-cao/bang-chung/WORKSPACE-20261003/ci-summary.json",
+        "docs/bao-cao/PAINT_LIVE_2026-10-03.md",
+        "docs/bao-cao/bang-chung/PAINT-LIVE-20261003/build-manifest.json",
+        "docs/bao-cao/bang-chung/PAINT-LIVE-20261003/ci-summary.json",
+        "docs/bao-cao/WORKSPACE_UI_2026-10-03.md",
+        "docs/bao-cao/bang-chung/WORKSPACE-UI-20261003/build-manifest.json",
+        "docs/bao-cao/bang-chung/WORKSPACE-UI-20261003/ci-summary.json",
+        "docs/bao-cao/OPEN_IMAGE_CURSOR_2026-10-04.md",
+        "docs/bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/build-manifest.json",
+        "docs/bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/ci-summary.json",
+        "docs/bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md",
+        "docs/bao-cao/TIEN_ICH_BAO_MAT_2026-10-05.md",
+        "docs/bao-cao/bang-chung/UTILITIES-PRIVACY-20261004/ci-summary.json",
+        "docs/bao-cao/HIEU_NANG_2026-10-05.md",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/build-manifest.json",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-qa.json",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-output-audit.json",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-final-output-audit.json",
+        "docs/bao-cao/CONG_CU_CO_BAN_2026-10-06.md",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/build-manifest.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-qa.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-output-audit.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json",
+        "docs/bao-cao/P12_RUNTIME_2026-10-06.md",
+        "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/build-manifest.json",
+        "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/native-qa.json",
+        "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/native-output-audit.json",
+        "docs/bao-cao/bang-chung/P12-RUNTIME-20261006/benchmark-provenance.json"
+      ]
+    },
+    "R03": {
+      "status": "CHUA_KIEM_CHUNG",
+      "reason": "Build12 arm64/minOS14/UUID3BFD20CD-2FEF-365E-A95E-FDF6CB373AD3/local ad-hoc Release verified; QA UUID/Core and delivery executable/Core match. App/DMG/GPL source corresponding to clean source83bf7fb delivered. DeveloperID/notary/fullacceptance missing.",
+      "evidence": [
+        "docs/bao-cao/bang-chung/INVESTIGATION2/build-manifest.json",
+        "docs/bao-cao/bang-chung/INVESTIGATION2/distribution-manifest.json",
+        "docs/bao-cao/bang-chung/INVESTIGATION2/binary-verification.log",
+        "docs/bao-cao/GITHUB_PAGES_DMG_2026-10-03.md",
+        "docs/bao-cao/bang-chung/GITHUB-PAGES-20261003/build-manifest.json",
+        "docs/bao-cao/bang-chung/SCAN-20261003/build-manifest.json",
+        "docs/bao-cao/HOP_NHAT_WORKSPACE_2026-10-03.md",
+        "docs/bao-cao/bang-chung/WORKSPACE-20261003/build-manifest.json",
+        "docs/bao-cao/PAINT_LIVE_2026-10-03.md",
+        "docs/bao-cao/bang-chung/PAINT-LIVE-20261003/build-manifest.json",
+        "docs/bao-cao/WORKSPACE_UI_2026-10-03.md",
+        "docs/bao-cao/bang-chung/WORKSPACE-UI-20261003/build-manifest.json",
+        "docs/bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/build-manifest.json",
+        "docs/bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/distribution-manifest.json",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/native-final-audit.json",
+        "docs/bao-cao/HIEU_NANG_2026-10-05.md",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/build-manifest.json",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-qa.json",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-output-audit.json",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-final-output-audit.json",
+        "docs/bao-cao/CONG_CU_CO_BAN_2026-10-06.md",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/build-manifest.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-qa.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-output-audit.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json"
+      ]
+    },
+    "R04": {
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "No Developer ID Application identity available",
+      "evidence": [
+        "docs/bao-cao/bang-chung/INVESTIGATION2/signing-availability.json"
+      ]
+    },
+    "R05": {
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "No Accepted submissions or stapled public app/DMG",
+      "evidence": [
+        "docs/bao-cao/P13.md"
+      ]
+    },
+    "R06": {
+      "status": "CHUA_KIEM_CHUNG",
+      "reason": "Build12 localDMG from clean83bf7fb, SHA1eacd024408e6d01e8a880c61d324a67ccccc4b4f9565163aa3b9ce67289433c;mount/tree/codesign/GPL/source/detach/copyhashPASS. DeveloperID/notary/Gatekeeper clean install remains unverified.",
+      "evidence": [
+        "docs/bao-cao/bang-chung/INVESTIGATION2/distribution-manifest.json",
+        "docs/bao-cao/bang-chung/INVESTIGATION2/packaging.log",
+        "docs/bao-cao/bang-chung/INVESTIGATION2/SHA256SUMS.txt",
+        "docs/bao-cao/GITHUB_PAGES_DMG_2026-10-03.md",
+        "docs/bao-cao/bang-chung/GITHUB-PAGES-20261003/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/SCAN-20261003/distribution-manifest.json",
+        "docs/bao-cao/HOP_NHAT_WORKSPACE_2026-10-03.md",
+        "docs/bao-cao/bang-chung/WORKSPACE-20261003/delivery-receipt.json",
+        "docs/bao-cao/PAINT_LIVE_2026-10-03.md",
+        "docs/bao-cao/bang-chung/PAINT-LIVE-20261003/distribution-manifest.json",
+        "docs/bao-cao/bang-chung/PAINT-LIVE-20261003/delivery-receipt.json",
+        "docs/bao-cao/WORKSPACE_UI_2026-10-03.md",
+        "docs/bao-cao/bang-chung/WORKSPACE-UI-20261003/distribution-manifest.json",
+        "docs/bao-cao/bang-chung/WORKSPACE-UI-20261003/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/native-audit.json",
+        "docs/bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/distribution-manifest.json",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/native-final-audit.json",
+        "docs/bao-cao/CONG_CU_CO_BAN_2026-10-06.md",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/build-manifest.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-qa.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-output-audit.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json"
+      ]
+    },
+    "R07": {
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "Clean browser/quarantine/Gatekeeper installation on target OS missing",
+      "evidence": [
+        "docs/KNOWN_ISSUES.md"
+      ]
+    },
+    "R08": {
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "Scoped baseline/Investigation1 history and current Investigation2 synthetic native workflow are checked; signed clean/offline/upgrade installation on supported target systems remains unverified.",
+      "evidence": [
+        "docs/bao-cao/P12.md",
+        "docs/bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/distribution-manifest.json",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/native-final-audit.json"
+      ]
+    },
+    "R09": {
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "Build10 source/GPLv3/Issues and12VIEN Pages updated to OCR/photo sheets/privacy; historical investigation marketing removed. Pages proof b9f5956:27anonymousHTTPS resources/filehash/deployedcommit PASS. Final docs/website copy update is re-deployed and proof stored beside local deliverable to avoid receipt-commit loop. Stable signed installer remains unavailable.",
+      "evidence": [
+        "docs/bao-cao/P14.md",
+        "docs/bao-cao/P15-native.md",
+        "docs/HUONG_DAN_DIEU_TRA.md",
+        "docs/RELEASE_NOTES.md",
+        "docs/bao-cao/MO_RONG_DIEU_TRA.md",
+        "docs/bao-cao/GITHUB_PAGES_DMG_2026-10-03.md",
+        "docs/bao-cao/HOP_NHAT_WORKSPACE_2026-10-03.md",
+        "docs/bao-cao/PAINT_LIVE_2026-10-03.md",
+        "docs/bao-cao/WORKSPACE_UI_2026-10-03.md",
+        "docs/bao-cao/OPEN_IMAGE_CURSOR_2026-10-04.md",
+        "docs/bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/pages-https.json",
+        "docs/bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/pages-https.json",
+        "docs/bao-cao/TIEN_ICH_BAO_MAT_2026-10-05.md",
+        "docs/bao-cao/bang-chung/UTILITIES-PRIVACY-20261004/pages-https.json"
+      ]
+    },
+    "R10": {
+      "status": "CHUA_KIEM_CHUNG",
+      "reason": "Build9 anonymousHTTPS27resources/hash/commit75d446e PASS on GitHub runner. Final docs-only receipt commit receives another Pages verification in external delivery directory. Signed installer HTTP download/clean install missing.",
+      "evidence": [
+        "docs/bao-cao/GITHUB_PAGES_DMG_2026-10-03.md",
+        "docs/bao-cao/bang-chung/WORKSPACE-20261003/pages-https.json",
+        "docs/bao-cao/PAINT_LIVE_2026-10-03.md",
+        "docs/bao-cao/bang-chung/PAINT-LIVE-20261003/pages-https.json",
+        "docs/bao-cao/WORKSPACE_UI_2026-10-03.md",
+        "docs/bao-cao/bang-chung/WORKSPACE-UI-20261003/pages-https.json",
+        "docs/bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/pages-https.json",
+        "docs/bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/pages-https.json"
+      ]
+    },
+    "R11": {
+      "status": "CHUA_KIEM_CHUNG",
+      "reason": "Build12 local delivery binary/Core/SHA/source verified, native VI/EN basic-tools QA and output audit PASS in documented scope. No build12 public signed download/clean target install/fullacceptance qualification. Pages remain build10; branch not pushed in this turn.",
+      "evidence": [
+        "docs/bao-cao/GITHUB_PAGES_DMG_2026-10-03.md",
+        "docs/bao-cao/PAINT_LIVE_2026-10-03.md",
+        "docs/bao-cao/WORKSPACE_UI_2026-10-03.md",
+        "docs/bao-cao/OPEN_IMAGE_CURSOR_2026-10-04.md",
+        "docs/bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/native-audit.json",
+        "docs/bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/distribution-manifest.json",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/native-final-audit.json",
+        "docs/bao-cao/bang-chung/PREFERENCES-QA-20261004/pages-https.json",
+        "docs/bao-cao/TIEN_ICH_BAO_MAT_2026-10-05.md",
+        "docs/bao-cao/bang-chung/UTILITIES-PRIVACY-20261004/delivery-receipt.json",
+        "docs/bao-cao/HIEU_NANG_2026-10-05.md",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/build-manifest.json",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-qa.json",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-output-audit.json",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/PERFORMANCE-20261005/native-final-output-audit.json",
+        "docs/bao-cao/CONG_CU_CO_BAN_2026-10-06.md",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/build-manifest.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-qa.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/native-output-audit.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json",
+        "docs/bao-cao/bang-chung/BASIC-TOOLS-20261006/distribution-manifest.json"
+      ]
+    },
+    "R12": {
+      "status": "CHUA_KIEM_CHUNG",
+      "reason": "Owner/admin access, Pages workflow/HTTPS and reproducible payload manifest established; final signed-installer incident/rollback and clean target verification pending.",
+      "evidence": [
+        "docs/RUNBOOK_PHAT_HANH.md",
+        "docs/bao-cao/GITHUB_PAGES_DMG_2026-10-03.md"
+      ]
+    }
+  },
+  "blockingReasons": [
+    "R01: [Errno 2] No such file or directory: '$REPO/Config/Distribution.local.json'",
+    "R02: R02 is not accepted: RELEASE_CANDIDATE.releaseReady is false",
+    "Publication plan publicReady is not true",
+    "Unaccepted required gates: R01, R02, R03, R04, R05, R06, R07, R08, R09, R12",
+    "Confirmed commit missing: sourceCommit",
+    "Confirmed commit missing: distributionTargetCommit",
+    "R03-R08: final distribution manifest missing",
+    "R09: website is still a preview with disabled download"
+  ],
+  "scope": "read-only local release gates; GitHub permissions/CI/tag/draft/publish and HTTPS/native postcheck remain separate actual operations"
+}

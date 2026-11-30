@@ -1,0 +1,68 @@
+{
+  "createdAt": "2026-10-11T12:59:23.114130+07:00",
+  "sourceCommit": "3bd8ecf674a47f9d7b7c0c69bd83ebf25ddf9f4d",
+  "binaryUUID": "6ABFF239-FB30-3E74-926B-D7C01402DBB9",
+  "project": {
+    "file": "native-essential.paxis",
+    "sha256": "3114cf8264a692947b5d4ebee9841a074df5dccadc143f1b2b5235a42c2a8cd0",
+    "zipCRC": "PASS",
+    "schema": 6,
+    "embeddedSourceMatchesFixtureByteForByte": true,
+    "sourceSHA256": "8edc84ccc6009f065b033ca26cc1bc25e13d5879571d1faffa6b64420105f765",
+    "canvas": [
+      640,
+      480
+    ],
+    "mask": {
+      "enabled": true,
+      "inverted": false,
+      "size": {
+        "height": 480,
+        "width": 640
+      },
+      "strokes": []
+    },
+    "adjustments": {
+      "blackPoint": 0,
+      "brightness": 0,
+      "contrast": 0,
+      "curve": [
+        0,
+        0.18,
+        0.5,
+        0.82,
+        1
+      ],
+      "enabled": true,
+      "exposure": 0,
+      "gamma": 1,
+      "saturation": 0,
+      "sharpenAmount": 45,
+      "sharpenRadius": 1.5,
+      "sharpenThreshold": 8,
+      "temperature": 25,
+      "tint": 0,
+      "whitePoint": 255
+    },
+    "transformAndClipUnchanged": true,
+    "scope": "Empty white mask after invert/undo; no manual polygon or brush stroke persisted."
+  },
+  "pdf": {
+    "file": "native-sheet.pdf",
+    "sha256": "bbe73292f7b1f841a8aa77cc84550a0ac132acb438ba387472743dc62934f1a2",
+    "pages": 1,
+    "mediaBoxPoints": [
+      0.0,
+      0.0,
+      841.89,
+      595.276
+    ],
+    "a4Landscape": "PASS",
+    "rasterPage": true,
+    "textExtractionEmptyExpected": true,
+    "render": "native-sheet-page.png",
+    "visualInspection": "PASS: Vietnamese title/note/caption/diacritics, image, one of two slots populated, page footer, no observed overlap/cropping.",
+    "scope": "App-exported synthetic sheet only; no physical printer qualification."
+  },
+  "publicReady": false
+}

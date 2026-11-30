@@ -5,7 +5,7 @@ import re
 import subprocess
 
 root = Path(__file__).resolve().parent.parent
-resources = root / "Sources/PhotoAxisApp/Localization"
+resources = root / "Sources/ViePhotoApp/Localization"
 keys = {}
 for language in ["en", "vi"]:
     path = resources / f"{language}.lproj/Localizable.strings"
@@ -15,7 +15,7 @@ for language in ["en", "vi"]:
     assert len(keys[language]) == len(pairs), f"Duplicate key or empty value: {language}"
 assert keys["vi"] == keys["en"], "vi/en key mismatch"
 used = set()
-for path in (root / "Sources/PhotoAxisApp").rglob("*.swift"):
+for path in (root / "Sources/ViePhotoApp").rglob("*.swift"):
     source = re.sub(r'identifier\s*=\s*(?:NSUserInterfaceItemIdentifier|\.init)\("[^"]+"\)', '', path.read_text())
     source = source.replace('"document.json"', '')  # ZIP entry name, not a UI key.
     used.update(re.findall(r'\.text\("([^"]+)"\)', source))
@@ -24,12 +24,12 @@ for path in (root / "Sources/PhotoAxisApp").rglob("*.swift"):
 # Channel accessibility names are composed in the Color panel.
 used.update("color." + channel for channel in ["R", "G", "B"])
 # Tool names are deliberately composed from language-independent enum cases.
-tool_source = (root / "Sources/PhotoAxisApp/Tools/ToolKind.swift").read_text()
+tool_source = (root / "Sources/ViePhotoApp/Tools/ToolKind.swift").read_text()
 tool_cases = re.search(r'enum ToolKind[^\{]*\{(.*?)var key', tool_source, re.S)
 assert tool_cases, "Cannot validate ToolKind localization keys"
 for declaration in re.findall(r'case ([^\n]+)', tool_cases.group(1)):
     used.update("tool." + name.strip() for name in declaration.split(","))
-command_source = (root / "Sources/PhotoAxisCore/DocumentModel/DocumentHistory.swift").read_text()
+command_source = (root / "Sources/ViePhotoCore/DocumentModel/DocumentHistory.swift").read_text()
 command_cases = re.search(r'enum DocumentCommand[^\{]*\{(.*?)public var', command_source, re.S)
 assert command_cases, "Cannot validate DocumentCommand localization keys"
 for declaration in re.findall(r'case ([^\n]+)', command_cases.group(1)):

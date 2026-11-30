@@ -1,0 +1,309 @@
+{
+  "build": "21",
+  "scope": "All 325 registered automated cases executed; existing A01–A43 historical decisions retained. Hosted tests and scoped native evidence do not close every target-machine acceptance condition.",
+  "historicalBuild3Passed": 19,
+  "currentFullAcceptancePassedCount": null,
+  "cases": [
+    {
+      "id": "A01",
+      "requirements": "F01",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Đối chiếu bản tích hợp cuối với reference tại mọi size khi desktop mở khóa.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A02",
+      "requirements": "F01",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Kéo/resize pointer thực trên bản cuối, kiểm Apply/Cancel tích hợp.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A03",
+      "requirements": "F01,F15",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Toàn bộ hover/focus/disabled/menu bản cuối, Export/Recovery pointer.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A04",
+      "requirements": "F02",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Mỗi preset/nền/PPI/số sai qua UI1280×800pt/Retina2× trên host27.0.1; layout/thiết bị là gate riêng.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A05",
+      "requirements": "F02",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "macOS14 và bộ ảnh thực đa dạng; hiện test synthetic trên macOS27.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A06",
+      "requirements": "F02,F05",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Finder drag/clipboard liên ứng dụng pointer bản cuối.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A07",
+      "requirements": "F03",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Phiên/tools/viewport/History và Saved riêng trên host; stress quota có5vòng riêng, không suy ra máy16GB.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A08",
+      "requirements": "F03,F13",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Native close/quit Save/DontSave/Cancel và text session đã thử; còn crop/transform session cùng close/quit trong Save/Export đang chạy trên binary cuối.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A09",
+      "requirements": "F04",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Pinch/đổi màn hình/non-Retina thật; simulated backing không thay thiết bị.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A10",
+      "requirements": "F05",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Reorder pointer và tích hợp final text/shape.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A11",
+      "requirements": "F06",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Kéo handles/keyboard bản cuối đầy đủ trên máy đích.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A12",
+      "requirements": "F07",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Lượt tích hợp cuối và macOS14.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A13",
+      "requirements": "F07",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "UI tích hợp typed cuối và thiết bị tối thiểu.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A14",
+      "requirements": "F08",
+      "historicalDecision": "PASS",
+      "remainingQualification": "4 góc/không lật/không overlay trên fixture tự tạo.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A15",
+      "requirements": "F08",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Final pointer tạo quad/chỉnh góc/Preview/Apply đã có; pinch/Space nhiều zoom, non-Retina và present latency còn thiếu.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A16",
+      "requirements": "F08",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Kích thước pixel và controls trong phạm vi đã ghi P05.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A17",
+      "requirements": "F08",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Invalid không commit/crash, Apply disabled có lý do.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A18",
+      "requirements": "F08,F05",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Tất cả loại/hidden/locked giữ type, nguồn và common mapping.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A19",
+      "requirements": "F08,F09",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Chữ mới affine, chữ cũ projective giữ clip; Move/Transform tiếp tục.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A20",
+      "requirements": "F08,F13",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Native D54 crop/Save/Open, edit text/shape và Export trên host macOS27; giữ clip/source/type. Không phục hồi Undo phiên cũ; IME/thiết bị là gate riêng.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A21",
+      "requirements": "F08,F12",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Không hồi sinh vùng đã clip, Undo/Redo toàn typed model.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A22",
+      "requirements": "F09",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Cần VNI và nguồn nhập/composition/shortcut/font/cỡ/căn lề đủVI–EN; không thay bằng paste hoặc CLI TIS currentSource.  Quan sátABCselected, không dùng paste làm IMEproof.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A23",
+      "requirements": "F09",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Font gốc được giữ, thay có chủ đích/Apply/Undo trả tên gốc; fallback có cảnh báo khác hình. Phạm vi host macOS27.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A24",
+      "requirements": "F10",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Lượt pointer/keyboard màu X/D/Shift/Eyedropper tích hợp final.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A25",
+      "requirements": "F11,F12",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Neutral/bypass/linear oracle/extremes/save fractions được kiểm.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A26",
+      "requirements": "F12",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Marker Saved/Unsaved và nhánh Redo native đúng; file thật typed3layer/nhánh1text75%;không hứa Undo qua reopen.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A27",
+      "requirements": "F13",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Một ZIP tự chứa, độc lập URL gốc; thử thư mục khác, không claim máy khác đã có.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A28",
+      "requirements": "F13,F15",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Bản tốt cũ nguyên, không Saved giả; ENOSPC mô phỏng writer fault, permission thực.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A29",
+      "requirements": "F13",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Native D54 restart từ timer snapshot thật, recovered dirty/SaveAs; exposure/chữ/shape đúng, nguồn gốc không đổi. Quota timing riêng P12.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A30",
+      "requirements": "F13",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Native Cancel ở tab thứ hai giữ cả hai tab/records; final DontSave dọn hết, restart không Recovery. Fault/corrupt/no-alert-loop kiểm trong P11 tests, không nhận đã tiêm mọi lỗi qua pointer.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A31",
+      "requirements": "F14",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Native D54 PNG400×300/144PPI và JPEG200×150/72PPI/quality81/matte trắng; sRGB8/ICC/alpha/source đúng. Các màu matte/alpha-oracle trong tests; A33 camera/OS vẫn riêng.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A32",
+      "requirements": "F14",
+      "historicalDecision": "PASS",
+      "remainingQualification": "Native overwrite Cancel và Cancel khi encode thật giữ file đích/0 temp/marker; failure/ENOSPC/permission/metadata kiểm bằng fault tests. Không tuyên bố đã rà tất cả alert lỗi native (A40).",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A33",
+      "requirements": "F02,F14",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Ảnh HDR camera thực/đánh giá halo bộ rộng + macOS14. Không nhận synthetic là ảnh máy ảnh.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A34",
+      "requirements": "F15",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Toàn bộ shortcut/IME thực bản cuối.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A35",
+      "requirements": "F15",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Quota data PASS trên host32GB; thiếu máy16GB/low-resource thực và UI final.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A36",
+      "requirements": "F15",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Floating hosted synthetic probe có kiểm warmup/occlusion/zero-frame; không production-window physical pointer/continuousFPS/M1–16GB/macOS14/non-Retina/longrun. App code không đổi; không suy tăng tốc từ đổi phương pháp.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A37",
+      "requirements": "F15",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Không suy ra leak-free/GPU-driver stability từ 5 vòng; Instruments/long run/native responsiveness còn thiếu, MDB warning chưa giải quyết.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A38",
+      "requirements": "F15",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Cài sạch offline/Gatekeeper signed bản tải/macOS14 chưa có.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A39",
+      "requirements": "F01–F15",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Scripted real data pipeline PASS; physical text/IME + final native full user flow còn thiếu.  Lượt runtime chỉ scopedVI/clipboard, không IME/fullworkflow/crosslanguage rerun.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A40",
+      "requirements": "F01,F15",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Những dialog nêu trên đã native; toàn menu/tooltip/accessibility/error sweep hai ngôn ngữ còn thiếu.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A41",
+      "requirements": "F01,F13",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Final native preference/restart Save/Discard/Cancel kết hợp còn thiếu.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A42",
+      "requirements": "F01,F09,F15",
+      "historicalDecision": "CHƯA KIỂM CHỨNG",
+      "remainingQualification": "Telex/VNI và mọi final dialog/reference 1100/1280/1440 pt còn thiếu; CUA resize cạnh báo windowNotFoundAtPosition, không phải lỗi layout đã tái hiện.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    },
+    {
+      "id": "A43",
+      "requirements": "F01,F13,F14",
+      "historicalDecision": "PASS",
+      "remainingQualification": "D54 native hai chiều, model và nguồn nhúng giống, PNG RGBA byte-identical VI/EN; UI locale không lọt schema. IME/thiết bị vẫn gate riêng.",
+      "currentFullAcceptance": "NOT_CLOSED_BY_THIS_RUN"
+    }
+  ]
+}

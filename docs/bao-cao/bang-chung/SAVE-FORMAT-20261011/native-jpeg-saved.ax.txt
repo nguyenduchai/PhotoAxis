@@ -1,0 +1,135 @@
+Window: "Ảnh kiểm thử.jpeg — PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường Ảnh kiểm thử.jpeg — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên Description: Xuất nhanh, ID: export.quick
+	2 text Bàn tay
+	3 nút Vừa màn hình
+	4 nút 100%
+	5 text Kéo hoặc cuộn để di chuyển canvas
+	6 nút (disabled) Hủy, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.cancel
+	7 nút (disabled) Áp dụng, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.apply
+	8 nút Description: Đổi công cụ giữa một và hai cột, ID: tools.columns
+	9 nút Description: Di chuyển (V), ID: tool.move
+	10 nút Description: Vùng chọn, Help: Kéo chọn · Shift: hình cân đối · ⌘D: bỏ chọn, ID: tool.marqueeRectangle
+	11 nút Description: Nhóm cắt xén, Help: Cắt xén (C). Kéo góc/cạnh hoặc di chuyển khung; Return áp dụng, Escape hủy., ID: tool.crop
+	12 nút Description: Cọ vẽ (B), ID: tool.brush
+	13 nút Description: Tẩy (E), ID: tool.eraser
+	14 nút Description: Đóng dấu sao chép (S), ID: tool.cloneStamp
+	15 nút Description: Lấy mẫu màu (I), ID: tool.eyedropper
+	16 nút Description: Văn bản (T), ID: tool.type
+	17 nút Description: Nhóm hình dạng, Help: Kéo để vẽ; Shift ràng buộc. Sửa màu/viền trong Thuộc tính. Return áp dụng., ID: tool.rectangle
+	18 nút Description: Bàn tay (H), ID: tool.hand
+	19 nút Description: Thu phóng (Z), ID: tool.zoom
+	20 bảng màu Description: Màu nền, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	21 bảng màu Description: Màu tiền cảnh, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	22 nút chuyển đổi Ảnh có lớp.paxis, Value: off
+	23 nút Đóng tab
+	24 nút chuyển đổi Ảnh kiểm thử.jpeg, Value: on
+	25 nút Đóng tab
+	26 trường văn bản (settable) Description: Thu phóng, Value: 188,75 %
+	27 text Value: 480 × 640 px · 72,00 PPI · Đã lưu sRGB px, ID: workspace.taskStatus
+	28 bảng màu Description: Màu tiền cảnh, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	29 bảng màu Description: Màu nền, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	30 trường văn bản (settable) Description: HEX, Value: #000000
+	31 trường văn bản (settable) Description: Alpha %, Value: 100
+	32 trường văn bản (settable) Description: Đỏ, Value: 0
+	33 trường văn bản (settable) Description: Xanh lá, Value: 0
+	34 trường văn bản (settable) Description: Xanh dương, Value: 0
+	35 nút Description: Màu gần đây #000000, Help: #000000
+	36 text Màu tiền cảnh Màu nền HEX Alpha % R G B
+	37 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+		38 hộp kiểm Điều chỉnh ảnh, Value: 1, ID: adjustment.enabled, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+		39 nút Đặt lại, Description: Đặt lại điều chỉnh ảnh, ID: adjustment.reset, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+		40 text Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh. Histogram độ sáng nguồn · mẫu ≤512px
+		41 nút bật lên Description: Thiết lập đã lưu…, ID: adjustment.presets
+		42 nút Sao chép chỉnh ảnh, ID: adjustment.copy
+		43 nút (disabled) Dán chỉnh ảnh, ID: adjustment.paste
+		44 hộp kiểm Xem trước điều chỉnh (Trước), Value: 0, ID: adjustment.before
+		45 hộp kiểm (disabled) Vẽ trên mặt nạ, Value: 0, ID: mask.edit
+		46 nút bật lên Description: Mặt nạ lớp ảnh, ID: mask.actions
+		47 text Đường cong RGB tổng hợp
+		48 nút bật lên Description: Đường cong RGB tổng hợp, Value: Đường cong tùy chỉnh, ID: adjustment.curvePreset
+		49 text Kéo 5 điểm để chỉnh. Một thao tác kéo = một bước Undo.
+		50 nút Lấy mẫu giấy/vùng xám, ID: adjustment.neutralSample
+		51 text Phơi sáng
+		52 trường văn bản (settable) Description: Phơi sáng, Value: -1, ID: adjustment.exposure
+		53 thanh trượt (settable, float) Description: Phơi sáng, Value: -1, ID: adjustment.exposure.slider, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+			54 chỉ báo giá trị (settable, float) -1
+		55 text EV Độ sáng
+		56 trường văn bản (settable) Description: Độ sáng, Value: 0, ID: adjustment.brightness
+		57 thanh trượt (settable, float) Description: Độ sáng, Value: 0, ID: adjustment.brightness.slider, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+			58 chỉ báo giá trị (settable, float) 0
+		59 text % Độ tương phản
+		60 trường văn bản (settable) Description: Độ tương phản, Value: 0, ID: adjustment.contrast
+		61 thanh trượt (settable, float) Description: Độ tương phản, Value: 0, ID: adjustment.contrast.slider, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+			62 chỉ báo giá trị (settable, float) 0
+		63 text % Độ bão hòa
+		64 trường văn bản (settable) Description: Độ bão hòa, Value: 0, ID: adjustment.saturation
+		65 thanh trượt (settable, float) Description: Độ bão hòa, Value: 0, ID: adjustment.saturation.slider, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+			66 chỉ báo giá trị (settable, float) 0
+		67 text % Điểm đen
+		68 trường văn bản (settable) Description: Điểm đen, Value: 0, ID: adjustment.blackPoint
+		69 thanh trượt (settable, float) Description: Điểm đen, Value: 0, ID: adjustment.blackPoint.slider, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+			70 chỉ báo giá trị (settable, float) 0
+		71 text Trung gian
+		72 trường văn bản (settable) Description: Trung gian, Value: 1, ID: adjustment.gamma
+		73 thanh trượt (settable, float) Description: Trung gian, Value: 1, ID: adjustment.gamma.slider, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+			74 chỉ báo giá trị (settable, float) 1
+		75 text γ Điểm trắng
+		76 trường văn bản (settable) Description: Điểm trắng, Value: 255, ID: adjustment.whitePoint
+		77 thanh trượt (settable, float) Description: Điểm trắng, Value: 255, ID: adjustment.whitePoint.slider, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+			78 chỉ báo giá trị (settable, float) 255
+		79 text Nhiệt độ màu
+		80 trường văn bản (settable) Description: Nhiệt độ màu, Value: 0, ID: adjustment.temperature
+		81 thanh trượt (settable, float) Description: Nhiệt độ màu, Value: 0, ID: adjustment.temperature.slider, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+			82 chỉ báo giá trị (settable, float) 0
+		83 text % Sắc xanh/lục
+		84 trường văn bản (settable) Description: Sắc xanh/lục, Value: 0, ID: adjustment.tint
+		85 thanh trượt (settable, float) Description: Sắc xanh/lục, Value: 0, ID: adjustment.tint.slider, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+			86 chỉ báo giá trị (settable, float) 0
+		87 text % Mức làm nét
+		88 trường văn bản (settable) Description: Mức làm nét, Value: 0, ID: adjustment.sharpenAmount
+		89 thanh trượt (settable, float) Description: Mức làm nét, Value: 0, ID: adjustment.sharpenAmount.slider, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+			90 chỉ báo giá trị (settable, float) 0
+		91 text % Bán kính làm nét
+		92 trường văn bản (settable) Description: Bán kính làm nét, Value: 1, ID: adjustment.sharpenRadius
+		93 thanh trượt (settable, float) Description: Bán kính làm nét, Value: 1, ID: adjustment.sharpenRadius.slider, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+			94 chỉ báo giá trị (settable, float) 1
+		95 text px Ngưỡng làm nét
+		96 trường văn bản (settable) Description: Ngưỡng làm nét, Value: 0, ID: adjustment.sharpenThreshold
+		97 thanh trượt (settable, float) Description: Ngưỡng làm nét, Value: 0, ID: adjustment.sharpenThreshold.slider, Help: Phơi sáng −4…+4 EV; màu −100…+100%; Levels 0–255, gamma 0,1–10 và đen nhỏ hơn trắng. Return chốt, Escape hủy; bật/tắt để so sánh.
+			98 chỉ báo giá trị (settable, float) 0
+		99 thanh cuộn (settable, float) 0.5692588092345079
+			100 chỉ báo giá trị (settable, float) 0.5692588092345079
+			101 nút mũi tên tăng dần
+			102 nút mũi tên giảm dần
+			103 nút trang tăng dần
+			104 nút trang giảm dần
+	105 text Màu
+	106 Description: Thuộc tính, Lớp và Lịch sử, ID: sidebar.inspectorTabs
+		107 nút radio Description: Thuộc tính, Value: 1
+		108 nút radio Description: Lớp, Value: 0
+		109 nút radio Description: Lịch sử, Value: 0
+	110 nút chuyển đổi Chỉnh sửa, Value: on, ID: workspace.page.edit
+	111 nút chuyển đổi OCR tiếng Việt, Value: off, ID: workspace.page.ocr
+	112 nút chuyển đổi Bảng ảnh, Value: off, ID: workspace.page.sheet
+	113 nút chuyển đổi Làm mờ/che, Value: off, ID: workspace.page.privacy
+	114 nút chuyển đổi Ảnh thẻ, Value: off, ID: workspace.page.idphoto
+	115 text Value: Layer, màu và lịch sử chỉnh sửa., ID: workspace.pageHelp
+	116 nút Description: Thu gọn các bảng, ID: sidebar.collapse
+	117 bộ chia tách Description: Độ rộng bảng, Help: Kéo để đổi độ rộng bảng. Dùng phím mũi tên khi có focus., Value: 300, Secondary Actions: Increment, Decrement
+	118 nút đóng
+	119 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	120 nút thu nhỏ
+	121 text Ảnh kiểm thử.jpeg — PhotoAxis
+122 menu bar
+	123 PhotoAxis
+	124 Tệp
+	125 Chỉnh sửa
+	126 Ảnh
+	127 Lớp
+	128 Văn bản
+	129 Xem
+	130 Cửa sổ
+	131 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường Ảnh kiểm thử.jpeg — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

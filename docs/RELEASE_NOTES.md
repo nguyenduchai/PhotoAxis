@@ -1,3 +1,105 @@
+# ViePhoto 1.0.0 (31): gỡ tính năng ít dùng — 30/11/2026
+
+Theo danh sách người dùng đã duyệt, đã gỡ hoàn toàn:
+
+- Xử lý scan hàng loạt.
+- Thiết lập chỉnh ảnh đã lưu và Sao chép/Dán chỉnh ảnh.
+- Lấy mẫu giấy/vùng xám.
+- Menu Văn bản.
+- Mục "Khôi phục tài liệu…" luôn bị mờ.
+- Trang Cài đặt › Hiệu năng (canvas luôn dùng chế độ Tự động).
+- Nhận diện hồ sơ `.paxcase` cũ.
+- Bán kính và Ngưỡng làm nét: chỉ còn Mức làm nét, bán kính cố định 1 px. Tệp cũ vẫn mở được.
+
+Scan một trang, Mặt nạ lớp và các công cụ còn lại giữ nguyên.
+
+**Kiểm tra và cài:**
+- check.sh: Core 27/27; App 261 = 251 PASS / 10 SKIP / 0 FAIL; benchmark 6/6.
+- Release 31 đã cài; chỉ còn `/Applications/ViePhoto.app`. `releaseReady=false`.
+
+[Báo cáo](bao-cao/GO_TINH_NANG_IT_DUNG_2026-11-30.md) · [Receipt cài 31](bao-cao/bang-chung/GO-TINH-NANG-20261130/local-install-receipt-build31.json).
+
+---
+
+# ViePhoto 1.0.0 (30): đổi tên, trang chủ mới, rà bố cục — 19–20/11/2026
+
+- **Đổi tên PhotoAxis → ViePhoto toàn bộ:**
+  - Bundle ID `local.viephoto.development`; project, scheme và module mới.
+  - Định dạng dự án mới `.viephoto`; tệp `.paxis` cũ vẫn mở và lưu được.
+  - Tự chuyển cài đặt và thư mục khôi phục từ PhotoAxis một lần.
+  - Icon Liquid Glass vẽ bằng vector.
+- **Trang chủ mới:** cột "Bắt đầu", Tạo nhanh, Gần đây (có ảnh thu nhỏ), Tiện ích.
+- **Rà kích thước và khoảng cách:** test quét mới kiểm chữ bị cắt và control sát nhau ở VI/EN, 1100×700 và 1280×800, trên trang chủ, 6 công cụ, 4 trang bảng phải và Cài đặt. Lần đầu tìm 70 lỗi, nay còn 0. Các chỗ đã sửa:
+  - Trang chủ co giãn theo bề rộng.
+  - Nút Hoàn tác/Làm lại và Cài đặt/Phím tắt cách nhau 8 pt; nhóm zoom cách 4 pt; nút trang cách 4 pt.
+  - Hàng nút lớp cách 6 pt; hàng lớp và hàng điều chỉnh thoáng hơn.
+  - Gợi ý Cọ chỉ hiện khi cần chú ý.
+  - Icon trong Cài đặt nằm thẳng một cột.
+- **Tên tệp dài:**
+  - Tab rút gọn ở giữa, giữ đuôi tệp, không còn chạy xuống dưới nút ×.
+  - Viên tiêu đề cũng rút gọn ở giữa; tooltip hiện tên hoặc đường dẫn đầy đủ.
+- **Sửa lỗi:** test chạy trong app không còn ghi vào kho khôi phục thật của người dùng.
+
+**Kiểm tra và cài:**
+- check.sh: Core 27/27; App 264 = 253 PASS / 11 SKIP / 0 FAIL; benchmark 6/6.
+- Release 30 đã cài; chỉ còn `/Applications/ViePhoto.app`. `releaseReady=false`.
+
+[Bố cục](bao-cao/BO_CUC_KICH_THUOC_2026-11-20.md) · [Đổi tên](bao-cao/DOI_TEN_VIEPHOTO_2026-11-20.md) · [Trang chủ](bao-cao/TRANG_CHU_2026-11-19.md) · [Receipt cài 30](bao-cao/bang-chung/BO-CUC-20261120/local-install-receipt-build30.json).
+
+---
+
+# PhotoAxis 1.0.0 (26) — Liquid Glass native, 19/11/2026
+
+Giao diện chuyển sang Liquid Glass theo mockup đã duyệt. Canvas tràn hết cửa sổ dưới titlebar trong suốt; thanh trên chia thành các viên kính (tên tệp + trạng thái · tùy chọn công cụ căn giữa · Hoàn tác/Làm lại · Xuất nhanh nhuộm màu nhấn). Rail công cụ 58 pt nút tròn; tab dạng viên; bảng phải nổi mặc định 360 pt; thanh trạng thái viên kính với −/+ và Vừa màn hình; thước là dải kính. "Vừa màn hình" và căn giữa dùng vùng không bị kính che. Chế độ tối: biểu tượng đang chọn sáng hơn, tab giữ chữ dễ đọc. macOS 26+ dùng kính hệ thống, macOS 14–25 dùng vật liệu mờ cùng bố cục. check.sh 257 = 246 PASS / 11 SKIP / 0 FAIL, Core 34/34, 0 cảnh báo constraint; benchmark 6/6. Release 26 đã cài, chỉ còn một app. Chưa commit; `releaseReady=false`. [Báo cáo](bao-cao/LIQUID_GLASS_2026-11-19.md) · [Receipt cài 26](bao-cao/bang-chung/LIQUID-GLASS-20261119/local-install-receipt-build26.json).
+
+---
+
+# PhotoAxis 1.0.0 (25) — Bảng ảnh, 19/11/2026
+
+Ảnh trên trang Bảng ảnh/PDF tựa vào đáy ô, nằm ngay trên chú thích của nó, thay vì căn giữa và để một khoảng trống lớn; các chú thích cùng hàng thẳng một dòng. Danh sách ảnh hiện 2 dòng căn giữa: tên tệp và chú thích (hoặc kích thước px). Đã kiểm với ảnh và PDF thật, panel 300/420 pt, sáng/tối, VI/EN. check.sh: Core 25/25, App 256 = 246 PASS / 10 SKIP / 0 FAIL; benchmark 6/6. Release 25 đã cài và mở từ Applications, chỉ còn một app. Chưa commit; `releaseReady=false`. [Báo cáo mục 13](bao-cao/DANH_GIA_GIAO_DIEN_THUAT_TOAN_2026-11-12.md) · [Receipt cài 25](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build25.json).
+
+---
+
+# PhotoAxis 1.0.0 (24) — đánh giá giao diện và thuật toán, 12–19/11/2026
+
+Hiệu năng (Release): nét cọ đang vẽ 4.838 → ≈ 10 ms nhờ cache nét tăng dần; 300 nét ấm 354 → ≈ 24 ms và pan 382 → ≈ 11 ms nhờ bake lớp vẽ (half-float tuyến tính, theo vùng nhìn thấy khi zoom lớn); Curves ở 100 % 1.674 → ≈ 20–27 ms; thumbnail 44 → 17–23 ms. Độ trễ sự kiện nhập → khung trên app thật: trung vị 37,1 ms, p95 45,7 ms, ≈ 60 fps. Giao diện: panel phải Thuộc tính trên/Lớp–Lịch sử dưới với thanh chia, chiều cao danh sách theo số hàng; màu tách ra popover; nút chọn có tô màu nhấn; theme và nền canvas tự theo hệ thống; Điều chỉnh chia 4 nhóm thu gọn; histogram trong Curves; tiện ích có nút chính rõ, chỉ hiện điều khiển áp dụng được và hàng nút tự xếp dọc khi hẹp; Xuất thêm HEIC và ước tính dung lượng; In cảnh báo PPI thấp. OCR đọc theo hàng có dung sai. Gỡ mô-đun Điều tra; `.paxis` v2 có liên kết hồ sơ vẫn mở được và lưu lại thành v1.
+
+check.sh: Core 25/25, App 255 ca = 245 PASS / 10 SKIP / 0 FAIL, 0 cảnh báo constraint; benchmark 6/6. Release 24 đã cài và mở từ Applications; backup tạm build 23 và bản trùng đã dọn theo quy tắc một app. Ad-hoc local, chưa commit; `releaseReady=false`, chưa DMG24/push/deploy. [Báo cáo](bao-cao/DANH_GIA_GIAO_DIEN_THUAT_TOAN_2026-11-12.md) · [Receipt cài 24](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build24.json).
+
+---
+
+# PhotoAxis 1.0.0 (23) — tối ưu Mở tệp
+
+Kiểm/cài 12/10/2026; đối chiếu và chốt 14/10/2026. Mở `.paxis` tái sử dụng schema đã kiểm thay vì giải mã JSON hai lần; nguồn ảnh hash một lần và dùng lại bitmap đã xác minh nếu cùng bytes còn trong cache. Giảm cập nhật workspace; trạng thái Saved đúng ngay lần hiển thị đầu. Giữ type/EXIF/P3/alpha/quota/CRC/SHA/cancellation/nguồn nhúng và Save đúng định dạng. Sửa thêm cache provenance, ca hồi quy FAIL-before/PASS-after đã lưu.
+
+Năm lượt Release: JPEG/PNG 24 MP qua bitmap worker giảm 3,7%/6,7%; project131.072 điểm reader giảm 51,2%; cache ấm nhập lại cùng nội dung giảm 93–94%. Tab-ready JPEG gần như không đổi; chưa chứng nhận cold-open/desktop presentation. Full Debug 332 PASS / 0 FAIL / 9 SKIP +hai Release PASS → unique 334 PASS / 0 FAIL / 7 SKIP trên341 ca.18 tooling/native theo scope PASS. Release 23 đã cài Applications, backup22/interim23 giữ riêng; Settings23/VI/Theo hệ thống/cm verified12/10, payload khớp khi đối chiếu14/10. `releaseReady=false`; chưa DMG23/push/deploy. [Báo cáo](bao-cao/TOI_UU_MO_TEP_2026-10-12.md).
+
+---
+
+# PhotoAxis 1.0.0 (22) — Lưu đúng định dạng, kiểm11/10, chốt12/10/2026
+
+Lưu/⌘S ghi lại PNG/JPEG/HEIC/HEIF/.paxis đang mở; Lưu thành chọn định dạng và giữ đích mới cho lần lưu tiếp theo. PNG giữ alpha, JPEG nền trắng, HEIC dùng ImageIO; .paxis giữ lớp và nguồn nhúng. Tệp sạch không mã hóa lại; ghi an toàn và chặn đích chỉ đọc, bị thay đổi bên ngoài hoặc thuộc tab khác. Sửa tiêu đề cửa sổ sau Save As.
+
+334 ca Debug: **326 PASS / 0 FAIL / 8 SKIP**; chín ca mới, sáu persistence và18 tooling PASS. Native tiếng Việt/đầu ra đã xác minh. Tám SKIP gồm sáu benchmark và hai Telex unavailable; FAIL Telex21 chưa giải quyết. Release22 đã cài và mở từ Applications sau khi process cũ ngừng; backup21 giữ riêng, không can thiệp tài liệu/recovery/preferences. Chưa stable public/notarized/DMG22/CI remote/deploy, `releaseReady=false`. [Hướng dẫn](HUONG_DAN_LUU_DUNG_DINH_DANG.md), [báo cáo](bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md).
+
+---
+
+# PhotoAxis 1.0.0 (21) — sửa vùng chọn, 11/10/2026
+
+Esc hủy vùng chọn đang nhập giữ vùng đã chốt trước đó; ⌘D dừng tracking để thả chuột muộn không chọn lại. Thêm hai ca hồi quy; scope tính năng/schema không đổi. 325 ca unique324 PASS/1knownsyntheticTelexFAIL/0 SKIP sau6Releasebenchmarks;18toolingPASS. Một Visionfixture thật có provenancePASS, native VI/EN/outputaudit theo scope. Release21 đã cài Applications, backup20giữ riêng. Chưa stablepublic/notarized/DMG21/CIremote/deploy; `releaseReady=false`. [Báo cáo và giới hạn](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md).
+
+---
+
+# PhotoAxis 1.0.0 (12) — công cụ cơ bản, 06/10/2026
+
+Thêm Tẩy trên Paint (E), Levels/histogram nguồn, Smart Guides/căn theo canvas, sao chép và preset chỉnh ảnh, ba preset xuất nhanh, vùng chọn chữ nhật/elip (M/Shift+M). Vùng chọn giới hạn Brush/Clone/Tẩy; clip được lưu trong từng nét. Eyedropper có mẫu 1/3/5 px và 8 màu gần đây. Bố cục Tập trung mặc định dành chung vùng panel cho Thuộc tính/Lớp/Lịch sử; Đầy đủ hiện Inspector và Lớp cùng lúc. Tối/Sáng/Theo hệ thống được giữ.
+
+Dự án dùng tính năng mới cần schema 5/build 12; đọc dự án cũ 1–4. Tẩy chỉ Paint hiện/không khóa/chưa biến đổi/cùng canvas. Full suite 248 PASS/1 FAIL Telex/6 SKIP, 14 ca mới và 6 benchmark riêng PASS. VI/EN scoped native QA, audit pixel/source và DMG ad-hoc local hoàn tất. Chưa chạy remote CI/publish build 12; chưa notarized stable. [Hướng dẫn](HUONG_DAN_CONG_CU_CO_BAN.md), [báo cáo và giới hạn](bao-cao/CONG_CU_CO_BAN_2026-10-06.md).
+
+Build12 adds Paint Eraser, live Levels/source-brightness histogram, canvas guides/alignment, adjustment presets/copy, quick export, rectangular/elliptical stroke clipping, average Eyedropper/recent colors and a native Focused/Full layout. Schema5 is required for new features; older projects remain readable. Local verification and delivery are scoped above; public signing/target qualification remain open.
+
+---
+
 # PhotoAxis1.0.0(10) — tiện ích tài liệu và bảo mật, 05/10/2026
 
 Theo yêu cầu chủdựán đã bỏ mọi chức năng điều tra ngoài OCRtiếngViệt và Bảngảnh khỏigiao diện. OCRdùngcanvasđãchốthoặcROI,cóeditabletext/copy/TXT/cancel. Bảngảnhthiếtkếlạivớiaddcurrent/multifile/reorder/caption/title/note/1-2-4-6A4/orientation/livepreview/PDFallpages/PNGcurrent300PPI. Thêmcoverblack/blur/pixelation vớiROI/strengthlivepreview/optionalofflinefacegợiý;Applythànhlockedordinarylayers,mộtUndo. `.paxis`giữnguồn;shareflattenedimages/PDF. Legacycasearchivegiữnguyên,managedprojectopensordinaryunsavedcopy;writeintoarchiveblocked.

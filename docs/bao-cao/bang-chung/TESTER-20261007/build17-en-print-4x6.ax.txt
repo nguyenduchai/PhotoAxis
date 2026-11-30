@@ -1,0 +1,37 @@
+Window: "Print…", App: PhotoAxis.
+0 tờ Secondary Actions: Raise
+	1 text Paper size
+	2 nút bật lên Description: Paper size, Value: A4 · 210 × 297 mm, ID: print.paper
+	3 text Orientation
+	4 nút bật lên Description: Orientation, Value: Portrait, ID: print.orientation
+	5 text Image sizing
+	6 nút bật lên Description: Image sizing, Value: Actual size (PPI), ID: print.sizing
+	7 text Width (cm)
+	8 trường văn bản (disabled) Description: Width (cm), Value: 4, ID: print.widthCM
+	9 text Images per page
+	10 trường văn bản (settable) Description: Images per page, Value: 6, ID: print.imagesPerPage
+	11 text Minimum margin (mm)
+	12 trường văn bản (settable) Description: Minimum margin (mm), Value: 10, ID: print.marginMM
+	13 text Spacing (mm)
+	14 trường văn bản (settable) Description: Spacing (mm), Value: 3, ID: print.gapMM
+	15 hộp kiểm Corner crop marks, Value: 0
+	16 text Keeps aspect ratio, centers images on white paper. Dashed printable guides are preview only. Choose paper copies in the printer dialog. Image 4.00 × 6.00 cm · 6 images/page · 300 effective PPI
+	17 nút Cancel
+	18 nút Save PDF…
+	19 nút Choose printer…
+20 menu bar
+	21 PhotoAxis Tester en
+	22 File
+	23 Edit
+	24 Image
+	25 Layer
+	26 Type
+	27 View
+	28 Window
+	29 Help
+
+Selected text: ```
+10
+```
+
+Note: Pay special attention to the content selected by the user. If the user asks a question or refers to the content they are looking at on-screen, they might be referring to the selected content (but they might be referring to something else that's visible, too).

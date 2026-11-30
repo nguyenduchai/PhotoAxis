@@ -1,3 +1,262 @@
+# Gỡ tính năng ít dùng và cài build 31 — DONE local, 30/11/2026
+
+**ViePhoto 1.0.0 (31) đã build, kiểm thử, cài và mở tại `/Applications/ViePhoto.app`; chỉ còn một app.**
+
+- **Đã gỡ** theo duyệt của người dùng: A1 scan hàng loạt; A4 thiết lập đã lưu và sao chép/dán chỉnh ảnh; A5 lấy mẫu vùng xám; A6 menu Văn bản; A7 mục Khôi phục luôn mờ; A8 trang Hiệu năng; A9 nhận diện `.paxcase`; B6 bán kính và ngưỡng làm nét.
+- **Kiểm tra:** check.sh Core 27/27, App 261 = 251 PASS / 10 SKIP / 0 FAIL; benchmark 6/6; công cụ phát hành 18/18.
+- `releaseReady=false`; chưa push.
+
+[Báo cáo](bao-cao/GO_TINH_NANG_IT_DUNG_2026-11-30.md) · [Receipt](bao-cao/bang-chung/GO-TINH-NANG-20261130/local-install-receipt-build31.json).
+
+---
+
+# Đổi tên ViePhoto, trang chủ, rà bố cục và cài build 30 — DONE local, 19–20/11/2026
+
+**ViePhoto 1.0.0 (30) đã build, kiểm thử, cài và mở tại `/Applications/ViePhoto.app`; chỉ còn một app.**
+
+- **Phạm vi:** trang chủ mới; đổi tên toàn bộ sang ViePhoto (bundle ID, `.viephoto`, chuyển dữ liệu cũ); icon Liquid Glass; rà kích thước và khoảng cách (70 → 0 lỗi theo test quét); tên tệp dài hiển thị gọn trong tab và tiêu đề.
+- **Kiểm tra:** check.sh Core 27/27, App 264 = 253 PASS / 11 SKIP / 0 FAIL, 0 cảnh báo constraint; benchmark 6/6.
+- **Dọn:** đã xóa PhotoAxis.app (build 26), backup tạm build 28, bản trùng Debug/Release, `~/Library/Developer/PhotoAxisBuilds` (khoảng 16 GB, đã được đồng ý), cache cũ và các mục LaunchServices cũ.
+- `releaseReady=false`; chưa push.
+
+[Báo cáo bố cục](bao-cao/BO_CUC_KICH_THUOC_2026-11-20.md) · [Đổi tên](bao-cao/DOI_TEN_VIEPHOTO_2026-11-20.md) · [Trang chủ](bao-cao/TRANG_CHU_2026-11-19.md) · [Receipt](bao-cao/bang-chung/BO-CUC-20261120/local-install-receipt-build30.json).
+
+---
+
+# Liquid Glass native và cài build 26 — DONE local, 19/11/2026
+
+**PhotoAxis 1.0.0 (26) đã build, kiểm thử, cài và mở tại `/Applications/PhotoAxis.app`; chỉ còn một app.** Triển khai mockup Liquid Glass đã duyệt: cửa sổ full-size content, canvas tràn viền với vùng an toàn của viewport, các viên kính nổi (`GlassSurface`), độ rộng bảng phải mặc định 360 pt. check.sh App 257 = 246 PASS / 11 SKIP / 0 FAIL, Core 34/34, 0 cảnh báo constraint, benchmark 6/6. Mã nguồn chưa commit; `releaseReady=false`. [Báo cáo](bao-cao/LIQUID_GLASS_2026-11-19.md) · [Receipt](bao-cao/bang-chung/LIQUID-GLASS-20261119/local-install-receipt-build26.json).
+
+---
+
+# Đánh giá giao diện/thuật toán và cài build 25 — DONE local, 12–19/11/2026
+
+**PhotoAxis 1.0.0 (25) đã build, kiểm thử, cài và mở tại `/Applications/PhotoAxis.app`; chỉ còn một app.** Build 25 (19/11/2026, chiều): kiểm Bảng ảnh với ảnh và PDF thật, sửa vị trí ảnh so với chú thích và danh sách ảnh 2 dòng, chụp panel 420 pt. check.sh 256 = 246 PASS / 10 SKIP / 0 FAIL, benchmark 6/6. [Receipt cài 25](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build25.json).
+
+Build 24 (19/11/2026, sáng): Bốn đợt cải tiến hiệu năng/giao diện, gỡ mô-đun Điều tra, kiểm tiếng Anh qua Cài đặt, đo độ trễ con trỏ thật, kiểm 1100×700 sáng/tối VI/EN và sửa bố cục panel/hàng nút. Chi tiết số đo trước/sau ở báo cáo.
+
+- check.sh Core 25/25; App 255 = 245 PASS / 10 SKIP / 0 FAIL; 0 cảnh báo constraint; benchmark 6/6; build.sh Release PASS.
+- Cài: backup tạm build 23 (hash khớp receipt cũ) → staging → thay; version/build 24, strict signature, cây file khớp bản Release (`22f5c8a3…`). Mở app: màn hình chào tiếng Việt, Giới thiệu "1.0.0 (24)"; thoát bình thường. Sau xác minh đã xóa backup tạm và 2 bản trùng Debug/Release (28.453.261 byte logic), gỡ 5 mục LaunchServices cũ trỏ tới đường dẫn tạm đã mất.
+- Mã nguồn **chưa commit** theo yêu cầu người dùng; `releaseReady=false`; không DMG/push/deploy.
+
+[Báo cáo](bao-cao/DANH_GIA_GIAO_DIEN_THUAT_TOAN_2026-11-12.md) · [Receipt cài 24](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build24.json).
+
+---
+
+# Dọn phiên bản local — DONE, 10/11/2026
+
+Theo yêu cầu mới, **chỉ giữ PhotoAxis 1.0.0 (23) tại `/Applications/PhotoAxis.app`**. Đã xóa 158 app QA/review/backup/trung gian/trùng (gồm một bundle không hoàn chỉnh) và 41 gói cũ: 33 DMG, 6 source archive, 2 website preview ZIP. Tổng dung lượng tệp logic đã dọn 1.292.430.246 byte, không đồng nhất với dung lượng APFS vật lý được giải phóng. Không tạo build hoặc DMG mới.
+
+- Version/build, cây file/mode/symlink và strict signature của app giữ lại khớp receipt build 23 trước/sau; 41 hash bằng chứng Mở tệp lịch sử vẫn PASS. Scan local, Spotlight và LaunchServices chỉ còn app chính, không còn gói PhotoAxis trong phạm vi đã kiểm.
+- Giữ source/Git, tài liệu, fixture, log và xcresult. Không có process PhotoAxis khi dọn; không launch/quit/force quit hoặc tác động tài liệu/recovery/preferences.
+- **Quy tắc build sau:** kiểm thử và cài an toàn bản mới nhất vào Applications; backup chỉ tạm thời trong lúc thay, dọn khi bản mới được xác minh và chạy được. Sau bàn giao chỉ giữ app chính và, nếu có đóng gói, bộ cài hiện hành cùng source/checksum. Quy tắc mới thay yêu cầu giữ backup lâu dài; receipt lịch sử không cam kết binary/backup cũ còn tồn tại sau đợt này.
+- Đã cập nhật bối cảnh chung/hướng dẫn build và ghi nhớ theo yêu cầu. `releaseReady=false` giữ nguyên; không chạy lại test ứng dụng, không push, publish hoặc đổi website.
+
+[Báo cáo và quy tắc](bao-cao/DON_PHIEN_BAN_CU_2026-11-10.md) · [Receipt và danh sách đã xóa](bao-cao/bang-chung/CLEANUP-20261110/cleanup-receipt.json).
+
+---
+
+# Tối ưu mở tệp — build 23; kiểm 12/10, chốt 14/10/2026
+
+**DONE triển khai, đo trước/sau, kiểm hồi quy và cài PhotoAxis 1.0.0 (23) vào Applications.** `.paxis` chỉ giải mã JSON một lần; nguồn ảnh chỉ hash một lần. Cùng nội dung còn trong cache được dùng lại bitmap đã xác minh. Workspace mở ảnh có ba lần cập nhật thay vì năm và thấy trạng thái đã lưu ngay lần hiển thị đầu. Giữ cache 256 MiB, quota, type/EXIF/P3/alpha, CRC/SHA, cancellation, nguồn nhúng và Save đúng định dạng.
+
+- Năm lượt Release, cùng hash fixture: JPEG 24 MP qua bitmap hoàn tất100,39→96,69 ms (−3,7%); PNG noise24MP810,40→756,02 ms (−6,7%); reader dự án bốn lớp cọ/131.072 điểm751,20→366,51 ms (−51,2%). Cache ấm nhập lại cùng JPEG75,41→4,35 ms và PNG786,05→51,15 ms. Đây là worker/reader với filesystem–GPU đã ấm, không phải cold-disk hoặc chọn tệp→desktop frame. Tab-ready JPEG73,97→75,24 ms gần như không đổi; giảm 40% lần cập nhật không đồng nghĩa tăng tốc40% UI.
+- Full Debug 341: **332 PASS / 0 FAIL / 9 SKIP**; hai ca Release mở/xuất thực sự PASS. Inventory duy nhất **334 PASS / 0 FAIL / 7 SKIP**, không cộng baseline/targeted/rerun. Sáu ca hồi quy mới,18 tooling, Release/project/plist,848 khóa VI–EN/617 tham chiếu và strict ad-hoc PASS. Positive Vision fixture có provenance chạy trong full Debug. Bảy SKIP cuối gồm năm benchmark khác và hai Telex unavailable; FAIL Telex21 chưa chứng minh đã sửa.
+- Cache provenance mới FAIL trước sửa với hai assertions trên `7d97bdd`; bản `e958c03` chỉ reuse entry đã xác minh cho import/asset dự án. Ca này PASS trong full Debug cuối. Native trên binary cuối: JPEG 24 MP/cùng bytes path khác, .paxis bốn lớp cọ, PNG alpha, chỉnh−1/⌘S PNG Dirty→Saved PASS. Canvas/layers đã xem; source JPEG/project không đổi khi mở. Lỗi pipe Sky của lượt đầu được nối lại; các ca đều lặp trên bản cuối.
+- Source **`e958c03`**, UUID **7CFB4D22-14C7-31CD-9814-4DDA8BCBB0BC**. Bản cài version/executable/Core/cây file/mode/symlink/strict signature khớp Release; backup22 và interim23 giữ riêng. Main workspace trống, quit bình thường và process vắng trước thay cuối; không force quit/save/discard hoặc sửa recovery/preferences. Native Settings23/VI/Theo hệ thống/cm đã kiểm 12/10. Payload chỉ tăng 2.608 byte (+0,04% làm tròn) so22; chưa nhận giảm RAM.
+- **`releaseReady=false`**. Còn full native/cold-open/máy đích/IME phần cứng/VoiceOver/resize/máy in/dataset/quota/tải dài hạn/ký-notary/cài sạch. Final Debug 0 constraint warning,692 `MDB_MAP_FULL` occurrences và hai runtime QoS warnings;19/43 PASS build 3 là lịch sử. Không push/remote CI/Pages/DMG23.
+
+[Báo cáo](bao-cao/TOI_UU_MO_TEP_2026-10-12.md) · [Số đo](bao-cao/bang-chung/OPEN-FILE-20261012/comparison.json) · [341 ca](bao-cao/bang-chung/OPEN-FILE-20261012/test-case-inventory.json) · [Bằng chứng](bao-cao/bang-chung/OPEN-FILE-20261012/README.md) · [Receipt cài 23](bao-cao/bang-chung/OPEN-FILE-20261012/local-install-receipt.json).
+
+Đối chiếu độc lập ngày 14/10: Applications/Release/fingerprint nguồn và backup22/interim23 vẫn khớp. Giữ nguyên kết quả chạy/cài 12/10; chỉ đọc khi hoàn thiện bàn giao, không thao tác phiên người dùng hiện tại. Các mục dưới giữ lịch sử từng build và phạm vi kiểm.
+
+---
+
+# Lưu đúng định dạng — build 22, chốt 12/10/2026
+
+**DONE triển khai, kiểm đầu ra và cài PhotoAxis 1.0.0 (22) vào Applications.** Lưu/⌘S ghi PNG/JPEG/HEIC/HEIF/.paxis vào tệp đang mở. Lưu thành có bộ chọn native, đổi tên/vị trí/định dạng và cập nhật tab/tiêu đề. Tài liệu mới mặc định .paxis, clipboard mặc định PNG. Theo yêu cầu mới đã duyệt, Lưu ảnh có chỉnh sửa ghi đè nguồn ngoài; asset nhúng, model, schema và History vẫn giữ nguyên. [Hướng dẫn](HUONG_DAN_LUU_DUNG_DINH_DANG.md).
+
+- Full Debug bản cuối source `06115b7`: **334 ca: 326 PASS / 0 FAIL / 8 SKIP**. Chín ca SaveFormat mới và sáu ProjectDocument hồi quy PASS; 18 tooling, Release, project/plist, 848 khóa VI–EN/617 tham chiếu và strict ad-hoc signature PASS. Không cộng rerun hoặc benchmark build21 vào build22.
+- Tám SKIP: sáu benchmark Release opt-in không chạy chặng này, hai Telex do nguồn nhập không khả dụng. Không sửa IME hoặc test; FAIL Telex build21 chưa chứng minh đã sửa. Một fixture NASA Vision thực sự PASS trong run hiện tại. Log còn 676 `MDB_MAP_FULL` occurrences, hai QoS runtime warnings và không có constraint warning.
+- Native Release22 tiếng Việt: direct Save PNG/JPEG/HEIC, Save As/Cancel/mặc định định dạng/tên tab–cửa sổ/project reopen PASS. ImageIO/ZIP audit xác minh định dạng, kích thước, 72 PPI; PNG alpha, JPEG orientation chuẩn hóa, nguồn .paxis nguyên byte và phơi sáng−0,5 giữ lại. Sửa lỗi tiêu đề cửa sổ còn tên cũ sau Save As.
+- Source **`1b2ddfb` + `06115b7`**; Release UUID **D0EE2156-D9CC-3997-AFE1-CEB64A234822**. Bundle 7.042.336 byte regular files, tăng 1,08% so21; không dependency mới. Release/installed version, executable, Core, cây file và chữ ký strict khớp nhau. Ban đầu hoãn cài vì hai tài liệu cá nhân chưa lưu; sau hai lần xác nhận process đã ngừng, mới thay app. Không tự quit/save/discard hoặc thay recovery/preferences. Backup21 giữ riêng. Native Settings hiện22, giữ VI/Theo hệ thống/cm; màn hình chào trống. Không suy diễn cách phiên trước kết thúc hoặc các tài liệu đó đã được lưu ra sao.
+- **`releaseReady=false`**. Full native, IME phần cứng, resize, VoiceOver, máy đích, máy in, dataset/quota, tải dài hạn, Developer ID/notarization/cài sạch còn mở; 19/43 PASS build3 là lịch sử. Không push/remote CI/Pages/DMG22.
+
+[Báo cáo](bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md) · [Bằng chứng](bao-cao/bang-chung/SAVE-FORMAT-20261011/README.md) · [334 ca](bao-cao/bang-chung/SAVE-FORMAT-20261011/test-case-inventory.json) · [Receipt cài22](bao-cao/bang-chung/SAVE-FORMAT-20261011/local-install-receipt.json).
+
+Các mục bên dưới là lịch sử riêng từng build và phạm vi kiểm.
+
+---
+
+# Kiểm thử toàn ứng dụng và debug — build 21, 11/10/2026
+
+**DONE đợt tester hiện hành: đã chạy toàn bộ ca tự động, sửa hai lỗi vùng chọn, kiểm đầu ra và tự cài PhotoAxis 1.0.0 (21) vào Applications.** Gói thiết yếu T01–T03 vẫn hoàn tất local; không mở rộng phạm vi tính năng.
+
+- Full Debug **325 ca:318 PASS/1 known synthetic Telex FAIL/6 benchmark SKIP**; sáu benchmark Release thực sự chạy PASS. Join target+identifier thành **324 PASS/1 FAIL/0 SKIP**, không cộng rerun. 18 release-tooling/Release/project/plist/844 khóa VI–EN/617 references/strict ad-hoc signature PASS.
+- Hai ca mới trước sửa FAIL (8 assertions), sau sửa PASS: Esc hủy gesture mới giữ vùng đã chọn; ⌘D dừng tracking, mouse-up muộn không dựng lại vùng. Native polygon VI/EN trên Release21 PASS. Esc khi không có gesture vẫn bỏ chọn.
+- Fixture chân dung NASA có provenance ngoài Git đã chạy Vision thật PASS; 579.713 opaque pixel giữ nguyên, ImageIO audit độc lập maxdifference0. Mục thiếu fixture build20 được giải quyết trong phạm vi một ảnh, chưa qualification chân dung/phông xanh đa dạng.
+- Native VI tối/EN sáng: vùng chọn, preview-che/output guard/Undo–Redo, OCR whole+ROI/TXT, Bảng ảnh ba ảnh/hai trang/preset/PDF, In hai ảnh/PDF, bảy nhóm Cài đặt/theme/search, Save–Open VI–EN byte exact, Quit Cancel hai tab PASS theo scope. Đã render/xem mọi trang PDF. Resize thật gửi drag nhưng geometry không đổi: **CHƯA KIỂM CHỨNG**, không lấy tool success làm PASS.
+- Đo Release: mở24MP max0.1012s, PNG24MP max0.3854s, PNG40MP1.4361s, recovery5tab10.5712s. Hosted48.22–54.36FPS/p9543.00ms, synthetic/non-key; chưa chứng nhận native60FPS/M1-16GB/longrun. Cache decoded về0 sau5vòng; Metal `MDB_MAP_FULL` và một QoS runtime warning còn. Full Debug/benchmark0constraintwarning.
+- Source **`ae5f965`**; installed UUID **`ACCA4E72-0C86-3AD0-B6FE-1CFFD3004DEB`**. Version/executable/Core/cây file/chữ ký strict khớp Release; app mở, Settings thấy21, giữ VI/Theo hệ thống/cm. Backup20 và19 giữ ngoài Git; main workspace trống và quit bình thường trước thay, không force quit.
+- **`releaseReady=false`**. Hardware Telex/VNI/VoiceOver/full native–resize/macOS14/non-Retina/M1-16GB/máy in/dataset–quota/tải dài hạn/đầy đủ A01–A43/DeveloperID–notary/cài sạch chưa đóng. 19/43 làbuild 3 lịch sử. Không push/CI remote/website/DMG21 trong chặng này.
+
+[Báo cáo đầy đủ](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md) · [Bằng chứng](bao-cao/bang-chung/TESTER-20261011/README.md) · [325 ca](bao-cao/bang-chung/TESTER-20261011/test-case-inventory.json) · [43 qualification](bao-cao/bang-chung/TESTER-20261011/acceptance-qualification.json) · [Receipt cài](bao-cao/bang-chung/TESTER-20261011/local-install-receipt.json).
+
+Các mục bên dưới là lịch sử theo build/binary/phạm vi tại thời điểm ghi.
+
+---
+
+# Gói thiết yếu hoàn tất local — build 20, 11/10/2026
+
+**DONE T01–T03: đã triển khai, kiểm thử/debug và tự cài PhotoAxis 1.0.0 (20) vào Applications.** E01 vùng chọn đa giác/E02 mask lớp ảnh, E03 Curves/E04 cân bằng trắng/E05 làm nét–Trước/Sau, Q01 mẫu bố cục Bảng ảnh. Một workspace native/offline, dùng nhóm/panel hiện có. [Hướng dẫn](HUONG_DAN_CONG_CU_THIET_YEU.md).
+
+- Full Debug cuối 323 ca: 315 PASS/1 known Telex FAIL/7 SKIP; sáu benchmark Release riêng 6 PASS. Inventory duy nhất **321 PASS/1 FAIL/1 portrait-fixture SKIP**, không cộng rerun. 20 ca mới/14 ca hồi quy/18 policy/Release/project/plist/844 khóa VI/EN–617 tham chiếu/chữ ký strict PASS.
+- Đã sửa WB sRGB→linear, mask trắng fractional-preview edge, In thừa kế hướng giấy, vùng chọn overflow/constraint stack ẩn và reload layer trên từng điểm mask. Full Debug cuối không còn constraint warning. Cache 192 MiB giữ nguyên, mask L8 chia quota 16 MiB; không engine/dependency/mô hình AI mới.
+- Native VI tối/EN sáng Save/Open/mask/preset/Bảng ảnh PDF được kiểm với UUID trước fix riêng. Final native VI pointer polygon/Brush trên mask/kéo Curves+Undo và EN mở lại/labels PASS, cùng 5 ca bổ sung. PDF synthetic A4 ngang được render/xem; nguồn project nguyên byte. Không coi các ca này là full native acceptance mọi cửa sổ/máy.
+- Đo cuối M1 Pro/32 GiB/macOS 27: mở 24 MP tối đa 0,0971 s / PNG 24 MP tối đa 0,3712 s; PNG 40 MP 1,4396 s; recovery 5 tab 10,571 s. Hosted pan 47,96–54,38 FPS / p95 48,06 ms, synthetic/nền, chưa chứng nhận 60 FPS từ chuột thật hoặc M1/16GB. Dung lượng app tăng 4.50% so với 19.
+- Source `3bd8ecf` + `56c1997`; installed UUID **`0CC24969-CF13-3D55-83BF-694DE164F3B1`**, version/executable/Core/cây file/mode/symlink/signature khớp Release. App đã mở, Settings thấy 20; giữ Theo hệ thống/VI/cm. Backup 19 và 20 trước sửa giữ ngoài repo; không tài liệu người dùng mở khi cập nhật, không force quit.
+- **`releaseReady=false`**. Hardware IME/fixture chân dung/VoiceOver/máy đích/full native–resize/máy in/tải dài hạn/Metal–QoS/full A01–A43/ký–notary/cài sạch vẫn mở; 19/43 là build 3 lịch sử. Không push/remote CI/deploy/DMG 20 trong chặng này. Bước tiếp theo là qualification các gate còn mở, không tự mở rộng tính năng ngoài gói đã chốt.
+
+[Báo cáo chi tiết](bao-cao/CONG_CU_THIET_YEU_2026-10-10.md) · [Bằng chứng](bao-cao/bang-chung/ESSENTIAL-20261010/README.md) · [Inventory cuối](bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/test-case-inventory.json) · [Receipt cài](bao-cao/bang-chung/ESSENTIAL-20261010/FINAL-20261011/local-install-receipt.json).
+
+Các mục bên dưới là lịch sử theo chặng và trạng thái tại thời điểm ghi.
+
+---
+
+# Chốt gói thiết yếu cho công việc — 10/10/2026 (lịch sử trước triển khai)
+
+**DONE chốt phạm vi; TODO triển khai.** Theo yêu cầu tránh phình ứng dụng, thu gọn đề xuất Photoshop thành năm bổ sung: **E01 vùng chọn đa giác**, **E02 mặt nạ lớp ảnh**, **E03 Curves RGB tổng hợp**, **E04 cân bằng trắng**, **E05 làm nét có kiểm soát**; thêm **Q01 mẫu bố cục Bảng ảnh** trong công cụ hiện có. T01 vùng chọn/mặt nạ → T02 chỉnh ảnh → T03 mẫu Bảng ảnh. Đã ghi giới hạn, tiêu chí dữ liệu/hiệu suất và các phần nằm ngoài gói; thay thế gói ba chặng rộng từng đề xuất trong cuộc trò chuyện.
+
+- Giữ các công cụ hiện có OCR/Bảng ảnh/Làm mờ-che/Scan/ảnh thẻ/In/Brush/Clone; không dựng menu Điều tra hoặc workspace thứ hai.
+- Không triển khai Gradient/blend/styles/nhóm lớp/healing/warp/PSD/RAW/AI trong gói này. Bảng ảnh tự dàn trang đáp ứng nhu cầu lập bảng, thay vì bổ sung hệ thống thiết kế nhiều lớp.
+- Chặng này chỉ cập nhật và kiểm tra tài liệu/liên kết/phạm vi; **chưa sửa source ứng dụng, chưa có kiểm thử native cho E01–E05/Q01**. Build19, số ca test và gate public bên dưới không đổi; không build/cài lại khi chỉ chốt tài liệu.
+
+[Phạm vi đã chốt và tiêu chí triển khai](DAC_TA_TINH_NANG_THIET_YEU.md). Chặng đầu tiên khi giao triển khai/tiếp tục gói này: **T01**.
+
+---
+
+# Cài đặt và nền mở đầu — build 19, 08/10/2026
+
+**DONE triển khai native, kiểm thử và tự cài PhotoAxis 1.0.0 (19) vào Applications.** Phương án Cài đặt đã được người dùng chốt: bảy nhóm, sidebar/tìm kiếm VI/EN không dấu, hàng tùy chọn thẳng cột, Sáng/Tối/Theo hệ thống, tự lưu và reset từng nhóm. Thêm gợi ý công cụ, zoom ban đầu, mặc định In, preview ưu tiên độ mượt và tra cứu phím tắt từ menu. Nền mở đầu native tông than xanh đổi theo theme, chỉ hiện khi chưa mở tài liệu.
+
+- Full Debug **303 ca:295 PASS/1 known Telex FAIL/7 SKIP** (bao gồm 33 Swift Testing Core PASS; 6 benchmark và 1 portrait Vision opt-in skip). **8 ca mới PASS**, **29/29 hồi quy cuối PASS**, **18/18 release tooling PASS**. Release/project/plist/803 khóa VI–EN/598 references/strictsignature PASS. Không gọi full suite xanh hoàn toàn.
+- Preview tương tác trên fixture nhỏ giảm **43,75% pixel** (960.000→540.000); median worker full-run **1,611→1,490 ms**, preview sau dừng khớp byte fullquality. Chưa chứng nhận FPS native/máy đích hay RAM.
+- Native Release VI kiểm bảy nhóm/theme/tìm không dấu/lề In validation→⌘P/artwork; EN kiểm Interface sáng/tìm recovery. Bản cài mở lại thành công, Settings hiện (19), theme Theo hệ thống và đơn vị cm cũ vẫn đọc đúng. Không đổi model/nguồn/History/schema; print defaults không tự gửi job giấy.
+- Source **`0323f00`**, nhánh `codex/full-app-qa`; installed UUID **`C14CC4A2-42B8-31BC-982A-68B2BD6AF47E`**. Version/build/executable/Core/câyfile/mode/symlink/signature khớp Release. Backup build18 được giữ ngoài repo; không có tài liệu người dùng mở trước Quit/cập nhật.
+- Không push/CI remote/deploy/DMG19 trong chặng này; **`releaseReady=false`**. Telex/VNI thật/VoiceOver thật/máyđích/benchmark opt-in/printer/kýnotary/cài sạch và nghiệmthu đầyđủ vẫn mở; 19/43 là mốc build3 lịch sử. Mẫu Bảng ảnh đặt tên và nhập/xuất cài đặt vẫn là ý tưởng sau này.
+
+[Hướng dẫn](HUONG_DAN_CAI_DAT.md) · [Báo cáo triển khai](bao-cao/CAI_DAT_NEN_MO_DAU_2026-10-08.md) · [Bằng chứng](bao-cao/bang-chung/SETTINGS-20261008/README.md) · [Receipt cài](bao-cao/bang-chung/SETTINGS-20261008/local-install-receipt.json).
+
+Các mục bên dưới là lịch sử theo chặng, bao gồm bản đề xuất trước khi được chốt.
+
+---
+
+# Thiết kế lại Cài đặt — 08/10/2026
+
+**DONE bản đề xuất và kiểm tra bản xem trước; chưa triển khai vào ứng dụng.** Đề nghị bảy nhóm theo hành vi, sidebar/tìm kiếm, hàng tùy chọn thẳng cột, Sáng/Tối/Theo hệ thống, phạm vi áp dụng rõ và khôi phục từng nhóm. P1 mới: tìm kiếm, công tắc gợi ý công cụ, zoom khi mở ảnh, mặc định In và tra cứu phím tắt; P2 preview cần đo tác động trước khi triển khai.
+
+- Bản tương tác kiểm bảy nhóm ở DOM 736 px và 301–320 px, không overflow/control ra ngoài root; theme, tìm kiếm không dấu, phụ thuộc PNG/JPEG/lưới và reset đúng nhóm PASS. Cú pháp/dung lượng/console PASS theo phạm vi. Đây là kiểm tra thiết kế; native VI/EN/VoiceOver/UserDefaults/In/Xuất mới **CHƯA KIỂM CHỨNG**.
+- Không sửa source ứng dụng/build/schema hoặc cài lại Applications. Build18 và gate public bên dưới giữ nguyên. Sau khi chốt sẽ triển khai native, kiểm tra và tự cập nhật Applications theo ủy quyền.
+- [Phương án chi tiết](DE_XUAT_CAI_DAT_2026-10-08.md) · [Báo cáo](bao-cao/THIET_KE_CAI_DAT_2026-10-08.md) · [Bằng chứng](bao-cao/bang-chung/SETTINGS-DESIGN-20261008/README.md).
+
+---
+
+# Kiểm thử toàn ứng dụng và debug — build 18, 07/10/2026
+
+**Đã chạy toàn bộ 295 ca tự động hiện có, sửa 6 lỗi và cài Release 1.0.0 (18) vào Applications.** Full Debug: **288 PASS / 1 FAIL Telex / 6 SKIP benchmark opt-in**; sáu benchmark Release chạy riêng **6 PASS**, hợp identifier duy nhất **294 PASS / 1 FAIL**. Không bỏ lỗi hoặc cộng hai lần benchmark. 8 ca mới PASS; 19 ca In và 18 release-policy PASS. Project/plist/755 khóa VI–EN/581 references/Release PASS.
+
+- Sửa đầu ra Save/Export/Print khi preview che/tách nền chưa chốt; chiều rộng sai làm kẹt Fit/Actual; giải thích gap dấu cắt thực; trạng thái PDF bảng ảnh; trạng thái OCR sau mở ảnh; hướng dẫn Tẩy. Native regression/workflow build16/17 và kiểm cuối build18 được ghi riêng UUID.
+- Native cuối trên app cài: mở lại dự án 5 lớp/Saved, Tẩy VI/EN, OCR ready, Print Fit/Actual/gap/PDF 4×6 sáu bản, bảng ảnh native PDF hai trang/thông báo đúng, guard ba shortcut rồi Cancel/Saved. Build17 còn kiểm Sáng/Tối/Theo hệ thống, Brush→Undo/Redo, Clone Option-Return, Eraser→SaveAs. Audit Poppler/pypdf/NumPy/ZIP/SHA đạt theo scope; nguồn mẫu không đổi.
+- OCR toàn fixture đúng bốn dòng; ROI loại dòng ngoài vùng nhưng sai một dấu (**PARTIAL**). Đối chứng AppKit nguyên bản cũng không chuyển Telex với synthetic NSEvent; ca gốc vẫn FAIL, hardware Telex/VNI chưa chứng nhận. Metal `MDB_MAP_FULL` và một QoS warning ở full cuối còn. Máy in ngoại tuyến; không gửi job giấy.
+- Benchmark cuối: open24MP max0,094s; PNG24MP max0,357s; recovery5tab10,62s; PNG40MP1,33s; worker p95 khoảng9,12–16,22ms; floating hosted147samples/49,21–56,15FPS/p9539,11ms. Cache decoded về0 sau5vòng; RSS đỉnh khoảng2685,81MiB, không chứng nhận leak-free hoặc M1-16GB/native60FPS.
+- App/Release version/build/UUID/executable/Core/tree/strictsignature khớp, backup build17 giữ ngoài repo. [Receipt cài](bao-cao/bang-chung/TESTER-20261007/local-install-receipt.json). Source sản phẩm `e91fd0d`, nhánh `codex/full-app-qa`. Không push/CI remote/deploy; `releaseReady=false`, 19/43 vẫn mốc build3 lịch sử. Fullnative/macOS14/non-Retina/M1-16GB/quota/ảnh thực/IME/printer/kýnotary/cài sạch còn mở.
+
+- DMG build18/source GPLv3/checksum đã giao Downloads; mount/payload/license/SOURCE/detach/hash/source203inputs PASS. [Receipt bàn giao](bao-cao/bang-chung/TESTER-20261007/delivery-receipt.json).
+
+[Báo cáo đầy đủ](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-07.md), [inventory 295 ca](bao-cao/bang-chung/TESTER-20261007/test-case-inventory.json), [bằng chứng](bao-cao/bang-chung/TESTER-20261007/README.md). Các mục bên dưới là lịch sử theo build, không mô tả bản hiện tại.
+
+---
+
+# In ảnh và bảng ảnh — build15, 07/10/2026
+
+**DONE triển khai/kiểm thử/cài local; final manual native đang BLOCKED_EXTERNAL do Mac khóa.** Tệp→In…/⌘P in snapshot tài liệu, preview tự cập nhật, khổ/chiều giấy, fit/kích thước thực/customcm, 1–100ảnh/trang, lề/khoảng cách/dấu cắt; nativeprinter và SavePDF. Bảng ảnh có nút In/⌘P theo ngữ cảnh, nativePDFKit preview/range/copies. Không sửa model/History/nguồn; lớp ẩn không vào output.
+
+- Full cuối **287ca:280PASS/1knownTelexFAIL/6opt-inSKIP**; **16ca In mới PASS**, có nativeprinter→PDF3cm và PDFKit3trang; positiveVision hồi quy PASS. Release/18policy/project/751khóaVIEN–577refs/strictsignaturearm64minOS14 PASS. MetalMDB_MAP_FULL/2QoSwarnings vẫn ghi nhận.
+- NativeVI trên Applications trước guard cuối đã kiểm3×4/PPI/⌘P/live8ảnh/100reject/marks/SavePDF/nativeprinter/nativeSavePDF/giữSaved/cancel/quit. Poppler300DPI/pypdf/NumPy PASS2PDF8ảnhA4, đúng raster354×472/ink cóantialias≤2px/khônglớpẩn; nguồn ZIP/SHA giữ nguyên. Sau đó thêmguardN-up/scale vàthôngbáoPDF; renderer/preview không đổi. **Chưa finalmanualVIEN/UIBảngảnh vìMaclock**, đã yêu cầu chủ máy mở khóa. Printerngoại tuyến, không gửi jobgiấy.
+- **Đã tự cài1.0.0(15) vào `/Applications/PhotoAxis.app`**, finalUUID`DC5D2926-0756-3663-A59A-8355C3C437A3`, câyfile khớpRelease/strictcodesign. Build14 backup, build15preview cũng giữ riêng; khôngforcequit/bỏdocuser. Khởi chạy lại finalnative chưa kiểm doMaclock. [Receipt cài](bao-cao/bang-chung/PRINT-20261007/local-install-receipt.json).
+- [Hướng dẫn](HUONG_DAN_IN.md), [đặc tả](DAC_TA_IN.md), [báo cáo](bao-cao/IN_2026-10-07.md), [bằng chứng](bao-cao/bang-chung/PRINT-20261007/README.md). Source sản phẩm `40fa11e` trên nhánh `codex/native-print`; DMG/sourceGPL/checksum build15 đã có trongDownloads;mount/tree/hash/GPL/source203inputsPASS. [Receipt bàn giao](bao-cao/bang-chung/PRINT-20261007/delivery-receipt.json). Khôngpush/deploy/public; `releaseReady=false`;19/43 làbuild3lịch sử, gateIME/máyđích/fullacceptance/quota/driver/printervật lý/ký/cài sạch vẫn mở.
+
+---
+
+# Tách nền, phông xanh và ảnh thẻ — build 14, 07/10/2026
+
+**DONE: đã triển khai, kiểm thử và cài local.** Trang **Ảnh thẻ** dùng lớp ảnh đang chọn, với Vision tự động trên máy hoặc lọc phông xanh lá, xanh dương và lấy mẫu màu. Có nền trong suốt, xanh, trắng hoặc tùy chọn; preview trực tiếp. Chốt một lớp raster mới, giữ ảnh gốc ẩn và một lần Undo. Tạo tài liệu 3×4 hoặc 4×6 cm, 300 PPI, giữ đúng tỷ lệ; dùng Di chuyển để căn đầu/vai. Không vẽ lại khuôn mặt hay gửi ảnh qua cloud. [Hướng dẫn](HUONG_DAN_ANH_THE.md), [đặc tả](DAC_TA_ANH_THE.md).
+
+- Source sạch `11f6aaf`, nhánh `codex/id-photo-cutout`. Bộ cuối **271 ca: 264 PASS / 1 FAIL Telex đã biết / 6 SKIP opt-in**. **13 ca mới PASS**, có Vision thật; 24 ca Utility/Workspace liên quan PASS. 18 policy tests, Release/ad-hoc/arm64/minOS14, project và 716 khóa VI/EN/560 tham chiếu PASS. Metal `MDB_MAP_FULL` và 2 QoS warnings còn trong evidence.
+- Native VI đã kiểm preview xanh/trắng/trong suốt, chốt, Undo/Redo, lưu/xuất, slider/lấy mẫu phông và 3×4. EN đã kiểm mở lại/menu/tạo/lưu/xuất 4×6. Audit byte/SHA/CRC và PNG toàn bộ RGBA khớp lớp đã chốt; preset 354×472/472×709, PPI và tỷ lệ đúng. QA copy trước sửa tooltip có UUID khác, được ghi riêng; bản cuối trong Applications đã kiểm Vision/tạo/lưu 3×4 và về Welcome.
+- **Đã tự cài 1.0.0 (14) vào `/Applications/PhotoAxis.app`**, UUID `4160D0E7-EC52-3ABB-B647-99DCEF2DAFE5`; tree khớp Release/DMG. Build 13 được sao lưu và quit bình thường khi không có tài liệu mở. DMG local và source GPL đúng commit đã có trong Downloads. [Biên nhận cài](bao-cao/bang-chung/ID-PHOTO-20261007/local-install-receipt.json).
+- Chưa có cọ sửa mask, tự canh mắt hoặc làm đẹp da; cần kiểm tra tóc/kính/quần áo. `releaseReady=false`; 19/43 vẫn là nghiệm thu build 3 lịch sử. Máy đích/IME/full acceptance/hiệu năng/full quota/ký/cài sạch và qualification ảnh thẻ còn mở. Chưa push/CI remote/deploy website build 14.
+- [Báo cáo](bao-cao/ANH_THE_2026-10-07.md), [bằng chứng](bao-cao/bang-chung/ID-PHOTO-20261007/README.md).
+
+---
+
+# Build và tự cài vào Applications — 07/10/2026 (build13, lịch sử)
+
+**DONE local:** Theo ủy quyền mới, đã build Release và tự cài **PhotoAxis1.0.0(13)** tại `/Applications/PhotoAxis.app`, kiểm strictcodesign/câyfile/executable/Core khớp Release đã kiểm. App đã mở, process đúng đường dẫn, ba tab hợp nhất và cài đặt EN/cm hiện có giữ nguyên. Trước khi cài không có app tại đích hoặc phiên chạy; không bỏ tài liệu người dùng. [Receipt và bằng chứng](bao-cao/bang-chung/LOCAL-INSTALL-20261007/README.md).
+
+Quy trình các lần sau: build/kiểm tra→tự cập nhật Applications→xác minh version/chữ ký/app chạy; bảo toàn tài liệu chưa lưu và giữ bản cũ phục hồi khi thay thế. Đã ghi nhớ theo yêu cầu trực tiếp; không cần yêu cầu người dùng tự kéo app sau mỗi chặng. Không thêm updater vào sản phẩm hoặc tự push/deploy. Ký ad-hoc local; nghiệm thu public/Gatekeeper/máy đích và mọi gate chưa đóng vẫn giữ nguyên.
+
+---
+
+# Hợp nhất bố cục — build 13, chốt 07/10/2026
+
+**DONE triển khai và kiểm chứng local theo yêu cầu mới.** Bỏ “Tập trung/Đầy đủ”, giữ một workspace với ba tab **Thuộc tính · Lớp · Lịch sử**. Header gọn hơn30pt; thu gọn chung luôn có trên Chỉnh sửa/OCR/Bảng ảnh/Làm mờ–che. Cờ bố cục cũ không còn dùng, không reset cài đặt khác; theme Tối/Sáng/Theo hệ thống giữ nguyên.
+
+- **24/24 ca liên quan PASS**; full258: **251 PASS/1 FAIL Telex đã biết/6 SKIP opt-in**. Release,18policy,675khóaVIEN/544refs/project/codesign PASS. Sáu benchmark không chạy lại; số đo P12 runtime build12 bên dưới là lịch sử, không chứng nhận hiệu năng build13.
+- Native VI tối/EN sáng mở project schema5 hai lớp, đủ ba tab, thu gọn/mở lại giữ tab PASS theo phạm vi; VI chuyển bốn trang, Levels18/1,4/255, nhân bản→History→Undo trả Saved. ZIP/model/asset/project byte giữ nguyên. Chưa full native VIEN/IME/máy đích.
+- Source **40e1fbc**, nhánh `codex/unified-workspace`; DMG local từ checkout sạch, mount/tree/codesign/GPL/source/detach/hash PASS. **DMG và source build13 đã có trong Downloads**. [Receipt](bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/delivery-receipt.json). App Applications không thay tự động; chưa push/CI remote/deploy.
+- [Báo cáo](bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md), [bằng chứng](bao-cao/bang-chung/UNIFIED-WORKSPACE-20261006/README.md), [hướng dẫn](HUONG_DAN_CONG_CU_CO_BAN.md). `releaseReady=false`, P12/R02 BLOCKED_EXTERNAL;19/43 thuộc build3 lịch sử. Các gate IME/thiết bị/hiệu năng/full acceptance/quota/ký/cài sạch giữ mở.
+
+---
+
+# P12 runtime — kiểm chứng bộ đo và lưu/xuất native, 06/10/2026
+
+**DONE phần độc lập local; P12/R02 vẫn BLOCKED_EXTERNAL.** Sửa test có thể báo PASS khi 0 frame: chờ full-quality presented, đếm request unique, loại warmup/settle/duplicate, FAIL nếu thiếu frame/lượt. Floating chỉ dùng trong hosted benchmark opt-in, không đổi cửa sổ sản phẩm. Sửa `check.sh` giữ bundle locator khi FAIL và trả đúng exit code.
+
+- Full Debug **258 ca:251 PASS/1 FAIL Telex đã biết/6 SKIP opt-in**; **3 hồi quy đo frame mới PASS**. Release benchmark **6/6 PASS**,18 release-tooling tests PASS (2 mới), Release/localization678 khóa–547refs/project/codesign PASS.
+- Probe cuối148 mẫu/5 lượt pan mô phỏng24 MP/10 lớp: **51,50–55,55 FPS, p95 request→present39,41 ms** trên M1 Pro32 GiB/macOS 27/Xcode 27/Retina 2×. Lượt visible riêng trước đó144 mẫu/50,80–53,53 FPS/p9547,10 ms được giữ riêng. Không chứng nhận native physical-input/continuous FPS/máy đích, không nhận app tăng tốc từ việc đổi harness.
+- Worker p95 pan12,03/zoom12,91/slider9,99/Perspective17,42 ms; stress40 MP/50layer/120 MP/5 tab/5 vòng PASS, cache decoded=0 khi đóng; Recovery 10,56 s. Cảnh báo Metal/QoS và memory dài hạn còn mở.
+- Native VI: mở 10 lớp/pan/Escape/pasteText/SaveAs/WebJPEG/quit–reopen11 lớp/Saved PASS theo phạm vi. ZIP CRC/10 lớp cũ/byte nguồn/SHA/JPEG2048×1365/ICC+sRGB/144 PPI PASS; hash giữ nguyên sau reopen. Telex/VNI đã enabled nhưng active nguồn Việt trong editor chưa xác nhận; lượt phím vẫn ASCII. Không có physical-input latency trace và chưa rerun toàn bộ VI–EN/A39.
+- Test/tooling commit **4da0a0b** trên `codex/p12-runtime`; production source **83bf7fb**, build 12, Release UUID/executable/Core SHA không đổi so bản đã giao. Không tạo DMG mới từ test-only, chưa push/CI/deploy ở chặng này.
+- [Báo cáo](bao-cao/P12_RUNTIME_2026-10-06.md), [bằng chứng](bao-cao/bang-chung/P12-RUNTIME-20261006/README.md). `releaseReady=false`;19/43 là nghiệm thu build 3 lịch sử. Tiếp theo còn A22/IME/full native acceptance, máy chuẩn/macOS 14/non-Retina/FPS dài hạn, quota/dữ liệu thực và ký/notary/cài sạch.
+
+---
+
+# Công cụ cơ bản — build 12, 06/10/2026
+
+**DONE triển khai và kiểm chứng local:** Tẩy Paint; Levels/histogram; Guides/căn canvas; sao chép/preset chỉnh ảnh; xuất nhanh; vùng chọn chữ nhật/elip. Bổ sung Eyedropper 1/3/5 px, 8 màu gần đây và bố cục Tập trung/Đầy đủ native. Giữ Tối/Sáng/Theo hệ thống. [Phạm vi đã duyệt](DAC_TA_CONG_CU_CO_BAN.md), [hướng dẫn](HUONG_DAN_CONG_CU_CO_BAN.md).
+
+- Full suite **255 ca: 248 PASS / 1 FAIL Telex đã biết / 6 SKIP opt-in**; **14 ca mới PASS**. Sáu benchmark Release riêng PASS; Release cuối/678 khóa VI–EN/547 tham chiếu/project inventory/16 release-policy tests PASS.
+- Native VI/EN Release cuối kiểm bố cục và mở .paxis schema 5; VI kiểm Levels/preset qua mở lại, Brush/Tẩy theo ROI, bỏ chọn, Undo/Redo, lưu và PNG gốc/in. Audit độc lập: nguồn giữ nguyên byte/ZIP CRC PASS; **0 pixel ngoài vùng chọn thay đổi**, tâm tẩy khôi phục đúng, PNG 640×480/300 PPI.
+- Worker p95 10,36/10,16/9,00/17,26 ms cho pan/zoom/slider/Perspective. Probe native mô phỏng 64 mẫu, p95 55,70 ms, FPS dao động 3,83–37,78: chưa chứng nhận FPS liên tục/máy đích, không nhận mọi chỉ số cải thiện. Cảnh báo Metal/QoS còn.
+- DMG local từ commit sạch **83bf7fb**, mount/tree/codesign/GPL/source/detach/hash PASS; app + source tương ứng đã giao cùng DMG. [Receipt](bao-cao/bang-chung/BASIC-TOOLS-20261006/delivery-receipt.json). Không thay app trong Applications; chưa push/CI remote/deploy website build 12.
+- Tẩy chỉ Paint hiện/không khóa/chưa biến đổi/cùng canvas; histogram nguồn; căn một lớp; vùng chọn hiện hành không lưu/Undo riêng, clip nét có lưu. **`releaseReady=false`**; 19/43 thuộc build 3, các gate nghiệm thu/IME/máy đích/hiệu năng/quota/ký/cài sạch vẫn mở.
+- [Báo cáo đầy đủ](bao-cao/CONG_CU_CO_BAN_2026-10-06.md), [bằng chứng](bao-cao/bang-chung/BASIC-TOOLS-20261006/README.md).
+
+---
+
+# Tối ưu hiệu năng — build 11, 05/10/2026
+
+**DONE triển khai local cả ba nhóm H01–H13 đã được duyệt.** Queue ưu tiên input mới nhất; cache có giới hạn/source-preview/GPU texture; giảm refresh layer, cache Brush/Clone/Privacy/Bảng ảnh, OCR ROI; tách worker tương tác/tiện ích/background và bỏ băm lặp byte immutable đã kiểm. Nguồn/Undo/schema/chất lượng xuất giữ nguyên. Source triển khai `6807268`, nhánh `codex/performance-latency`.
+
+- Bộ cuối **241 ca: 234 PASS / 1 FAIL Telex đã biết / 6 SKIP opt-in**; **11 ca hồi quy mới PASS**. Benchmark riêng **6/6 PASS**. Release, arm64, minOS 14, ký ad-hoc, 644 khóa VI/EN, 527 tham chiếu và danh mục project PASS. Chưa chạy CI remote build 11; CI build 10 giữ riêng.
+- Cùng máy/fixture 24 MP, 10 layer, 5 lượt: worker p95 pan 35,30 → 10,73 ms; zoom 36,10 → 10,91 ms; slider 32,33 → 8,80 ms; góc phối cảnh 40,32 → 15,57 ms, giảm **61,4–72,8%**. Recovery 5 tab: 14,80 → 10,61 s. GPU completed texture 13,76 ms so với cached bitmap 16,58 ms, sai khác pixel ≤1/255. **Không nhận giảm RAM đỉnh**: RSS process benchmark 2.668,59 → 2.673,31 MiB. Lifecycle trong process riêng: pool GPU cuối 1.426,52 MiB, giảm từ lượt thử context riêng 2.552,27 MiB nhưng vẫn cao hơn baseline 1.231,34 MiB; RSS đỉnh 2.584,88 MiB so với 2.551,00 MiB trước tối ưu.
+- Hai lượt native Release VI đã kiểm GPU/Fit/pan/Brush/Clone/Undo, bảo mật, bảng ảnh và OCR. Lượt đầu source `7b4b376` kiểm thêm Apply hai cover, Redo, lưu project và xuất PNG full. Lượt cuối source `6807268` mở lại project 5 layer, kiểm lại tương tác, xuất PDF/PNG bảng ảnh và TXT OCR đúng 3 dòng. Trace cuối có 27 mẫu tương tác: input → present p95 **87,48 ms** trên ảnh 24 MP/tối đa 5 layer. Probe native cuối có 148 frame/5 lượt pan mô phỏng, **50,84–54,13 FPS** trên 24 MP/10 layer; chưa chứng nhận FPS liên tục với chuột thật hoặc máy chuẩn. Audit nguồn byte/SHA/CRC, 1.491.140 pixel che đen đục, bitmap PNG/PDF A4 300 PPI và TXT UTF-8 PASS theo phạm vi báo cáo.
+- [Báo cáo](bao-cao/HIEU_NANG_2026-10-05.md), [bằng chứng](bao-cao/bang-chung/PERFORMANCE-20261005/README.md), [biên nhận app/source GPL](bao-cao/bang-chung/PERFORMANCE-20261005/delivery-receipt.json). App giao riêng; chưa push/deploy hoặc tạo DMG mới.
+- `releaseReady=false`; **19/43 là nghiệm thu build 3 lịch sử**. Các điều kiện macOS 14/non-Retina/M1 16 GB, IME, FPS, full acceptance, Metal/QoS, dữ liệu Scan thực, quota Paint/Privacy, OCR cold/warm, bảng ảnh 100 ảnh, nhận diện gương mặt và Developer ID/notary/cài sạch còn mở. Baseline 9 DONE / 7 BLOCKED_EXTERNAL / P16 khi cần giữ nguyên.
+
+---
+
 # Tiện ích tài liệu và bảo mật — build10, 05/10/2026
 
 **Đã triển khai, đã kiểm thử local, còn giới hạn nghiệm thu native.** Theo yêu cầu mới, đã bỏ các chức năng điều tra khác khỏi giao diện và luồng vận hành; chỉ giữ **OCR tiếng Việt** và **Bảng ảnh**. Thêm **Làm mờ/che** trên ảnh đang mở. Bảng ảnh có thêm ảnh hiện tại hoặc nhiều tệp, đổi thứ tự, chú thích, xem trước A4 tự động, bố cục1/2/4/6ảnh, giấy dọc/ngang; xuất toàn bộ PDF hoặc trang hiện tại thành PNG300PPI. Bảo mật có che đen, làm mờ, khảm ô vuông, mức độ xem trực tiếp, tối đa20vùng và gợi ý gương mặt trên máy. Chốt thành lớp khóa, một lần hoàn tác. Dự án liên kết hồ sơ cũ mở thành bản sao; giữ nguyên hồ sơ và chặn ghi đè kể cả qua liên kết thư mục.

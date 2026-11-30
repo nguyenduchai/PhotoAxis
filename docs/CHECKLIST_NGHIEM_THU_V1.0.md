@@ -2,7 +2,9 @@
 
 Tham chiếu: [DAC_TA_V1.0.md](DAC_TA_V1.0.md), bản 1.0-draft.3 đã được người dùng xác nhận, gồm 43 ca. Kiểm tra phát hành công khai được bổ sung riêng tại [PHAT_HANH_PUBLIC.md](PHAT_HANH_PUBLIC.md).
 
-**Trạng thái hiện tại (03/10/2026):** [Ma trận A01–A43](MA_TRAN_NGHIEM_THU.md) hiện **19 PASS/24 ca chưa đóng**. [P12-native2](bao-cao/P12-native2.md) chốt A04/A07/A26 qua UI VI/EN build3 và audit file độc lập; A22 có phím Telex/Return/CmdReturn/Escape đúng ở VI nhưng EN/VNI/composition đầy đủ còn thiếu. Suite144PASS/0FAIL/4SKIP là lượt trước cùng code; benchmark mới riêng3PASS/0FAIL/0SKIP. Corner chỉ31% mẫu worker≤33,333ms, xem [benchmark](BENCHMARK_P12.md)/PERF-03. Native tổng thể/IME/macOS14/non-Retina/M1-16GB/Metal-QoS vẫn chưa đủ, P12/R02 chưa đạt. Không dùng worker latency để chứng nhận native FPS.
+**Trạng thái hiện tại (14/10/2026; bằng chứng chạy/cài 12/10):** build 23/source `e958c03` đã tối ưu Mở và cài Applications, backup22 còn. Full Debug 341=332 PASS/0 FAIL/9 SKIP; hai Release benchmark PASS → unique334 PASS/0 FAIL/7 SKIP. Sáu ca hồi quy mới/28 ca liên quan/18 tooling/Release/localization PASS. Native ảnh lớn, cùng bytes path khác, bốn lớpPaint/PNGalpha/Save PASS trong scope; không chứng nhận cold-open/desktop presentation/máy đích/full quota/IME phần cứng/VoiceOver/máy in/longrun/ký/cài sạch. [Báo cáo](bao-cao/TOI_UU_MO_TEP_2026-10-12.md). **19 PASS/24 ca chưa đóng là build 3 lịch sử**, không tick thêm; `releaseReady=false`.
+
+**Điều chỉnh A08 đã duyệt11/10:** Save ảnh ghi đè tệp đang mở đúng định dạng; nguồn nhúng trong tài liệu vẫn nguyên byte. Save As .paxis giữ lớp. Yêu cầu mới thay quy tắc không ghi đè ảnh ngoài của baseline.
 
 Khi chạy, ghi build/commit, macOS, máy/RAM/màn hình, bộ dữ liệu, kết quả thực tế, bằng chứng và lỗi liên quan. Đối chiếu UI ở 1440×900 và 1280×800 pt; bổ sung màn hình Retina/non-Retina nếu có.
 
@@ -15,7 +17,7 @@ Khi chạy, ghi build/commit, macOS, máy/RAM/màn hình, bộ dữ liệu, kế
 | [ ] | A05 | F02 | Mở PNG alpha, JPEG EXIF xoay, HEIC tĩnh, file tiếng Việt; hướng, kích thước và nguồn đúng |
 | [ ] | A06 | F02,F05 | Place/drop/paste, nhiều file có một file lỗi; kết quả đúng layer/thứ tự/tỷ lệ, báo lỗi riêng |
 | [x] | A07 | F03 | Mở 5 tab, thay đổi khác nhau, đổi tab và undo; không lẫn trạng thái; tab thứ 6 có thông báo |
-| [ ] | A08 | F03,F13 | Đóng/quit có Save/Don't Save/Cancel; crop dở phải được giải quyết; Save không ghi đè ảnh nguồn |
+| [ ] | A08 | F03,F13 | Đóng/quit có Save/Don't Save/Cancel; crop dở phải được giải quyết; Save ghi đúng định dạng tệp đang mở theo yêu cầu11/10, nguồn nhúng không đổi |
 | [ ] | A09 | F04 | Zoom 5%–1600%, 100%, Fit, pan, đổi màn hình; con trỏ và điểm điều khiển khớp tọa độ |
 | [ ] | A10 | F05 | Đổi tên, order, visibility, lock, opacity, duplicate/delete; undo khôi phục đúng; chọn layer khóa được nhưng không sửa trực tiếp |
 | [ ] | A11 | F06 | Move, arrows, scale, rotate, flip, nhập số, Shift, Apply/Cancel; mỗi phiên một undo |

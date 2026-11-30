@@ -1,0 +1,27 @@
+The following is a diff from the previous accessibility tree for Window: "In…" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 0-25, 82-92, 104-119
++104 tờ Secondary Actions: Raise
++	105 text Khổ giấy
++	106 nút bật lên Description: Khổ giấy, Value: A4 · 210 × 297 mm, ID: print.paper
++	107 text Chiều giấy
++	108 nút bật lên Description: Chiều giấy, Value: Dọc, ID: print.orientation
++	109 text Kích thước ảnh
++	110 nút bật lên Description: Kích thước ảnh, Value: Kích thước thực (PPI), ID: print.sizing
++	111 text Chiều rộng (cm)
++	112 trường văn bản (disabled) Description: Chiều rộng (cm), Value: 3, ID: print.widthCM
++	113 text Ảnh trên trang
++	114 trường văn bản (settable) Description: Ảnh trên trang, Value: 1, ID: print.imagesPerPage
++	115 text Lề tối thiểu (mm)
++	116 trường văn bản (settable) Description: Lề tối thiểu (mm), Value: 10, ID: print.marginMM
++	117 text Khoảng cách (mm)
++	118 trường văn bản (settable) Description: Khoảng cách (mm), Value: 3, ID: print.gapMM
++	119 hộp kiểm Dấu cắt ngoài góc ảnh, Value: 0
++	120 text Giữ tỷ lệ ảnh, căn giữa và nền giấy trắng. Nét đứt chỉ là vùng in xem trước. Số bản giấy chọn ở hộp thoại máy in. Ảnh 3.00 × 4.00 cm · 1 ảnh/trang · 300 PPI hiệu dụng
++	121 nút Hủy
++	122 nút Lưu PDF…
++	123 nút Chọn máy in…
+Selected text: ```
+1
+```
+
+Note: Pay special attention to the content selected by the user. If the user asks a question or refers to the content they are looking at on-screen, they might be referring to the selected content (but they might be referring to something else that's visible, too).

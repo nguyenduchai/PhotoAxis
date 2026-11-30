@@ -1,0 +1,33 @@
+{
+  "build": "23",
+  "sourceCommit": "e958c03",
+  "releaseUUID": "7CFB4D22-14C7-31CD-9814-4DDA8BCBB0BC",
+  "language": "vi",
+  "checks": {
+    "native-large-jpeg.ax.txt": true,
+    "native-same-content-second-tab.ax.txt": true,
+    "heavyProjectSaved": true,
+    "fourPaintLayersVisible": true,
+    "alphaPNGOpenSaved": true,
+    "alphaPNGDirtyThenSave": true,
+    "fixtureBytesPreservedOnOpen": true
+  },
+  "visualReview": [
+    "native-large-jpeg.png",
+    "native-alpha-png.png",
+    "native-heavy-project-layers.png"
+  ],
+  "actualOpenFixtures": [
+    "6000x4000 JPEG",
+    "same JPEG bytes at second path",
+    "four editable Paint layers/131072points .paxis",
+    "640x480 alpha PNG"
+  ],
+  "savedAlphaOutput": {
+    "sha256": "cc22aacde0f26e94962252ae837eed8311c8cfc13918d329625f8913ff77fbcf",
+    "format": "png",
+    "hasAlpha": true
+  },
+  "noNativeTimingClaim": true,
+  "initialTransportDiagnostic": "One Sky native pipe closed during initial7d97bdd QA. QA process remained running; rebound observed modal and completed. All native cases repeated on final e958c03/QA23-final without this error."
+}

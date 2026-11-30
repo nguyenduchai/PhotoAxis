@@ -1,0 +1,70 @@
+Window: "grid-corners.png — PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường grid-corners.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên Description: Xuất nhanh, ID: export.quick
+	2 text Vùng chọn đa giác
+	3 nút bật lên Description: Chế độ vùng chọn, Value: Thay vùng, ID: selection.mode
+	4 text Mềm mép
+	5 trường văn bản (settable) Description: Mềm mép, Value: 0, ID: selection.feather
+	6 text px
+	7 nút Đảo vùng
+	8 nút Bỏ vùng chọn
+	9 text Description: Bấm các điểm, bấm điểm đầu hoặc Enter để đóng. Esc hủy., Value: ⓘ
+	10 nút (disabled) Hủy, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.cancel
+	11 nút (disabled) Áp dụng, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.apply
+	12 nút Description: Đổi công cụ giữa một và hai cột, ID: tools.columns
+	13 nút Description: Di chuyển (V), ID: tool.move
+	14 nút Description: Vùng chọn, Help: Kéo chọn · Shift: hình cân đối · ⌘D: bỏ chọn, ID: tool.marqueeRectangle
+	15 nút Description: Nhóm cắt xén, Help: Cắt xén (C). Kéo góc/cạnh hoặc di chuyển khung; Return áp dụng, Escape hủy., ID: tool.crop
+	16 nút Description: Cọ vẽ (B), ID: tool.brush
+	17 nút Description: Tẩy (E), ID: tool.eraser
+	18 nút Description: Đóng dấu sao chép (S), ID: tool.cloneStamp
+	19 nút Description: Lấy mẫu màu (I), ID: tool.eyedropper
+	20 nút Description: Văn bản (T), ID: tool.type
+	21 nút Description: Nhóm hình dạng, Help: Kéo để vẽ; Shift ràng buộc. Sửa màu/viền trong Thuộc tính. Return áp dụng., ID: tool.rectangle
+	22 nút Description: Bàn tay (H), ID: tool.hand
+	23 nút Description: Thu phóng (Z), ID: tool.zoom
+	24 bảng màu Description: Màu nền, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	25 bảng màu Description: Màu tiền cảnh, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	26 nút chuyển đổi grid-corners.png •, Value: on
+	27 nút Đóng tab
+	28 trường văn bản (settable) Description: Thu phóng, Value: 251,67 %
+	29 text Value: 640 × 480 px · 72,00 PPI · Chưa lưu sRGB px, ID: workspace.taskStatus
+	30 nút chuyển đổi Chỉnh sửa, Value: off, ID: workspace.page.edit
+	31 nút chuyển đổi OCR tiếng Việt, Value: off, ID: workspace.page.ocr
+	32 nút chuyển đổi Bảng ảnh, Value: off, ID: workspace.page.sheet
+	33 nút chuyển đổi Làm mờ/che, Value: on, ID: workspace.page.privacy
+	34 nút chuyển đổi Ảnh thẻ, Value: off, ID: workspace.page.idphoto
+	35 text Value: Kéo chọn vùng; xem trước làm mờ hoặc che trực tiếp., ID: workspace.pageHelp
+	36 nút Description: Thu gọn các bảng, ID: sidebar.collapse
+	37 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+		38 text Làm mờ/che Kéo trên ảnh để thêm vùng cần bảo mật. Có thể chọn nhiều vùng và thay đổi chế độ để xem trực tiếp trước khi chốt. Cách bảo mật
+		39 nút bật lên Description: Cách bảo mật, Value: Che đen — nội dung nhạy cảm, ID: privacy.mode
+		40 text Mức độ làm mờ / khảm
+		41 thanh trượt (disabled) Description: Mức độ làm mờ / khảm, Value: 50, ID: privacy.strength, Secondary Actions: Increment, Decrement
+			42 chỉ báo giá trị 50
+		43 nút Chọn vùng trên ảnh, ID: privacy.select
+		44 nút Gợi ý vùng gương mặt, ID: privacy.findFaces
+		45 nút Bỏ vùng cuối, ID: privacy.removeLast
+		46 nút Bỏ tất cả vùng, ID: privacy.clear
+		47 nút Chốt làm mờ/che, ID: privacy.apply
+		48 nút Hủy vùng đang chọn, ID: privacy.cancel
+		49 text Che đen phù hợp cho chữ cần giữ kín; làm mờ có thể còn nhận ra nội dung. Gợi ý gương mặt cần kiểm tra thủ công. Sau khi chốt, vùng bảo mật là lớp khóa. Chia sẻ bằng ảnh PNG/JPEG hoặc PDF đã gộp; tệp .paxis vẫn giữ ảnh gốc. Kiểm tra lại nếu di chuyển nội dung bên dưới. Hãy áp dụng hoặc hủy bản xem trước làm mờ/che hoặc tách nền trước khi lưu, xuất hay in. Bản xem trước chưa được ghi vào tài liệu.
+		50 thanh cuộn (disabled, settable, float) 0
+	51 bộ chia tách Description: Độ rộng bảng, Help: Kéo để đổi độ rộng bảng. Dùng phím mũi tên khi có focus., Value: 300, Secondary Actions: Increment, Decrement
+	52 nút Quay lại chỉnh sửa, ID: workspace.returnEditor
+	53 nút đóng
+	54 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	55 nút thu nhỏ
+	56 text grid-corners.png — PhotoAxis
+57 menu bar
+	58 PhotoAxis
+	59 Tệp
+	60 Chỉnh sửa
+	61 Ảnh
+	62 Lớp
+	63 Văn bản
+	64 Xem
+	65 Cửa sổ
+	66 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường grid-corners.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

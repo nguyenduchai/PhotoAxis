@@ -213,3 +213,63 @@ Save analysis kiểm hash manifest/nguồn/archive, copy package trong worker v�
 Yêu cầu hiện tại của người dùng thay baseline ép tối bằng ba lựa chọn System/Dark/Light. NSApp.appearance=nil kế thừa hệ thống, darkAqua/aqua ép từng chế độ; UserDefaults khóa riêng interface.appearance.v1 tương thích dữ liệu cũ. NSColor provider resolves theo effectiveAppearance, SurfaceView refresh layerbackground/border khi đổi theme. Canvas-background tách riêng để theme không đổi ảnh/model/export. Cài đặt sáu category sidebar, groups/scroll/reset scoped; layoutv1/canvas/brushkeys cũ giữ nguyên. Filepreferences JSONv1 validation recovery10/30/60,jpeg1–100; mớiExportchụpdefaults, recoveryđọcgiátrị từ chu kỳ tiếp theo, không cho tắt bảo vệ. Validindependentfields vẫn lưu khi qualityinvalid, giữqualitytrước và hiệnbáolỗi. Vòngcọ visibilitylive, NSCursortool không mất.
 
 OCRExecution detached worker có lock-state/continuation resume một lần và OCRCancellation callback VNRequest.cancel; không giữ lock trong Vision. Oneactualworker gate chỉ mở khi worker kết thúc, tránh tạo thêm worker đang chờ hoặc ghi kết quả đến muộn. Cancel trả caller ngay; Taskcheck trước model/audit mutation. Gateleave trước successcontinuation loại race OCRmới bị báo bận sau thành công. Worker thực tế chưa dừng thì OCRmới báo rõ bận. Visionrequest chỉ cancellationcrossesthreads qua wrapperSendable; configure/results ở worker. Hostedtests inject stalledworker kiểm cancel/late/discard/noaudit, nativeRelease kiểm button/workspace. Không nhận cancel là đảm bảo coldOCRcompletion hoặc FPS.
+
+
+## ADR-028 — Preview ưu tiên và cache pixel có giới hạn (05/10/2026)
+
+Theo đợt tối ưu đã duyệt, LatestWorkQueue giữ một operation đang chạy và một pending input thay thế được. Frame trung gian cùng tài liệu/revision/loại phiên có thể hiển thị trong lúc kéo; kết thúc phiên/đổi tab/hủy epoch không cho kết quả cũ quay lại. Settle150ms vẫn dựng đủ sampling. Metal texture được publish sau command-buffer completion, không sửa lại texture đang hiển thị. Đường bitmap dự phòng khi Metal không cấp phát được; biến QA PHOTOAXIS_GPU_PREVIEW=0 cho phép so sánh. Lựa chọn đường GPU dựa vào pixel readback và đo Release, không suy từ tên API.
+
+ImagePipeline có LRU nguồn decode256MiB (utility128MiB), source-preview64MiB, typed64MiB, clip32MiB và stroke-mask32MiB. Khóa chứa nội dung/clip/kích thước raster/thông số; source-preview dùng SHA và mức cạnh lũy thừa2. Byte budget tính pixel, thêm giới hạn512entry để chặn metadata key. Preview scale nhỏ chỉ áp với thao tác/preview rõ ràng, export đầy đủ vẫn lấy nguồn đủ sampling. Đóng tài liệu/cache empty xóa pixel dẫn xuất và cache CI; tài liệu nền ưu tiên nhường nguồn decode. Mỗi coordinator có worker tương tác, tiện ích và background riêng, tuần tự trong từng worker, tránh xếp OCR/recovery trước frame trên cùng actor; GPU/RAM vẫn là tài nguyên chia sẻ và cần đo.
+
+EmbeddedImage giữ Data/descriptor immutable. Chỉ ImagePipeline trong cùng file cấp nhãn verifiedDigest sau kiểm/tạo SHA thực. Constructor thường không có nhãn; ProjectStore kiểm descriptor và SHA cho mọi asset chưa có nhãn. Open/ZIP nhập từ đĩa vẫn kiểm CRC/SHA/size. Vì byte không sửa được, save/recovery không băm lại byte đã xác minh; không bỏ integrity check cho tệp không tin cậy. Archive/manifest/rename/fsync và recovery deadline không đổi. Project preview512px dùng source-preview; export300PPI/full image không dùng lối này.
+
+PrivacyPreview dùng queue mới và patch LRU32MiB gắn với identity của CGImage nguồn; thay nguồn xóa cache. Apply chỉ bật khi generation vừa hiển thị bằng generation thông số hiện tại. OCR dùng renderRegion top-left từ cùng graph, CI dependency halo giữ đúng hiệu ứng; recognizer nhận ROI local và vẫn accurate/VI/cancellation. PhotoSheetPreviewRenderer actor cache64MiB thumbnail90PPI; đổi caption không đổi ID source. Export đọc lại sanitized entry300PPI và raster PDF như trước. Kiểm thử đọc texture GPU bằng CIContext riêng trong test target, tránh thêm readback vào giao diện sản phẩm.
+
+Trace chỉ bật khi PHOTOAXIS_PERFORMANCE_TRACE có đường dẫn cục bộ QA; tối đa2.000mẫu, ghi timestamp request/input/present, không nội dung tài liệu hay mạng. Native presentation probe là pan mô phỏng qua NSView/MTKView; không thay physical-input hoặc máy đích. Metal MDB_MAP_FULL vẫn ghi trong bằng chứng nếu xuất hiện, không xóa cache hệ thống hoặc tắt cảnh báo để tạo PASS.
+
+
+### ADR-028 bổ sung — dùng chung context sau đo lifecycle riêng
+
+Lượt thử tách worker và tạo CIContext riêng giữ Metal allocation gần gấp đôi trong process mới (cycle4 sau đóng:1.231,34→2.552,27MiB), dù RSS chỉ tăng nhẹ. Vì vậy coordinator vẫn giữ ba actor/queue/cache riêng nhưng dùng chung ImageRenderResources immutable (CIContext/device), từng pipeline có command queue riêng. CIFilter/kernel mutable không chia sẻ giữa actor. Apple công bố CIContext dùng được từ nhiều thread; [tài liệu CIContext](https://developer.apple.com/documentation/coreimage/cicontext). Không dùng khóa tuần tự quanh toàn bộ worker vì sẽ đưa tác vụ nền về cùng hàng đợi tương tác.
+
+Regression đồng thời canvas/full export/ROI và clearCaches kiểm pixel từ tám lượt, cùng phép đo lifecycle fresh-process trước/sau dùng để đánh giá pool. Cache pixel của actor vẫn giới hạn độc lập; clearCaches không thay nội dung texture đã hoàn tất. Dữ liệu thử context riêng được giữ làm bằng chứng thử nghiệm, không dùng làm số đo sản phẩm cuối.
+
+
+## 06/10/2026 — Bộ đo trình bày native có kiểm điều kiện (P12 runtime)
+
+FPS của hosted MTKView phải chờ ít nhất một full-quality drawable được trình bày. Vẽ lại cùng request không phải thêm một cập nhật input; warmup/settle/pause loại khỏi mẫu tương tác, frame về muộn chỉ ghi latency. Probe opt-in phải FAIL khi không có frame hoặc thiếu cả một lượt. Ghi foreground/key/occlusion; giữ cửa sổ floating trong test để tránh đo một MTKView bị che. Production window policy không đổi. Không dùng scope này chứng nhận chuột thật/continuous FPS/máy chuẩn hoặc so trực tiếp với raw probe cũ thiếu kiểm điều kiện.
+
+Script test giữ đúng exit code XCTest và luôn in đường dẫn bundle chẩn đoán sau khi test chạy, kể cả FAIL. Lỗi setup trước khi tạo bundle không được tuyên bố đã có kết quả test. Đây là quyết định về độ tin cậy bằng chứng; sản phẩm/source83bf7fb/build12 không đổi. [Báo cáo](bao-cao/P12_RUNTIME_2026-10-06.md).
+
+
+## 07/10/2026 — Một workspace với ba tab, bỏ lựa chọn bố cục
+
+Yêu cầu mới của người dùng ghi đè C08 hai bố cục trước đây. Sidebar chỉ có Thuộc tính/Lớp/Lịch sử chung một vùng; không thêm cài đặt hoặc lựa chọn chế độ tương đương. Mọi trang dùng chung nút thu gọn ở header, chừa khoảng mô tả để không chồng chữ tại width260pt. Header130→100pt. `workspace.focused.v1` không còn đọc; dữ liệu cũ không cần migration/reset vì không ảnh hưởng model/định dạng .paxis. Chiều rộng/thu gọn/Tools/theme giữ preference hiện có. Reload không reset tab đang chọn. Renderer/Undo/store/schema không đổi; điều hướng không tạo giao dịch. Kiểm hostedVIEN/legacywidth và nativeReleaseVIEN trước đóng gói build13. [Báo cáo](bao-cao/HOP_NHAT_BO_CUC_2026-10-07.md).
+
+
+## ADR-029 — In theo snapshot, đơn vị vật lý và kiểm lề printer (07/10/2026)
+
+Yêu cầu mới cho In1. Dùng NSPrintPanel/NSPrintOperation của AppKit; sheet riêng giúp ảnh thẻ có bố trí cm, xếp ảnh và preview trực tiếp mà không phải thêm công cụ chỉnh tài liệu. NSPrintInfo copy theo job, không sửa shared defaults. Kiểm bố trí lại sau panel native vì printer/paper có thể thay `imageablePageBounds`; đây là vùng phần cứng, được intersect với giấy và lề tối thiểu. Không có scale thứ hai; kích thước thực quá lớn bị chặn.
+
+Một geometry theo PDF points dùng cho preview, PDF và NSView print. Preview dựng cạnh1024px một lần, thao tác bố trí chỉ redraw; full composite dùng backgroundPipeline có resources/cache giới hạn và giữ trong sheet, PDF encoding/atomic write trên actor riêng. Snapshot/modal giữ nguồn/model/History, lớp ẩn và overlay không vào renderer in. Crop marks ngoài ảnh, có vùng dự trữ ink; đường guide vùng in chỉ là chrome.
+
+⌘P chuyển theo trang Bảng ảnh; phần này reuse PDF raster hiện có và PDFKit print operation để có page range/multipage preview. PDF printer-save job được kiểm bằng phần mềm, gồm đo ink/3×4/4×6/8 ảnh/A4 và multipage. Chưa có bằng chứng máy in vật lý hay CMYK/profile printer. Native printer PDF quantize media box đến0,1pt; test cho phép0,11pt ở media box, không nới kiểm tỷ lệ/kích thước ảnh.
+
+Tham chiếu chính: [AppKit Printing API](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Printing/osxp_printingapi/osxp_printingapi.html), [NSPrintInfo.imageablePageBounds](https://developer.apple.com/documentation/appkit/nsprintinfo/imageablepagebounds), header SDK AppKit/PDFKit được đối chiếu tại Xcode27. Không nâng gate baseline/public từ build local.
+
+## 10/10/2026 — Gói thiết yếu E01–E05/Q01
+
+- Vùng chọn là cấu trúc phẳng tối đa 32 vùng/1.024 đỉnh, không cây boolean đệ quy hoặc bitmap nguyên canvas trên main thread. Polygon ≤256 điểm; cộng/trừ theo thứ tự và đảo logic, feather 0–50 px. Raster chỉ ROI nét + halo, chuyển coordinate khi ghi nét mặt nạ. Các thành phần vẽ như đường đứt; không tuyên bố tracer biên hợp đã được triển khai.
+- Mặt nạ chỉ lớp ảnh, lưu size/flags/nét đơn sắc; nguồn không bị ghi lại. PaintSession dùng command `mask` và tọa độ layer, một lần drag/mouseUp = một Undo. Mask áp dụng sau Scan và clip, trước homography; thumbnail/hit test dùng cùng mask graph. Size mask bắt buộc bằng size nguồn để tránh lệch mapping khi mở file hỏng.
+- Mặt nạ cache grayscale L8, tối đa 16 MiB; cache dab Paint từ 32 xuống 16 MiB. Tổng quota dẫn xuất vẫn 192 MiB, thêm object cache chưa dùng không cấp bitmap. Clamp biên trước resampling rồi crop về extent hữu hạn: mặt nạ trắng không tối mép khi preview có kích thước lẻ. Không đổi quota source/document/history.
+- Schema 6 cho mặt nạ, vùng chọn mở rộng trong nét hoặc điều chỉnh mới. Reader 1–6, từ chối downgrade chứa dữ liệu schema 6 và newer version ngay header. Legacy selection/adjustment defaults được decode tương thích. Mask count/work/points, duplicate và tổng metadata được kiểm trước cấp phát/commit; History tính thêm selection/mask metadata.
+- Curves RGB tổng hợp dùng 5 anchor input cố định, y điều chỉnh; không thêm kênh RGB riêng/adjustment layer. WB là gain tuyến tính tương đối; mẫu sRGB phải chuyển linear trước khi suy temperature/tint. Không dùng Kelvin hay tự sửa màu lúc mở.
+- Làm nét dùng chung CIUnsharpMask với Scan; amount/radius/threshold với halo. Trước/Sau chỉ metadata preview lớp chọn, không đổi model/history/viewport hoặc kết quả xuất đã commit.
+- Q01 là UserDefaults local, ≤20 mẫu/64 ký tự tên/32 KiB payload, schema chỉ layout (perPage/landscape/showsFileNames). Không lưu ảnh/path/title/note/caption; lỗi load/validation không thay bản nháp. Không thêm engine/template designer.
+- In native dùng NSPrintInfo riêng cho job, không copy print-session mutable dùng chung. Driver hiện tại làm tròn MediaBox đến điểm nguyên; oracle giấy native chấp nhận ≤0,5 pt, vẫn kiểm độc lập độ rộng/vị trí mực. PDF xuất trực tiếp giữ MediaBox A4 fractional chính xác. Không thay tiêu chí kích thước ảnh/không tự thu nhỏ.
+- Ảnh tách nền đã raster không chứa lại pixel ở alpha=0. Để sửa phần bị loại, dùng bản gốc được giữ lại, mặt nạ đen và cọ trắng ở lớp trên cùng. Đây là lấy pixel gốc, không sinh nội dung; không tăng schema/source assets chỉ để tạo một engine mask ảnh thẻ thứ hai.
+
+- Tùy chọn vùng chọn dùng cùng `SelectionControlsView` cho thanh inline và popover `…` khi thiếu chiều rộng; không giấu thao tác bắt buộc ở cửa sổ nhỏ. Nhãn trợ giúp dài chuyển vào tooltip.
+- Khóa reload bảng layer chỉ xét cờ có/bật/đảo mask và mục tiêu đang sửa; thay điểm cọ cập nhật thumbnail, tránh reload toàn bảng mỗi sự kiện chuột. Cache thumbnail bỏ mục không còn trong tài liệu.
+
+- 11/10/2026: thanh Options giữ `fittingSize.width` cho stack controls khi ẩn do overflow. NSStackView ẩn vẫn tham gia Auto Layout; ép xuống 39 pt gây xung đột width của feather. Popover tiếp tục là controls hiển thị; hosted VI/EN ép 500 pt kiểm hidden-stack width và full Debug không còn constraint warning. Không đổi xử lý pixel/dữ liệu.

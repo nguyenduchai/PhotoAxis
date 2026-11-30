@@ -1,22 +1,24 @@
-# Cài đặt PhotoAxis — build 9
+# Cài đặt ViePhoto — build 19
 
-Mở **PhotoAxis → Cài đặt…** bằng **Cmd+,**. Danh mục nằm bên trái, các nhóm tùy chọn bên phải. Giá trị hợp lệ tự lưu; **Đóng** chỉ đóng cửa sổ. **Đặt lại nhóm hiện tại** chỉ khôi phục nhóm đang xem.
+Mở **ViePhoto → Cài đặt…** bằng **⌘,**. Tìm kiếm nằm trên sidebar; có thể gõ tiếng Việt không dấu hoặc tiếng Anh, ví dụ `phuc hoi` / `recovery`. Xóa từ khóa để quay về nhóm đang chọn. Các giá trị hợp lệ tự lưu; **Đóng** đóng cửa sổ. **Đặt lại nhóm hiện tại** chỉ khôi phục các lựa chọn trong nhóm đang xem, không xóa tài liệu hoặc bản khôi phục.
 
-| Danh mục | Tùy chọn và tác dụng |
+| Nhóm | Tùy chọn và tác dụng |
 |---|---|
-| Chung | Ngôn ngữ Theo hệ thống / Tiếng Việt / English; cần khởi động lại. Hiện version/build và phím tắt. |
-| Giao diện | **Theo hệ thống / Tối / Sáng**, áp dụng ngay cho cửa sổ, bảng, thanh công cụ và hộp thoại. Theo hệ thống tự theo chế độ giao diện của macOS. |
-| Workspace | Độ rộng bảng 260–420 pt, thanh công cụ một/hai cột, hiện bảng phải, bật thước, đơn vị px/mm/cm/in theo PPI của tài liệu. |
-| Canvas | Nền vùng làm việc tối/vừa/sáng, hiện lưới trong suốt, cỡ ô nhỏ/vừa/lớn. Nền này độc lập với màu giao diện. |
-| Cọ mặc định | Cỡ 1–1000 px, độ cứng/đậm 0–100%, Clone Stamp giữ độ lệch; áp dụng khi tạo/mở tài liệu tiếp theo. Vòng kích thước cọ có thể ẩn/hiện ngay trên tab hiện tại; icon từng công cụ được giữ. |
-| Lưu và xuất tệp | Bản khôi phục mỗi 10/30/60 giây; định dạng PNG/JPEG, chất lượng JPEG 1–100 và khóa tỉ lệ mặc định cho hộp thoại Xuất mở tiếp theo. |
+| Giao diện | **Theo hệ thống / Tối / Sáng**, áp dụng ngay. Ngôn ngữ Theo hệ thống / Tiếng Việt / English cần mở lại ứng dụng. Gợi ý công cụ bật/tắt ngay; tên dùng cho trợ năng vẫn giữ. |
+| Không gian | Độ rộng bảng 260–420 pt, công cụ một/hai cột, hiện bảng phải, thước px/mm/cm/in, nền vùng ảnh tối/vừa/sáng, lưới trong suốt và kích thước ô. Nền vùng ảnh độc lập với theme. |
+| Công cụ | Vòng kích thước cọ áp dụng ngay. Mặc định cỡ cọ 1–1000 px, độ cứng/độ đậm 0–100%, Clone Stamp giữ độ lệch áp dụng khi tạo/mở tab tiếp theo. |
+| Tệp & Phục hồi | Bản khôi phục mỗi 10/30/60 giây. Zoom ban đầu **Vừa cửa sổ / 100%** chỉ dùng khi mở/tạo tab tiếp theo, giữ zoom của tab hiện tại. |
+| Xuất & In | PNG/JPEG, chất lượng JPEG 1–100, giữ tỷ lệ. Giấy A4/Letter/ảnh 4×6 inch, chiều giấy, lề 0–50 mm, khoảng cách 0–20 mm dùng cho hộp thoại In mới. |
+| Phím tắt | Tra cứu tổ hợp lấy từ menu ứng dụng; có thể tìm tên thao tác. Chưa hỗ trợ gán lại phím. Các tác vụ hệ thống Fn/Globe không được liệt kê thành phím chữ sai. |
 
-Cài đặt hiển thị không thay đổi model, nguồn ảnh, lịch sử hay pixel xuất. Đơn vị mm/cm/in trên thước biểu thị kích thước in theo PPI; để đo vật trong ảnh, dùng **Phân tích → Hiệu chuẩn đo**.
+Màn hình mới mở dùng nền đồ họa native: tông than xanh khi tối, nền sáng khi sáng, và tự theo macOS khi chọn Theo hệ thống. Nền này chỉ xuất hiện khi chưa mở tài liệu, không thành một lớp và không đi vào ảnh xuất/in.
 
-Bảo vệ khôi phục luôn bật. Chu kỳ mới bắt đầu từ lượt chờ tiếp theo, không xóa bản khôi phục đang có. Bản khôi phục chứa chỉnh sửa đã chốt; bản nháp đang kéo/nhập chưa phải điểm khôi phục. **Lưu** vẫn là cách lưu dự án chính thức.
+Cài đặt hiển thị không thay đổi model, nguồn ảnh hoặc lịch sử. Đơn vị mm/cm/in trên thước biểu thị kích thước in theo PPI của tài liệu.
 
-Mặc định xuất chỉ điền hộp thoại **Tệp → Xuất ảnh…** (Cmd+Option+Shift+S), bạn vẫn đổi được cho từng lần xuất. PNG hỗ trợ alpha; JPEG có nền đục. Xuất bản chia sẻ điều tra giữ quy trình rà soát riêng. Giá trị JPEG chưa hợp lệ không được lưu; các lựa chọn hợp lệ khác vẫn có hiệu lực độc lập.
+Bảo vệ khôi phục luôn bật. Chu kỳ mới bắt đầu từ lượt chờ tiếp theo; bản khôi phục chỉ chứa chỉnh sửa đã chốt, không ghi đè ảnh gốc. **Lưu** vẫn là cách lưu dự án chính thức.
 
-Trong **Phân tích**, sau khi chốt vùng OCR, dùng **Hủy nhận dạng chữ** nếu muốn dừng. Hủy trả lại các thao tác chỉnh sửa/phân tích và bỏ kết quả đến muộn. Nếu worker macOS chưa dừng xong, yêu cầu OCR mới báo rõ lý do; không tạo nhiều worker cùng lúc. Không có kết quả OCR chưa hoàn tất trong nhật ký. Hủy không xác nhận rằng tốc độ cold/warm của Vision đã đạt nghiệm thu trên mọi máy.
+Mặc định xuất điền hộp thoại **Tệp → Xuất ảnh…** (**⌥⇧⌘S**); mặc định In điền **Tệp → In…** (**⌘P**). Vẫn có thể chỉnh trước từng lần xuất/in. Ảnh thẻ có PPI và kích thước nhỏ tiếp tục được đề xuất In theo kích thước thực. Không lưu máy in hoặc tự gửi lệnh in. Bảng ảnh sử dụng bố cục giấy của bảng ảnh đang xem.
 
-[Báo cáo kiểm thử và bản giao build 9](bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md).
+PNG hỗ trợ alpha và không dùng chất lượng JPEG. Khi tắt lưới trong suốt, tùy chọn cỡ ô không hoạt động. Nhập số sai sẽ hiện hướng dẫn và giữ giá trị hợp lệ đã lưu; các trường hợp lệ khác vẫn lưu độc lập.
+
+Xem [báo cáo triển khai và kiểm thử build 19](bao-cao/CAI_DAT_NEN_MO_DAU_2026-10-08.md), [hướng dẫn In](HUONG_DAN_IN.md), [OCR, Bảng ảnh và Làm mờ/che](HUONG_DAN_OCR_BANG_ANH_BAO_MAT.md).

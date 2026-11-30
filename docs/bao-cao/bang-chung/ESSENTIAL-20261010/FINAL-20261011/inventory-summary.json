@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "56c1997",
+  "totalUniqueCases": 323,
+  "finalResults": {
+    "Passed": 321,
+    "Failed": 1,
+    "Skipped": 1
+  },
+  "debug": {
+    "passed": 315,
+    "failed": 1,
+    "skipped": 7
+  },
+  "releaseBenchmarkCases": 6,
+  "newEssentialCases": 20,
+  "countingRule": "Join by target + test identifier; benchmark execution replaces Debug SKIP, reruns never added."
+}

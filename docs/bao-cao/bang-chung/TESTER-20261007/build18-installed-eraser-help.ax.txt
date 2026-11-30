@@ -1,0 +1,77 @@
+Window: "Personal ID photo — PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường Personal ID photo — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên Description: Xuất nhanh, ID: export.quick
+	2 text Tẩy Cỡ
+	3 trường văn bản (settable) Description: Cỡ, Value: 40, ID: paint.size
+	4 thanh trượt (settable, float) Description: Cỡ, Value: 40, ID: paint.size.slider
+		5 chỉ báo giá trị (settable, float) 40
+	6 text px Cứng
+	7 trường văn bản (settable) Description: Cứng, Value: 80, ID: paint.hardness
+	8 thanh trượt (settable, float) Description: Cứng, Value: 80, ID: paint.hardness.slider
+		9 chỉ báo giá trị (settable, float) 80
+	10 text % Đậm
+	11 trường văn bản (settable) Description: Đậm, Value: 100, ID: paint.opacity
+	12 thanh trượt (settable, float) Description: Đậm, Value: 100, ID: paint.opacity.slider
+		13 chỉ báo giá trị (settable, float) 100
+	14 text % Kéo để tẩy trên lớp nét vẽ đang chọn; thả chuột chốt một Undo. Không tẩy trực tiếp lớp ảnh/chữ/hình dạng. Escape hủy nét đang kéo. [ và ] đổi cỡ tẩy.
+	15 nút (disabled) Hủy, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.cancel
+	16 nút (disabled) Áp dụng, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.apply
+	17 nút Description: Đổi công cụ giữa một và hai cột, ID: tools.columns
+	18 nút Description: Di chuyển (V), ID: tool.move
+	19 nút Description: Vùng chọn, Help: Kéo chọn · Shift: hình cân đối · ⌘D: bỏ chọn, ID: tool.marqueeRectangle
+	20 nút Description: Nhóm cắt xén, Help: Cắt xén (C). Kéo góc/cạnh hoặc di chuyển khung; Return áp dụng, Escape hủy., ID: tool.crop
+	21 nút Description: Cọ vẽ (B), ID: tool.brush
+	22 nút Description: Tẩy (E), ID: tool.eraser
+	23 nút Description: Đóng dấu sao chép (S), ID: tool.cloneStamp
+	24 nút Description: Lấy mẫu màu (I), ID: tool.eyedropper
+	25 nút Description: Văn bản (T), ID: tool.type
+	26 nút Description: Nhóm hình dạng, Help: Kéo để vẽ; Shift ràng buộc. Sửa màu/viền trong Thuộc tính. Return áp dụng., ID: tool.rectangle
+	27 nút Description: Bàn tay (H), ID: tool.hand
+	28 nút Description: Thu phóng (Z), ID: tool.zoom
+	29 bảng màu Description: Màu nền, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	30 bảng màu Description: Màu tiền cảnh, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	31 nút chuyển đổi Personal ID photo, Value: on
+	32 nút Đóng tab
+	33 trường văn bản (settable) Description: Thu phóng, Value: 200,85 %
+	34 text Value: 472 × 709 px · 300,00 PPI · Đã lưu sRGB cm, ID: workspace.taskStatus
+	35 bảng màu Description: Màu tiền cảnh, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	36 bảng màu Description: Màu nền, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	37 trường văn bản (settable) Description: HEX, Value: #000000
+	38 trường văn bản (settable) Description: Alpha %, Value: 100
+	39 trường văn bản (settable) Description: Đỏ, Value: 0
+	40 trường văn bản (settable) Description: Xanh lá, Value: 0
+	41 trường văn bản (settable) Description: Xanh dương, Value: 0
+	42 nút Description: Màu gần đây #000000, Help: #000000
+	43 nút Description: Màu gần đây #1278FF, Help: #1278FF
+	44 text Màu tiền cảnh Màu nền HEX Alpha % R G B Màu
+	45 Description: Thuộc tính, Lớp và Lịch sử, ID: sidebar.inspectorTabs
+		46 nút radio Description: Thuộc tính, Value: 1
+		47 nút radio Description: Lớp, Value: 0
+		48 nút radio Description: Lịch sử, Value: 0
+	49 text 472 × 709 px
+300,00 PPI · sRGB
+Số lớp: 5
+	50 nút chuyển đổi Chỉnh sửa, Value: on, ID: workspace.page.edit
+	51 nút chuyển đổi OCR tiếng Việt, Value: off, ID: workspace.page.ocr
+	52 nút chuyển đổi Bảng ảnh, Value: off, ID: workspace.page.sheet
+	53 nút chuyển đổi Làm mờ/che, Value: off, ID: workspace.page.privacy
+	54 nút chuyển đổi Ảnh thẻ, Value: off, ID: workspace.page.idphoto
+	55 text Value: Layer, màu và lịch sử chỉnh sửa., ID: workspace.pageHelp
+	56 nút Description: Thu gọn các bảng, ID: sidebar.collapse
+	57 bộ chia tách Description: Độ rộng bảng, Help: Kéo để đổi độ rộng bảng. Dùng phím mũi tên khi có focus., Value: 300, Secondary Actions: Increment, Decrement
+	58 nút đóng
+	59 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	60 nút thu nhỏ
+	61 text Personal ID photo — PhotoAxis
+62 menu bar
+	63 PhotoAxis
+	64 Tệp
+	65 Chỉnh sửa
+	66 Ảnh
+	67 Lớp
+	68 Văn bản
+	69 Xem
+	70 Cửa sổ
+	71 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường Personal ID photo — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

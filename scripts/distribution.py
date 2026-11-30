@@ -4,7 +4,7 @@ import argparse, hashlib, json, os, plistlib, re, shutil, subprocess, sys, tempf
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD = Path(os.environ.get('PHOTOAXIS_BUILD_ROOT', str(Path.home()/'Library/Developer/PhotoAxisBuilds'/hashlib.sha256(str(ROOT).encode()).hexdigest()[:12])))
+BUILD = Path(os.environ.get('VIEPHOTO_BUILD_ROOT', str(Path.home()/'Library/Developer/ViePhotoBuilds'/hashlib.sha256(str(ROOT).encode()).hexdigest()[:12])))
 ENV = dict(os.environ, DEVELOPER_DIR=os.environ.get('DEVELOPER_DIR','/Applications/Xcode.app/Contents/Developer'))
 FIELDS = set(json.loads((ROOT/'Config/Distribution.example.json').read_text()))
 SIGN_FIELDS = ['publisher','appBundleID','coreBundleID','documentUTI','teamID','developerIDIdentity','notaryKeychainProfile']
@@ -49,7 +49,7 @@ def require_candidate(path=ROOT/'docs/RELEASE_CANDIDATE.json'):
     if not re.fullmatch(r'[0-9a-f]{40}',sha): raise GateError('Candidate source commit missing')
     run(['git','merge-base','--is-ancestor',sha,'HEAD'])
     if run(['git','status','--porcelain']).strip(): raise GateError('Commit and verify checkout before distribution')
-    if run(['git','diff',sha,'HEAD','--','Sources','Tests','Config','scripts','PhotoAxis.xcodeproj','.github','Fixtures']).strip(): raise GateError('Candidate source/config differs from checkout; re-accept the affected changes')
+    if run(['git','diff',sha,'HEAD','--','Sources','Tests','Config','scripts','ViePhoto.xcodeproj','.github','Fixtures']).strip(): raise GateError('Candidate source/config differs from checkout; re-accept the affected changes')
     return rc
 
 def version_build():
@@ -63,9 +63,9 @@ def app_info(app):
     info=plistlib.loads((app/'Contents/Info.plist').read_bytes())
     version,build=version_build()
     if info.get('CFBundleShortVersionString')!=version or info.get('CFBundleVersion')!=build or info.get('LSMinimumSystemVersion')!='14.0': raise GateError('Unexpected version/build/minimum OS')
-    binary=app/'Contents/MacOS/PhotoAxis'
+    binary=app/'Contents/MacOS/ViePhoto'
     if run(['lipo','-archs',binary]).strip()!='arm64': raise GateError('Binary must be arm64 only')
-    if not (app/'Contents/Resources/PhotoAxis.icns').is_file(): raise GateError('App icon missing')
+    if not (app/'Contents/Resources/ViePhoto.icns').is_file(): raise GateError('App icon missing')
     if list(app.rglob('*.xctest')) or (app/'Contents/PlugIns').exists(): raise GateError('Test/plugin payload in app')
     return info
 
@@ -85,8 +85,8 @@ def distribution_documents(local, source_commit=None):
         raise GateError('GNU GPLv3 license text is required in the installer')
     commit=source_commit or run(['git','rev-parse','HEAD']).strip()
     version, build = version_build()
-    source=(f'PhotoAxis {version} ({build})\nGNU GPL version 3 (GPL-3.0-only)\n'
-            'Copyright (C) 2026 PhotoAxis contributors. No warranty.\n\n'
+    source=(f'ViePhoto {version} ({build})\nGNU GPL version 3 (GPL-3.0-only)\n'
+            'Copyright (C) 2026 ViePhoto contributors. No warranty.\n\n'
             'Corresponding source: https://github.com/nguyenduchai/PhotoAxis\n'
             'Packaging checkout: '+commit+'\n'
             'Build instructions: docs/HUONG_DAN_BUILD.md in the repository.\n\n')
@@ -106,14 +106,14 @@ def inspect_dmg(dmg, expected_app, log, source_commit=None):
         info=plistlib.loads(data.encode())
         if not any(e.get('mount-point')==str(mount) for e in info.get('system-entities',[])): raise GateError('DMG did not mount at the isolated verification directory')
         documents=distribution_documents('-LOCAL-UNSIGNED' in dmg.name, source_commit)
-        if sorted(p.name for p in mount.iterdir() if not p.name.startswith('.'))!=sorted(['Applications','PhotoAxis.app',*documents]): raise GateError('Unexpected DMG payload')
+        if sorted(p.name for p in mount.iterdir() if not p.name.startswith('.'))!=sorted(['Applications','ViePhoto.app',*documents]): raise GateError('Unexpected DMG payload')
         for name,expected_bytes in documents.items():
             if (mount/name).is_symlink() or (mount/name).read_bytes()!=expected_bytes: raise GateError('DMG license/source notice differs: '+name)
         if not (mount/'Applications').is_symlink() or os.readlink(mount/'Applications')!='/Applications': raise GateError('DMG Applications shortcut invalid')
-        app_info(mount/'PhotoAxis.app')
-        expected=tree_hash(expected_app); actual=tree_hash(mount/'PhotoAxis.app')
+        app_info(mount/'ViePhoto.app')
+        expected=tree_hash(expected_app); actual=tree_hash(mount/'ViePhoto.app')
         if expected!=actual: raise GateError('Mounted app differs from checked app')
-        run(['codesign','--verify','--deep','--strict',mount/'PhotoAxis.app'],log)
+        run(['codesign','--verify','--deep','--strict',mount/'ViePhoto.app'],log)
         return actual
     finally:
         if attached: run(['hdiutil','detach',mount],log)
@@ -122,10 +122,10 @@ def inspect_dmg(dmg, expected_app, log, source_commit=None):
 def create_dmg(app, target, log):
     if target.exists(): raise GateError('Refusing to overwrite an existing artifact')
     with tempfile.TemporaryDirectory(prefix='photoaxis-dmg-',dir=target.parent) as directory:
-        staging=Path(directory); run(['ditto',app,staging/'PhotoAxis.app'],log)
+        staging=Path(directory); run(['ditto',app,staging/'ViePhoto.app'],log)
         (staging/'Applications').symlink_to('/Applications')
         for name,payload in distribution_documents('-LOCAL-UNSIGNED' in target.name).items(): (staging/name).write_bytes(payload)
-        run(['hdiutil','create','-volname','PhotoAxis 1.0.0','-srcfolder',staging,'-format','UDZO','-fs','HFS+',target],log)
+        run(['hdiutil','create','-volname','ViePhoto 1.0.0','-srcfolder',staging,'-format','UDZO','-fs','HFS+',target],log)
 
 def notarize(artifact, profile, out, log):
     command=['xcrun','notarytool','submit',str(artifact),'--keychain-profile',profile,'--wait','--output-format','json']
@@ -142,12 +142,11 @@ def notarize(artifact, profile, out, log):
 def verify_signed(app, values, log):
     info=app_info(app)
     if info['CFBundleIdentifier']!=values['appBundleID']: raise GateError('Signed app namespace mismatch')
-    core_info=plistlib.loads((app/'Contents/Frameworks/PhotoAxisCore.framework/Resources/Info.plist').read_bytes())
+    core_info=plistlib.loads((app/'Contents/Frameworks/ViePhotoCore.framework/Resources/Info.plist').read_bytes())
     if core_info['CFBundleIdentifier']!=values['coreBundleID']: raise GateError('Framework namespace mismatch')
     utis=info['UTExportedTypeDeclarations']
     if utis[0]['UTTypeIdentifier']!=values['documentUTI'] or info['CFBundleDocumentTypes'][0]['LSItemContentTypes']!=[values['documentUTI']]: raise GateError('Document association mismatch')
-    if utis[1]['UTTypeIdentifier']!=values['documentUTI']+'.investigation' or info['CFBundleDocumentTypes'][1]['LSItemContentTypes']!=[values['documentUTI']+'.investigation']: raise GateError('Investigation association mismatch')
-    for item in [app/'Contents/Frameworks/PhotoAxisCore.framework',app]:
+    for item in [app/'Contents/Frameworks/ViePhotoCore.framework',app]:
         run(['codesign','--verify','--strict',item],log)
         detail=run(['codesign','-dv','--verbose=4',item],log)
         if 'Authority=Developer ID Application:' not in detail or 'TeamIdentifier='+values['teamID'] not in detail or 'runtime' not in detail or 'Timestamp=' not in detail: raise GateError('Developer ID/runtime/timestamp verification failed')
@@ -171,24 +170,24 @@ def execute(mode, path):
         run(['xcrun','notarytool','history','--keychain-profile',values['notaryKeychainProfile'],'--output-format','json'])
     BUILD.mkdir(parents=True,exist_ok=True)
     out=Path(tempfile.mkdtemp(prefix='P13-'+mode+'-',dir=BUILD)); log=out/'packaging.log'
-    app=out/'PhotoAxis.app'
-    if mode=='local': run(['ditto',BUILD/'DerivedData/Build/Products/Release/PhotoAxis.app',app],log)
+    app=out/'ViePhoto.app'
+    if mode=='local': run(['ditto',BUILD/'DerivedData/Build/Products/Release/ViePhoto.app',app],log)
     else:
-        archive=out/'PhotoAxis.xcarchive'
-        run(['xcodebuild','-project','PhotoAxis.xcodeproj','-scheme','PhotoAxis','-configuration','Release','-destination','generic/platform=macOS','-archivePath',archive,'-derivedDataPath',BUILD/'DistributionDerivedData','CODE_SIGNING_ALLOWED=NO','ENABLE_HARDENED_RUNTIME=YES','ENABLE_TESTABILITY=NO','PHOTOAXIS_APP_BUNDLE_ID='+values['appBundleID'],'PHOTOAXIS_CORE_BUNDLE_ID='+values['coreBundleID'],'PHOTOAXIS_DOCUMENT_UTI='+values['documentUTI'],'archive'],log)
-        run(['ditto',archive/'Products/Applications/PhotoAxis.app',app],log)
+        archive=out/'ViePhoto.xcarchive'
+        run(['xcodebuild','-project','ViePhoto.xcodeproj','-scheme','ViePhoto','-configuration','Release','-destination','generic/platform=macOS','-archivePath',archive,'-derivedDataPath',BUILD/'DistributionDerivedData','CODE_SIGNING_ALLOWED=NO','ENABLE_HARDENED_RUNTIME=YES','ENABLE_TESTABILITY=NO','VIEPHOTO_APP_BUNDLE_ID='+values['appBundleID'],'VIEPHOTO_CORE_BUNDLE_ID='+values['coreBundleID'],'VIEPHOTO_DOCUMENT_UTI='+values['documentUTI'],'archive'],log)
+        run(['ditto',archive/'Products/Applications/ViePhoto.app',app],log)
     info=app_info(app); run(['codesign','--verify','--deep','--strict',app],log) if mode=='local' else None
     notary={}
     if mode=='signed':
         ent=out/'Release.entitlements'; ent.write_bytes(plistlib.dumps({}))
-        for item in [app/'Contents/Frameworks/PhotoAxisCore.framework',app]:
+        for item in [app/'Contents/Frameworks/ViePhotoCore.framework',app]:
             run(['codesign','--force','--sign',values['developerIDIdentity'],'--options','runtime','--timestamp','--entitlements',ent,item],log)
         verify_signed(app,values,log)
-        archive_zip=out/'PhotoAxis-notarization.zip'; run(['ditto','-c','-k','--keepParent',app,archive_zip],log)
+        archive_zip=out/'ViePhoto-notarization.zip'; run(['ditto','-c','-k','--keepParent',app,archive_zip],log)
         notary['app']=notarize(archive_zip,values['notaryKeychainProfile'],out,log)
         run(['xcrun','stapler','staple',app],log); run(['xcrun','stapler','validate',app],log)
         run(['spctl','--assess','--type','execute','--verbose=4',app],log)
-    filename='PhotoAxis-1.0.0-arm64'+('-LOCAL-UNSIGNED' if mode=='local' else '')+'.dmg'; dmg=out/filename
+    filename='ViePhoto-1.0.0-arm64'+('-LOCAL-UNSIGNED' if mode=='local' else '')+'.dmg'; dmg=out/filename
     create_dmg(app,dmg,log)
     if mode=='signed':
         run(['codesign','--sign',values['developerIDIdentity'],'--timestamp',dmg],log)

@@ -64,7 +64,7 @@ try write("alpha-edges.png", pixels: alpha)
 try write("grid-exif-6.jpg", pixels: grid, type: .jpeg, orientation: 6)
 try write("colors-srgb.png", pixels: colors)
 try write("colors-display-p3.png", pixels: colors, space: p3)
-let vietnamese = "PhotoAxis — Tiếng Việt\nẢnh phố biển, đường chân trời.\nẮ ằ ễ ộ ứ ỵ Đ đ\nTên lớp: Ảnh nền — chưa lưu\n"
+let vietnamese = "ViePhoto — Tiếng Việt\nẢnh phố biển, đường chân trời.\nẮ ằ ễ ộ ứ ỵ Đ đ\nTên lớp: Ảnh nền — chưa lưu\n"
 try vietnamese.write(to: output.appendingPathComponent("chữ-tiếng-Việt.txt"), atomically: true, encoding: .utf8)
 let truncated = try Data(contentsOf: output.appendingPathComponent("grid-corners.png")).prefix(24)
 try truncated.write(to: output.appendingPathComponent("invalid-truncated.png"))

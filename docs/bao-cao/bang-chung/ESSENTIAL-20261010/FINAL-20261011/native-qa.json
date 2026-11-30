@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-11",
+  "sourceCommit": "56c1997b4136c223b3e7778943339bed7e972893",
+  "binaryUUID": "0CC24969-CF13-3D55-83BF-694DE164F3B1",
+  "qaUUIDAndCoreMatchRelease": true,
+  "cases": [
+    {
+      "id": "F01",
+      "result": "PASS",
+      "scope": "VI dark reopen saved schema6 project; Saved, temperature25,sharp45/radius1.5/threshold8 retained",
+      "evidence": [
+        "native-vi-reopened.ax.txt",
+        "native-vi-reopened.png",
+        "native-vi-polygon.ax.txt"
+      ]
+    },
+    {
+      "id": "F02",
+      "result": "PASS",
+      "scope": "VI normal window actual CUA pointer: three clicks + Enter close polygon; mask-target black Brush drag hides within polygon; one Undo restores source/Saved; Cmd+D clears selection",
+      "evidence": [
+        "native-vi-pointer-polygon.png",
+        "native-vi-pointer-mask.png",
+        "native-vi-pointer-mask.ax.txt",
+        "native-vi-pointer-mask-undo.png",
+        "native-vi-pointer-mask-undo.ax.txt"
+      ]
+    },
+    {
+      "id": "F03",
+      "result": "PASS",
+      "scope": "VI actual pointer drag middle Curve anchor; graph and image preview change; one Undo returns prior graph and Saved state",
+      "evidence": [
+        "native-vi-pointer-curve-before.png",
+        "native-vi-pointer-curve.png",
+        "native-vi-pointer-curve.ax.txt",
+        "native-vi-pointer-curve-undo.png",
+        "native-vi-pointer-curve-undo.ax.txt"
+      ]
+    },
+    {
+      "id": "F04",
+      "result": "PASS",
+      "scope": "EN light reopen same VI project; Saved and values retained, polygon labels visible",
+      "evidence": [
+        "native-en-reopened.ax.txt",
+        "native-en-reopened.png",
+        "native-en-polygon.ax.txt",
+        "native-en-polygon.png"
+      ]
+    },
+    {
+      "id": "F05",
+      "result": "PASS",
+      "scope": "Installed /Applications/PhotoAxis.app launch +Settings1.0.0(20); system theme,VI language and cm ruler retained; Settings closed normally",
+      "evidence": [
+        "main-after-install.ax.txt",
+        "main-after-install.png",
+        "installed-settings.ax.txt",
+        "installed-settings.png"
+      ]
+    }
+  ],
+  "scope": "Five additional native cases, separate from automatic323-case inventory. VI physical pointer limitation from preceding day resolved for polygon/black-mask-brush/Curve drag only. Not full physical-input or every window size/locale matrix. Synthetic project only; no user content/preferences modified.",
+  "remaining": [
+    "native physical minimum-window resizing/EN pointer matrix",
+    "hardware Telex/VNI and VoiceOver",
+    "physical printer",
+    "input-to-present/FPS from actual pointer",
+    "target OS/display/M1-16GB and long run",
+    "licensed real portrait fixture",
+    "full A01–A43 and public signing/clean install"
+  ],
+  "publicReady": false
+}

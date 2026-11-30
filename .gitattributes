@@ -1,0 +1,2 @@
+# Native PDF artifacts contain fixed-width xref records. Preserve their bytes.
+*.pdf binary

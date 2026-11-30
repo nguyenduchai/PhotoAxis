@@ -1,0 +1,66 @@
+Window: "PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên (disabled) Description: Xuất nhanh, ID: export.quick
+	2 text Di chuyển
+	3 hộp kiểm (disabled) Tự động chọn, Help: Chưa mở tài liệu. Công cụ này chưa khả dụng., Value: 0
+	4 hộp kiểm (disabled) Hiện điều khiển biến đổi, Help: Chưa mở tài liệu. Công cụ này chưa khả dụng., Value: 0
+	5 nút (disabled) Hủy, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.cancel
+	6 nút (disabled) Áp dụng, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.apply
+	7 nút Description: Đổi công cụ giữa một và hai cột, ID: tools.columns
+	8 nút (disabled) Description: Di chuyển (V), Help: Chưa mở tài liệu. Công cụ này chưa khả dụng., ID: tool.move
+	9 nút Description: Vùng chọn, Help: Kéo chọn · Shift: hình cân đối · ⌘D: bỏ chọn, ID: tool.marqueeRectangle
+	10 nút Description: Nhóm cắt xén, Help: Chưa mở tài liệu. Công cụ này chưa khả dụng., ID: tool.crop
+	11 nút (disabled) Description: Cọ vẽ (B), Help: Chưa mở tài liệu. Công cụ này chưa khả dụng., ID: tool.brush
+	12 nút (disabled) Description: Tẩy (E), Help: Chưa mở tài liệu. Công cụ này chưa khả dụng., ID: tool.eraser
+	13 nút (disabled) Description: Đóng dấu sao chép (S), Help: Chưa mở tài liệu. Công cụ này chưa khả dụng., ID: tool.cloneStamp
+	14 nút (disabled) Description: Lấy mẫu màu (I), Help: Chưa mở tài liệu. Công cụ này chưa khả dụng., ID: tool.eyedropper
+	15 nút (disabled) Description: Văn bản (T), Help: Chưa mở tài liệu. Công cụ này chưa khả dụng., ID: tool.type
+	16 nút Description: Nhóm hình dạng, Help: Chưa mở tài liệu. Công cụ này chưa khả dụng., ID: tool.rectangle
+	17 nút (disabled) Description: Bàn tay (H), Help: Chưa mở tài liệu. Công cụ này chưa khả dụng., ID: tool.hand
+	18 nút (disabled) Description: Thu phóng (Z), Help: Chưa mở tài liệu. Công cụ này chưa khả dụng., ID: tool.zoom
+	19 bảng màu (disabled) Description: Màu nền, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	20 bảng màu (disabled) Description: Màu tiền cảnh, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	21 text PhotoAxis Không gian chỉnh sửa, ghép ảnh và sáng tạo của bạn.
+	22 nút Tạo tài liệu…
+	23 nút Mở…
+	24 text Mở dự án .paxis, nhập PNG/JPEG/HEIC/HEIF hoặc thả ảnh vào đây.
+	25 trường văn bản (disabled) Description: Thu phóng, Value: — %
+	26 text Value: Chưa mở tài liệu sRGB cm, ID: workspace.taskStatus
+	27 nút chuyển đổi Chỉnh sửa, Value: off, ID: workspace.page.edit
+	28 nút chuyển đổi OCR tiếng Việt, Value: on, ID: workspace.page.ocr
+	29 nút chuyển đổi Bảng ảnh, Value: off, ID: workspace.page.sheet
+	30 nút chuyển đổi Làm mờ/che, Value: off, ID: workspace.page.privacy
+	31 nút chuyển đổi Ảnh thẻ, Value: off, ID: workspace.page.idphoto
+	32 text Value: Lấy chữ từ ảnh đang mở, toàn ảnh hoặc vùng chọn., ID: workspace.pageHelp
+	33 nút Description: Thu gọn các bảng, ID: sidebar.collapse
+	34 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+		35 text OCR tiếng Việt Đọc chữ tiếng Việt từ ảnh đang mở. Có thể chọn vùng, kiểm tra và sửa kết quả trước khi sao chép hoặc lưu TXT.
+		36 nút (disabled) Chọn vùng đọc chữ, ID: ocr.selectRegion
+		37 nút (disabled) Đọc toàn ảnh, ID: ocr.wholeImage
+		38 text Value: Phạm vi: toàn bộ ảnh., ID: ocr.regionInfo
+		39 nút (disabled) Nhận dạng chữ, ID: ocr.run
+		40 text Kết quả — có thể chỉnh sửa
+		41 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+			42 vùng nhập văn bản (settable) Description: Kết quả — có thể chỉnh sửa, ID: ocr.text
+			43 thanh cuộn (disabled, settable, float) 0
+		44 nút (disabled) Sao chép, ID: ocr.copy
+		45 nút (disabled) Lưu TXT…, ID: ocr.save
+		46 text Value: Mở ảnh để sử dụng chức năng này., ID: utility.ocr.status
+		47 thanh cuộn (disabled, settable, float) 0
+	48 bộ chia tách Description: Độ rộng bảng, Help: Kéo để đổi độ rộng bảng. Dùng phím mũi tên khi có focus., Value: 300, Secondary Actions: Increment, Decrement
+	49 nút đóng
+	50 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	51 nút thu nhỏ
+	52 text PhotoAxis
+53 menu bar
+	54 PhotoAxis
+	55 Tệp
+	56 Chỉnh sửa
+	57 Ảnh
+	58 Lớp
+	59 Văn bản
+	60 Xem
+	61 Cửa sổ
+	62 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường PhotoAxis, ID: workspace.window, Secondary Actions: Raise

@@ -8,7 +8,7 @@ on:
       - 'Tests/**'
       - 'Config/**'
       - 'Fixtures/**'
-      - 'PhotoAxis.xcodeproj/**'
+      - 'ViePhoto.xcodeproj/**'
       - 'scripts/check.sh'
       - 'scripts/build.sh'
       - 'scripts/environment.sh'

@@ -1,0 +1,104 @@
+{
+  "build": 18,
+  "method": "Independent Poppler300DPI/pypdf/NumPy",
+  "pdfs": [
+    {
+      "file": "installed-4x6-6.pdf",
+      "pages": 1,
+      "pageChecks": [
+        {
+          "mediaBox": [
+            0.0,
+            0.0,
+            595.2756,
+            841.8898
+          ],
+          "imageDimensions": [
+            [
+              472,
+              709
+            ]
+          ]
+        }
+      ],
+      "selectableTextAbsent": true,
+      "embeddedFilesAbsent": true,
+      "sha256": "faf0d8fab8da238486a536287bfc26fde31d7e2fe63d50e2cdf6af0ebc8641d7",
+      "rectangles300DPIPixels": [
+        [
+          233,
+          1024,
+          473,
+          710
+        ],
+        [
+          747,
+          1024,
+          473,
+          710
+        ],
+        [
+          1260,
+          1024,
+          473,
+          710
+        ],
+        [
+          1774,
+          1024,
+          473,
+          710
+        ],
+        [
+          747,
+          1774,
+          473,
+          710
+        ],
+        [
+          1260,
+          1774,
+          473,
+          710
+        ]
+      ]
+    },
+    {
+      "file": "installed-sheet-native.pdf",
+      "pages": 2,
+      "pageChecks": [
+        {
+          "mediaBox": [
+            0.0,
+            0.0,
+            595.2756,
+            841.8898
+          ],
+          "imageDimensions": [
+            [
+              2480,
+              3508
+            ]
+          ]
+        },
+        {
+          "mediaBox": [
+            0.0,
+            0.0,
+            595.2756,
+            841.8898
+          ],
+          "imageDimensions": [
+            [
+              2480,
+              3508
+            ]
+          ]
+        }
+      ],
+      "selectableTextAbsent": true,
+      "embeddedFilesAbsent": true,
+      "sha256": "6f538548f8c3455679914477081705b15e4b0eb2989469619288ede49c9f2a5e"
+    }
+  ]
+}

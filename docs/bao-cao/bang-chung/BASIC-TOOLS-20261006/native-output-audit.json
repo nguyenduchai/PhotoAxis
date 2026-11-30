@@ -1,0 +1,54 @@
+{
+  "beforeMetadata": "[\"ColorModel\": RGB, \"ProfileName\": sRGB IEC61966-2.1, \"PixelHeight\": 480, \"{Exif}\": {\n    ColorSpace = 1;\n    PixelXDimension = 640;\n    PixelYDimension = 480;\n}, \"{PNG}\": {\n    InterlaceType = 0;\n    XPixelsPerMeter = 2835;\n    YPixelsPerMeter = 2835;\n}, \"HasAlpha\": 1, \"{TIFF}\": {\n    Orientation = 1;\n    ResolutionUnit = 2;\n    XResolution = 72;\n    YResolution = 72;\n}, \"DPIWidth\": 72, \"PixelWidth\": 640, \"Depth\": 8, \"Orientation\": 1, \"DPIHeight\": 72]",
+  "changedBounds": [
+    74,
+    65,
+    174,
+    104
+  ],
+  "changedPixels": 2790,
+  "decoder": "ImageIO + independent sRGB CGContext; file pixels only",
+  "dpiHeight": 300,
+  "dpiWidth": 300,
+  "erasedCenterRestoredOriginalComposite": true,
+  "height": 480,
+  "outsideSelectionChangedPixels": 0,
+  "paintRemainsLeft": true,
+  "paintRemainsRight": true,
+  "pass": true,
+  "width": 640,
+  "project": {
+    "schema": 5,
+    "zipCRC": "PASS",
+    "layers": 2,
+    "strokeKinds": [
+      "brush",
+      "erase"
+    ],
+    "selection": {
+      "height": 87.41721854304637,
+      "kind": "rectangle",
+      "width": 99.33774834437085,
+      "x": 74.83443708609269,
+      "y": 41.324503311258276
+    },
+    "sameClipOnBothStrokes": true,
+    "levels": {
+      "blackPoint": 18,
+      "brightness": 0,
+      "contrast": 0,
+      "enabled": true,
+      "exposure": 0,
+      "gamma": 1.4,
+      "saturation": 0,
+      "whitePoint": 255
+    },
+    "originalAssetByteIdenticalToFixture": true,
+    "originalSHA256": "95191611cce1572bf63b2dbc3743c65a5ef29a3de3662f9f3372b4df1e45501d"
+  },
+  "fileSHA256": {
+    "levels-before-paint.png": "a6769204896fc8b5f687354e6e2011e5a29fb3772eb13de37701226a92ef9d0b",
+    "native-tools-print.png": "e5434ac5321797129b25e474eab2ca5c9f708af5e54d342299162222b41fc1c0",
+    "native-tools.paxis": "7fb9970eea4cd7cc4982268f4a2abfe4dc7e45a7ad995226680c9d07bb682752"
+  }
+}

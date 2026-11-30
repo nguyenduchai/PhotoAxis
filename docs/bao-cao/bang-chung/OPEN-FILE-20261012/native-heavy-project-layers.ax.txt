@@ -1,0 +1,98 @@
+Window: "Dự án nhiều nét cọ.paxis — PhotoAxis", App: PhotoAxis.
+0 cửa sổ thông thường Dự án nhiều nét cọ.paxis — PhotoAxis, ID: workspace.window, Secondary Actions: Raise
+	1 nút bật lên Description: Xuất nhanh, ID: export.quick
+	2 text Bàn tay
+	3 nút Vừa màn hình
+	4 nút 100%
+	5 text Kéo hoặc cuộn để di chuyển canvas
+	6 nút (disabled) Hủy, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.cancel
+	7 nút (disabled) Áp dụng, Help: Chưa có phiên chỉnh sửa để áp dụng hoặc hủy., ID: options.apply
+	8 nút Description: Đổi công cụ giữa một và hai cột, ID: tools.columns
+	9 nút Description: Di chuyển (V), ID: tool.move
+	10 nút Description: Vùng chọn, Help: Kéo chọn · Shift: hình cân đối · ⌘D: bỏ chọn, ID: tool.marqueeRectangle
+	11 nút Description: Nhóm cắt xén, Help: Cắt xén (C). Kéo góc/cạnh hoặc di chuyển khung; Return áp dụng, Escape hủy., ID: tool.crop
+	12 nút Description: Cọ vẽ (B), ID: tool.brush
+	13 nút Description: Tẩy (E), ID: tool.eraser
+	14 nút Description: Đóng dấu sao chép (S), ID: tool.cloneStamp
+	15 nút Description: Lấy mẫu màu (I), ID: tool.eyedropper
+	16 nút Description: Văn bản (T), ID: tool.type
+	17 nút Description: Nhóm hình dạng, Help: Kéo để vẽ; Shift ràng buộc. Sửa màu/viền trong Thuộc tính. Return áp dụng., ID: tool.rectangle
+	18 nút Description: Bàn tay (H), ID: tool.hand
+	19 nút Description: Thu phóng (Z), ID: tool.zoom
+	20 bảng màu Description: Màu nền, Value: rgb 1 1 1 1, Secondary Actions: Hiển thị bảng màu
+	21 bảng màu Description: Màu tiền cảnh, Value: rgb 0 0 0 1, Secondary Actions: Hiển thị bảng màu
+	22 nút chuyển đổi Ảnh lớn 24MP.jpeg, Value: off
+	23 nút Đóng tab
+	24 nút chuyển đổi Bản sao cùng ảnh.jpeg, Value: off
+	25 nút Đóng tab
+	26 nút chuyển đổi Dự án nhiều nét cọ.paxis, Value: on
+	27 nút Đóng tab
+	28 trường văn bản (settable) Description: Thu phóng, Value: 235,94 %
+	29 text Value: 512 × 512 px · 144,00 PPI · Đã lưu sRGB px, ID: workspace.taskStatus
+	30 Description: Thuộc tính, Lớp và Lịch sử, ID: sidebar.inspectorTabs
+		31 nút radio Description: Thuộc tính, Value: 0
+		32 nút radio Description: Lớp, Value: 1
+		33 nút radio Description: Lịch sử, Value: 0
+	34 text Lớp
+	35 vùng cuộn Secondary Actions: Scroll Up, Scroll Down
+		36 bảng
+			37 row (selected)
+				38 ô (selected)
+					39 nút Description: Ẩn/hiện lớp: Cọ 3, Help: Ẩn/hiện lớp
+					40 hình ảnh
+					41 text Help: Cọ 3, Value: Cọ 3 Nét vẽ
+					42 nút Description: Khóa/mở khóa lớp: Cọ 3, Help: Khóa/mở khóa lớp
+			43 row (selectable)
+				44 ô
+					45 nút Description: Ẩn/hiện lớp: Cọ 2, Help: Ẩn/hiện lớp
+					46 hình ảnh
+					47 text Help: Cọ 2, Value: Cọ 2 Nét vẽ
+					48 nút Description: Khóa/mở khóa lớp: Cọ 2, Help: Khóa/mở khóa lớp
+			49 row (selectable)
+				50 ô
+					51 nút Description: Ẩn/hiện lớp: Cọ 1, Help: Ẩn/hiện lớp
+					52 hình ảnh
+					53 text Help: Cọ 1, Value: Cọ 1 Nét vẽ
+					54 nút Description: Khóa/mở khóa lớp: Cọ 1, Help: Khóa/mở khóa lớp
+			55 row (selectable)
+				56 ô
+					57 nút Description: Ẩn/hiện lớp: Cọ 0, Help: Ẩn/hiện lớp
+					58 hình ảnh
+					59 text Help: Cọ 0, Value: Cọ 0 Nét vẽ
+					60 nút Description: Khóa/mở khóa lớp: Cọ 0, Help: Khóa/mở khóa lớp
+		61 thanh cuộn (disabled, settable, float) 0
+	62 nút bật lên (disabled) Description: Chế độ hòa trộn, Value: Bình thường
+	63 text Độ mờ
+	64 trường văn bản (settable) Description: Độ mờ, Value: 100 %
+	65 thanh trượt (settable, float) Description: Độ mờ, Value: 100
+		66 chỉ báo giá trị (settable, float) 100
+	67 nút Thêm lớp
+	68 nút Đổi tên lớp
+	69 nút Đưa lớp lên
+	70 nút Đưa lớp xuống
+	71 nút Nhân bản lớp
+	72 nút Xóa lớp
+	73 nút chuyển đổi Chỉnh sửa, Value: on, ID: workspace.page.edit
+	74 nút chuyển đổi OCR tiếng Việt, Value: off, ID: workspace.page.ocr
+	75 nút chuyển đổi Bảng ảnh, Value: off, ID: workspace.page.sheet
+	76 nút chuyển đổi Làm mờ/che, Value: off, ID: workspace.page.privacy
+	77 nút chuyển đổi Ảnh thẻ, Value: off, ID: workspace.page.idphoto
+	78 text Value: Layer, màu và lịch sử chỉnh sửa., ID: workspace.pageHelp
+	79 nút Description: Thu gọn các bảng, ID: sidebar.collapse
+	80 bộ chia tách Description: Độ rộng bảng, Help: Kéo để đổi độ rộng bảng. Dùng phím mũi tên khi có focus., Value: 300, Secondary Actions: Increment, Decrement
+	81 nút đóng
+	82 nút toàn màn hình Help: nút này cũng có tác vụ thu phóng cửa sổ, Secondary Actions: thu phóng cửa sổ
+	83 nút thu nhỏ
+	84 text Dự án nhiều nét cọ.paxis — PhotoAxis
+85 menu bar
+	86 PhotoAxis
+	87 Tệp
+	88 Chỉnh sửa
+	89 Ảnh
+	90 Lớp
+	91 Văn bản
+	92 Xem
+	93 Cửa sổ
+	94 Trợ giúp
+
+The focused UI element is 0 cửa sổ thông thường Dự án nhiều nét cọ.paxis — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

@@ -1,0 +1,16 @@
+# Ảnh thẻ 1 — mở rộng được chủ dự án yêu cầu ngày 07/10/2026
+
+Phạm vi: tách nền và xử lý phông xanh để tạo ảnh thẻ cá nhân, tích hợp vào PhotoAxis native. Đây là bổ sung được người dùng yêu cầu trực tiếp sau baseline `1.0-draft.3`; không sửa tiêu chí nghiệm thu baseline hay công bố public-ready.
+
+- Chọn lớp ảnh đang mở, hiện và không khóa. Có thể vào **Ảnh → Tách nền / Ảnh thẻ…** hoặc trang **Ảnh thẻ** trong sidebar hiện hành. Xem trước ảnh gốc và kết quả ngay trong workspace; không mở một form chỉnh sửa riêng.
+- **Tự động**: Vision `VNGenerateForegroundInstanceMaskRequest` có từ macOS 14, suy luận trên máy, lấy tất cả chủ thể trong ảnh. Không gửi ảnh qua mạng, không tạo lại mặt, không thay quần áo hoặc làm đẹp da. Không tìm được chủ thể hoặc Vision không hoạt động thì báo rõ và không cho chốt kết quả.
+- **Phông xanh lá / xanh dương / màu tự chọn**: chroma key theo khoảng cách màu chuẩn hóa độ sáng. Tự chọn lấy mẫu bằng nhấp vào ảnh gốc hoặc chọn màu. Dung sai, độ mềm và giảm ám màu xem trước tự động; giảm ám chỉ tác động mép bán trong suốt và mặc định bằng 0. Quần áo cùng màu phông có thể bị loại; cần xem lại kết quả.
+- Nền đầu ra: trong suốt, xanh ảnh thẻ `#4699E5`, trắng hoặc màu tùy chọn. Pixel chủ thể được giữ hoàn toàn không đổi RGBA khi nền trong suốt; với nền đặc, pixel chủ thể đục hoàn toàn giữ nguyên RGB. Mép và vùng bán trong suốt được trộn alpha đúng quy tắc premultiplied.
+- **Áp dụng thành lớp**: một lớp PNG mới nằm trên lớp gốc, lớp gốc ẩn và nguyên byte; giữ transform, opacity và vùng clip. Adjustment/Scan đã được raster hóa vào kết quả, không chạy hai lần. Một lần Undo/Redo; không sửa schema `.paxis` để lưu tính năng này.
+- **Tạo tài liệu ảnh thẻ**: tài liệu mới 3×4 cm (**354×472 px**) hoặc 4×6 cm (**472×709 px**), **300 PPI**, sai số làm tròn dưới một pixel. Phóng đồng đều, căn giữa theo khung; lớp gốc ẩn được giữ lại. Nền shape khóa ở dưới giúp giữ màu nền khi di chuyển lớp ảnh. Có thể dùng Di chuyển để chỉnh vị trí đầu/vai; chưa tự canh khuôn mặt hoặc retouch da.
+- Giữ giới hạn 5 tài liệu, 50 lớp, 40 MP mỗi nguồn, 120 MP nguồn duy nhất mỗi tài liệu. Chặn vượt quota trước khi chốt, không giữ tài sản dở dang khi thất bại. Ảnh không phải lớp raster, lớp khóa/ẩn hoặc phiên chỉnh chưa chốt có hướng dẫn chọn lại.
+- Worker actor nối tiếp, preview cạnh dài tối đa 1024 px, debounce 40 ms; cache một nguồn và mặt nạ, đổi màu nền không nhận diện lại. Full-resolution chỉ chốt/tạo tài liệu. Hủy, đổi tab/lớp/history hoặc kết quả cũ về trễ không làm thay đổi tài liệu. Không coi debounce là cam kết độ trễ 40 ms.
+
+Nguồn API: [Apple Vision](https://developer.apple.com/documentation/vision/vngenerateforegroundinstancemaskrequest). Kết quả tự động cần người dùng kiểm tra tóc, kính, bóng, vật cùng màu, nhiều người và nền phức tạp. Chưa có bộ sửa mặt nạ bằng cọ; Brush hiện hành vẽ pixel, không phải cọ sửa mask. Không chứng nhận ảnh đạt quy chuẩn mọi loại giấy tờ.
+
+Nghiệm thu local: pixel oracle cho green/blue/custom, alpha/matte/despill, mẫu top-left, cache/preview, hủy và lỗi, source/Undo/clip/quota/save-reopen, preset/PPI, controller live/stale context, bố cục VI/EN và Vision thật trên ảnh được phép dùng. Qualification macOS14/M1 16GB, ảnh cá nhân thực đa dạng, tóc/kính và full-quota vẫn phải ghi riêng.

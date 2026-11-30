@@ -36,10 +36,10 @@ Tối đa 100 ảnh, 16 MiB mỗi bản sao và 128 MiB tổng dữ liệu; bả
 
 Vùng làm mờ/khảm sau khi chốt là bản chụp raster, chưa phải bộ lọc tham số có thể chỉnh lại. Muốn đổi mức độ, hoàn tác rồi làm lại. Các lớp bảo mật tuân theo Crop/Perspective/Image Size; nhưng nếu di chuyển hoặc sửa nội dung bên dưới, phải kiểm tra lại độ che phủ. Không được coi blur/khảm nhẹ là chắc chắn không thể nhận ra thông tin. Các patch blur/khảm được dựng đục để alpha không làm lộ lớp dưới.
 
-**Không gửi `.paxis` như bản đã bảo mật:** dự án vẫn giữ nguồn ảnh và các lớp để chỉnh sửa. Bản xuất PNG/JPEG/PDF được gộp; tệp gốc và byte nguồn trong dự án vẫn nguyên vẹn. Nếu chọn trực tiếp một tệp gốc chưa che bằng “Thêm tệp ảnh”, bảng ảnh sẽ sử dụng tệp đó; chức năng không tự che mọi ảnh thêm vào.
+**Không gửi `.viephoto` như bản đã bảo mật:** dự án vẫn giữ nguồn ảnh và các lớp để chỉnh sửa. Bản xuất PNG/JPEG/PDF được gộp; tệp gốc và byte nguồn trong dự án vẫn nguyên vẹn. Nếu chọn trực tiếp một tệp gốc chưa che bằng “Thêm tệp ảnh”, bảng ảnh sẽ sử dụng tệp đó; chức năng không tự che mọi ảnh thêm vào.
 
 ## Hồ sơ cũ
 
-Các tính năng quản lý hồ sơ, tiếp nhận/bàn giao, hash/audit, đo/hiệu chuẩn, video, so sánh, rà soát và JSON điều tra đã bỏ khỏi giao diện sản phẩm. File `.paxcase` cũ không bị xóa hoặc ghi lại. Mở `.paxcase` hiển thị hướng dẫn, không kích hoạt các trang cũ. Có thể mở `.paxis` bên trong bằng Tệp → Mở: bản làm việc được tách thành **bản sao chưa lưu**, giữ nguồn/layer nhưng bỏ ràng buộc hồ sơ. Lưu sang thư mục khác; app từ chối ghi vào `.paxcase`, kể cả qua liên kết thư mục. Bản sao không mang ý nghĩa nhật ký điều tra được nối tiếp.
+Các tính năng quản lý hồ sơ, tiếp nhận/bàn giao, hash/audit, đo/hiệu chuẩn, video, so sánh, rà soát và JSON điều tra đã bỏ khỏi giao diện sản phẩm. File `.paxcase` cũ không bị xóa hoặc ghi lại. Mở `.paxcase` hiển thị hướng dẫn, không kích hoạt các trang cũ. Có thể mở `.viephoto` bên trong bằng Tệp → Mở: bản làm việc được tách thành **bản sao chưa lưu**, giữ nguồn/layer nhưng bỏ ràng buộc hồ sơ. Lưu sang thư mục khác; app từ chối ghi vào `.paxcase`, kể cả qua liên kết thư mục. Bản sao không mang ý nghĩa nhật ký điều tra được nối tiếp.
 
 Các tài liệu gói điều tra cũ là lịch sử triển khai, không mô tả chức năng hiện hành build10.

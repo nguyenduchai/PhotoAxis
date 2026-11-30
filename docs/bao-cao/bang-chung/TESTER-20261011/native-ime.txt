@@ -1,0 +1,4 @@
+Source: com.apple.inputmethod.VietnameseIM.VietnameseTelex
+Input: tieengs vieetj <space>
+Actual: tieengs vieetj
+Marked after commit: false
