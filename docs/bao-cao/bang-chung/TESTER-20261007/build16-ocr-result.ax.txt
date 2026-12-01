@@ -1,9 +1,0 @@
-The following is a diff from the previous accessibility tree for Window: "ocr-tieng-viet.png — PhotoAxis" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
-~			43 vùng nhập văn bản (settable) Description: Kết quả — có thể chỉnh sửa, ID: ocr.text, Value: HỒ SƠ ĐIỀU TRA
-Tài liệu kiểm thử tiếng Việt
-Không suy đoán phần không đọc được
-DỮ LIỆU NGOÀI VÙNG OCR
-~		45 nút Sao chép, ID: ocr.copy
-~		46 nút Lưu TXT…, ID: ocr.save
-~		47 text Value: Đã nhận dạng. Kiểm tra lại dấu và nội dung trước khi sử dụng., ID: utility.ocr.status
-The focused UI element is 0 cửa sổ thông thường ocr-tieng-viet.png — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

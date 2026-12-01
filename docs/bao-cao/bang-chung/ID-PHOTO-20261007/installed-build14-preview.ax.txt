@@ -1,2 +1,0 @@
-There has been no change in the accessibility tree for Window: "nasa-S69-31741.jpg — PhotoAxis".
-The focused UI element is 64 cửa sổ thông thường nasa-S69-31741.jpg — PhotoAxis, ID: workspace.window, Secondary Actions: Raise

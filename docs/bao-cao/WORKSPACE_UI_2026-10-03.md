@@ -1,6 +1,6 @@
 # Thước, Cài đặt và cách truy cập công cụ hồ sơ — 03/10/2026
 
-**Đã thực hiện trong PhotoAxis 1.0.0 (7), DONE local.** Người dùng yêu cầu sửa chữ thước bị cắt, cải thiện Cài đặt và hướng dẫn các chức năng điều tra đã tích hợp. [Cài đặt](../HUONG_DAN_CAI_DAT.md), [quy trình điều tra](../HUONG_DAN_DIEU_TRA.md), [ADR-025](../QUYET_DINH_KY_THUAT.md).
+**Đã thực hiện trong PhotoAxis 1.0.0 (7), DONE local.** Người dùng yêu cầu sửa chữ thước bị cắt, cải thiện Cài đặt và hướng dẫn các chức năng điều tra đã tích hợp. [Cài đặt](../HUONG_DAN_CAI_DAT.md), quy trình điều tra, ADR-025.
 
 | Nội dung | Kết quả |
 | --- | --- |
@@ -22,9 +22,9 @@ Release ad-hoc arm64/minOS14 **BUILD SUCCEEDED**. Project inventory, **527 khóa
 
 Native dùng Settings760×620; thử kéo cạnh qua CUA không đổi được kích thước, **không nhận đã resize native thành công**. Bố cục tối thiểu680×560 đã kiểm hosted. mm/in, alpha grid/reset/invalid controls thuộc hosted. OCR/video/hiệu chuẩn không chạy lại bằng chuột trong lượt này; bằng chứng build3/5 và hồi quy hosted vẫn đúng phạm vi đã ghi. Không thay bằng full A01–A43, máy đích hoặc dữ liệu điều tra thực.
 
-[Bằng chứng build](bang-chung/WORKSPACE-UI-20261003/build-manifest.json), [test summary](bang-chung/WORKSPACE-UI-20261003/test-summary.json), [native audit](bang-chung/WORKSPACE-UI-20261003/native-audit.json). Ảnh thước: [VI cm](bang-chung/WORKSPACE-UI-20261003/rulers-cm-vi.png), [EN px](bang-chung/WORKSPACE-UI-20261003/rulers-px-en.png); Cài đặt [Workspace](bang-chung/WORKSPACE-UI-20261003/settings-workspace-vi.png), [Cọ](bang-chung/WORKSPACE-UI-20261003/settings-brush-vi.png); nhóm [Phân tích](bang-chung/WORKSPACE-UI-20261003/analysis-vi.png).
+Bằng chứng build, test summary, native audit. Ảnh thước: VI cm, EN px; Cài đặt Workspace, Cọ; nhóm Phân tích.
 
-DMG build7 từ checkout sạch `8c39847` đã mount/tree/codesign/GPL/SOURCE/detach/copyhash PASS, 2561655 byte, SHA256 **`c5cc4f08c9b9e09595686dc84700966e47be04d22e621209d3172849089905fd`**. Binary UUID/Core/executable khớp bản Release cuối đã kiểm. [Receipt](bang-chung/WORKSPACE-UI-20261003/delivery-receipt.json), [manifest phân phối](../RELEASE_MANIFEST.md). Website build7 VI/EN đã deploy và hậu kiểm **27fileHTTPS/hash/commit PASS**; [receipt Pages](bang-chung/WORKSPACE-UI-20261003/pages-https.json). GitHub CI trên checkout sạch8c39847/macOS15.7.9/Xcode16.4: **191total,186PASS/0FAIL/5SKIP**,7ca mớiPASS,Debug/test/ReleasePASS. SKIP gồm3benchmark, nguồn nhậpTelex và fixtureworkspace lớn; các gate này vẫn mở. [Run](https://github.com/nguyenduchai/PhotoAxis/actions/runs/37137613382), [summary](bang-chung/WORKSPACE-UI-20261003/ci-summary.json), [log](bang-chung/WORKSPACE-UI-20261003/ci-test-build.log).
+DMG build7 từ checkout sạch `8c39847` đã mount/tree/codesign/GPL/SOURCE/detach/copyhash PASS, 2561655 byte, SHA256 **`c5cc4f08c9b9e09595686dc84700966e47be04d22e621209d3172849089905fd`**. Binary UUID/Core/executable khớp bản Release cuối đã kiểm. Receipt, [manifest phân phối](../RELEASE_MANIFEST.md). Website build7 VI/EN đã deploy và hậu kiểm **27fileHTTPS/hash/commit PASS**; receipt Pages. GitHub CI trên checkout sạch8c39847/macOS15.7.9/Xcode16.4: **191total,186PASS/0FAIL/5SKIP**,7ca mớiPASS,Debug/test/ReleasePASS. SKIP gồm3benchmark, nguồn nhậpTelex và fixtureworkspace lớn; các gate này vẫn mở. [Run](https://github.com/nguyenduchai/PhotoAxis/actions/runs/37137613382), summary, log.
 
 **`releaseReady=false`**; source/website public đã được duyệt, stable installer còn thiếu Developer ID/notary/cài sạch và nghiệm thu IME/máy đích/hiệu năng/full quota. **19/43 là build3 lịch sử**, không nhận full build7. [Readiness](../READINESS_PUBLIC.json), [known issues](../KNOWN_ISSUES.md).
 

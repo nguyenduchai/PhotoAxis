@@ -4,7 +4,7 @@ Ngày thực hiện: **11/10/2026**, Asia/Ho_Chi_Minh. Yêu cầu: đóng vai te
 
 **Hoàn tất đợt kiểm thử thực tế và cài Release 21 vào `/Applications/PhotoAxis.app`.** 325 ca tự động duy nhất: **324 PASS / 1 FAIL / 0 SKIP** sau khi chạy sáu benchmark Release riêng. Đã sửa hai lỗi vùng chọn; cả hai ca hồi quy mới PASS. FAIL còn lại là Telex synthetic đã biết, vẫn được giữ trong kết quả. **Không kết luận toàn ứng dụng hết bug hoặc đủ điều kiện public**; `releaseReady=false`.
 
-[Toàn bộ bằng chứng](bang-chung/TESTER-20261011/README.md) · [Inventory 325 ca](bang-chung/TESTER-20261011/test-case-inventory.json) · [Tổng hợp](bang-chung/TESTER-20261011/inventory-summary.json) · [Native scope](bang-chung/TESTER-20261011/native-qa.json) · [Receipt cài](bang-chung/TESTER-20261011/local-install-receipt.json).
+Toàn bộ bằng chứng · Inventory 325 ca · Tổng hợp · Native scope · Receipt cài.
 
 ## 1. Cấu hình và phạm vi
 
@@ -60,9 +60,9 @@ Các targeted regression chạy qua `xcodebuild -only-testing:PhotoAxisAppTests/
 | BUG21-01 / P2 | Có vùng chọn đã đóng; bắt đầu vùng chữ nhật/elip/đa giác mới; Esc xóa cả vùng cũ thay vì chỉ hủy thao tác mới. Native VI build20 mất tam giác cũ. | Kiểm `hasActiveGesture` rồi hủy draft/tracking; giữ vùng chọn đã chốt. Esc khi không có gesture vẫn bỏ chọn như trước. Regression VI/EN × ba công cụ PASS; native polygon VI/EN Release21 PASS. |
 | BUG21-02 / P2 | Trong drag chọn, ⌘D bỏ vùng nhưng tracking chưa dừng; drag/up muộn có thể dựng lại vùng chọn. | ⌘D gọi `selecting.cancel()` trước khi xóa vùng/draft. Regression ba công cụ và đa giác mới không cộng lại vùng cũ PASS. Native ⌘D trên vùng đã đóng PASS; held-mouse shortcut chưa được mô phỏng bằng thiết bị thực. |
 
-[Code con trỏ/keyboard](../../Sources/PhotoAxisApp/NativeWorkspace/DocumentCanvasView.swift), [trạng thái gesture](../../Sources/PhotoAxisApp/NativeWorkspace/PixelSelectionInteraction.swift), [hai ca hồi quy](../../Tests/PhotoAxisAppTests/EssentialToolsLiveTests.swift). Model, nguồn và History không thay khi chọn/hủy vùng. Không thêm dependency, mô hình AI hay tính năng ngoài phạm vi đã chốt. Tổng file app tăng **144 byte** so với build20.
+Code con trỏ/keyboard, trạng thái gesture, hai ca hồi quy. Model, nguồn và History không thay khi chọn/hủy vùng. Không thêm dependency, mô hình AI hay tính năng ngoài phạm vi đã chốt. Tổng file app tăng **144 byte** so với build20.
 
-[Log trước sửa](bang-chung/TESTER-20261011/selection-before.log), [log sau sửa](bang-chung/TESTER-20261011/selection-after.log), ảnh `before-escape-*` và `native21-escape-keeps-selection.png` lưu riêng binary trước/sau.
+Log trước sửa, log sau sửa, ảnh `before-escape-*` và `native21-escape-keeps-selection.png` lưu riêng binary trước/sau.
 
 ## 4. Native QA và đầu ra độc lập
 
@@ -80,7 +80,7 @@ QA VI tối và EN sáng dùng bundle ID riêng, tránh thay cài đặt của n
 | Quit | Hai tab (một Saved, một fixture chưa lưu), Cancel giữ cả hai; sau đó quit bình thường trên fixture sở hữu bởi QA. | Không mọi session crop/transform/export đồng thời. Có transient quan sát modal trước khi click; tái tạo ca và kiểm trực tiếp, không chẩn đoán thành mất dữ liệu sản phẩm. |
 | Resize cửa sổ | Hai drag góc/cạnh được gửi nhưng geometry không đổi. | **CHƯA KIỂM CHỨNG** minimum-window thật; không lấy tool success làm PASS. Hosted layout tests PASS là phạm vi khác. |
 
-[Native 24 mục có bằng chứng và giới hạn](bang-chung/TESTER-20261011/native-qa.json), [audit ZIP/model/preset/OCR/PDF](bang-chung/TESTER-20261011/native-output-audit.json). Brush/Clone/Scan/ảnh thẻ/Curves/mask và các nhóm còn lại đều có hồi quy tự động hiện hành; chưa chạy mọi tương tác của các nhóm này bằng con trỏ thật trong đợt native hôm nay.
+Native 24 mục có bằng chứng và giới hạn, audit ZIP/model/preset/OCR/PDF. Brush/Clone/Scan/ảnh thẻ/Curves/mask và các nhóm còn lại đều có hồi quy tự động hiện hành; chưa chạy mọi tương tác của các nhóm này bằng con trỏ thật trong đợt native hôm nay.
 
 ### Kiểm PDF và dự án
 
@@ -88,9 +88,9 @@ QA VI tối và EN sáng dùng bundle ID riêng, tránh thay cài đặt của n
 
 PDF tổng hợp thành raster một ImageXObject/trang, không text layer, form hay file đính kèm. Dự án có hai lớp image + hình chữ nhật đen khóa, giữ byte nguồn SHA-256 `8edc84ccc6009f065b033ca26cc1bc25e13d5879571d1faffa6b64420105f765`. Project thử này dùng `formatVersion=1` vì không chứa payload mask/Curves mới; ứng dụng đọc schema1–6. Preset QA chỉ có ID/tên/cấu hình `perPage=2`, landscape, showsFileNames; không lưu ảnh/path/title/note/caption.
 
-- [Bảng ảnh PDF hai trang](bang-chung/TESTER-20261011/native21-sheet.pdf), SHA-256 `cf1a70eb4dcbc587609f21a8e30ad6d8c21818d9bac25484502bf372dbacd887`.
-- [In PDF một trang](bang-chung/TESTER-20261011/native21-print.pdf), SHA-256 `579f4e98fcfc7b365327c6d1e3057fc85710f8d8bf06c04b2102fb8e1c4e5d06`.
-- [Dự án VI](bang-chung/TESTER-20261011/native21-privacy.paxis), [EN round-trip](bang-chung/TESTER-20261011/native21-en.paxis), [TXT whole](bang-chung/TESTER-20261011/native21-ocr.txt), [TXT ROI](bang-chung/TESTER-20261011/native21-ocr-roi.txt).
+- Bảng ảnh PDF hai trang, SHA-256 `cf1a70eb4dcbc587609f21a8e30ad6d8c21818d9bac25484502bf372dbacd887`.
+- In PDF một trang, SHA-256 `579f4e98fcfc7b365327c6d1e3057fc85710f8d8bf06c04b2102fb8e1c4e5d06`.
+- Dự án VI, EN round-trip, TXT whole, TXT ROI.
 
 ## 5. Chân dung Vision thật — mục SKIP trước đã chạy
 
@@ -98,11 +98,11 @@ Dùng lại [chân dung NASA S69-31741](https://www.nasa.gov/image-article/offic
 
 `IDPhotoTests.testRealVisionPortraitPreservesOpaqueForegroundAndExportsTransparentBackground` **PASS**, ảnh 1041×1325: **579.713 pixel opaque giữ nguyên**, 761.402 pixel trong suốt, 38.210 pixel mép partial. Audit độc lập dùng Apple ImageIO decode→RGBA8 sRGB và PNG xuất: **0 opaque pixel đổi, max channel difference 0**.
 
-Đối chiếu đầu tiên bằng Pillow decode JPEG cho sai khác (max43, p99=4 trên đo ngoài Git). Không giấu kết quả: [diagnostic Pillow](bang-chung/TESTER-20261011/vision-independent-audit.json) vẫn lưu `opaqueRGBAEqualPillowDecodedSource=false`; kiểm lại bằng **cùng system decoder/color pipeline** cho oracle phù hợp và [ImageIO độc lập](bang-chung/TESTER-20261011/vision-imageio-audit.json) PASS. Điều này không chứng nhận pixel JPEG bằng nhau giữa các decoder hoặc độ chính xác trên mọi tóc/kính/vai/phông xanh. [Provenance](bang-chung/TESTER-20261011/portrait-fixture-provenance.json).
+Đối chiếu đầu tiên bằng Pillow decode JPEG cho sai khác (max43, p99=4 trên đo ngoài Git). Không giấu kết quả: diagnostic Pillow vẫn lưu `opaqueRGBAEqualPillowDecodedSource=false`; kiểm lại bằng **cùng system decoder/color pipeline** cho oracle phù hợp và ImageIO độc lập PASS. Điều này không chứng nhận pixel JPEG bằng nhau giữa các decoder hoặc độ chính xác trên mọi tóc/kính/vai/phông xanh. Provenance.
 
 ## 6. Hiệu năng và cảnh báo còn lại
 
-[Raw samples cuối](bang-chung/TESTER-20261011/final-metrics/), [baseline](bang-chung/TESTER-20261011/baseline-metrics/), [tổng hợp](bang-chung/TESTER-20261011/benchmark-summary.json). Năm lượt open/export, 100 frame mỗi worker interaction, hosted presentation 148 unique presents; không suy thành input-to-present của người dùng.
+Raw samples cuối, baseline, tổng hợp. Năm lượt open/export, 100 frame mỗi worker interaction, hosted presentation 148 unique presents; không suy thành input-to-present của người dùng.
 
 | Đo Release21 | Median | p95 / tối đa | Phạm vi |
 |---|---:|---:|---|
@@ -120,7 +120,7 @@ Hosted MTKView pan **48.22–54.36 FPS**, request-to-present median34.11ms / p95
 
 Stress năm vòng: mỗi tài liệu40MP/50lớp/120MP nguồn, năm tab; PNG40MP **1.4361s**, recovery hoàn tất năm tab **10.5712s**. Cache decoded về0 mỗi lần đóng. RSS sau đóng khoảng2.26–2.33GiB, high-water2.665GiB, allocator/driver vẫn giữ tài nguyên; **không kết luận leak-free hoặc tải nhiều giờ/M1-16GB**. Fix keyboard không phải tối ưu engine; chênh lệch ngắn giữa hai lần đo không được nhận là cải thiện hiệu suất.
 
-Full Debug cuối **0** `Unable to simultaneously satisfy constraints`; Release benchmark **0**. Metal `MDB_MAP_FULL` vẫn có (616 dòng Debug,390 benchmark), **một runtime QoS warning** tại ExportTests còn; log synthetic gain-map ImageIO cũng giữ nguyên dù ca PASS. Đếm dòng không phải số bug độc lập. [Diagnostic summary](bang-chung/TESTER-20261011/diagnostics-summary.json).
+Full Debug cuối **0** `Unable to simultaneously satisfy constraints`; Release benchmark **0**. Metal `MDB_MAP_FULL` vẫn có (616 dòng Debug,390 benchmark), **một runtime QoS warning** tại ExportTests còn; log synthetic gain-map ImageIO cũng giữ nguyên dù ca PASS. Đếm dòng không phải số bug độc lập. Diagnostic summary.
 
 ## 7. Release21 đã cài và xác minh
 
@@ -132,11 +132,11 @@ Release cuối build bằng cấu hình production sau benchmark testability; UU
 - Trước thay: AX main app trống, Quit bình thường, kiểm process đã dừng trước staging và replacement. Có staging/rollback và đối chiếu cây file; không force quit/xóa recovery hoặc tài liệu người dùng.
 - App regular-file bytes **6.967.360**, executable4.324.832 byte. SHA executable `49b07ce3c09661454a6e6e435c78f1a1f1a67fb4d6877c88a6d8d9dd1a2c46db`; Core `6562285589f4639714839cecfd87d6f925bc869620a30b6a2eee5942caa20f0a`.
 
-[Manifest](bang-chung/TESTER-20261011/build-manifest.json), [receipt](bang-chung/TESTER-20261011/local-install-receipt.json), [Settings native](bang-chung/TESTER-20261011/installed21-settings.png). Handover kiểm hash JSON/log/link/checksum/source fingerprint, không rerun suite đã đạt sau chỉnh tài liệu.
+Manifest, receipt, Settings native. Handover kiểm hash JSON/log/link/checksum/source fingerprint, không rerun suite đã đạt sau chỉnh tài liệu.
 
 ## 8. Nội dung chưa hoàn thiện để public
 
-**325 ca đã chạy ≠ mọi trường hợp vận hành hoặc toàn bộ nghiệm thu A01–A43.** [43 mục qualification](bang-chung/TESTER-20261011/acceptance-qualification.json) giữ quyết định lịch sử, không tự tick theo số unit test. Mốc **19/43 PASS thuộc build3**; build21 chưa chứng nhận toàn bộ.
+**325 ca đã chạy ≠ mọi trường hợp vận hành hoặc toàn bộ nghiệm thu A01–A43.** 43 mục qualification giữ quyết định lịch sử, không tự tick theo số unit test. Mốc **19/43 PASS thuộc build3**; build21 chưa chứng nhận toàn bộ.
 
 1. **A22/Telex — FAIL/PARTIAL:** synthetic nhập `tieengs vieetj `, mong đợi `tiếng việt `. Đối chứng NSTextView AppKit nguyên bản cũng cho ASCII cùng input source. Cần kiểm phần cứng/WindowServer Telex, VNI và marked-text composition; không sửa app bằng chuyển chuỗi riêng hoặc paste để thay phép thử.
 2. **Native/máy đích — CHƯA KIỂM CHỨNG:** full pointer/resize tối thiểu/1440×900, phím tắt/session/cancel/recovery/VoiceOver, macOS14/non-Retina/M1-16GB, cross-display. Đợt native hôm nay có scope cụ thể, không thay gate này.
@@ -144,11 +144,11 @@ Release cuối build bằng cấu hình production sau benchmark testability; UU
 4. **Hiệu năng — PARTIAL:** worker goals/stress ngắn PASS; hosted chưa60FPS, physical-input/longrun/RAMmáy16GB và Metal/QoS còn mở.
 5. **Đóng gói public — BLOCKED_EXTERNAL/CHƯA KIỂM CHỨNG:** publisher/Team/Developer ID, Hardened Runtime, notarizationAccepted/staple, Gatekeeper download và cài sạch/upgrade trên OS đích, CI remote/binary/sourceGPL/DMG21/website đúng phiên bản hiện hành chưa thực hiện trong chặng này.
 
-Gói thiết yếu đã triển khai; bước tiếp theo là qualification các điều kiện còn mở và xử lý lỗi có bằng chứng, không tự tăng phạm vi tính năng. Không cần người dùng duyệt lại hai sửa lỗi/release local đã giao. [Tiến độ](../TIEN_DO_TRIEN_KHAI.md), [KNOWN_ISSUES](../KNOWN_ISSUES.md), [Readiness](../READINESS_PUBLIC.json), [ma trận](../MA_TRAN_NGHIEM_THU.md).
+Gói thiết yếu đã triển khai; bước tiếp theo là qualification các điều kiện còn mở và xử lý lỗi có bằng chứng, không tự tăng phạm vi tính năng. Không cần người dùng duyệt lại hai sửa lỗi/release local đã giao. Tiến độ, [KNOWN_ISSUES](../KNOWN_ISSUES.md), [Readiness](../READINESS_PUBLIC.json), ma trận.
 
 ## 9. Tất cả nhóm ca tự động
 
-Nhóm theo target + suite; SwiftTesting không có slash được gom chung. Bảng dưới sau join Release, tổng đúng325,45nhóm. [JSON từng nhóm](bang-chung/TESTER-20261011/suite-summary.json) và inventory có identifier/thời lượng/kết quả Debug + Release cho từng ca.
+Nhóm theo target + suite; SwiftTesting không có slash được gom chung. Bảng dưới sau join Release, tổng đúng325,45nhóm. JSON từng nhóm và inventory có identifier/thời lượng/kết quả Debug + Release cho từng ca.
 
 | Target / nhóm ca | Tổng | PASS | FAIL | SKIP sau chạy Release |
 |---|---:|---:|---:|---:|

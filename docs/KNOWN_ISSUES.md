@@ -20,8 +20,8 @@
 
 - **Liquid Glass:** nhánh macOS 14–25 (`NSVisualEffectView`) chưa chạy trên máy macOS 14 thật; thanh trên chưa phải `NSToolbar` có item nên không tùy biến được; độ trễ khung hình với canvas tràn viền chưa đo lại trên app thật. Test bố cục native 1440×900 bị bỏ qua khi màn hình đang thu phóng 1488×837. [Báo cáo](bao-cao/LIQUID_GLASS_2026-11-19.md).
 
-- **Cài local build 25 — DONE:** thay build 24 theo cùng quy trình; chỉ còn một app. [Receipt](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build25.json).
-- **Cài local build 24 — lịch sử:** version/build/cây file/strict signature khớp Release; mở từ Applications và thoát bình thường; chỉ còn một app. [Receipt](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build24.json).
+- **Cài local build 25 — DONE:** thay build 24 theo cùng quy trình; chỉ còn một app. Receipt.
+- **Cài local build 24 — lịch sử:** version/build/cây file/strict signature khớp Release; mở từ Applications và thoát bình thường; chỉ còn một app. Receipt.
 - **Còn mở từ đợt đánh giá:** độ trễ phần cứng chuột/bút thật cần người vẽ tay; hiện tượng mất kéo ngay sau bấm nút chỉ tái hiện bằng sự kiện tổng hợp (xem báo cáo mục 10); chưa in ra máy in vật lý; mã nguồn chưa commit.
 
 ## Lịch sử — tối ưu Mở build 23; chốt 14/10/2026
@@ -32,7 +32,7 @@ Giảm xử lý lặp trong Mở ảnh/.paxis, giữ validation và giới hạn
 - **Cache provenance — FIXED:** entry chưa xác minh không được cung cấp bitmap cho nguồn import/asset dự án đã xác minh. Ca regression FAIL trước sửa trên `7d97bdd`, PASS trong final `e958c03`; giữ log trước sửa.
 - **IME — CHƯA GIẢI QUYẾT:** hai Telex SKIP do context/source hiện tại không khả dụng; FAIL synthetic Telex21 chưa chứng minh đã sửa. Năm benchmark khác không chạy chặng Mở; không lấy số build 21 làm kết quả23.
 - **Driver/hiệu năng — PARTIAL:** Final Debug 0 constraint warning,692 `MDB_MAP_FULL` occurrences và hai runtime QoS warnings. Chưa qualification native 60 FPS/tải dài hạn/full quota/máy đích/RAM; cache 256 MiB giữ nguyên.
-- **Cài local — DONE:** build23/version/executable/Core/cây file/strict signature khớp Release; native launch/Settings23/VI/Theo hệ thống/cm đã kiểm 12/10; payload/backup đối chiếu lại chỉ đọc14/10. Backup22/interim23 còn. Signed/Gatekeeper/cài sạch chưa có. [Receipt](bao-cao/bang-chung/OPEN-FILE-20261012/local-install-receipt.json).
+- **Cài local — DONE:** build23/version/executable/Core/cây file/strict signature khớp Release; native launch/Settings23/VI/Theo hệ thống/cm đã kiểm 12/10; payload/backup đối chiếu lại chỉ đọc14/10. Backup22/interim23 còn. Signed/Gatekeeper/cài sạch chưa có. Receipt.
 - **Public — CHƯA ĐẠT:** gate phần cứng/máy đích/full native/resize/VoiceOver/máy in/dataset/ký/notary/cài sạch vẫn mở;19/43build 3 lịch sử, `releaseReady=false`. Không DMG23/push/Pages trong chặng.
 
 Các mục dưới giữ bằng chứng/tồn đọng lịch sử.
@@ -43,7 +43,7 @@ Các mục dưới giữ bằng chứng/tồn đọng lịch sử.
 
 Lưu/Save As PNG/JPEG/HEIC/HEIF/.paxis đã triển khai và kiểm tự động/native tiếng Việt/đầu ra. Full Debug 334 ca: **326 PASS / 0 FAIL / 8 SKIP**; chín SaveFormat, sáu ProjectDocument, 18 tooling và Release PASS. [Báo cáo](bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md).
 
-- **Cài22 — DONE local:** Applications đã cập nhật22, version/executable/Core/cây file/strict signature khớp Release, native launch/Settings22 PASS. Ban đầu hoãn vì hai tài liệu chưa lưu; chỉ thay sau khi process đã ngừng. Không quit/save/discard hoặc sửa recovery/preferences; backup21 còn. Chưa cài sạch signed/Gatekeeper trên máy đích. [Receipt](bao-cao/bang-chung/SAVE-FORMAT-20261011/local-install-receipt.json).
+- **Cài22 — DONE local:** Applications đã cập nhật22, version/executable/Core/cây file/strict signature khớp Release, native launch/Settings22 PASS. Ban đầu hoãn vì hai tài liệu chưa lưu; chỉ thay sau khi process đã ngừng. Không quit/save/discard hoặc sửa recovery/preferences; backup21 còn. Chưa cài sạch signed/Gatekeeper trên máy đích. Receipt.
 - **IME — CHƯA GIẢI QUYẾT:** hai ca Telex SKIP vì context không activate/không có nguồn Telex enabled hiện tại; không chứng minh đã sửa FAIL synthetic Telex21. VNI/Telex phần cứng/VoiceOver vẫn thiếu. Không sửa test hoặc bộ gõ để chuyển kết quả.
 - **Hiệu năng/driver — PARTIAL:** sáu benchmark opt-in không chạy22. Không có constraint warning; còn676 `MDB_MAP_FULL` occurrences trong log và hai runtime QoS warnings ở ExportTests/MultiLayerPerspectiveTests. Chưa chứng nhận native60FPS, tải dài hạn, máy đích/quota. Không lấy số21 làm số22.
 - **Lưu ảnh — giới hạn thiết kế:** PNG/JPEG/HEIC tổng hợp, không giữ lớp khi mở lại; .paxis giữ lớp. sRGB8-bit, JPEG nền trắng, JPEG/HEIC nén mất dữ liệu; không giữ GPS/EXIF/HDR/codec HEIF nguồn. Revision dựa size/inode/mtime, không hash hoặc khóa tệp liên tiến trình. Recovery chưa khôi phục đích lưu gốc; không thêm PSD/TIFF/RAW/PDF editable.
@@ -55,7 +55,7 @@ Các mục dưới là bằng chứng/tồn đọng lịch sử; không dùng 0 
 
 # Tồn đọng hiện tại — build 21, 11/10/2026
 
-Đợt tester mới đã sửa hai lỗi vùng chọn (Esc xóa vùng cũ, ⌘D chưa dừng gesture), thêm hai regression PASS, cài Release21. Full Debug318PASS/1FAIL/6SKIP; sáu benchmark Release PASS, inventory duy nhất **324 PASS/1FAIL/0 SKIP trên325 ca**. [Báo cáo](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md), [bằng chứng](bao-cao/bang-chung/TESTER-20261011/README.md).
+Đợt tester mới đã sửa hai lỗi vùng chọn (Esc xóa vùng cũ, ⌘D chưa dừng gesture), thêm hai regression PASS, cài Release21. Full Debug318PASS/1FAIL/6SKIP; sáu benchmark Release PASS, inventory duy nhất **324 PASS/1FAIL/0 SKIP trên325 ca**. [Báo cáo](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-11.md), bằng chứng.
 
 - **A22/IME — FAIL/PARTIAL:** synthetic Telex vẫn cho ASCII `tieengs vieetj ` thay `tiếng việt `. Đối chứng AppKit nguyên bản cũng tái hiện; chưa hardware/WindowServer Telex/VNI/composition. Không làm xanh bằng skip/paste/chuyển chuỗi trong app.
 - **Native/resize — PARTIAL:** polygon VI/EN final21, privacy/OCR/Sheet/preset/printPDF/settings/project/quit đã kiểm theo scope. Hai pointer drag resize thực không đổi geometry, minimum-window vẫn CHƯA KIỂM CHỨNG. Còn full pointer/modifier/session/size/shortcut/VoiceOver/cross-display. HostedtestsPASS không thay hardwareacceptance. Full Debug/benchmark0AutoLayoutconstraintwarning.
@@ -166,7 +166,7 @@ Cả ba nhóm tối ưu đã triển khai và kiểm thử local. Full suite có
 - **OCR:** native ROI đọc đúng 3 dòng và xuất TXT, chưa đo cold/warm Vision riêng; accurate/VI/cancel giữ nguyên. Bảng ảnh giữ snapshot lúc thêm, preview 90 PPI/xuất 300 PPI; quota 100 ảnh/maximum PDF chưa nghiệm thu. Patch blur cố định sau Apply; phải rà vùng che khi di chuyển nội dung. Gợi ý gương mặt chưa nghiệm thu fixture positive.
 - `.paxis` chứa nguồn dưới nét/lớp che. Chia sẻ output đã gộp và kiểm tra. Telex/VNI, native VI/EN đầy đủ, A01–A43, dữ liệu Scan thực/full batch, quota Paint/Privacy, máy đích và Developer ID/notary/cài sạch còn mở; 19/43 là nghiệm thu build 3.
 
-[Báo cáo và số đo đầy đủ](bao-cao/HIEU_NANG_2026-10-05.md), [bằng chứng](bao-cao/bang-chung/PERFORMANCE-20261005/README.md).
+[Báo cáo và số đo đầy đủ](bao-cao/HIEU_NANG_2026-10-05.md), bằng chứng.
 
 ---
 
@@ -237,7 +237,7 @@ Repo và website đã public cùng target `nguyenduchai/PhotoAxis`, GPL-3.0-only
 
 - CI Xcode16.4 phát hiện UndoManager callback thiếu ngữ cảnh MainActor: sửa `MainActor.assumeIsolated` để giữ callback đồng bộ và kiểm executor. CI tiếp theo phát hiện test HDR dùng API SDK26; phép đo phụ chỉ biên dịch khi compiler≥6.2, các kiểm HDR/SDR/metadata/pixel vẫn chạy SDK15.
 - CI cuối source78adb1b **143PASS/0FAIL/5SKIP**, Debug/test/ReleasePASS; SKIP3benchmark/Telexcontext/màn hình không đủ900pt. Hai metricfixtureHDR khác trênmacOS15 được ghi điều kiệnOS, các kiểmbyte/SDR/pixel/metadata vẫn chạy. HDR/layoutlocal2PASS. Không đóng nghiệm thu thiết bị/IME/hiệu năng từ CIgreen.
-- Local fullsuite sourceb267165: **144PASS/1FAIL/3SKIP**,148total. FAIL `testInstalledVietnameseInputContext`: sự kiện NSEvent mô phỏng trả `tieengs vieetj ` thay `tiếng việt `. Không xóa/bỏ test để tạo PASS; VI physical typing lịch sử vẫn có, nhưng A22 cần kiểm hoàn chỉnh và EN/VNI. HDR riêng sau sửa guard PASS. [Bằng chứng](bao-cao/bang-chung/GITHUB-PAGES-20261003/native-local-test-summary.json).
+- Local fullsuite sourceb267165: **144PASS/1FAIL/3SKIP**,148total. FAIL `testInstalledVietnameseInputContext`: sự kiện NSEvent mô phỏng trả `tieengs vieetj ` thay `tiếng việt `. Không xóa/bỏ test để tạo PASS; VI physical typing lịch sử vẫn có, nhưng A22 cần kiểm hoàn chỉnh và EN/VNI. HDR riêng sau sửa guard PASS. Bằng chứng.
 - Metal MDB_MAP_FULL và priority-inversion warning vẫn xuất hiện. Website public không chứng nhận bộ cài/hiệu năng/IME.
 
 # PhotoAxis 1.0.0 (3) — tồn đọng nghiệm thu, 03/10/2026
@@ -261,7 +261,7 @@ Không phát hiện mất nguồn, sai marker, sai clip hoặc crash sản phẩ
 
 ## Investigation 1 — giới hạn còn lại
 
-I01–I10 triển khai/kiểm chứng local, không phải chứng nhận forensic hoặc public. [Báo cáo](bao-cao/GOI_DIEU_TRA.md). Xcode first-launch setup exit69 của assessment trước đã xử lý; build/test hiện chạy PASS trên macOS27.0.1.
+I01–I10 triển khai/kiểm chứng local, không phải chứng nhận forensic hoặc public. Báo cáo. Xcode first-launch setup exit69 của assessment trước đã xử lý; build/test hiện chạy PASS trên macOS27.0.1.
 
 | ID | Mức ảnh hưởng | Tình trạng | Điều kiện xử lý |
 | --- | --- | --- | --- |
@@ -274,7 +274,7 @@ I01–I10 triển khai/kiểm chứng local, không phải chứng nhận forens
 
 ## Investigation 2 — giới hạn còn lại
 
-I11–I14 DONE local; [báo cáo](bao-cao/MO_RONG_DIEU_TRA.md). Native/automated dùng fixtures tự tạo trên host27.0.1, không phải chứng nhận xử lý mọi ảnh/video hoặc đo vật chứng. Case chuyển schema2 khi thêm analysis; app Investigation1 cũ từ chối mở schema2.
+I11–I14 DONE local; báo cáo. Native/automated dùng fixtures tự tạo trên host27.0.1, không phải chứng nhận xử lý mọi ảnh/video hoặc đo vật chứng. Case chuyển schema2 khi thêm analysis; app Investigation1 cũ từ chối mở schema2.
 
 | ID | Ảnh hưởng | Tình trạng/điều kiện xử lý |
 | --- | --- | --- |

@@ -12,7 +12,7 @@ class PublicationAuditTests(unittest.TestCase):
                 r=a.preflight(a.ROOT/'Config/Distribution.example.json',plan,ledger)
             self.assertFalse(r['publicReady']);self.assertFalse(r['mutationPerformed']);self.assertEqual(len(r['results']),12);self.assertTrue(any('R02' in x for x in r['blockingReasons']))
     def test_local_unsigned_manifest_cannot_be_promoted_by_boolean(self):
-        m=json.loads((a.ROOT/'docs/bao-cao/bang-chung/P13/distribution-manifest.json').read_text());m['publicReady']=True
+        m=json.loads((a.ROOT/'Tests/ReleaseTooling/fixtures/distribution-manifest.json').read_text());m['publicReady']=True
         with self.assertRaises(a.dist.GateError):a.validate_public_manifest(m,{})
     def test_old_build_cannot_be_published_as_current_investigation_build(self):
         version,build=a.dist.version_build()

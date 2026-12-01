@@ -1,6 +1,6 @@
 # Xử lý bản scan tài liệu
 
-Có từ bản phát triển ViePhoto1.0.0(4). [Đặc tả/phạm vi](DAC_TA_SCAN.md), [báo cáo kiểm chứng](bao-cao/SCAN_2026-10-03.md). Ứng dụng giữ nguồn nhúng; kết quả làm đẹp là tham số và hình học của bản làm việc.
+Có từ bản phát triển ViePhoto1.0.0(4). Đặc tả/phạm vi, [báo cáo kiểm chứng](bao-cao/SCAN_2026-10-03.md). Ứng dụng giữ nguồn nhúng; kết quả làm đẹp là tham số và hình học của bản làm việc.
 
 ## Một trang
 

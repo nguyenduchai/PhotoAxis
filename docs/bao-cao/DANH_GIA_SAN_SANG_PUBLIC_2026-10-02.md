@@ -8,7 +8,7 @@ Baseline: `1.0-draft.3`; app `1.0.0 (1)`, schema `.paxis` 1. Checkout được �
 
 Có **9 chặng DONE**, **7 chặng BLOCKED_EXTERNAL**, P16 thực hiện khi có issue sau public. A01–A43: **16 PASS, 27 CHƯA KIỂM CHỨNG**. R01–R12: **chưa gate nào đạt đầy đủ**, `releaseReady=false`, `publicReady=false`. Đây là số tiêu chí đã đủ bằng chứng; không phải tỷ lệ chức năng đã viết hay phần trăm công việc còn lại. Một chặng DONE vẫn có thể còn ca nghiệm thu tích hợp toàn sản phẩm ở P12.
 
-Nguồn đối chiếu: [đặc tả](../DAC_TA_V1.0.md), [bối cảnh](../prompts/BOI_CANH_CHUNG.md), [tiến độ](../TIEN_DO_TRIEN_KHAI.md), prompt P00–P16, mã nguồn/test/config/scripts, [ma trận](../MA_TRAN_NGHIEM_THU.md), [P15 native](P15-native.md), [known issues](../KNOWN_ISSUES.md), RC/readiness/release manifests. Kiểm tra có chọn lọc các luồng model/render, lifecycle, ZIP giới hạn và ghi file nguyên tử; đây không phải kiểm toán bảo mật độc lập hay chứng nhận không còn lỗi.
+Nguồn đối chiếu: đặc tả, bối cảnh, tiến độ, prompt P00–P16, mã nguồn/test/config/scripts, ma trận, [P15 native](P15-native.md), [known issues](../KNOWN_ISSUES.md), RC/readiness/release manifests. Kiểm tra có chọn lọc các luồng model/render, lifecycle, ZIP giới hạn và ghi file nguyên tử; đây không phải kiểm toán bảo mật độc lập hay chứng nhận không còn lỗi.
 
 ## Đánh giá từng chặng
 
@@ -36,7 +36,7 @@ Báo cáo lịch sử ghi số test ở từng mốc; không cộng 6+13+27+… 
 
 ## Kiểm tra mới trong lượt đánh giá
 
-Bằng chứng mới tại [READINESS-20261002](bang-chung/READINESS-20261002/assessment-checks.json); [checksum hồ sơ](bang-chung/READINESS-20261002/SHA256SUMS.txt).
+Bằng chứng mới tại READINESS-20261002; checksum hồ sơ.
 
 | Kiểm tra | Kết quả | Phạm vi |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ Bằng chứng mới tại [READINESS-20261002](bang-chung/READINESS-20261002/as
 | Đọc lại `.xcresult` functional/benchmark | PASS hồ sơ | Functional 113 PASS/0 FAIL/4 SKIP/2 runtime warnings; benchmark riêng 3 PASS/0 FAIL/0 SKIP. Các lượt này chạy trên macOS27.0. |
 | `bash scripts/check.sh` hôm nay | BLOCKED_SETUP, exit 69 | Máy hiện macOS27.0.1; project/localization/plist PASS rồi dừng ở `xcodebuild -checkFirstLaunchStatus`, **chưa chạy test**. |
 
-Đã kiểm rõ thiết lập Xcode: `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`, Xcode27.0 (27A266a); `-license check` exit0 nhưng `-checkFirstLaunchStatus` exit69, stdout/stderr rỗng. Global `xcode-select` là CommandLineTools; script đã tự chọn Xcode per-process đúng hướng dẫn, nên đây không phải lỗi script dùng nhầm CLT. Chưa tự đổi xcode-select, cài thành phần hay nhận kết quả test mới. Cần hoàn tất thiết lập đầu Xcode rồi chạy lại suite trên27.0.1. [Log](bang-chung/READINESS-20261002/full-suite-attempt.log), [probe explicit](bang-chung/READINESS-20261002/xcode-status-explicit.json).
+Đã kiểm rõ thiết lập Xcode: `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`, Xcode27.0 (27A266a); `-license check` exit0 nhưng `-checkFirstLaunchStatus` exit69, stdout/stderr rỗng. Global `xcode-select` là CommandLineTools; script đã tự chọn Xcode per-process đúng hướng dẫn, nên đây không phải lỗi script dùng nhầm CLT. Chưa tự đổi xcode-select, cài thành phần hay nhận kết quả test mới. Cần hoàn tất thiết lập đầu Xcode rồi chạy lại suite trên27.0.1. Log, probe explicit.
 
 Release đang đối chiếu: UUID `D54A11BC-024A-3419-B64C-9D70715C2ED9`, executable SHA-256 `efb838f4862a126a463cd2fbe200e2ff8e6aadba11929e30067113f1f8d1c9ba`, Core SHA-256 `abd7d3e450bf3cae2a8bd283fd9d4df44eb792785b5e7ed88715776a436e196e`. Local DMG SHA-256 `dc75214a98520c14bd6b3d34e4e510580cd49f4824122d7eef8a06b04aaf9e2e`. Đây là checksum **local unsigned**, không phải checksum bộ cài public. Không rebuild Release, chạy lại benchmark hoặc native UI sweep trong lượt đánh giá. Không đổi fingerprint mã đã compile sang HEAD tài liệu mới.
 
@@ -65,11 +65,11 @@ Các nguồn API HDR được rà trong SDK header: `kCGImageSourceDecodeRequest
 - **A34/A39–A42:** phím tắt/focus/IME, toàn luồng người dùng, menu/tooltip/AX/alert VI/EN, Settings/restart với dirty documents, mọi dialog tại ba kích thước cửa sổ.
 - **A35–A38:** quota trên máy ít tài nguyên, M1/16GB, native FPS/input-to-present, Instruments/long run; cài sạch/offline bản signed thực từ download/Gatekeeper.
 
-Các ca đã PASS: A14, A16, A17, A18, A19, A20, A21, A23, A25, A27, A28, A29, A30, A31, A32, A43. Xem cột phạm vi trong [ma trận](../MA_TRAN_NGHIEM_THU.md), đặc biệt synthetic/fault/hosted/native và OS. Chưa tái kiểm desktop đang khóa hay mở khóa trong lượt đánh giá; tình trạng khóa ở P15-native là bằng chứng lịch sử. Lỗi công cụ resize `windowNotFoundAtPosition` không chứng minh lỗi layout app.
+Các ca đã PASS: A14, A16, A17, A18, A19, A20, A21, A23, A25, A27, A28, A29, A30, A31, A32, A43. Xem cột phạm vi trong ma trận, đặc biệt synthetic/fault/hosted/native và OS. Chưa tái kiểm desktop đang khóa hay mở khóa trong lượt đánh giá; tình trạng khóa ở P15-native là bằng chứng lịch sử. Lỗi công cụ resize `windowNotFoundAtPosition` không chứng minh lỗi layout app.
 
 ## Hiệu năng và độ ổn định: khả quan nhưng chưa đủ kết luận public
 
-Số đo [P12](../BENCHMARK_P12.md) trên **M1 Pro/32GiB/macOS27.0/Retina2×**: Open24MP median90.35ms/max97.66ms; PNG24MP median339.80ms/max345.81ms (mỗi chỉ tiêu5 lượt). Pan/zoom/slider worker ~25ms; Perspective median30.88ms, p95 32.86ms, max38.97ms/100mẫu. Một lượt khác chỉ ~68% mẫu Perspective dưới33.3ms so với98% lượt cuối. Đây là **worker**, không phải FPS hay thời gian từ input đến màn hình.
+Số đo P12 trên **M1 Pro/32GiB/macOS27.0/Retina2×**: Open24MP median90.35ms/max97.66ms; PNG24MP median339.80ms/max345.81ms (mỗi chỉ tiêu5 lượt). Pan/zoom/slider worker ~25ms; Perspective median30.88ms, p95 32.86ms, max38.97ms/100mẫu. Một lượt khác chỉ ~68% mẫu Perspective dưới33.3ms so với98% lượt cuối. Đây là **worker**, không phải FPS hay thời gian từ input đến màn hình.
 
 Full-quota đã thực tạo/đọc 40MP/50layer/120MP/5tab, 5 vòng Save/Open/edit/render/Export/Recovery/Close. Recovery5tab14.528s (<30s), cache normalized về0 sau mỗi vòng; peak process high-water RSS2,782,789,632byte (~2.8GB). Một lượt PNG40MP1.355s không thay benchmark5lượt. Metal allocated là sample, không GPU peak trace; 5 vòng không chứng minh không leak. Chưa xác nhận cấu hình tối thiểu đề xuất8GB/khuyến nghị16GB hoặc benchmark chuẩn M1/16GB.
 
@@ -118,4 +118,4 @@ Gói phục vụ điều tra đã được người dùng đồng ý **ghi nhớ
 
 ## Đầu ra đánh giá
 
-[Tiến độ](../TIEN_DO_TRIEN_KHAI.md) được cập nhật để dẫn báo cáo này và tình trạng rerun môi trường. [Ma trận](../MA_TRAN_NGHIEM_THU.md), [READINESS_PUBLIC.json](../READINESS_PUBLIC.json), [RELEASE_CANDIDATE.json](../RELEASE_CANDIDATE.json) giữ nguyên16/27 và `false`. Không push/tag/publish/deploy; không tạo signed artifact mới hoặc gán các ảnh/native lịch sử cho lượt đánh giá này.
+Tiến độ được cập nhật để dẫn báo cáo này và tình trạng rerun môi trường. Ma trận, [READINESS_PUBLIC.json](../READINESS_PUBLIC.json), [RELEASE_CANDIDATE.json](../RELEASE_CANDIDATE.json) giữ nguyên16/27 và `false`. Không push/tag/publish/deploy; không tạo signed artifact mới hoặc gán các ảnh/native lịch sử cho lượt đánh giá này.

@@ -88,8 +88,8 @@ Sau khi kiểm:
     - thư mục build cũ `~/Library/Developer/PhotoAxisBuilds` (khoảng 16 GB, người dùng đã đồng ý);
     - cache `local.photoaxis.development`.
   - Đã gỡ các mục LaunchServices cũ. Quét cuối chỉ còn `/Applications/ViePhoto.app`.
-- [Receipt cài 30](bang-chung/BO-CUC-20261120/local-install-receipt-build30.json).
+- Receipt cài 30.
 - Build 27 (trang chủ) và 28 (đổi tên) là các bản cài trung gian trong cùng đợt; build 30 gồm cả hai thay đổi đó.
 - Ad-hoc local, `releaseReady=false`, chưa push.
 
-Ảnh bằng chứng trong [BO-CUC-20261120](bang-chung/BO-CUC-20261120/): trang chủ build 30, không gian với tên tệp dài, tab và tiêu đề phóng to, cửa sổ Cài đặt, khoảng cách các nút trong không gian.
+Ảnh bằng chứng trong BO-CUC-20261120: trang chủ build 30, không gian với tên tệp dài, tab và tiêu đề phóng to, cửa sổ Cài đặt, khoảng cách các nút trong không gian.

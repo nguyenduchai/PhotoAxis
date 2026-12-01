@@ -1,7 +1,0 @@
-917:Test Case '-[PhotoAxisAppTests.ReviewMeasurementTests testReviewMeasurements]' passed (265.134 seconds).
-931:** TEST SUCCEEDED **
-ProductName:		macOS
-ProductVersion:		27.2.1
-BuildVersion:		26B131
-Apple M1 Pro
-34359738368

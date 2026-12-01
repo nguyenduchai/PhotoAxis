@@ -15,7 +15,8 @@ extension WorkspacePreferences {
         NSColor.quaternaryLabelColor.setFill(); bounds.fill()
         guard bins.count == 256, let maximum = bins.max(), maximum > 0 else { return }
         let p = NSBezierPath(); p.move(to:.init(x:0,y:0))
-        for (i,count) in bins.enumerated() { p.line(to:.init(x:Double(i)*bounds.width/255,y:Double(count)*bounds.height/Double(maximum))) }
+        let width = Double(bounds.width), height = Double(bounds.height), peak = Double(maximum)
+        for (i,count) in bins.enumerated() { p.line(to:NSPoint(x:Double(i)*width/255,y:Double(count)*height/peak)) }
         p.line(to:.init(x:bounds.width,y:0)); p.close(); NSColor.secondaryLabelColor.setFill(); p.fill()
     }
 }

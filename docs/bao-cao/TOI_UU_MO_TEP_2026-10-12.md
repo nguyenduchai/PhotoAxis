@@ -29,7 +29,7 @@ Bước prepare riêng của JPEG tăng từ 74,19 lên 75,18 ms (+1,3%, chưa c
 
 **Thời gian tab-ready JPEG gần như không đổi trong phép đo.** Chỉ khẳng định đã giảm lần cập nhật và cải thiện các bước worker/reader nêu trên. Chưa đo từ chọn tệp đến frame được trình bày trên desktop, khởi động lạnh, SSD/network/iCloud chưa tải, macOS 14 hoặc máy chuẩn M1/16GB. Không tuyên bố toàn bộ thao tác Mở nhanh hơn50% hay native 60 FPS.
 
-Một lượt chuẩn bị fixture ban đầu bị từ chối vì vượt 32.768 điểm trên một lớp; đã sửa fixture thành bốn lớp hợp lệ, giữ nguyên giới hạn. Lượt đó không phải số đo trước hợp lệ và không được cộng vào kết quả ứng dụng. [Provenance](bang-chung/OPEN-FILE-20261012/measurement-provenance.json), [before](bang-chung/OPEN-FILE-20261012/before22-results.json), [after](bang-chung/OPEN-FILE-20261012/after23-results.json), [comparison](bang-chung/OPEN-FILE-20261012/comparison.json).
+Một lượt chuẩn bị fixture ban đầu bị từ chối vì vượt 32.768 điểm trên một lớp; đã sửa fixture thành bốn lớp hợp lệ, giữ nguyên giới hạn. Lượt đó không phải số đo trước hợp lệ và không được cộng vào kết quả ứng dụng. Provenance, before, after, comparison.
 
 ## Kiểm thử và kiểm native
 
@@ -40,16 +40,16 @@ Một lượt chuẩn bị fixture ban đầu bị từ chối vì vượt 32.76
 - Native bản QA riêng từ Release 23, UUID/Core khớp: mở JPEG 6000×4000/72PPI, mở cùng bytes ở đường dẫn khác thành tab mới, mở `.paxis`512×512/144PPI có đủ bốn lớp cọ, mở PNG 640×480 có alpha. Tất cả về Saved; xem ảnh chụp xác nhận canvas/layers thực, không chỉ AX. Chỉnh phơi sáng PNG rồi ⌘S giữ đúng PNG/alpha và Dirty→Saved. Dữ liệu đều synthetic ngoài phiên cá nhân.
 - Một lỗi đường truyền Sky trong lượt QA đầu được nối lại: process QA còn sống, tiếp tục đúng modal đã quan sát, PNG mở/lưu thành công. Không ghi lỗi bridge thành crash ứng dụng. Toàn bộ các ca native trên được lặp trên binary cuối `e958c03`, UUID/Core khớp Release; lượt cuối không gặp lỗi bridge.
 
-Log/ảnh/AX/CRC/header/source hash và inventory trong [bằng chứng](bang-chung/OPEN-FILE-20261012/README.md). Full Debug cuối có0 constraint warning, 692 `MDB_MAP_FULL` occurrences và 2 runtime QoS warning. Các diagnostic còn được ghi trong [diagnostics](bang-chung/OPEN-FILE-20261012/diagnostics.json); không đồng nhất0 FAIL với đã xử lý mọi warning hoặc chứng nhận hiệu năng dài hạn.
+Log/ảnh/AX/CRC/header/source hash và inventory trong bằng chứng. Full Debug cuối có0 constraint warning, 692 `MDB_MAP_FULL` occurrences và 2 runtime QoS warning. Các diagnostic còn được ghi trong diagnostics; không đồng nhất0 FAIL với đã xử lý mọi warning hoặc chứng nhận hiệu năng dài hạn.
 
-Ca cache provenance mới đã **FAIL trước sửa (hai assertions)** trên `7d97bdd`, tái hiện bằng bitmap renderer chưa xác minh mang descriptor của một nguồn khác. Đã thêm dấu xác minh theo entry, dọn dấu cùng cache/eviction và kiểm dấu trước reuse của import/asset dự án; ca này PASS trong full Debug cuối. [Log trước sửa](bang-chung/OPEN-FILE-20261012/cache-provenance-before.log), [summary trước sửa](bang-chung/OPEN-FILE-20261012/cache-provenance-before-summary.json). Đây là lỗi đã phát hiện và sửa trong chặng, không bỏ test để làm xanh.
+Ca cache provenance mới đã **FAIL trước sửa (hai assertions)** trên `7d97bdd`, tái hiện bằng bitmap renderer chưa xác minh mang descriptor của một nguồn khác. Đã thêm dấu xác minh theo entry, dọn dấu cùng cache/eviction và kiểm dấu trước reuse của import/asset dự án; ca này PASS trong full Debug cuối. Log trước sửa, summary trước sửa. Đây là lỗi đã phát hiện và sửa trong chặng, không bỏ test để làm xanh.
 
 ## Cài đặt và bàn giao
 
-Release 23 UUID **7CFB4D22-14C7-31CD-9814-4DDA8BCBB0BC**, arm64/minOS14, fingerprint nguồn **1f39b48e165bd43222fe12c8f58f2058e61354b72f917aea2dec25dd50b7b51e**. Version/executable/Core/cây file/mode/symlink/strict ad-hoc signature bản cài khớp Release. [Manifest](bang-chung/OPEN-FILE-20261012/build-manifest.json), [receipt](bang-chung/OPEN-FILE-20261012/local-install-receipt.json).
+Release 23 UUID **7CFB4D22-14C7-31CD-9814-4DDA8BCBB0BC**, arm64/minOS14, fingerprint nguồn **1f39b48e165bd43222fe12c8f58f2058e61354b72f917aea2dec25dd50b7b51e**. Version/executable/Core/cây file/mode/symlink/strict ad-hoc signature bản cài khớp Release. Manifest, receipt.
 
 Main app không chạy trong preflight và trước thay; QA fixture đã quit bình thường. Giữ backup22 tại `$BUILD_ROOT/InstalledBackups/2026-10-12-203812-build22-before-open23/PhotoAxis.app`; bản23 đầu `7d97bdd` cũng được giữ tại `$BUILD_ROOT/InstalledBackups/2026-10-12-210136-build23-interim-before-open23-final/PhotoAxis.app` trước cập nhật cuối. Lần cập nhật cuối đã kiểm workspace main trống rồi Cmd+Q bình thường, kiểm lại process vắng trước thay. Không force quit/Save/Don't Save hoặc sửa tài liệu/recovery/preferences người dùng. Bản mới đã mở từ Applications, Settings hiển thị 1.0.0 (23), giữ VI/Theo hệ thống/cm; app để ở màn hình chào trống.
 
-`releaseReady=false`: chưa đóng full native/cold-open/máy đích/IME phần cứng/VoiceOver/resize/máy in/dataset/quota/tải dài hạn/Developer ID/notarization/cài sạch.19/43 acceptance là build 3 lịch sử. Không push/remote CI/website/DMG23 trong chặng này. [Tiến độ](../TIEN_DO_TRIEN_KHAI.md), [tồn đọng](../KNOWN_ISSUES.md).
+`releaseReady=false`: chưa đóng full native/cold-open/máy đích/IME phần cứng/VoiceOver/resize/máy in/dataset/quota/tải dài hạn/Developer ID/notarization/cài sạch.19/43 acceptance là build 3 lịch sử. Không push/remote CI/website/DMG23 trong chặng này. Tiến độ, [tồn đọng](../KNOWN_ISSUES.md).
 
 Đối chiếu ngày14/10/2026: bản cài trong Applications, Release, fingerprint nguồn và hai backup vẫn khớp receipt. Đây là xác minh chỉ đọc; giữ nguyên bằng chứng native/kiểm thử ngày12/10, không suy diễn trạng thái phiên người dùng hiện tại.
