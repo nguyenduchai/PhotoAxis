@@ -35,4 +35,4 @@ PNG/JPEG/HEIC là ảnh đã tổng hợp từ toàn bộ canvas. Các lớp v�
 
 Các định dạng hỗ trợ trong luồng này là PNG, JPEG, HEIC/HEIF và `.viephoto`. PDF là đầu ra của Bảng ảnh/In; không phải định dạng tài liệu chỉnh sửa để ⌘S ghi lại. Không bổ sung PSD, TIFF hoặc RAW. Tài liệu khôi phục vẫn cần chọn đích lưu; không tự khẳng định đã khôi phục đường dẫn nguồn.
 
-[Báo cáo kiểm thử](bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md) · [Tiến độ](TIEN_DO_TRIEN_KHAI.md).
+[Báo cáo kiểm thử](bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md) · Tiến độ.

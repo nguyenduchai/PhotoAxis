@@ -58,17 +58,17 @@ python3 -m unittest discover -s Tests/ReleaseTooling -v
 xcodebuild ... -only-testing:PhotoAxisAppTests/EssentialToolsLiveTests test
 ```
 
-Benchmark Release dùng `ENABLE_TESTABILITY=YES`; production Release được rebuild sau đó bằng cấu hình build thường. Cùng source và fingerprint, không đồng nhất UUID binary benchmark với production. Log/xcresult, từng ca và scope ở [bằng chứng](bang-chung/ESSENTIAL-20261010/README.md), [inventory cuối](bang-chung/ESSENTIAL-20261010/FINAL-20261011/test-case-inventory.json).
+Benchmark Release dùng `ENABLE_TESTABILITY=YES`; production Release được rebuild sau đó bằng cấu hình build thường. Cùng source và fingerprint, không đồng nhất UUID binary benchmark với production. Log/xcresult, từng ca và scope ở bằng chứng, inventory cuối.
 
 ## Native và đầu ra
 
 Ngày 10/10, VI tối kiểm Open PNG/polygon controls/tạo–đảo mask/Undo/Curves preset/Trước/nhập WB–sharp/Save As; Bảng ảnh dùng ảnh đang mở, chọn bố cục A4 ngang, lưu/đổi tên/xóa preset và xuất PDF. EN sáng mở lại cùng project, giá trị/mask/thumbnail/Brush target giữ đúng. Source `3bd8ecf`, UUID **6ABFF239-FB30-3E74-926B-D7C01402DBB9**; CUA AX/buttons/keyboard có bằng chứng, coordinate clicks lúc đó bị `-10005 noWindowsAvailable`.
 
-Ngày 11/10, final Release UUID **0CC24969-CF13-3D55-83BF-694DE164F3B1** kiểm lại VI tối/EN sáng mở cùng `.paxis` và polygon controls. CUA pointer đã hoạt động: VI ba click→Enter đóng vùng, kéo Brush đen ẩn phần trong polygon→một Undo về Saved, Cmd+D bỏ chọn, kéo điểm giữa Curves→graph/preview đổi→một Undo về Saved. Các screenshot và [5 ca native bổ sung](bang-chung/ESSENTIAL-20261010/FINAL-20261011/native-qa.json) gắn đúng final binary. Chưa toàn ma trận chuột VI/EN/resize tối thiểu thực hoặc latency từ chuột.
+Ngày 11/10, final Release UUID **0CC24969-CF13-3D55-83BF-694DE164F3B1** kiểm lại VI tối/EN sáng mở cùng `.paxis` và polygon controls. CUA pointer đã hoạt động: VI ba click→Enter đóng vùng, kéo Brush đen ẩn phần trong polygon→một Undo về Saved, Cmd+D bỏ chọn, kéo điểm giữa Curves→graph/preview đổi→một Undo về Saved. Các screenshot và 5 ca native bổ sung gắn đúng final binary. Chưa toàn ma trận chuột VI/EN/resize tối thiểu thực hoặc latency từ chuột.
 
-Project có CRC hợp lệ/schema6/nguồn `grid-corners.png` đúng từng byte; curve `[0,.18,.5,.82,1]`, nhiệt độ25, sharpen45/1,5/8, mask trắng sau invert/Undo và transform/clip không đổi. Native project trước thử pointer không chứa stroke; không suy từ file đó rằng đã lưu polygon/stroke pointer. [Audit độc lập](bang-chung/ESSENTIAL-20261010/native-output-audit.json).
+Project có CRC hợp lệ/schema6/nguồn `grid-corners.png` đúng từng byte; curve `[0,.18,.5,.82,1]`, nhiệt độ25, sharpen45/1,5/8, mask trắng sau invert/Undo và transform/clip không đổi. Native project trước thử pointer không chứa stroke; không suy từ file đó rằng đã lưu polygon/stroke pointer. Audit độc lập.
 
-PDF Bảng ảnh synthetic một trang, MediaBox **841,89 × 595,276 pt**, A4 ngang; render Poppler 100 PPI và xem trực quan: tiêu đề/ghi chú/chú thích có dấu, ảnh, footer 1/1, không thấy cắt hoặc chồng chữ. PDF là trang raster, text extraction rỗng đúng thiết kế. [PDF mẫu đã kiểm](bang-chung/ESSENTIAL-20261010/native-sheet.pdf), [ảnh trang](bang-chung/ESSENTIAL-20261010/native-sheet-page.png). PDF này xuất trên binary trước sửa chiều rộng controls ẩn; Core framework SHA giống final, còn test PDF/Print cuối được chạy lại. Không máy in vật lý.
+PDF Bảng ảnh synthetic một trang, MediaBox **841,89 × 595,276 pt**, A4 ngang; render Poppler 100 PPI và xem trực quan: tiêu đề/ghi chú/chú thích có dấu, ảnh, footer 1/1, không thấy cắt hoặc chồng chữ. PDF là trang raster, text extraction rỗng đúng thiết kế. PDF mẫu đã kiểm, ảnh trang. PDF này xuất trên binary trước sửa chiều rộng controls ẩn; Core framework SHA giống final, còn test PDF/Print cuối được chạy lại. Không máy in vật lý.
 
 ## Đo hiệu năng và kích thước cuối — 11/10
 
@@ -90,7 +90,7 @@ App regular-file bytes **6,667,012 → 6,967,216**, tăng **4.50%** so với b�
 
 Đã đóng ứng dụng trống bằng Cmd+Q; kiểm process absence trước staging và trước thay thế. Copy Release vào app staging, verify; chuyển bản trước sang backup rồi thay app. Có rollback nếu verify thất bại. Không force quit, không đụng tài liệu/recovery/cài đặt người dùng.
 
-Bản cuối **`/Applications/PhotoAxis.app`**,1.0.0(20),UUID `0CC24969-CF13-3D55-83BF-694DE164F3B1`. Version/build/executable/Core/cây file–mode–symlink/strict signature khớp Release. Mở app và Settings thấy build20; giữ Theo hệ thống,Tiếng Việt và đơn vị cm. [Receipt](bang-chung/ESSENTIAL-20261010/FINAL-20261011/local-install-receipt.json).
+Bản cuối **`/Applications/PhotoAxis.app`**,1.0.0(20),UUID `0CC24969-CF13-3D55-83BF-694DE164F3B1`. Version/build/executable/Core/cây file–mode–symlink/strict signature khớp Release. Mở app và Settings thấy build20; giữ Theo hệ thống,Tiếng Việt và đơn vị cm. Receipt.
 
 Build19 được giữ tại `$BUILD_ROOT/InstalledBackups/2026-10-11-125337-build19-before20/PhotoAxis.app`; bản20 trước fix giữ tại `$BUILD_ROOT/InstalledBackups/2026-10-11-130434-build20-before-overflow-fix/PhotoAxis.app`. `$BUILD_ROOT` là `~/Library/Developer/PhotoAxisBuilds/83990cd22abb`, nằm ngoài repo. Không đóng gói app/bộ cài/recovery vào Git.
 
@@ -102,6 +102,6 @@ Fingerprint cuối **`4d512d557cdb392a44e016728f0aa9e83df8d4ffe8680f400bfb001dcf
 
 Mốc **19/43 PASS thuộc build3 lịch sử**, không tự tăng từ unit tests. Không push/remote CI/deploy/DMG20 ở chặng này. README/tiến độ/checklist/readiness đã cập nhật trạng thái hiện hành; lịch sử bản cũ có nhãn riêng.
 
-Bước tiếp theo ưu tiên qualification và lỗi còn mở theo [Known issues](../KNOWN_ISSUES.md) và [ma trận](../MA_TRAN_NGHIEM_THU.md), trước khi mở thêm chức năng. Phần cần đầu vào bên ngoài là fixture chân dung có quyền sử dụng, thiết bị/macOS đích/máy in và tài khoản ký Apple; công việc local độc lập không cần hỏi lại phạm vi E01–E05/Q01 đã chốt.
+Bước tiếp theo ưu tiên qualification và lỗi còn mở theo [Known issues](../KNOWN_ISSUES.md) và ma trận, trước khi mở thêm chức năng. Phần cần đầu vào bên ngoài là fixture chân dung có quyền sử dụng, thiết bị/macOS đích/máy in và tài khoản ký Apple; công việc local độc lập không cần hỏi lại phạm vi E01–E05/Q01 đã chốt.
 
-[Hướng dẫn](../HUONG_DAN_CONG_CU_THIET_YEU.md) · [Đặc tả gói](../DAC_TA_TINH_NANG_THIET_YEU.md) · [Tiến độ](../TIEN_DO_TRIEN_KHAI.md) · [Bằng chứng](bang-chung/ESSENTIAL-20261010/README.md).
+[Hướng dẫn](../HUONG_DAN_CONG_CU_THIET_YEU.md) · Đặc tả gói · Tiến độ · Bằng chứng.

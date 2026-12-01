@@ -9,9 +9,9 @@ Full295:288PASS/1TelexFAIL/6opt-inSKIP;6benchmark riêngPASS;18policyPASS. Nativ
 | `PhotoAxis-1.0.0-build18-arm64-local.dmg` | 2945036 | `3bcaaa0e01eca9d6eecb33b2b21698674146c4b2371b6e19ff7242b0097a5656` |
 | `PhotoAxis-1.0.0-build18-source.tar.gz` | 70514650 | `2022b3b0a8c99a8ff4307b390fde15a406a52d784c8d2d838e05264cd524ec81` |
 
-Có `PhotoAxis-1.0.0-build18-SHA256SUMS.txt`. Package/source checkout sạch `ad0cf6b963a7f88070ebb82510d4569c5d3f7ece`; 203 tracked build inputs khớp source sản phẩm `e91fd0d`. Mount read-only/license/SOURCE/Applications symlink/codesign/detach/copyhash/source archive PASS. DMG/Release/Applications cùng tree hash `3972f84dafa81419ed93580a51b2fd803685f025d98312873746fdd28884b09e` theo thuật toán distribution (symlink payload `LINK` + NUL + target); install receipt cũ dùng `LINK` + target nên mã hash khác, đã đối chiếu lại với cùng thuật toán. [Receipt bàn giao](bao-cao/bang-chung/TESTER-20261007/delivery-receipt.json).
+Có `PhotoAxis-1.0.0-build18-SHA256SUMS.txt`. Package/source checkout sạch `ad0cf6b963a7f88070ebb82510d4569c5d3f7ece`; 203 tracked build inputs khớp source sản phẩm `e91fd0d`. Mount read-only/license/SOURCE/Applications symlink/codesign/detach/copyhash/source archive PASS. DMG/Release/Applications cùng tree hash `3972f84dafa81419ed93580a51b2fd803685f025d98312873746fdd28884b09e` theo thuật toán distribution (symlink payload `LINK` + NUL + target); install receipt cũ dùng `LINK` + target nên mã hash khác, đã đối chiếu lại với cùng thuật toán. Receipt bàn giao.
 
-[Receipt cài](bao-cao/bang-chung/TESTER-20261007/local-install-receipt.json), [báo cáo](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-07.md), [bằng chứng](bao-cao/bang-chung/TESTER-20261007/README.md).
+Receipt cài, [báo cáo](bao-cao/KIEM_THU_TOAN_UNG_DUNG_2026-10-07.md), bằng chứng.
 
 ---
 
@@ -24,7 +24,7 @@ PhotoAxis **1.0.0(15)**, arm64/macOS14+, GPL-3.0-only, ad-hoclocal. Source sản
 | `PhotoAxis-1.0.0-build15-arm64-local.dmg` (2942857 byte) | `a8a638a98c5e47f05cf8305e49433d96dedb89fe2fbad8526fb4da5df5cbfe02` |
 | `PhotoAxis-1.0.0-build15-source.tar.gz` | `54e8c48b3649aa1e4d3266253f150ad83591d1301d8f40e9aac68140e110dc96` |
 
-Có `PhotoAxis-1.0.0-build15-SHA256SUMS.txt` cùng thư mục. Mount/tree/codesign/GPL/SOURCE/detach/hash/downloadcopy/source203inputsPASS. Full287=280PASS/1knownTelexFAIL/6opt-inSKIP;16InmớiPASS;18policyPASS. NativeVI trướcguard cuối cóUUID riêng, finalmanualMaclock/printerngoại tuyến giữCHƯA KIỂM CHỨNG. [Báo cáo](bao-cao/IN_2026-10-07.md), [delivery receipt](bao-cao/bang-chung/PRINT-20261007/delivery-receipt.json), [install receipt](bao-cao/bang-chung/PRINT-20261007/local-install-receipt.json). `releaseReady=false`; chưaDeveloperID/notary/Gatekeeper/máyđích/fullacceptance, chưapush/CIremote/deploybuild15.
+Có `PhotoAxis-1.0.0-build15-SHA256SUMS.txt` cùng thư mục. Mount/tree/codesign/GPL/SOURCE/detach/hash/downloadcopy/source203inputsPASS. Full287=280PASS/1knownTelexFAIL/6opt-inSKIP;16InmớiPASS;18policyPASS. NativeVI trướcguard cuối cóUUID riêng, finalmanualMaclock/printerngoại tuyến giữCHƯA KIỂM CHỨNG. [Báo cáo](bao-cao/IN_2026-10-07.md), delivery receipt, install receipt. `releaseReady=false`; chưaDeveloperID/notary/Gatekeeper/máyđích/fullacceptance, chưapush/CIremote/deploybuild15.
 
 ---
 
@@ -37,7 +37,7 @@ PhotoAxis **1.0.0 (14)**, arm64, macOS14+, GPL-3.0-only, ký ad-hoc local. Sourc
 | `PhotoAxis-1.0.0-build14-arm64-local.dmg` (2.905.106 byte) | `f66d35f386ba7c72b9bcd0c4fca3b3c7f25a77fb819ca136024eb063f276616c` |
 | `PhotoAxis-1.0.0-build14-source.tar.gz` | `0cb5d4e1da9cc6997026eb8c5fba2dc166f67d629fb9c0463f356a4677b33fb1` |
 
-Mount/tree/codesign/GPL/source notice/detach/hash và source archive199build inputs PASS. Full271=264PASS/1knownTelexFAIL/6opt-inSKIP;13ca ảnh thẻ mớiPASS;18policyPASS. [Báo cáo](bao-cao/ANH_THE_2026-10-07.md), [receipt bộ cài/source](bao-cao/bang-chung/ID-PHOTO-20261007/delivery-receipt.json), [receipt cài](bao-cao/bang-chung/ID-PHOTO-20261007/local-install-receipt.json). Chưa Developer ID/notary/Gatekeeper cài sạch; `releaseReady=false`. Không dùng checksum local làm checksum bản public được ký sau này. Chưa push/CI remote/deploy website build14.
+Mount/tree/codesign/GPL/source notice/detach/hash và source archive199build inputs PASS. Full271=264PASS/1knownTelexFAIL/6opt-inSKIP;13ca ảnh thẻ mớiPASS;18policyPASS. [Báo cáo](bao-cao/ANH_THE_2026-10-07.md), receipt bộ cài/source, receipt cài. Chưa Developer ID/notary/Gatekeeper cài sạch; `releaseReady=false`. Không dùng checksum local làm checksum bản public được ký sau này. Chưa push/CI remote/deploy website build14.
 
 ---
 
@@ -45,7 +45,7 @@ Mount/tree/codesign/GPL/source notice/detach/hash và source archive199build inp
 
 PhotoAxis1.0.0(10),arm64/macOS14+,localad-hoc,khôngDeveloperID/notarized,`publicReady=false`. Từ checkout sạch `ccef7e9c43b0c7e1a55b840438b18af5ee85ef99`; source/test cuối5d89d7a. ReleaseUUID `F06440F4-1139-3943-ABB3-CB217C673086`, executableSHA `ab2aa2d22ad73fe803c321969058e84c9633eae6eb3b10350c04f29e927e40fb`, CoreSHA `702dbdbc314f3cb85401d3f0426d0049b117b84dbdad15d604dc69536a8639df`. Các thay đổi sau CI source5d89d7a là tài liệu/bằng chứng, không đổi mã sản phẩm.
 
-DMG `PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg`, 2721645byte, SHA256 `b5a142d01802224f9c0ada1b21a5a5c94bedc64aa34a07dba22b2be2633d6434`. Đãmountread-only, đối chiếu tree/app/version/build/architecture/Core/UUID/executable,LICENSEGPLv3/SOURCEcommit,symlinkApplications,codesign vàdetach; bản sao giao khớp hash. [Receipt](bao-cao/bang-chung/UTILITIES-PRIVACY-20261004/delivery-receipt.json), [manifest](bao-cao/bang-chung/UTILITIES-PRIVACY-20261004/distribution-manifest.json), [checksum](bao-cao/bang-chung/UTILITIES-PRIVACY-20261004/SHA256SUMS.txt), [báo cáo](bao-cao/TIEN_ICH_BAO_MAT_2026-10-05.md).
+DMG `PhotoAxis-1.0.0-arm64-LOCAL-UNSIGNED.dmg`, 2721645byte, SHA256 `b5a142d01802224f9c0ada1b21a5a5c94bedc64aa34a07dba22b2be2633d6434`. Đãmountread-only, đối chiếu tree/app/version/build/architecture/Core/UUID/executable,LICENSEGPLv3/SOURCEcommit,symlinkApplications,codesign vàdetach; bản sao giao khớp hash. Receipt, manifest, checksum, [báo cáo](bao-cao/TIEN_ICH_BAO_MAT_2026-10-05.md).
 
 Local227:223PASS/1knownTelexFAIL/3SKIP;CI227:222PASS/0FAIL/5SKIP;17newPASS. NativeVIprivacy/Apply/Undo/Redo/Save kiểm; exportpipelineđọcprojectnative/independentpixelsPDFPASS. NativeOCR/Sheet/Export/ENreopen chưa kiểm đủ sauMaclock. Đường dẫn giao: `/Users/admin/Library/Developer/PhotoAxisBuilds/83990cd22abb/Deliverables/2026-10-05-build10-utilities-privacy`. Installerstable vẫn chờ nghiệmthu/ký/notarize/cài sạch; bản local không thay bằng chứng các gate đó.
 
@@ -70,7 +70,7 @@ PhotoAxis **1.0.0(9)**, GPL-3.0-only, app arm64/minOS14. Checkout đóng gói s�
 | Kiểm payload | mount read-only/tree/codesign/GPL/SOURCE/version/arm64/minOS/detach/copyhashPASS |
 | Ký và public | local ad-hoc, chưa DeveloperID/notary/cài sạch;publicReady=false |
 
-[Buildmanifest](bao-cao/bang-chung/PREFERENCES-QA-20261004/build-manifest.json), [distribution](bao-cao/bang-chung/PREFERENCES-QA-20261004/distribution-manifest.json), [packaging](bao-cao/bang-chung/PREFERENCES-QA-20261004/packaging.log), [checksum](bao-cao/bang-chung/PREFERENCES-QA-20261004/SHA256SUMS.txt), [receipt](bao-cao/bang-chung/PREFERENCES-QA-20261004/delivery-receipt.json), [báo cáo](bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md). Bộ cài stable sau ký/staple cần manifest/hash riêng. Các artifact bên dưới là lịch sử.
+Buildmanifest, distribution, packaging, checksum, receipt, [báo cáo](bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md). Bộ cài stable sau ký/staple cần manifest/hash riêng. Các artifact bên dưới là lịch sử.
 
 ---
 
@@ -90,7 +90,7 @@ PhotoAxis **1.0.0 (8)**, GPL-3.0-only. Checkout sạch `a4e44de60bbb12898e8ac1fd
 | Kiểm payload | mount/tree/codesign/build8/arm64/minOS14/GPL/SOURCE/detach/copyhash PASS; binary/Core/UUID khớp bản kiểm |
 | Ký và public | ad-hoc local; chưa Developer ID/notary/cài sạch; publicReady=false |
 
-[Build manifest](bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/build-manifest.json), [distribution](bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/distribution-manifest.json), [log](bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/packaging.log), [checksum](bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/SHA256SUMS.txt), [receipt](bao-cao/bang-chung/OPEN-IMAGE-CURSOR-20261004/delivery-receipt.json), [báo cáo phạm vi kiểm](bao-cao/OPEN_IMAGE_CURSOR_2026-10-04.md). Stable sau ký/staple phải có manifest/checksum riêng. Các artifact dưới đây giữ làm lịch sử.
+Build manifest, distribution, log, checksum, receipt, [báo cáo phạm vi kiểm](bao-cao/OPEN_IMAGE_CURSOR_2026-10-04.md). Stable sau ký/staple phải có manifest/checksum riêng. Các artifact dưới đây giữ làm lịch sử.
 
 ---
 
@@ -110,7 +110,7 @@ PhotoAxis **1.0.0 (7)**, GPL-3.0-only. Checkout sạch `8c39847bb7aea49f5c376606
 | Kiểm payload | mount read-only/tree/codesign/build7/arm64/minOS14/GPL/SOURCE/detach/copyhash PASS |
 | Ký và public | ad-hoc local; chưa Developer ID/notary/cài sạch; publicReady=false |
 
-[Build manifest](bao-cao/bang-chung/WORKSPACE-UI-20261003/build-manifest.json), [distribution](bao-cao/bang-chung/WORKSPACE-UI-20261003/distribution-manifest.json), [log](bao-cao/bang-chung/WORKSPACE-UI-20261003/packaging.log), [checksum](bao-cao/bang-chung/WORKSPACE-UI-20261003/SHA256SUMS.txt), [receipt](bao-cao/bang-chung/WORKSPACE-UI-20261003/delivery-receipt.json), [báo cáo](bao-cao/WORKSPACE_UI_2026-10-03.md). Stable sau ký/staple cần manifest/checksum riêng. Các artifact sau giữ làm lịch sử.
+Build manifest, distribution, log, checksum, receipt, [báo cáo](bao-cao/WORKSPACE_UI_2026-10-03.md). Stable sau ký/staple cần manifest/checksum riêng. Các artifact sau giữ làm lịch sử.
 
 ---
 
@@ -129,7 +129,7 @@ PhotoAxis **1.0.0 (6)**, GPL-3.0-only. Đóng gói từ checkout sạch `7312eb1
 | Kiểm payload | mount read-only/tree/codesign/version/build/arm64/minOS14/LICENSE/SOURCE/detach/copyhash PASS |
 | Ký và public | local ad-hoc, chưa Developer ID/notary/cài sạch; publicReady=false |
 
-[Build manifest](bao-cao/bang-chung/PAINT-LIVE-20261003/build-manifest.json), [distribution manifest](bao-cao/bang-chung/PAINT-LIVE-20261003/distribution-manifest.json), [packaging log](bao-cao/bang-chung/PAINT-LIVE-20261003/packaging.log), [checksum](bao-cao/bang-chung/PAINT-LIVE-20261003/SHA256SUMS.txt), [receipt](bao-cao/bang-chung/PAINT-LIVE-20261003/delivery-receipt.json), [báo cáo](bao-cao/PAINT_LIVE_2026-10-03.md). Đây là bộ cài dùng thử local; stable sau ký/staple phải có manifest/checksum riêng. Các artifact dưới đây giữ làm lịch sử.
+Build manifest, distribution manifest, packaging log, checksum, receipt, [báo cáo](bao-cao/PAINT_LIVE_2026-10-03.md). Đây là bộ cài dùng thử local; stable sau ký/staple phải có manifest/checksum riêng. Các artifact dưới đây giữ làm lịch sử.
 
 ---
 
@@ -148,13 +148,13 @@ PhotoAxis **1.0.0 (5)**, GPL-3.0-only. Đóng gói từ checkout sạch `9333cff
 | Kiểm tra payload | mount read-only/tree/codesign/version/build/arm64/minOS14/LICENSE/SOURCE/detach/copyhash PASS |
 | Ký và public | local ad-hoc, chưa DeveloperID/notary/cài sạch; publicReady=false |
 
-[Build manifest](bao-cao/bang-chung/WORKSPACE-20261003/build-manifest.json), [distribution manifest](bao-cao/bang-chung/WORKSPACE-20261003/distribution-manifest.json), [packaging log](bao-cao/bang-chung/WORKSPACE-20261003/packaging.log), [checksum](bao-cao/bang-chung/WORKSPACE-20261003/SHA256SUMS.txt), [receipt](bao-cao/bang-chung/WORKSPACE-20261003/delivery-receipt.json), [báo cáo](bao-cao/HOP_NHAT_WORKSPACE_2026-10-03.md). Đây là bộ cài dùng thử local, không thay checksum của bản stable sau ký/staple. Các artifact dưới đây giữ làm lịch sử.
+Build manifest, distribution manifest, packaging log, checksum, receipt, [báo cáo](bao-cao/HOP_NHAT_WORKSPACE_2026-10-03.md). Đây là bộ cài dùng thử local, không thay checksum của bản stable sau ký/staple. Các artifact dưới đây giữ làm lịch sử.
 
 ---
 
 # DMG local build3 — lịch sử, 03/10/2026
 
-PhotoAxis1.0.0(3)GPL-3.0-only, packagingcommit43a5b93 sạch, binaryUUID741E1DF7-BF33-3A1D-9697-90ADCE9DF40E/SHA934e24a886f7b5adfe39319ed5f4dec20833819410f80709995ec339b06ca99d. DMGSHA447f1b3649d29518edbe4c1eae53acd7300ef8a4dd03bca8c1558bb93b6e94db,2.318.267byte,4payloadentries kèm LICENSE/SOURCE. Mount/tree/codesign/notice/hashPASS; bản giao `$BUILD_ROOT/Deliverables/2026-10-03-build3-final`. [Manifest](bao-cao/bang-chung/GITHUB-PAGES-20261003/distribution-manifest.json), [receipt](bao-cao/bang-chung/GITHUB-PAGES-20261003/delivery-receipt.json), [báo cáo](bao-cao/GITHUB_PAGES_DMG_2026-10-03.md). Localad-hoc, chưaDeveloperID/notarize/cài sạch; `publicReady=false`. Artifact/galleries bên dưới là lịch sử, không thay binary/DMG mới.
+PhotoAxis1.0.0(3)GPL-3.0-only, packagingcommit43a5b93 sạch, binaryUUID741E1DF7-BF33-3A1D-9697-90ADCE9DF40E/SHA934e24a886f7b5adfe39319ed5f4dec20833819410f80709995ec339b06ca99d. DMGSHA447f1b3649d29518edbe4c1eae53acd7300ef8a4dd03bca8c1558bb93b6e94db,2.318.267byte,4payloadentries kèm LICENSE/SOURCE. Mount/tree/codesign/notice/hashPASS; bản giao `$BUILD_ROOT/Deliverables/2026-10-03-build3-final`. Manifest, receipt, [báo cáo](bao-cao/GITHUB_PAGES_DMG_2026-10-03.md). Localad-hoc, chưaDeveloperID/notarize/cài sạch; `publicReady=false`. Artifact/galleries bên dưới là lịch sử, không thay binary/DMG mới.
 
 # PhotoAxis 1.0.0 — hồ sơ artifact, 02/10/2026
 
@@ -178,7 +178,7 @@ PhotoAxis1.0.0(3)GPL-3.0-only, packagingcommit43a5b93 sạch, binaryUUID741E1DF7
 | Host/target |macOS27.0.1/M1Pro32GiB/Retina2×/Xcode27; targetarm64/minOS14 |
 | Public |false; ad-hoc, HardenedRuntimefalse, chưaDeveloperID/notary/cleansignedinstall |
 
-DMG đã mount read-only, copy/tree-compare app và symlinkApplications, verify codesign/version/build/architecture/minOS và detach. [Buildmanifest](bao-cao/bang-chung/INVESTIGATION2/build-manifest.json), [distributionmanifest](bao-cao/bang-chung/INVESTIGATION2/distribution-manifest.json), [packaginglog](bao-cao/bang-chung/INVESTIGATION2/packaging.log), [checksum](bao-cao/bang-chung/INVESTIGATION2/SHA256SUMS.txt), [báo cáo](bao-cao/MO_RONG_DIEU_TRA.md). QA VI/EN đổi bundleID/ký lại giữUUID/Core và có executablehash riêng. Candidate/readiness build3 đã cập nhật; tài liệu/bằng chứng commit sau không thay byte source/app đã test.
+DMG đã mount read-only, copy/tree-compare app và symlinkApplications, verify codesign/version/build/architecture/minOS và detach. Buildmanifest, distributionmanifest, packaginglog, checksum, báo cáo. QA VI/EN đổi bundleID/ký lại giữUUID/Core và có executablehash riêng. Candidate/readiness build3 đã cập nhật; tài liệu/bằng chứng commit sau không thay byte source/app đã test.
 
 ## Release Investigation 1, build2 — lịch sử
 
@@ -194,7 +194,7 @@ DMG đã mount read-only, copy/tree-compare app và symlinkApplications, verify 
 | Host/minOS/architecture | macOS27.0.1/M1Pro32GiB/Retina2×/Xcode27, targetarm64/minOS14 |
 | Ký/phân phối | Ad-hoc local; chưa Developer ID/notary/installer public hoặc DMG build2 |
 
-[Provenance hiện hành](bao-cao/bang-chung/INVESTIGATION/build-manifest.json), [báo cáo gói](bao-cao/GOI_DIEU_TRA.md), [candidate](RELEASE_CANDIDATE.json). QA VI/EN đổi bundle ID và ký lại, giữ UUID/Core; hash executable QA ghi riêng. Website gallery/build1 vẫn là preview lịch sử, nút tải disabled. Khi đủ gate phải ký/đóng gói/test máy đích lại đúng build2 hoặc bản ứng viên tiếp theo.
+Provenance hiện hành, báo cáo gói, [candidate](RELEASE_CANDIDATE.json). QA VI/EN đổi bundle ID và ký lại, giữ UUID/Core; hash executable QA ghi riêng. Website gallery/build1 vẫn là preview lịch sử, nút tải disabled. Khi đủ gate phải ký/đóng gói/test máy đích lại đúng build2 hoặc bản ứng viên tiếp theo.
 
 ## DMG local baseline build1 — lịch sử
 
@@ -220,6 +220,6 @@ DMG đã mount read-only, copy/tree-compare app và symlinkApplications, verify 
 
 DMG đã mount read-only vào thư mục riêng: đúng `PhotoAxis.app` + symlink `Applications` tới `/Applications`; cây file/symlink khớp app trước đóng gói. `codesign --verify --deep --strict` local-ad-hoc PASS; arm64/minOS14/version/build/icon đúng, không test bundle. Mount đã detach. `LOCAL-UNSIGNED` nghĩa chưa ký Developer ID để phân phối; app bên trong vẫn ad-hoc cho phát triển. Chưa cài sạch/Gatekeeper/offline từ bản public tải xuống.
 
-[Manifest DMG build1 lịch sử](bao-cao/bang-chung/P15-native/distribution-manifest.json), [build provenance](bao-cao/bang-chung/P15-native/build-manifest.json), [packaging log](bao-cao/bang-chung/P15-native/packaging.log), [checksum local](bao-cao/bang-chung/P15-native/SHA256SUMS.txt), [preflight public](bao-cao/bang-chung/P15-native/preflight.json). Khi đủ gate, `signed` phải sinh artifact/manifest/checksum mới sau ký và staple, rồi kiểm cài sạch/offline trước publicReady.
+Manifest DMG build1 lịch sử, build provenance, packaging log, checksum local, preflight public. Khi đủ gate, `signed` phải sinh artifact/manifest/checksum mới sau ký và staple, rồi kiểm cài sạch/offline trước publicReady.
 
-DMG P13 trước sửa tiến độ, UUID667, SHA `9cc9f16759f64a9a1117f9b8d2dd1aa09fd03fd1a4f4ff9367f96958032a1849`, giữ làm lịch sử tại `$BUILD_ROOT/P13-local-bwa8c92a`; [manifest P13](bao-cao/bang-chung/P13/distribution-manifest.json). Local archive P13 cũng trước sửa tiến độ, không phải binary của DMG D54 lịch sử.
+DMG P13 trước sửa tiến độ, UUID667, SHA `9cc9f16759f64a9a1117f9b8d2dd1aa09fd03fd1a4f4ff9367f96958032a1849`, giữ làm lịch sử tại `$BUILD_ROOT/P13-local-bwa8c92a`; manifest P13. Local archive P13 cũng trước sửa tiến độ, không phải binary của DMG D54 lịch sử.

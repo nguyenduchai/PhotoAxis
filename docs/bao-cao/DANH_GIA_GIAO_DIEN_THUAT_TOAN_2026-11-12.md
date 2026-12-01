@@ -13,13 +13,13 @@
   - Cài đặt: các trang Giao diện, Không gian, Hiệu năng.
   - Chế độ tối: bật "Tối" trong Cài đặt để chụp, sau đó **trả lại "Theo hệ thống"** như trạng thái gốc.
 - **Kèm theo:** tính tương phản từ token màu trong `WorkspaceStyle`.
-- **Hiệu năng:** đo bằng một test Release đặt trên **bản chép trong thư mục tạm**, repo không đổi. Test này dùng lại `Perspective.metallib` của bản cài 23, vì máy chưa cài Metal Toolchain; kernel không đổi kể từ 03/10. Mã test, JSON và ảnh chụp nằm ở [bang-chung/DANH-GIA-20261112](bang-chung/DANH-GIA-20261112).
+- **Hiệu năng:** đo bằng một test Release đặt trên **bản chép trong thư mục tạm**, repo không đổi. Test này dùng lại `Perspective.metallib` của bản cài 23, vì máy chưa cài Metal Toolchain; kernel không đổi kể từ 03/10. Mã test, JSON và ảnh chụp nằm ở bang-chung/DANH-GIA-20261112.
 
 Không sửa mã sản phẩm, không lưu tài liệu. Tùy chọn giao diện chỉ được đổi tạm để chụp, rồi đã trả về như cũ. Ảnh mẫu mở trong app là bản chép đặt ở thư mục tạm.
 
 ## 1. Số đo
 
-Điều kiện đo: Release, ảnh JPEG tổng hợp 6000×4000, viewport 1000×680 pt @2x. Thời gian tính từ lúc yêu cầu đến khi worker có bitmap xong, chưa gồm bước trình chiếu lên màn hình. Số liệu đầy đủ ở [do-hieu-nang.json](bang-chung/DANH-GIA-20261112/do-hieu-nang.json).
+Điều kiện đo: Release, ảnh JPEG tổng hợp 6000×4000, viewport 1000×680 pt @2x. Thời gian tính từ lúc yêu cầu đến khi worker có bitmap xong, chưa gồm bước trình chiếu lên màn hình. Số liệu đầy đủ ở do-hieu-nang.json.
 
 | Ca đo | Kết quả | Nhận xét |
 |---|---|---|
@@ -142,7 +142,7 @@ Mỗi đợt cần qua các gate hiện có: full Debug test, benchmark Release,
   - ROI phối cảnh bao mọi điểm được lấy mẫu;
   - scan cong khi render theo vùng bằng ảnh cắt từ bản render đầy đủ.
 
-**Số đo Release trước/sau** (cùng máy, cùng test; [do-hieu-nang-sau-dot1.json](bang-chung/DANH-GIA-20261112/do-hieu-nang-sau-dot1.json)):
+**Số đo Release trước/sau** (cùng máy, cùng test; do-hieu-nang-sau-dot1.json):
 
 | Ca | Trước | Sau | Mục tiêu |
 |---|---|---|---|
@@ -266,7 +266,7 @@ Thêm 4 chuỗi vi/en: `settings.background.automatic`, `utility.outputBlockedTi
 - App: 292 ca, gồm 281 qua, 10 bỏ qua (Telex/IME, fixture chân dung, benchmark opt-in như trước) và 1 lỗi. Ca lỗi là `ProjectDocumentTests` so `/tmp` với `/private/tmp`; nó lỗi y hệt trên mã gốc chưa sửa khi đặt trong thư mục tạm, nên là lỗi môi trường.
 - 0 cảnh báo constraint; localization 865 khóa vi/en khớp; project khớp danh sách nguồn.
 
-**Hiệu năng Release** (M1 Pro, ảnh 6000×4000; [lần 1](bang-chung/DANH-GIA-20261112/do-hieu-nang-cuoi-lan1.json), [lần 2](bang-chung/DANH-GIA-20261112/do-hieu-nang-cuoi-lan2.json)). Lần 1 chạy lúc máy đang build (load average 10–18), nên các ca "lần đầu" bị nhiễu; bảng dùng lần 2.
+**Hiệu năng Release** (M1 Pro, ảnh 6000×4000; lần 1, lần 2). Lần 1 chạy lúc máy đang build (load average 10–18), nên các ca "lần đầu" bị nhiễu; bảng dùng lần 2.
 
 | Ca | Ban đầu | Cuối |
 |---|---|---|
@@ -295,8 +295,8 @@ Thêm 4 chuỗi vi/en: `settings.background.automatic`, `utility.outputBlockedTi
 | A9 | Chuyển mặt nạ Vision float → 8-bit bằng vDSP theo hàng; hàng có NaN/∞ dùng lại công thức cũ. Test so từng byte với công thức vô hướng. |
 | B4 | Hộp thoại Xuất và In chuyển sang `WorkspaceStyle.formGrid` (`NSGridView`): cột nhãn tự co theo ngôn ngữ, control cùng độ rộng. Bố cục workspace chính vẫn tính frame trong `layout()`, nhưng từ token `Metric`/`TextSize` chứ không còn số đặt tay rời rạc; đã kiểm ở các độ rộng panel 260/300/420 và cửa sổ 1100×700. |
 | Kiểm bằng con trỏ thật | Kéo chuột thật vẽ nét cọ trên bản chép ảnh mẫu (ảnh 25, 26): nét mềm đúng, lớp Paint xuất hiện sau khi chốt, hoàn tác về trạng thái "Đã lưu". |
-| Độ trễ trên bản Release thật | `scripts/build.sh Release` thành công (sau khi xóa mô-đun). Mở bản Release với `PHOTOAXIS_PERFORMANCE_TRACE` (cơ chế đo sẵn có của app), 4 lần kéo cuộn + 4 nét cọ bằng sự kiện chuột thật, 102 khung ([trace](bang-chung/DANH-GIA-20261112/trace-release-con-tro-that.json)): **yêu cầu vẽ → khung lên màn hình trung vị 30,6 ms, p95 39 ms**; nhịp khung khi kéo **16,7 ms (≈ 60 fps)**, p95 33,3 ms. Vì yêu cầu vẽ được gọi đồng bộ trong `mouseDragged`, độ trễ con trỏ → hiển thị ≈ con số này cộng thời gian hệ thống chuyển sự kiện. **Giới hạn:** sự kiện được bơm vào app chạy nền nên `NSApp.currentEvent` trống, app không ghi `inputTime` cho khung đang kéo (3 mẫu có `inputTime` là khung chốt, hẹn 150 ms sau lần nhập cuối theo thiết kế). Độ trễ phần cứng chuột/bút thật cần một người vẽ tay trên máy. |
-| Độ trễ con trỏ → hiển thị (app ở phía trước) | Đo lại khi app đứng trước, có quyền điều khiển toàn màn hình, nên app ghi được `inputTime`. Gồm 4 lần kéo bằng Bàn tay và 4 nét cọ trên `review-sample.jpg`, zoom 247 %, được 100 khung, trong đó 91 khung có `inputTime` ([trace](bang-chung/DANH-GIA-20261112/trace-release-truoc-mat-co-inputtime.json), ảnh 28). **Sự kiện nhập → khung lên màn hình: trung vị 37,1 ms, p95 45,7 ms, tối đa 53,8 ms.** Yêu cầu vẽ → khung lên màn hình: trung vị 28,6 ms, p95 36,9 ms. Nhịp khung 16,7 ms (≈ 60 fps). Khoảng ≈ 8,5 ms còn lại là thời gian từ lúc nhận sự kiện đến khi gửi yêu cầu vẽ. Sau khi đo, đã hoàn tác cả 4 nét về "Saved" và thoát mà không lưu. Hiện tượng mất nét khi kéo ngay sau lúc bấm chọn công cụ được phân tích ở dòng dưới. |
+| Độ trễ trên bản Release thật | `scripts/build.sh Release` thành công (sau khi xóa mô-đun). Mở bản Release với `PHOTOAXIS_PERFORMANCE_TRACE` (cơ chế đo sẵn có của app), 4 lần kéo cuộn + 4 nét cọ bằng sự kiện chuột thật, 102 khung (trace): **yêu cầu vẽ → khung lên màn hình trung vị 30,6 ms, p95 39 ms**; nhịp khung khi kéo **16,7 ms (≈ 60 fps)**, p95 33,3 ms. Vì yêu cầu vẽ được gọi đồng bộ trong `mouseDragged`, độ trễ con trỏ → hiển thị ≈ con số này cộng thời gian hệ thống chuyển sự kiện. **Giới hạn:** sự kiện được bơm vào app chạy nền nên `NSApp.currentEvent` trống, app không ghi `inputTime` cho khung đang kéo (3 mẫu có `inputTime` là khung chốt, hẹn 150 ms sau lần nhập cuối theo thiết kế). Độ trễ phần cứng chuột/bút thật cần một người vẽ tay trên máy. |
+| Độ trễ con trỏ → hiển thị (app ở phía trước) | Đo lại khi app đứng trước, có quyền điều khiển toàn màn hình, nên app ghi được `inputTime`. Gồm 4 lần kéo bằng Bàn tay và 4 nét cọ trên `review-sample.jpg`, zoom 247 %, được 100 khung, trong đó 91 khung có `inputTime` (trace, ảnh 28). **Sự kiện nhập → khung lên màn hình: trung vị 37,1 ms, p95 45,7 ms, tối đa 53,8 ms.** Yêu cầu vẽ → khung lên màn hình: trung vị 28,6 ms, p95 36,9 ms. Nhịp khung 16,7 ms (≈ 60 fps). Khoảng ≈ 8,5 ms còn lại là thời gian từ lúc nhận sự kiện đến khi gửi yêu cầu vẽ. Sau khi đo, đã hoàn tác cả 4 nét về "Saved" và thoát mà không lưu. Hiện tượng mất nét khi kéo ngay sau lúc bấm chọn công cụ được phân tích ở dòng dưới. |
 | Mất nét/kéo khi thao tác nhanh | Đã làm thí nghiệm có đối chứng trên bản Release, app ở phía trước, 10 biến thể. **Mất:** kéo 0,3–0,6 s sau một lần bấm vào nút ở thanh công cụ, cả khi bấm lại đúng công cụ đang chọn; kéo ngay sau khi bấm tab Lịch sử; và lần bấm thứ hai đến sát sau lần bấm đầu. **Không mất:** đổi công cụ bằng phím (B/H) rồi kéo sau 0,3 s; bấm lên canvas hoặc chỗ trống của thanh công cụ rồi kéo sau 0,3 s; bấm nút rồi kéo sau ≥ 1,5 s. Trace cho thấy lần kéo bị mất không sinh khung nào, tức sự kiện không tới canvas, không phải xử lý chậm. Khoảng nhấp đúp của máy là **1,1 s** (`com.apple.mouse.doubleClickThreshold`), khớp với ngưỡng mất. Mã app không có chỗ nào nuốt hay bỏ sự kiện: không có `nextEvent`/`discardEvents`; `clickCount` chỉ dùng để sửa lớp chữ; chọn công cụ chạy đồng bộ và không mở cửa sổ phủ nào. **Kết luận:** nhiều khả năng do sự kiện tổng hợp (con trỏ nhảy tức thời từ nút sang canvas, bị tính là nhấp liên tiếp), không phải lỗi app. Không sửa mã. Người dùng thật cần ≥ 0,3–0,5 s để di chuột từ thanh công cụ vào canvas; nếu muốn chắc chắn tuyệt đối thì cần người thử bằng chuột thật. |
 | Kiểm hình 1100×700, sáng/tối, VI/EN | Một test tạm, chỉ chạy trong bản chép, chụp cửa sổ 1100×700 ở 4 tổ hợp sáng/tối × Việt/Anh cho workspace và cả 4 tiện ích (ảnh 29–33; canvas Metal không được chụp bằng `cacheDisplay` nên hiện trống). Sáng/tối và hai ngôn ngữ nhất quán, không chồng lấn. Có 3 điểm đã sửa:<br>• **Thuộc tính bị ép:** danh sách Lớp/Lịch sử lấy cố định 42 % chiều cao dù chỉ có 1 lớp, nên đường cong chỉ còn dải trên ≈ 55 pt. Giờ chiều cao mặc định bằng đúng số hàng cần hiện (ít nhất 2 hàng): 160 pt ≤ chiều cao ≤ 42 %. Kéo thanh chia thì theo ý người dùng như trước. Ở 1100×700, vùng Thuộc tính rộng thêm ≈ 64 pt, đường cong hiện ≈ gấp đôi (ảnh 29). Test `testDefaultListHeightFitsItsRowsUntilTheUserDragsTheSplitter`.<br>• **Nút tiện ích bị cắt chữ** ở panel hẹp nhất (260 pt), cả hai ngôn ngữ: test đo chữ theo `titleRect` tìm ra 12 nút, ví dụ "Gợi ý vùng gương mặt", "Chốt tách nền vào lớp", "Export this page as PNG…". Thêm `AdaptiveButtonRow`: các nút đứng cạnh nhau khi tên nào cũng vừa, không vừa thì xếp dọc, mỗi nút một dòng, rộng hết panel. Áp dụng cho mọi hàng nút của OCR, Bảng ảnh, Làm mờ/che và Ảnh thẻ (ảnh 32). Test `testUtilityButtonsFitTheNarrowestPanel` chạy cả VI/EN, 0 cảnh báo constraint.<br>• **Chuỗi tiếng Anh dài:** rút "Select regions on image" → "Select on image", "Cancel selected regions" → "Cancel selection", "Black cover — sensitive content" → "Black cover — sensitive text".<br>Bảng ảnh dài hơn chiều cao panel nhưng panel tiện ích nằm trong `NSScrollView` nên cuộn được, không phải lỗi. |
 | Tiếng Anh | Chọn **English** ngay trong Cài đặt ▸ Giao diện ▸ Ngôn ngữ giao diện. App hiện dòng nhắc khởi động lại; tùy chọn được lưu `interface.language = en`. Mở lại bản Release thì toàn bộ menu, màn hình chào, panel Properties/Layers/History, thanh tùy chọn Hand/Brush và thanh trạng thái đều bằng tiếng Anh, không thấy nhãn bị cắt hay chồng nhau (ảnh 27, 28; ảnh 24 là lần chạy trước bằng tham số dòng lệnh). Sau khi kiểm, đã trả về `vi`. Test hosted VI/EN cũng qua. |
@@ -334,7 +334,7 @@ Thực hiện theo [quy tắc bàn giao local](../HUONG_DAN_BUILD.md): kiểm th
 | Chạy | Mở từ Applications: màn hình chào tiếng Việt trống, panel mới (ảnh 35); Giới thiệu hiện "Phiên bản 1.0.0 (24)" (ảnh 34). Thoát bình thường; `interface.language` vẫn là `vi`. |
 | Dọn | Chỉ dọn sau khi bản mới đã xác minh và chạy được: backup tạm build 23, hai bản trùng Debug/Release trong DerivedData (tổng 28.453.261 byte logic), 5 mục LaunchServices cũ trỏ tới đường dẫn tạm không còn tồn tại. Quét cuối: trên đĩa và trong LaunchServices chỉ còn `/Applications/PhotoAxis.app`. Giữ mã nguồn, Git, tài liệu và log/xcresult/bằng chứng, gồm cả thư mục build lịch sử không chứa app. Không tạo DMG. |
 
-[Receipt cài build 24](bang-chung/DANH-GIA-20261112/local-install-receipt-build24.json). Mã nguồn **chưa commit**, theo yêu cầu người dùng. Bản cài là ad-hoc local, không thay bộ cài public; `releaseReady=false`.
+Receipt cài build 24. Mã nguồn **chưa commit**, theo yêu cầu người dùng. Bản cài là ad-hoc local, không thay bộ cài public; `releaseReady=false`.
 
 ## 13. Bảng ảnh có ảnh thật, PDF thật, panel 420 pt và build 25 (19/11/2026)
 
@@ -351,6 +351,6 @@ Một test tạm (chỉ chạy trong bản chép) thêm 3 ảnh vào Bảng ản
 **Build 25 và cài đặt:** quy trình như mục 12, `CURRENT_PROJECT_VERSION` 24 → 25.
 - `scripts/check.sh`: Core 25/25; App 256 ca = 246 PASS / 10 SKIP / **0 FAIL**; 0 cảnh báo constraint. `scripts/benchmark.sh` 6/6. `scripts/build.sh Release` PASS.
 - Cài: sao lưu tạm build 24 (hash khớp receipt 24), staging (hash khớp), thay. Sau khi cài: version/build 25, strict signature PASS, cây file `ee7d8cec…` khớp bản Release, UUID `DC1F381A-C24F-331C-AEFC-45AE48D3DB81`. Mở app: Giới thiệu "Phiên bản 1.0.0 (25)" (ảnh 40); thoát bình thường.
-- Dọn sau khi xác minh: backup tạm build 24, hai bản trùng Debug/Release và bản chép QA tạm (27.153.949 byte logic cho 3 app), gỡ đăng ký LaunchServices. Quét cuối: chỉ còn `/Applications/PhotoAxis.app`. [Receipt cài build 25](bang-chung/DANH-GIA-20261112/local-install-receipt-build25.json).
+- Dọn sau khi xác minh: backup tạm build 24, hai bản trùng Debug/Release và bản chép QA tạm (27.153.949 byte logic cho 3 app), gỡ đăng ký LaunchServices. Quét cuối: chỉ còn `/Applications/PhotoAxis.app`. Receipt cài build 25.
 
 Mã nguồn vẫn **chưa commit**; `releaseReady=false`.

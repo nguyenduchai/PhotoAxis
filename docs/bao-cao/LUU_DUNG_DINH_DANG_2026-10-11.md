@@ -4,7 +4,7 @@ Kiểm thử và cài local ngày11/10/2026; chốt bàn giao ngày12/10/2026.
 
 **DONE triển khai, kiểm thử và cài vào Applications.** Theo yêu cầu mới, Lưu/⌘S ghi lại tệp đang mở ở định dạng PNG, JPEG, HEIC/HEIF hoặc `.paxis`; Lưu thành có bộ chọn định dạng native và đổi đích cho các lần lưu tiếp theo. Tài liệu mới mặc định `.paxis`; clipboard mặc định PNG. [Hướng dẫn sử dụng](../HUONG_DAN_LUU_DUNG_DINH_DANG.md).
 
-Source: `1b2ddfb` triển khai, `06115b7` sửa tên cửa sổ sau Lưu thành. Release PhotoAxis **1.0.0 (22)**, arm64/minimum macOS14; UUID **D0EE2156-D9CC-3997-AFE1-CEB64A234822**, source fingerprint **2c87f05954da84b58642e541b01a50c1eba80850ef724b31937e955f72fc7188**. [Manifest](bang-chung/SAVE-FORMAT-20261011/build-manifest.json).
+Source: `1b2ddfb` triển khai, `06115b7` sửa tên cửa sổ sau Lưu thành. Release PhotoAxis **1.0.0 (22)**, arm64/minimum macOS14; UUID **D0EE2156-D9CC-3997-AFE1-CEB64A234822**, source fingerprint **2c87f05954da84b58642e541b01a50c1eba80850ef724b31937e955f72fc7188**. Manifest.
 
 ## Thay đổi đã thực hiện
 
@@ -29,11 +29,11 @@ Lưu ảnh ghi đè tệp nguồn ngoài là **thay đổi người dùng đã d
 | Cài Applications | **PASS local** | Bản22/version/executable/Core/cây file/strict signature khớp Release; native launch/Settings22 PASS; backup21 giữ riêng |
 | Public stable | **CHƯA ĐẠT** | `releaseReady=false`, không DMG 22/push/remote CI/deploy trong chặng |
 
-Chín ca mới bao phủ: (1) mở/lưu PNG/jpg/jpeg/JPG/heic/heif giữ định dạng thật/path/pixel/PPI/Undo–Redo; (2) JPEG sạch không nén lại và mở trùng không thêm tab; (3) Save As đổi đích cho lần ⌘S tiếp theo và `.paxis` giữ lớp; (4) chỉ đọc/định dạng lạ/tệp ngoài đổi giữ tài liệu chưa lưu; (5) sửa ngoài ngay trước commit/cancel giữ đích cũ, dọn staging; (6) không ghi đè tab khác/Place không đổi format; (7) clipboard/tài liệu mới và accessory VI–EN; (8) symlink lưu vào tệp thật, giữ symlink; (9) ảnh 8100 px được đồng ý thu nhỏ 8000 px vẫn dirty và ⌘S ghi đúng kích thước. [Inventory334](bang-chung/SAVE-FORMAT-20261011/test-case-inventory.json), [tổng hợp](bang-chung/SAVE-FORMAT-20261011/inventory-summary.json).
+Chín ca mới bao phủ: (1) mở/lưu PNG/jpg/jpeg/JPG/heic/heif giữ định dạng thật/path/pixel/PPI/Undo–Redo; (2) JPEG sạch không nén lại và mở trùng không thêm tab; (3) Save As đổi đích cho lần ⌘S tiếp theo và `.paxis` giữ lớp; (4) chỉ đọc/định dạng lạ/tệp ngoài đổi giữ tài liệu chưa lưu; (5) sửa ngoài ngay trước commit/cancel giữ đích cũ, dọn staging; (6) không ghi đè tab khác/Place không đổi format; (7) clipboard/tài liệu mới và accessory VI–EN; (8) symlink lưu vào tệp thật, giữ symlink; (9) ảnh 8100 px được đồng ý thu nhỏ 8000 px vẫn dirty và ⌘S ghi đúng kích thước. Inventory334, tổng hợp.
 
 **8 SKIP được giữ nguyên lý do:** sáu benchmark Release opt-in không chạy trong chặng lưu ảnh; hai ca IME không kích hoạt được Telex hoặc không có nguồn Telex được bật trên host hiện tại. Không sửa test IME hoặc thiết lập bộ gõ để đổi kết quả. Synthetic Telex FAIL của build 21 vẫn là tồn đọng lịch sử chưa được chứng minh đã sửa; 0 FAIL hiện tại không chứng nhận Telex/VNI phần cứng. Positive Vision fixture NASA có provenance đã thực sự chạy PASS trong run hiện tại; không thay bằng injected mask.
 
-Run cuối không có AutoLayout constraint warning. Log còn676 occurrences `MDB_MAP_FULL` và hai runtime QoS warnings ở ExportTests/MultiLayerPerspectiveTests. Các warning được ghi nhận, không tính thành ca FAIL và cũng chưa tuyên bố đã debug dứt điểm. Không lấy FPS/timing build 21 làm benchmark cho build 22. [Diagnostics](bang-chung/SAVE-FORMAT-20261011/diagnostics.json).
+Run cuối không có AutoLayout constraint warning. Log còn676 occurrences `MDB_MAP_FULL` và hai runtime QoS warnings ở ExportTests/MultiLayerPerspectiveTests. Các warning được ghi nhận, không tính thành ca FAIL và cũng chưa tuyên bố đã debug dứt điểm. Không lấy FPS/timing build 21 làm benchmark cho build 22. Diagnostics.
 
 ## Kiểm đầu ra native và cài đặt
 
@@ -42,12 +42,12 @@ Dùng bản QA riêng từ Release 22, thay bundle ID/resign local; executable U
 - Mở PNG 640×480/72PPI trạng thái đã lưu; chỉnh phơi sáng−1, Apply → chưa lưu; ⌘S → đã lưu, cùng đường dẫn, không hộp thoại đích. Header PNG thật, giữ alpha, SHA thay đổi so với fixture.
 - Lưu thành mặc định PNG; Cancel giữ đích PNG. Chọn HEIC tự đổi extension/help; lưu bản sao và tiêu đề/tab chuyển đúng tên HEIC. Chỉnh−0,5 và ⌘S vẫn ghi HEIC 640×480/72PPI. Lưu thành lần sau mặc định HEIC.
 - Lưu thành `.paxis`, đóng tab rồi mở lại: tên cửa sổ đúng, phơi sáng−0,5 vẫn hiện. Kiểm ZIP/document.json: một lớp ảnh editable, canvas/PPI đúng và source byte exact với fixture PNG ban đầu; không thay bằng PNG đã tổng hợp.
-- JPEG EXIF 6 mở thành 480×640/72PPI; chỉnh−1 và ⌘S ghi JPEG thật, cùng `.jpeg`, orientation đã chuẩn hóa, trạng thái đã lưu. Lưu thành mặc định JPEG. Kiểm ImageIO qua `sips`, chữ ký PNG/JPEG/HEIC, ZIP và AX độc lập với test app. [Audit](bang-chung/SAVE-FORMAT-20261011/native-output-audit.json).
+- JPEG EXIF 6 mở thành 480×640/72PPI; chỉnh−1 và ⌘S ghi JPEG thật, cùng `.jpeg`, orientation đã chuẩn hóa, trạng thái đã lưu. Lưu thành mặc định JPEG. Kiểm ImageIO qua `sips`, chữ ký PNG/JPEG/HEIC, ZIP và AX độc lập với test app. Audit.
 
-Khi kiểm bản đang chạy ở `/Applications/PhotoAxis.app`, ban đầu có **hai tài liệu cá nhân chưa lưu và một thao tác đang mở**. Đã hoãn cài, giữ nguyên phiên và yêu cầu chủ máy lưu/thoát bình thường. Sau đó process app không còn chạy trong hai lần kiểm độc lập; script kiểm lại trước staging và thay thế. Không tự quit, Save, Don't Save hoặc sửa documents/recovery/preferences. Không suy diễn cách process kết thúc hoặc kết quả lưu của tài liệu cá nhân. [Snapshot hoãn cài lịch sử](bang-chung/SAVE-FORMAT-20261011/local-install-pending.json).
+Khi kiểm bản đang chạy ở `/Applications/PhotoAxis.app`, ban đầu có **hai tài liệu cá nhân chưa lưu và một thao tác đang mở**. Đã hoãn cài, giữ nguyên phiên và yêu cầu chủ máy lưu/thoát bình thường. Sau đó process app không còn chạy trong hai lần kiểm độc lập; script kiểm lại trước staging và thay thế. Không tự quit, Save, Don't Save hoặc sửa documents/recovery/preferences. Không suy diễn cách process kết thúc hoặc kết quả lưu của tài liệu cá nhân. Snapshot hoãn cài lịch sử.
 
-**Bản22 đã được cài và mở từ Applications.** Version/build/UUID/executable SHA/Core SHA/cây file–mode–symlink/chữ ký strict khớp Release; bản21 được chuyển vào backup ngoài repo. Native Settings hiển thị1.0.0(22), giữ VI/Theo hệ thống/cm; đóng Settings để app ở màn hình chào trống. Bằng chứng cài/launch tại [receipt](bang-chung/SAVE-FORMAT-20261011/local-install-receipt.json), [AX Settings](bang-chung/SAVE-FORMAT-20261011/native-installed-settings.ax.txt) và [AX màn hình chào](bang-chung/SAVE-FORMAT-20261011/native-installed-welcome.ax.txt). Không có dấu “đang chờ cài” trong trạng thái hiện hành.
+**Bản22 đã được cài và mở từ Applications.** Version/build/UUID/executable SHA/Core SHA/cây file–mode–symlink/chữ ký strict khớp Release; bản21 được chuyển vào backup ngoài repo. Native Settings hiển thị1.0.0(22), giữ VI/Theo hệ thống/cm; đóng Settings để app ở màn hình chào trống. Bằng chứng cài/launch tại receipt, AX Settings và AX màn hình chào. Không có dấu “đang chờ cài” trong trạng thái hiện hành.
 
 Bản Release 22 có7.042.336 byte regular-file payload, tăng 1,08% so với build 21 (6.967.360 byte); đây là kích thước bundle local, không phải RAM hoặc chứng nhận hiệu năng. Triển khai, kiểm chức năng Lưu và cập nhật local đã hoàn tất. Các gate public vẫn riêng biệt và chưa đóng.
 
-[Bằng chứng/log/hashes](bang-chung/SAVE-FORMAT-20261011/README.md) · [Tiến độ](../TIEN_DO_TRIEN_KHAI.md) · [Tồn đọng](../KNOWN_ISSUES.md).
+Bằng chứng/log/hashes · Tiến độ · [Tồn đọng](../KNOWN_ISSUES.md).

@@ -1,4 +1,0 @@
-{
-  "sourceCommit": "7b4b376b9737e00e667e974039883c7f57379e56",
-  "scope": "Initial optimization with separate Core Image contexts. Retained as experiment; GPU pool regression found in isolated stress and fixed in final source6807268. Not final qualification."
-}

@@ -30,7 +30,7 @@ Người dùng yêu cầu đổi tên app và project thành **ViePhoto**, chọ
 
 ## Icon Liquid Glass
 
-Icon vẽ hoàn toàn bằng code vector trong `scripts/generate-app-icon.swift`, không dùng ảnh, phông chữ hay tài nguyên bên ngoài, rồi đóng gói bằng `iconutil` thành `Resources/ViePhoto.icns` (10 cỡ, 16–1024 px). [Ảnh 1024 px](bang-chung/VIEPHOTO-20261119/icon-viephoto-1024.png).
+Icon vẽ hoàn toàn bằng code vector trong `scripts/generate-app-icon.swift`, không dùng ảnh, phông chữ hay tài nguyên bên ngoài, rồi đóng gói bằng `iconutil` thành `Resources/ViePhoto.icns` (10 cỡ, 16–1024 px). Ảnh 1024 px.
 
 - **Nền:** hình squircle bo góc liên tục (siêu elip) theo lưới icon macOS (thân 824/1024), chuyển màu xanh trời → xanh lam đậm, có vệt sáng góc trên trái, lớp bóng mặt kính và viền sáng mảnh.
 - **Hai thẻ ảnh kính mờ** xếp lớp: thẻ sau nghiêng trái, thẻ trước nghiêng phải có viền sáng phía trên. Hai thẻ gợi ý lớp ảnh và ghép ảnh.
@@ -71,6 +71,6 @@ Icon vẽ hoàn toàn bằng code vector trong `scripts/generate-app-icon.swift`
     - thư mục build cũ `~/Library/Developer/PhotoAxisBuilds` (khoảng 16 GB, người dùng đã đồng ý);
     - cache `local.photoaxis.development`.
   - Đã gỡ các mục LaunchServices cũ. Quét cuối chỉ còn `/Applications/ViePhoto.app`.
-- [Receipt cài 30](bang-chung/BO-CUC-20261120/local-install-receipt-build30.json).
+- Receipt cài 30.
 - Build 27 (trang chủ) và 28 (đổi tên) là các bản cài trung gian trong cùng đợt; build 30 gồm cả hai thay đổi đó cùng đợt rà bố cục ([báo cáo](BO_CUC_KICH_THUOC_2026-11-20.md)).
 - Ad-hoc local, `releaseReady=false`, chưa push.

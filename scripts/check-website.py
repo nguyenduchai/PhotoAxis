@@ -44,8 +44,11 @@ for p,page in pages.items():
         assert target.is_relative_to(SITE.resolve()) and target.is_file(),(p,href)
         if u.fragment:assert u.fragment in pages[target].ids,(p,href)
 for row in json.loads((SITE/'asset-provenance.json').read_text()):
-    source=ROOT/row['source'];artifact=SITE/row['file']
-    assert hashlib.sha256(source.read_bytes()).hexdigest()==row['sourceSHA256'],source
+    artifact=SITE/row['file']
+    # Screenshots whose evidence folder was removed keep their recorded source hash only.
+    if 'source' in row:
+        source=ROOT/row['source']; assert hashlib.sha256(source.read_bytes()).hexdigest()==row['sourceSHA256'],source
+    else: assert row.get('historicalSource') and row.get('sourceRemoved'),row
     assert hashlib.sha256(artifact.read_bytes()).hexdigest()==row.get('artifactSHA256',row['sourceSHA256']),artifact
     if 'buildManifest' in row:assert (ROOT/row['buildManifest']).is_file()
 print('PASS: 12 vi/en pages; local links/anchors/metadata/alt/disabled download/owned asset provenance; no scripts/trackers')

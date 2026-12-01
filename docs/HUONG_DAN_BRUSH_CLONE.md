@@ -1,6 +1,6 @@
 # Brush, Clone Stamp và xem trực tiếp
 
-Có trong ViePhoto1.0.0(6), native trong workspace chung. [Phạm vi](DAC_TA_PAINT.md).
+Có trong ViePhoto1.0.0(6), native trong workspace chung. Phạm vi.
 
 1. Mở ảnh hoặc project, chọn **Brush (B)** trên thanh công cụ. Chọn màu tiền cảnh, chỉnh **Cỡ / Cứng / Đậm** bằng thanh trượt hoặc ô số; cỡ tính theo pixel tài liệu. Phím `[`/`]` giảm/tăng cỡ. Kéo chuột trên ảnh; nét xuất hiện khi kéo. Thả chuột chốt một Undo; Escape hủy nét đang kéo.
 2. Chọn **Clone Stamp (S)**. **Giữ Option và click** vào điểm nguồn, đợi trạng thái mẫu sẵn sàng. Có thể click điểm nguồn rồi **Option-Return**. Sau đó kéo ở vùng đích. Dấu cộng cam chỉ điểm mẫu, vòng tròn chỉ cỡ. Mẫu lấy từ toàn bộ composite đã chốt đang thấy và được giữ cố định; muốn cập nhật mẫu sau sửa ảnh, lấy mẫu lại.

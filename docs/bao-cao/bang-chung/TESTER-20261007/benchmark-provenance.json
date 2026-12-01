@@ -1,9 +1,0 @@
-{
-  "result": "$BUILD_ROOT/test-results/Benchmark-20261007-210846-38695.xcresult",
-  "UUID": "A4412740-AE7C-3229-8B48-4E0024511B11",
-  "binarySHA256": "0e8b67f062549792715a90cc91f0aac2db31ed41d3baf6cd41ec64dfa38ba041",
-  "configuration": "Release ENABLE_TESTABILITY=YES; floating hosted AppKit; not shipping-window hardware input",
-  "passed": 6,
-  "failed": 0,
-  "skipped": 0
-}

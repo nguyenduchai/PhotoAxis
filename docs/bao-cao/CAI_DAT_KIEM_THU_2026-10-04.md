@@ -17,8 +17,8 @@ Danh mục bên trái, nội dung bên phải chia nhóm rõ ràng, cuộn theo 
 
 [Hướng dẫn Cài đặt](../HUONG_DAN_CAI_DAT.md). Không thêm tùy chọn GPU/Cloud/cache giả chưa có backend. Màu nền canvas độc lập theme; đổi theme không đổi lịch sử ảnh hoặc màu xuất. Các khóa cũ về workspace/canvas/cọ tương thích; dữ liệu sai có fallback an toàn. Reset nhóm không xóa hồ sơ hoặc nhóm khác.
 
-![Cài đặt Tối](bang-chung/PREFERENCES-QA-20261004/final-settings-dark-vi.png)
-![Cài đặt Sáng](bang-chung/PREFERENCES-QA-20261004/final-settings-light-vi.png)
+_(ảnh Cài đặt Tối đã gỡ khỏi repo)_
+_(ảnh Cài đặt Sáng đã gỡ khỏi repo)_
 
 ## Lỗi đã debug và sửa
 
@@ -45,7 +45,7 @@ Toàn suite phủ geometry/model/History/layers/crop/perspective/transform/text/
 
 ### Benchmark riêng
 
-Máy M1Pro32GB/macOS27.0.1/Retina2×/Xcode27. Instrumented Release có UUID039B3474-A971-35B0-9D45-5771C6D220B2,codefd36432,ENABLE_TESTABILITY=YES. Chạy trước sửa Settings-only validation; renderer/model/lifecycle không đổi. App giao dùng Release cuối UUID7071B413...,testabilityNO. [Provenance](bang-chung/PREFERENCES-QA-20261004/benchmark-provenance.json).
+Máy M1Pro32GB/macOS27.0.1/Retina2×/Xcode27. Instrumented Release có UUID039B3474-A971-35B0-9D45-5771C6D220B2,codefd36432,ENABLE_TESTABILITY=YES. Chạy trước sửa Settings-only validation; renderer/model/lifecycle không đổi. App giao dùng Release cuối UUID7071B413...,testabilityNO. Provenance.
 
 - Open24MP median0,104s,p950,152s; PNG24MP export median0,384s,p950,491s.
 - Mixed10layers worker100samples/tool: panmedian29,68ms/p9533,64ms/93%≤33,333ms; zoom28,58/32,56ms/99%; slider28,98/31,90ms/100%; **Perspective corner34,82/41,87ms/chỉ23%≤33,333ms**.
@@ -60,13 +60,13 @@ Native nhậpNaNquality→30giây hợp lệ→JPEG/linkoff→74; lần Export m
 
 Native OCRApply có nút hủy; nhấn hủy→thông báo không ghi kết quả chưa hoàn tất, các nút phù hợp bật lại, reviewOCR vẫn disabled. CUAclick+observation554ms chỉ là thời gian điều khiển/quan sát, **không latency benchmark**. Lượt này không xác minh nhận dạng OCR cold hoàn tất; automated cancellation test chứng minh không mutation/late result và gateworker.
 
-Các capture không có `final-` là prototype trước sửa qualityvalidation; Brushdrag/Undo/Redo/Save/cropCancel/ENreopen của prototype được giữ riêng. Không nhận chúng là rerun finalbinary. FinalRelease mở lại dự án đó và xuất mới. [Audit final](bang-chung/PREFERENCES-QA-20261004/native-final-audit.json), [quan sát](bang-chung/PREFERENCES-QA-20261004/native-final-observations.json), [phạm vi thư mục](bang-chung/PREFERENCES-QA-20261004/README.md).
+Các capture không có `final-` là prototype trước sửa qualityvalidation; Brushdrag/Undo/Redo/Save/cropCancel/ENreopen của prototype được giữ riêng. Không nhận chúng là rerun finalbinary. FinalRelease mở lại dự án đó và xuất mới. Audit final, quan sát, phạm vi thư mục.
 
 ## Provenance và phân phối
 
-Compiled product codecommit `d9aad0cb8bec16394a56bd4fbdc734c55b98920a`; CI cùng codecommit. Sau compile chỉ website generator cập nhật số ca210/206, website và tài liệu/bằng chứng; Sources/Tests/Config/Fixtures/project không đổi. Compiledsourcefingerprint `d14b3484305d81d3f1ce055cddd90263c2b4bba26ba993ba63d894704ca7d8f3`; inventory sau website `6e37e03155d82dea9b682a5cbe42592140b0889ae455c14311c14a79a205c46d` sau đồng bộ website, parentcommitb182830. ReleaseUUID `7071B413-36F3-3955-B896-7BA783D2A75F`, executableSHA `9aaa89a3cf6f17f6bf8b11bda33a435b4d81903231f406e2a42408175e7639d7`, CoreSHA `92e1657577e1ab58ce1d28aca824cd7218dfad73aeb3b3894f39cc88fa5aa6a6`. QA VIEN bundle/name/signature riêng nên executableSHA riêng,UUID/Core khớp Release. [Buildmanifest](bang-chung/PREFERENCES-QA-20261004/build-manifest.json).
+Compiled product codecommit `d9aad0cb8bec16394a56bd4fbdc734c55b98920a`; CI cùng codecommit. Sau compile chỉ website generator cập nhật số ca210/206, website và tài liệu/bằng chứng; Sources/Tests/Config/Fixtures/project không đổi. Compiledsourcefingerprint `d14b3484305d81d3f1ce055cddd90263c2b4bba26ba993ba63d894704ca7d8f3`; inventory sau website `6e37e03155d82dea9b682a5cbe42592140b0889ae455c14311c14a79a205c46d` sau đồng bộ website, parentcommitb182830. ReleaseUUID `7071B413-36F3-3955-B896-7BA783D2A75F`, executableSHA `9aaa89a3cf6f17f6bf8b11bda33a435b4d81903231f406e2a42408175e7639d7`, CoreSHA `92e1657577e1ab58ce1d28aca824cd7218dfad73aeb3b3894f39cc88fa5aa6a6`. QA VIEN bundle/name/signature riêng nên executableSHA riêng,UUID/Core khớp Release. Buildmanifest.
 
-Mã nguồn GPLv3 và website public; ứng dụng giao localad-hoc, không DeveloperID/notarized. Website build9 mô tả đủCàiđặt/theme/OCRcancel và sốliệu kiểm, nút tải stable giữ disabled. DMG local đóng từ checkout sạch`434af6bc4db54ca69c8fa3b642d475bbef33f0e0`: SHA256`5954347044c83397ea0183ed2cc9a058598668a9cad6acf3a48d1da1cc8bc5aa`,2632676byte, mount/tree/codesign/GPL/SOURCE/detach/copyhashPASS. [Receipt](bang-chung/PREFERENCES-QA-20261004/delivery-receipt.json) và [manifest](../RELEASE_MANIFEST.md). [Pages proof](bang-chung/PREFERENCES-QA-20261004/pages-https.json):27resource HTTPS200/TLS/hash/commit75d446ePASS. Commit bổ sung receipt tài liệu được deploy/kiểm lại; proofHEAD cuối lưu ngoàiGit cùng bản giao để không tạo vòng lặp commitreceipt. Không tagstable/phát hành installerpublic khi `releaseReady=false`.
+Mã nguồn GPLv3 và website public; ứng dụng giao localad-hoc, không DeveloperID/notarized. Website build9 mô tả đủCàiđặt/theme/OCRcancel và sốliệu kiểm, nút tải stable giữ disabled. DMG local đóng từ checkout sạch`434af6bc4db54ca69c8fa3b642d475bbef33f0e0`: SHA256`5954347044c83397ea0183ed2cc9a058598668a9cad6acf3a48d1da1cc8bc5aa`,2632676byte, mount/tree/codesign/GPL/SOURCE/detach/copyhashPASS. Receipt và [manifest](../RELEASE_MANIFEST.md). Pages proof:27resource HTTPS200/TLS/hash/commit75d446ePASS. Commit bổ sung receipt tài liệu được deploy/kiểm lại; proofHEAD cuối lưu ngoàiGit cùng bản giao để không tạo vòng lặp commitreceipt. Không tagstable/phát hành installerpublic khi `releaseReady=false`.
 
 ## Nội dung còn phải hoàn thiện để public
 

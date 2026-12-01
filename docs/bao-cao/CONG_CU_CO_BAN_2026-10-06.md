@@ -16,7 +16,7 @@
 | C08 Workspace | Tập trung mặc định: Thuộc tính/Lớp/Lịch sử chung panel; Đầy đủ: Inspector và Lớp cùng hiện; lưu lựa chọn. Giữ Tối/Sáng/Theo hệ thống. | Hosted tạo cửa sổ VI/EN ở 1100×700 pt, kiểm đổi panel và NSSlider bằng NSEvent/một Undo; desktop cả hai bố cục, VI Full tồn tại sau khởi động lại, ảnh VI/EN Release cuối. |
 | C09 Lưu dự án | Schema 5 cho Levels không trung tính/nét erase/nét có clip; đọc schema 1–4, không cho payload mới giả phiên bản cũ. | Core validation, save/recovery/Undo/Redo và asset byte identity; desktop .paxis ZIP/CRC/schema/source audit. |
 
-[Phạm vi](../DAC_TA_CONG_CU_CO_BAN.md), [hướng dẫn sử dụng](../HUONG_DAN_CONG_CU_CO_BAN.md).
+Phạm vi, [hướng dẫn sử dụng](../HUONG_DAN_CONG_CU_CO_BAN.md).
 
 ## Sửa lỗi phát hiện trong quá trình triển khai
 
@@ -65,7 +65,7 @@ Desktop QA chỉ dùng fixture tổng hợp, bundle riêng; bản `/Applications
 - ImageIO/CGContext độc lập: 2.790 pixel thay đổi trong nét vẽ, **0 pixel ngoài bounding ROI đổi**, vùng tẩy giữa giống composite trước khi vẽ, hai đoạn cọ hai bên vẫn còn. Output 640×480, DPIWidth/DPIHeight 300.
 - Cua desktop không kiểm mọi trường hợp. Elip/Guides/copy-paste có bằng chứng test đã nêu; không thay thế bằng tuyên bố đã dùng toàn bộ trên desktop. OCR/Bảng ảnh/Làm mờ–che chỉ chạy regression suite trong build này, không lặp native end-to-end của build 11.
 
-Ảnh kết quả: [VI Tập trung/Levels](bang-chung/BASIC-TOOLS-20261006/native-levels-focused-vi.png), [VI Brush/Tẩy](bang-chung/BASIC-TOOLS-20261006/native-paint-erase-vi.png), [EN Đầy đủ](bang-chung/BASIC-TOOLS-20261006/native-levels-full-en.png).
+Ảnh kết quả: VI Tập trung/Levels, VI Brush/Tẩy, EN Đầy đủ.
 
 ## Giao bản local
 
@@ -81,4 +81,4 @@ Tẩy chỉ dùng Paint hiện/không khóa/chưa biến đổi/cùng canvas; kh
 
 `releaseReady=false`. Baseline 19/43 là build 3; nghiệm thu đầy đủ build 12, IME, máy đích/hiệu năng liên tục, runtime OCR/cold-warm, dữ liệu Scan thực/full batch, quota Paint/Sheet/Privacy, Developer ID/notary/cài sạch/offline vẫn chưa đóng. Không đổi trạng thái baseline vì các công cụ cơ bản đã build được.
 
-[Bằng chứng](bang-chung/BASIC-TOOLS-20261006/README.md), [tiến độ](../TIEN_DO_TRIEN_KHAI.md).
+Bằng chứng, tiến độ.

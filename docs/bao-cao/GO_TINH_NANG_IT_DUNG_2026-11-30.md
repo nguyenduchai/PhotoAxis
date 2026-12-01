@@ -53,5 +53,5 @@ Người dùng duyệt **A1, A4, A5, A6, A7, A8, A9 và B6**. Các mục còn l�
   - Cài đặt còn 6 mục; trang Phím tắt vẫn hiện đúng mô tả sau khi đánh lại số.
   - Ảnh thử đã đóng và xóa; mục của nó đã gỡ khỏi "Gần đây"; tệp gần đây của người dùng giữ nguyên.
 - **Dọn:** đã xóa backup tạm build 30 và các bản Debug/Release trùng. Quét cuối chỉ còn `/Applications/ViePhoto.app`.
-- [Ảnh bằng chứng](bang-chung/GO-TINH-NANG-20261130/) · [Receipt cài 31](bang-chung/GO-TINH-NANG-20261130/local-install-receipt-build31.json).
+- Ảnh bằng chứng · Receipt cài 31.
 - Ad-hoc local, `releaseReady=false`, chưa push.

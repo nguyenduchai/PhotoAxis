@@ -28,7 +28,7 @@ Workflow có thêm job `verify` sau deploy: lấy 27 file qua HTTPS ẩn danh, k
 | Bản giao | `$BUILD_ROOT/Deliverables/2026-10-03-build3-final/` |
 | Chữ ký/phát hành | Ad-hoc local; chưa Developer ID/notarization/cài sạch Gatekeeper; không upload DMG unsigned như bản phát hành public |
 
-[Receipt](bang-chung/GITHUB-PAGES-20261003/delivery-receipt.json), [distribution manifest](bang-chung/GITHUB-PAGES-20261003/distribution-manifest.json), [build manifest](bang-chung/GITHUB-PAGES-20261003/build-manifest.json). Source tương ứng có thể lấy tại [commit 43a5b93](https://github.com/nguyenduchai/PhotoAxis/tree/43a5b9334704f0d957946202ebd8f45b2c553c2f). Các DMG trước sửa CI được giữ riêng làm lịch sử.
+Receipt, distribution manifest, build manifest. Source tương ứng có thể lấy tại [commit 43a5b93](https://github.com/nguyenduchai/PhotoAxis/tree/43a5b9334704f0d957946202ebd8f45b2c553c2f). Các DMG trước sửa CI được giữ riêng làm lịch sử.
 
 ## Kiểm chứng và giới hạn
 
@@ -43,7 +43,7 @@ Workflow có thêm job `verify` sau deploy: lấy 27 file qua HTTPS ẩn danh, k
 | Local HDR/layout sau chỉnh điều kiện test | 2 PASS / 0 FAIL / 0 SKIP |
 | GitHub CI | 143 PASS / 0 FAIL / 5 SKIP; Debug/test và Release PASS trên arm64, macOS 15.7.9, Xcode 16.4 |
 
-[CI cuối 37087879643](https://github.com/nguyenduchai/PhotoAxis/actions/runs/37087879643) chạy ở source 78adb1b. Native Sources/Config/project ở commit này khớp source của DMG 43a5b93; chỉ tests khác. Năm ca SKIP gồm ba benchmark opt-in, Telex context không khả dụng và màn hình runner không đủ 1440×900. Không suy nghiệm thu IME/layout lớn/benchmark từ CI xanh. [CI summary](bang-chung/GITHUB-PAGES-20261003/ci-final-summary.json), [local full suite](bang-chung/GITHUB-PAGES-20261003/native-local-test-summary.json), [HDR/layout](bang-chung/GITHUB-PAGES-20261003/native-hdr-layout-summary.json), [browser](bang-chung/GITHUB-PAGES-20261003/browser-checks.json), [HTTPS deployment đầu](bang-chung/GITHUB-PAGES-20261003/https-first-deployment.json), [workflow Pages và receipt của deployment mới nhất](https://github.com/nguyenduchai/PhotoAxis/actions/workflows/pages.yml).
+[CI cuối 37087879643](https://github.com/nguyenduchai/PhotoAxis/actions/runs/37087879643) chạy ở source 78adb1b. Native Sources/Config/project ở commit này khớp source của DMG 43a5b93; chỉ tests khác. Năm ca SKIP gồm ba benchmark opt-in, Telex context không khả dụng và màn hình runner không đủ 1440×900. Không suy nghiệm thu IME/layout lớn/benchmark từ CI xanh. CI summary, local full suite, HDR/layout, browser, HTTPS deployment đầu, [workflow Pages và receipt của deployment mới nhất](https://github.com/nguyenduchai/PhotoAxis/actions/workflows/pages.yml).
 
 CI thực đã tìm ra hai điểm tương thích SDK: UndoManager callback cần kiểm MainActor đồng bộ ở SDK cũ; một metric HDR chỉ có trong SDK macOS 26. Đã sửa ở b267165/0ea4029. macOS 15 còn trả headroom metadata khác cho fixture được encode bằng Image I/O mới; tests giữ kiểm nguồn/gain map/byte/pixel/SDR/metadata và chỉ chứng nhận metric mới trên OS có căn cứ. Khi window server giới hạn kích thước, test bố cục ghi SKIP rõ ràng. Local HDR/layout kiểm đủ vẫn PASS. Chỉ sửa một callback native; không thay thuật toán hình học, OCR/video/đo hay persistence.
 

@@ -2,7 +2,7 @@
 
 **DONE bản đề xuất và kiểm tra bản xem trước. Chưa triển khai native.**
 
-Đã đọc hiện trạng build 18, đối chiếu cửa sổ/giá trị mặc định/phím tắt với mã nguồn và ảnh native build 17. Đã tạo [phương án chi tiết](../DE_XUAT_CAI_DAT_2026-10-08.md), bố cục bảy nhóm và bản tương tác trong cuộc trò chuyện. Các mục mới có nhãn riêng, footer ghi rõ chưa áp dụng vào PhotoAxis.
+Đã đọc hiện trạng build 18, đối chiếu cửa sổ/giá trị mặc định/phím tắt với mã nguồn và ảnh native build 17. Đã tạo phương án chi tiết, bố cục bảy nhóm và bản tương tác trong cuộc trò chuyện. Các mục mới có nhãn riêng, footer ghi rõ chưa áp dụng vào PhotoAxis.
 
 ## Kiểm tra bản xem trước
 
@@ -25,13 +25,13 @@ Một phép kiểm ban đầu đọc HTML attribute `checked` trả false vì ch
 
 ## Bằng chứng
 
-[Thư mục bằng chứng](bang-chung/SETTINGS-DESIGN-20261008/README.md), [bố cục chuẩn](bang-chung/SETTINGS-DESIGN-20261008/layout-standard.json), [bố cục hẹp](bang-chung/SETTINGS-DESIGN-20261008/layout-narrow.json).
+Thư mục bằng chứng, bố cục chuẩn, bố cục hẹp.
 
-![Bản đề xuất Cài đặt — sáng](bang-chung/SETTINGS-DESIGN-20261008/proposal-light.png)
+_(ảnh Bản đề xuất Cài đặt — sáng đã gỡ khỏi repo)_
 
-![Bản đề xuất Cài đặt — tối](bang-chung/SETTINGS-DESIGN-20261008/proposal-dark.png)
+_(ảnh Bản đề xuất Cài đặt — tối đã gỡ khỏi repo)_
 
-![Bản đề xuất Xuất và In](bang-chung/SETTINGS-DESIGN-20261008/proposal-output.png)
+_(ảnh Bản đề xuất Xuất và In đã gỡ khỏi repo)_
 
 Không sửa mã ứng dụng, schema hoặc UserDefaults PhotoAxis. Không build/cài DMG mới trong chặng đề xuất; Applications vẫn là bản đã kiểm trước đó. Gate public không đổi.
 

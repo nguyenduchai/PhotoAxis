@@ -40,4 +40,4 @@ Phép đo preview trên fixture tổng hợp 240×160 px, các lớp ảnh/văn 
 - Gate public giữ **`releaseReady=false`**; chưa tạo DMG/source package build 19, chưa push/CI remote/website trong chặng này. DMG build 18 là bản giao lịch sử, không chứa thay đổi mới.
 - Mẫu Bảng ảnh đặt tên và nhập/xuất cài đặt vẫn là đề xuất sau này, ngoài gói đã chốt trước mắt.
 
-[Bằng chứng](bang-chung/SETTINGS-20261008/README.md), [receipt cài](bang-chung/SETTINGS-20261008/local-install-receipt.json), [hướng dẫn Cài đặt](../HUONG_DAN_CAI_DAT.md), [tiến độ](../TIEN_DO_TRIEN_KHAI.md).
+Bằng chứng, receipt cài, [hướng dẫn Cài đặt](../HUONG_DAN_CAI_DAT.md), tiến độ.

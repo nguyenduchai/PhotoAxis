@@ -17,7 +17,7 @@ Scan một trang, Mặt nạ lớp và các công cụ còn lại giữ nguyên.
 - check.sh: Core 27/27; App 261 = 251 PASS / 10 SKIP / 0 FAIL; benchmark 6/6.
 - Release 31 đã cài; chỉ còn `/Applications/ViePhoto.app`. `releaseReady=false`.
 
-[Báo cáo](bao-cao/GO_TINH_NANG_IT_DUNG_2026-11-30.md) · [Receipt cài 31](bao-cao/bang-chung/GO-TINH-NANG-20261130/local-install-receipt-build31.json).
+[Báo cáo](bao-cao/GO_TINH_NANG_IT_DUNG_2026-11-30.md) · Receipt cài 31.
 
 ---
 
@@ -44,19 +44,19 @@ Scan một trang, Mặt nạ lớp và các công cụ còn lại giữ nguyên.
 - check.sh: Core 27/27; App 264 = 253 PASS / 11 SKIP / 0 FAIL; benchmark 6/6.
 - Release 30 đã cài; chỉ còn `/Applications/ViePhoto.app`. `releaseReady=false`.
 
-[Bố cục](bao-cao/BO_CUC_KICH_THUOC_2026-11-20.md) · [Đổi tên](bao-cao/DOI_TEN_VIEPHOTO_2026-11-20.md) · [Trang chủ](bao-cao/TRANG_CHU_2026-11-19.md) · [Receipt cài 30](bao-cao/bang-chung/BO-CUC-20261120/local-install-receipt-build30.json).
+[Bố cục](bao-cao/BO_CUC_KICH_THUOC_2026-11-20.md) · [Đổi tên](bao-cao/DOI_TEN_VIEPHOTO_2026-11-20.md) · [Trang chủ](bao-cao/TRANG_CHU_2026-11-19.md) · Receipt cài 30.
 
 ---
 
 # PhotoAxis 1.0.0 (26) — Liquid Glass native, 19/11/2026
 
-Giao diện chuyển sang Liquid Glass theo mockup đã duyệt. Canvas tràn hết cửa sổ dưới titlebar trong suốt; thanh trên chia thành các viên kính (tên tệp + trạng thái · tùy chọn công cụ căn giữa · Hoàn tác/Làm lại · Xuất nhanh nhuộm màu nhấn). Rail công cụ 58 pt nút tròn; tab dạng viên; bảng phải nổi mặc định 360 pt; thanh trạng thái viên kính với −/+ và Vừa màn hình; thước là dải kính. "Vừa màn hình" và căn giữa dùng vùng không bị kính che. Chế độ tối: biểu tượng đang chọn sáng hơn, tab giữ chữ dễ đọc. macOS 26+ dùng kính hệ thống, macOS 14–25 dùng vật liệu mờ cùng bố cục. check.sh 257 = 246 PASS / 11 SKIP / 0 FAIL, Core 34/34, 0 cảnh báo constraint; benchmark 6/6. Release 26 đã cài, chỉ còn một app. Chưa commit; `releaseReady=false`. [Báo cáo](bao-cao/LIQUID_GLASS_2026-11-19.md) · [Receipt cài 26](bao-cao/bang-chung/LIQUID-GLASS-20261119/local-install-receipt-build26.json).
+Giao diện chuyển sang Liquid Glass theo mockup đã duyệt. Canvas tràn hết cửa sổ dưới titlebar trong suốt; thanh trên chia thành các viên kính (tên tệp + trạng thái · tùy chọn công cụ căn giữa · Hoàn tác/Làm lại · Xuất nhanh nhuộm màu nhấn). Rail công cụ 58 pt nút tròn; tab dạng viên; bảng phải nổi mặc định 360 pt; thanh trạng thái viên kính với −/+ và Vừa màn hình; thước là dải kính. "Vừa màn hình" và căn giữa dùng vùng không bị kính che. Chế độ tối: biểu tượng đang chọn sáng hơn, tab giữ chữ dễ đọc. macOS 26+ dùng kính hệ thống, macOS 14–25 dùng vật liệu mờ cùng bố cục. check.sh 257 = 246 PASS / 11 SKIP / 0 FAIL, Core 34/34, 0 cảnh báo constraint; benchmark 6/6. Release 26 đã cài, chỉ còn một app. Chưa commit; `releaseReady=false`. [Báo cáo](bao-cao/LIQUID_GLASS_2026-11-19.md) · Receipt cài 26.
 
 ---
 
 # PhotoAxis 1.0.0 (25) — Bảng ảnh, 19/11/2026
 
-Ảnh trên trang Bảng ảnh/PDF tựa vào đáy ô, nằm ngay trên chú thích của nó, thay vì căn giữa và để một khoảng trống lớn; các chú thích cùng hàng thẳng một dòng. Danh sách ảnh hiện 2 dòng căn giữa: tên tệp và chú thích (hoặc kích thước px). Đã kiểm với ảnh và PDF thật, panel 300/420 pt, sáng/tối, VI/EN. check.sh: Core 25/25, App 256 = 246 PASS / 10 SKIP / 0 FAIL; benchmark 6/6. Release 25 đã cài và mở từ Applications, chỉ còn một app. Chưa commit; `releaseReady=false`. [Báo cáo mục 13](bao-cao/DANH_GIA_GIAO_DIEN_THUAT_TOAN_2026-11-12.md) · [Receipt cài 25](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build25.json).
+Ảnh trên trang Bảng ảnh/PDF tựa vào đáy ô, nằm ngay trên chú thích của nó, thay vì căn giữa và để một khoảng trống lớn; các chú thích cùng hàng thẳng một dòng. Danh sách ảnh hiện 2 dòng căn giữa: tên tệp và chú thích (hoặc kích thước px). Đã kiểm với ảnh và PDF thật, panel 300/420 pt, sáng/tối, VI/EN. check.sh: Core 25/25, App 256 = 246 PASS / 10 SKIP / 0 FAIL; benchmark 6/6. Release 25 đã cài và mở từ Applications, chỉ còn một app. Chưa commit; `releaseReady=false`. [Báo cáo mục 13](bao-cao/DANH_GIA_GIAO_DIEN_THUAT_TOAN_2026-11-12.md) · Receipt cài 25.
 
 ---
 
@@ -64,7 +64,7 @@ Giao diện chuyển sang Liquid Glass theo mockup đã duyệt. Canvas tràn h�
 
 Hiệu năng (Release): nét cọ đang vẽ 4.838 → ≈ 10 ms nhờ cache nét tăng dần; 300 nét ấm 354 → ≈ 24 ms và pan 382 → ≈ 11 ms nhờ bake lớp vẽ (half-float tuyến tính, theo vùng nhìn thấy khi zoom lớn); Curves ở 100 % 1.674 → ≈ 20–27 ms; thumbnail 44 → 17–23 ms. Độ trễ sự kiện nhập → khung trên app thật: trung vị 37,1 ms, p95 45,7 ms, ≈ 60 fps. Giao diện: panel phải Thuộc tính trên/Lớp–Lịch sử dưới với thanh chia, chiều cao danh sách theo số hàng; màu tách ra popover; nút chọn có tô màu nhấn; theme và nền canvas tự theo hệ thống; Điều chỉnh chia 4 nhóm thu gọn; histogram trong Curves; tiện ích có nút chính rõ, chỉ hiện điều khiển áp dụng được và hàng nút tự xếp dọc khi hẹp; Xuất thêm HEIC và ước tính dung lượng; In cảnh báo PPI thấp. OCR đọc theo hàng có dung sai. Gỡ mô-đun Điều tra; `.paxis` v2 có liên kết hồ sơ vẫn mở được và lưu lại thành v1.
 
-check.sh: Core 25/25, App 255 ca = 245 PASS / 10 SKIP / 0 FAIL, 0 cảnh báo constraint; benchmark 6/6. Release 24 đã cài và mở từ Applications; backup tạm build 23 và bản trùng đã dọn theo quy tắc một app. Ad-hoc local, chưa commit; `releaseReady=false`, chưa DMG24/push/deploy. [Báo cáo](bao-cao/DANH_GIA_GIAO_DIEN_THUAT_TOAN_2026-11-12.md) · [Receipt cài 24](bao-cao/bang-chung/DANH-GIA-20261112/local-install-receipt-build24.json).
+check.sh: Core 25/25, App 255 ca = 245 PASS / 10 SKIP / 0 FAIL, 0 cảnh báo constraint; benchmark 6/6. Release 24 đã cài và mở từ Applications; backup tạm build 23 và bản trùng đã dọn theo quy tắc một app. Ad-hoc local, chưa commit; `releaseReady=false`, chưa DMG24/push/deploy. [Báo cáo](bao-cao/DANH_GIA_GIAO_DIEN_THUAT_TOAN_2026-11-12.md) · Receipt cài 24.
 
 ---
 
@@ -128,7 +128,7 @@ PhotoAxis **1.0.0 (8)** dùng tab đang hoạt động cho Phân tích/Đầu ra
 
 Con trỏ native theo từng công cụ, tay nắm resize/xoay, Hand mở/nắm, Zoom ± theo Option và Clone lấy mẫu theo Option. Space tạm pan rồi khôi phục. Có vòng cọ như trước; ROI/đo/che và đối chiếu dùng cursor phù hợp.
 
-[Hướng dẫn](HUONG_DAN_DIEU_TRA.md), [báo cáo](bao-cao/OPEN_IMAGE_CURSOR_2026-10-04.md). Phiên dựng từ canvas không thay file gốc tiếp nhận; lưu hồ sơ phân tích để giữ kết quả. `releaseReady=false`; nghiệm thu đầy đủ, IME/máy đích/hiệu năng/DeveloperID/notary/cài sạch vẫn mở. Định dạng project/case giữ nguyên.
+Hướng dẫn, [báo cáo](bao-cao/OPEN_IMAGE_CURSOR_2026-10-04.md). Phiên dựng từ canvas không thay file gốc tiếp nhận; lưu hồ sơ phân tích để giữ kết quả. `releaseReady=false`; nghiệm thu đầy đủ, IME/máy đích/hiệu năng/DeveloperID/notary/cài sạch vẫn mở. Định dạng project/case giữ nguyên.
 
 Open-image analysis uses the active tab, including committed edits. Ordinary documents can use OCR, annotations, before/after review, calibrated measurement and reviewed sharing exports immediately. Save the derived canvas analysis as a case to retain its results; editable documents stay intact. Received-original cases retain their existing intake/audit semantics. Native tool cursors follow tools, handles, Option and Space. This development build is not a signed/notarized public installer.
 
@@ -140,7 +140,7 @@ Open-image analysis uses the active tab, including committed edits. Ordinary doc
 - Cài đặt bốn nhóm Chung/Workspace/Canvas/Cọ mặc định; tùy chọn có lưu, reset từng nhóm, cuộn và resize. Nền/ô trong suốt cập nhật trực tiếp; cọ mặc định áp cho tài liệu mở mới.
 - Bốn nút Chỉnh sửa/Nguồn/Phân tích/Đầu ra luôn thấy trong bảng phải. Công cụ điều tra dùng canvas/workspace chung; không có menu/form điều tra riêng.
 
-[Hướng dẫn Cài đặt](HUONG_DAN_CAI_DAT.md), [quy trình điều tra](HUONG_DAN_DIEU_TRA.md), [bằng chứng](bao-cao/WORKSPACE_UI_2026-10-03.md). Bản phát triển ad-hoc; `releaseReady=false`, chưa phải installer notarized. Schema project/case giữ nguyên4/2.
+[Hướng dẫn Cài đặt](HUONG_DAN_CAI_DAT.md), quy trình điều tra, [bằng chứng](bao-cao/WORKSPACE_UI_2026-10-03.md). Bản phát triển ad-hoc; `releaseReady=false`, chưa phải installer notarized. Schema project/case giữ nguyên4/2.
 
 # PhotoAxis1.0.0(6) — Paint1 và xem trực tiếp
 
@@ -148,11 +148,11 @@ Open-image analysis uses the active tab, including committed edits. Ordinary doc
 - Clone Stamp S: Option-click hoặc click→Option-Return lấy composite cố định; aligned/unaligned, nguồn sRGB/SHA256 nhúng trong schema4.
 - Scan không cần nút Preview; Crop/Perspective tự hiện inset; Image Size/Canvas Size tự preview khi nhập/đổi neo. Apply chốt Undo; Cancel giữ original.
 - Save/Open/Export/recovery và case audit tiếp nhận paint; derived case giữ mẫu chưa Save, không ghi đè intake.
-- Development build local, chưa stable public/DeveloperID/notary; không pressure/tablet/eraser/healing/texture/mask. [Hướng dẫn](HUONG_DAN_BRUSH_CLONE.md), [phạm vi](DAC_TA_PAINT.md).
+- Development build local, chưa stable public/DeveloperID/notary; không pressure/tablet/eraser/healing/texture/mask. [Hướng dẫn](HUONG_DAN_BRUSH_CLONE.md), phạm vi.
 
 # PhotoAxis 1.0.0 (5) — workspace tích hợp, bản phát triển
 
-Đã hợp nhất chức năng điều tra vào workspace chỉnh sửa: Nguồn/Phân tích/Đầu ra trong bảng bên phải, mở hồ sơ qua Tệp → Mở, ảnh thành tab và danh mục đồng bộ hồ sơ. Bỏ menu và cửa sổ Điều tra riêng; tham số inline, chọn ROI/điểm trực tiếp trên canvas, đối chiếu/OCR review trong cùng cửa sổ. Draft đổi tab/model hủy an toàn; bảo vệ tab orphan chưa lưu. Full168ca164PASS/1knownTelexFAIL/3benchmarkSKIP,9ca mớiPASS; Release/native VI/EN scoped và16policyPASS. [Hướng dẫn](HUONG_DAN_DIEU_TRA.md), [báo cáo/bằng chứng](bao-cao/HOP_NHAT_WORKSPACE_2026-10-03.md).
+Đã hợp nhất chức năng điều tra vào workspace chỉnh sửa: Nguồn/Phân tích/Đầu ra trong bảng bên phải, mở hồ sơ qua Tệp → Mở, ảnh thành tab và danh mục đồng bộ hồ sơ. Bỏ menu và cửa sổ Điều tra riêng; tham số inline, chọn ROI/điểm trực tiếp trên canvas, đối chiếu/OCR review trong cùng cửa sổ. Draft đổi tab/model hủy an toàn; bảo vệ tab orphan chưa lưu. Full168ca164PASS/1knownTelexFAIL/3benchmarkSKIP,9ca mớiPASS; Release/native VI/EN scoped và16policyPASS. Hướng dẫn, [báo cáo/bằng chứng](bao-cao/HOP_NHAT_WORKSPACE_2026-10-03.md).
 
 Investigation tools now share the native editing workspace. Sources, Analysis and Output live in the sidebar; cases open through File → Open and working images use document tabs. Separate Investigation menus, windows and modal parameter forms are removed. Pick image regions and points on the canvas; compare and review OCR in the same window. Draft cancellation protects changed contexts and unsaved orphan tabs. Local168tests:164PASS/1knownTelexFAIL/3benchmarkSKIP, including9newpassingtests. Native cold OCR and supported-target/full acceptance remain unqualified; no signed/notarized stable installer yet.
 
@@ -180,7 +180,7 @@ Gói phục vụ điều tra đã có hồ sơ `.paxcase`, file tiếp nhận đ
 
 Build3 thêm OCR tiếng Việt native Vision trên ROI nguồn tiếp nhận; giữ bản máy read-only và các xác nhận người dùng riêng, engine/OS/hash/log. Giữ videoMOV/MP4/M4V nguyên byte và trích frame từ sample hình thực với ordinal/PTS hữu tỷ/track/transform/hash; offset thời gian tương đối cần căn cứ và không thayPTSgốc. Đo đoạn/diện tích cần thước chuẩn/đơn vị/căn cứ hình học, lưu điểm/modelhash và từ chối calibration cũ khi model đổi. JSON phân tích snapshot riêng có receipt/hash chứa dữ liệu chưa che. Case1 đọc tương thích, thêm analysis chuyển case2; `.paxis` thường1/working2 giữ nguyên.
 
-144PASS/0FAIL/4SKIP, Release/ad-hoc/localDMG3PASS; native VI/EN có phạm vi ghi rõ. OCR theo khả dụng `vi-*` runtime; không fallback tiếng Anh hoặc dựng chữ. Video một track/512MiB/120sdecode, PNG SDR8bit dẫn xuất, chưa timeline/player. Đo một tỷ lệ đồng nhất, không tự kiểm camera/mặt phẳng/lens/depth/độ không đảm bảo. Chưa batchOCR/search/clickpoints/PDFautoOCR–measuretable, chữ ký số/timestamp độc lập/mã hóa/kho tập trung. SHA-256 không xác thực nguồn gốc/thời gian hoặc thay hồ sơ bảo quản. [Hướng dẫn](HUONG_DAN_DIEU_TRA.md), [bằng chứng/giới hạn](bao-cao/MO_RONG_DIEU_TRA.md), [public](bao-cao/TONG_TIEN_DO_VA_PUBLIC_2026-10-02.md).
+144PASS/0FAIL/4SKIP, Release/ad-hoc/localDMG3PASS; native VI/EN có phạm vi ghi rõ. OCR theo khả dụng `vi-*` runtime; không fallback tiếng Anh hoặc dựng chữ. Video một track/512MiB/120sdecode, PNG SDR8bit dẫn xuất, chưa timeline/player. Đo một tỷ lệ đồng nhất, không tự kiểm camera/mặt phẳng/lens/depth/độ không đảm bảo. Chưa batchOCR/search/clickpoints/PDFautoOCR–measuretable, chữ ký số/timestamp độc lập/mã hóa/kho tập trung. SHA-256 không xác thực nguồn gốc/thời gian hoặc thay hồ sơ bảo quản. Hướng dẫn, bằng chứng/giới hạn, [public](bao-cao/TONG_TIEN_DO_VA_PUBLIC_2026-10-02.md).
 
 Investigation1 provides exact original bytes, intake/raw metadata, durable audit history, case catalogs, typed annotations/magnifiers, synchronized comparison and reviewed flattened PNG/A4 PDF sharing. Investigation2 adds runtime-available native Vietnamese OCR with separate raw text and explicit human confirmations, preserved original video and decoded frame ordinal/exact rational PTS with justified relative offsets, and calibrated distance/area tied to source/model hashes. Analysis JSON is an unredacted snapshot with audit/output receipts. Case1 remains readable; adding analysis upgrades to case2. Ordinary project1/bound working project2 remain unchanged.
 

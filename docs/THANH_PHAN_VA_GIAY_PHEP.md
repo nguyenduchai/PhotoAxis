@@ -18,7 +18,7 @@ Mọi dependency/tài nguyên bổ sung cần ghi mục đích, phiên bản/com
 ## Tài nguyên giao diện P01
 
 - Icon công cụ: vector NSBezierPath tự vẽ trong ToolKind; controls phụ dùng SF Symbols qua NSImage API của macOS, không sao chép font/tập ảnh hệ thống.
-- [Bộ tham chiếu nội bộ](tham-chieu/P01/README.md) chứa ảnh workspace từ trang Adobe và mockup PhotoAxis tự tạo trước đó; nguồn/hash được cố định. Ảnh Adobe chỉ là tài liệu đối chiếu có ghi nguồn, không phải tài nguyên sản phẩm hoặc ảnh được cấp phép phân phối lại. Không được đưa vào app/DMG/trang tải. Kiểm tra resource membership P01 xác nhận app chỉ có tài nguyên localization và executable/framework cần thiết.
+- Bộ tham chiếu nội bộ chứa ảnh workspace từ trang Adobe và mockup PhotoAxis tự tạo trước đó; nguồn/hash được cố định. Ảnh Adobe chỉ là tài liệu đối chiếu có ghi nguồn, không phải tài nguyên sản phẩm hoặc ảnh được cấp phép phân phối lại. Không được đưa vào app/DMG/trang tải. Kiểm tra resource membership P01 xác nhận app chỉ có tài nguyên localization và executable/framework cần thiết.
 - Nhận diện P01 là tên PhotoAxis dạng chữ; chưa có icon phát hành. Hoàn thiện icon/giấy phép hồ sơ public ở P13/P14.
 
 ## Chữ và hình P06

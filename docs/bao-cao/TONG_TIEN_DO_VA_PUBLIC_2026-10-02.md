@@ -24,7 +24,7 @@
 | P15 public/postcheck | BLOCKED_EXTERNAL | Preflight/anonymous HTTPS-hash/signature tooling/runbook | R01–R12, repo/target/quyền/CI, ký đủ gate, tải thật/đối chiếu/rollback |
 | P16 bảo trì | KHI CẦN | Runbook và khuôn chặng | Chưa public nên chưa có vận hành bản public; không chặn1.0 |
 
-[Tiến độ](../TIEN_DO_TRIEN_KHAI.md) giữ liên kết báo cáo/bằng chứng từng chặng. Số test ở báo cáo P00–P15 là kết quả của mốc đó; lượt hồi quy mới nhất144PASS không đổi provenance ảnh native cũ.
+Tiến độ giữ liên kết báo cáo/bằng chứng từng chặng. Số test ở báo cáo P00–P15 là kết quả của mốc đó; lượt hồi quy mới nhất144PASS không đổi provenance ảnh native cũ.
 
 ## Hai gói phục vụ điều tra
 
@@ -38,7 +38,7 @@
 | I13 đo | Calibration thước/đơn vị/căn cứ/modelhash, distance/area/stale guard/overlay | Hình học/thước độc lập/độ không đảm bảo và quy trình dùng ảnh thực; không tự nhận biết camera/lens/depth |
 | I14 phân tích | Typed schema2/digest/atomic, JSON snapshot/ledger/outputhash | Rà dữ liệu riêng tư trong JSON; chưa auto chèn OCR/đo vào PDF/batchOCR/search |
 
-**I01–I14 DONE local theo phạm vi đã ghi**, không chuyển thành chứng nhận forensic hoặc acceptance đầy đủ cho public. [Investigation1 lịch sử](GOI_DIEU_TRA.md), [Investigation2 hiện hành](MO_RONG_DIEU_TRA.md), [hướng dẫn](../HUONG_DAN_DIEU_TRA.md).
+**I01–I14 DONE local theo phạm vi đã ghi**, không chuyển thành chứng nhận forensic hoặc acceptance đầy đủ cho public. Investigation1 lịch sử, Investigation2 hiện hành, hướng dẫn.
 
 ## Kiểm tra hiện hành và provenance
 
@@ -48,11 +48,11 @@
 - Website12trang kiểm link/anchor/metadata/alt/provenance/no trackersPASS; preview có downloaddisabled/noindex. Guide/privacy/release notes nội dung gói mới đã cập nhật; gallery D54/build1 vẫn lịch sử, chưa phải gallery bản public cuối.
 - macOS27.0.1/M1Pro32GiB/Retina2×/Xcode27.0; targetarm64/minOS14. Release UUID`4EFA7887-E96F-3149-B6F5-68BE3475F219`, source fingerprint`317d062da381ee744dc7b680a3b5dd40d23525e9536da30c9cb63c67fa0e9d02`. Sau build chỉ tài liệu/bằng chứng đổi; không nhận code/docs commit là cùng một commit.
 
-[Build manifest](bang-chung/INVESTIGATION2/build-manifest.json), [native inspection](bang-chung/INVESTIGATION2/native-analysis-inspection.json), [DMG manifest](bang-chung/INVESTIGATION2/distribution-manifest.json), [kiểm tra tổng hợp](bang-chung/INVESTIGATION2/overall-public-checks.json).
+Build manifest, native inspection, DMG manifest, kiểm tra tổng hợp.
 
 ## Những mục chưa hoàn thiện để public
 
-Ma trận A01–A43 hiện có **16PASS và27chưa đóng**.16PASS: A14/A16/A17/A18/A19/A20/A21/A23/A25/A27/A28/A29/A30/A31/A32/A43 theo phạm vi bằng chứng từng mốc; không coi tất cả là full native build3.27ca còn lại không đồng nghĩa27chức năng chưa xây: đa số implementation/test đã có, thiếu một phần nghiệm thu tổng hợp hoặc máy đích. [Ma trận](../MA_TRAN_NGHIEM_THU.md).
+Ma trận A01–A43 hiện có **16PASS và27chưa đóng**.16PASS: A14/A16/A17/A18/A19/A20/A21/A23/A25/A27/A28/A29/A30/A31/A32/A43 theo phạm vi bằng chứng từng mốc; không coi tất cả là full native build3.27ca còn lại không đồng nghĩa27chức năng chưa xây: đa số implementation/test đã có, thiếu một phần nghiệm thu tổng hợp hoặc máy đích. Ma trận.
 
 | Ưu tiên | Phần còn thiếu | Điều kiện/đầu ra cần có |
 | --- | --- | --- |

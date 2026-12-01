@@ -40,7 +40,7 @@ Người dùng duyệt mockup "rộng rãi, cân đối" ([canvas mockup](https:
   - Mép trên và mép dưới chung đúng như thiết kế; tùy chọn và thanh trạng thái căn giữa vùng trống.
   - Ảnh vừa trong vùng an toàn; thu gọn bảng phải thì vùng ảnh rộng ra.
 - Các test cũ đo bố cục cố định (thanh 36 pt, panel bằng frame sidebar, mặc định 300) đã cập nhật theo số đo mới. Riêng `testNativeLayoutsAndSnapshotsInBothLanguages` bị **bỏ qua** trên máy này vì màn hình đang ở chế độ thu phóng 1488 × 837 nên cửa sổ 900 pt bị co lại. Đã thử có và không có toolbar, kết quả như nhau, nên đây không phải lỗi của đợt này.
-- Kiểm trên app thật (bản Debug, chụp nền), ảnh trong [bằng chứng](bang-chung/LIQUID-GLASS-20261119/):
+- Kiểm trên app thật (bản Debug, chụp nền), ảnh trong bằng chứng:
   - **Ảnh 01:** chỉnh sửa, giao diện sáng.
   - **Ảnh 02:** chỉnh sửa, giao diện tối.
   - **Ảnh 03:** Làm mờ/che, giao diện tối.
@@ -58,7 +58,7 @@ Người dùng duyệt mockup "rộng rãi, cân đối" ([canvas mockup](https:
 - Sau khi cài: version 1.0.0 (26), strict signature PASS, cây file `5f1d5eef…` khớp bản Release, UUID `1515403A-CFB9-3553-9143-EEB57FE30B0F`.
 - Mở app: Giới thiệu hiện "1.0.0 (26)" (ảnh 04); thoát bình thường.
 - Sau khi xác minh: xóa backup 25, hai bản trùng Debug/Release và ảnh mẫu tạm. Quét cuối chỉ còn `/Applications/PhotoAxis.app`, trên đĩa và trong LaunchServices.
-- [Receipt cài build 26](bang-chung/LIQUID-GLASS-20261119/local-install-receipt-build26.json).
+- Receipt cài build 26.
 - Mã nguồn **chưa commit**; `releaseReady=false`.
 
 ## Giới hạn
