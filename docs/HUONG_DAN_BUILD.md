@@ -6,7 +6,7 @@ Theo yêu cầu người dùng, sau khi build/kiểm thử và cài an toàn, ch
 
 ## Yêu cầu
 
-- Mac Apple Silicon; deployment target macOS 14.0, Swift 6; Xcode 16.4 trở lên với macOS SDK và thiết lập ban đầu hoàn tất. Máy P00–P02 dùng Xcode 27.0, xem báo cáo để biết cấu hình đã kiểm chứng; khả năng chạy trên macOS 14 phải thử riêng ở P12.
+- Mac Apple Silicon; deployment target macOS 14.0, Swift 6. Cần **Xcode 26 trở lên** (macOS 26 SDK); bản phát hành được build và kiểm tra bằng Xcode 27. Xcode 16.4 không còn được hỗ trợ.
 - Python 3 để kiểm tra/tái tạo project và bản dịch. Không cần Homebrew package, dependency ứng dụng, Apple Developer Team hoặc chứng thư phát hành.
 - Chủ máy đọc/chấp nhận license Xcode khi Xcode yêu cầu. Script không tự chấp nhận license, cài component hệ thống hoặc đổi xcode-select toàn máy.
 
@@ -23,7 +23,7 @@ Theo yêu cầu người dùng, sau khi build/kiểm thử và cài an toàn, ch
 Script giữ DEVELOPER_DIR nếu đã đặt. Nếu xcode-select chỉ CLT và `/Applications/Xcode.app` tồn tại, script chọn Xcode này riêng cho tiến trình. Có thể chỉ định Xcode khác:
 
 ```sh
-DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer ./scripts/check.sh
+DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer ./scripts/check.sh
 ```
 
 Output mặc định: `~/Library/Developer/ViePhotoBuilds/<hash-path-repo>/DerivedData/Build/Products/{Debug,Release}/ViePhoto.app`. Hash tách build của các checkout; đường dẫn thật được script in ra. Để lấy đường dẫn và mở app:
@@ -78,11 +78,16 @@ bash -c 'source scripts/environment.sh; open -n "$VIEPHOTO_BUILD_ROOT/DerivedDat
 
 Không mở nhiều instance có tài liệu thật bằng cách này ở các chặng sau. Kiểm tra cửa sổ, text, nút disabled, Cmd+W và mở lại qua Dock; chụp chỉ cửa sổ app, lưu bằng chứng cùng phiên bản/máy. Ứng dụng có override ngôn ngữ lưu riêng, nên `-AppleLanguages` không thay thế lựa chọn Tiếng Việt/English đã lưu trong Cài đặt. P02 đã bật New/Open/Place và điều hướng canvas. Save/Save As/Export chưa triển khai vẫn disabled; P03 bật Move/Transform/Layers, P04 bật Crop thường và menu Image Size/Canvas Size/rotate/flip; P05 bật Perspective Crop ảnh đơn; P06 bật Type/Shape/Color/Eyedropper. Đóng tài liệu chưa lưu mặc định Cancel; chỉ Không lưu mới bỏ dữ liệu.
 
-## CI và release
+## Kiểm tra và phát hành
 
-`.github/workflows/ci.yml` khai báo macos-15 arm64/Xcode 16.4, Debug/test và Release local; checkout ghim SHA. CI chạy khi PR/push nhánh main hoặc codex/** hoặc gọi thủ công. Không có secret ký, thao tác publish, tạo tag hay tải binary công khai. Repo public và CI đã hoạt động tại https://github.com/nguyenduchai/PhotoAxis/actions . CI Xcode16.4 được kiểm thực; xem báo cáo Pages03/10 về các lỗi và bản sửa. Local macOS27 fullsuite gần nhất144PASS/1FAIL Telex/3SKIP, không thay nghiệm thu IME/thiết bị.
+Repo không dùng GitHub Actions; quyết định ngày 02/12/2026, giống dự án VieZip. Mọi bước kiểm tra chạy trên máy phát triển trước mỗi lần phát hành:
 
-P13/P15 mới bổ sung danh tính, Developer ID/notarization và phát hành có kiểm soát; không dùng app ad-hoc phát triển để public.
+1. `./scripts/check.sh`
+2. `./scripts/benchmark.sh`
+3. `./scripts/build.sh Release`
+4. `./scripts/make-dmg.sh`
+
+Bản phát hành đăng lên GitHub Releases; chi tiết ở [Phát hành](HUONG_DAN_PHAT_HANH.md).
 
 ## Kiểm tra bố cục P01
 

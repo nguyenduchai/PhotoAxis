@@ -2,7 +2,7 @@
 
 - **Ký số:** bản trên GitHub Releases chỉ ký ad-hoc, chưa notarize, vì máy phát triển chỉ có chứng thư "Apple Development". macOS chặn lần mở đầu cho tới khi người dùng chọn Vẫn mở. Cần chứng thư Developer ID Application và hồ sơ notarize để phát hành bản mở được ngay.
 - **Kiến trúc:** chỉ build arm64; chưa có bản cho Mac Intel.
-- **Website:** đã gỡ GitHub Pages; README là trang giới thiệu.
+- **Repo:** đổi tên thành `nguyenduchai/ViePhoto` (GitHub chuyển hướng địa chỉ cũ). Không còn GitHub Pages và GitHub Actions; kiểm tra bằng `scripts/check.sh` trên máy. Build cần Xcode 26 trở lên.
 - Các mục của build 31 bên dưới vẫn còn hiệu lực.
 
 ---

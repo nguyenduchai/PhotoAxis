@@ -1,6 +1,6 @@
 # Phát hành ViePhoto
 
-Bản phát hành là một tệp DMG gắn vào **GitHub Releases** của kho `nguyenduchai/PhotoAxis`, kèm tệp checksum `.sha256`. Từ 02/12/2026 không còn GitHub Pages; README là trang giới thiệu.
+Bản phát hành là một tệp DMG gắn vào **GitHub Releases** của kho `nguyenduchai/ViePhoto`, kèm tệp checksum `.sha256`. Từ 02/12/2026 không còn GitHub Pages và GitHub Actions; README là trang giới thiệu, mọi kiểm tra chạy trên máy phát triển. Repo đổi tên từ `PhotoAxis` thành `ViePhoto` cùng ngày; GitHub tự chuyển hướng địa chỉ cũ.
 
 ## 1. Chuẩn bị
 
@@ -60,11 +60,10 @@ Bản phát hành là một tệp DMG gắn vào **GitHub Releases** của kho `
 gh release create v1.0.0-build.32 \
   ~/Library/Developer/ViePhotoBuilds/<mã>/dist/ViePhoto-1.0.0-32.dmg \
   ~/Library/Developer/ViePhotoBuilds/<mã>/dist/ViePhoto-1.0.0-32.dmg.sha256 \
-  --repo nguyenduchai/PhotoAxis --title "ViePhoto 1.0.0 (build 32)" --notes-file <ghi-chú>.md --prerelease
+  --repo nguyenduchai/ViePhoto --title "ViePhoto 1.0.0 (build 32)" --notes-file <ghi-chú>.md --latest
 ```
 
-- Bản ad-hoc đánh dấu `--prerelease`.
-- Bản đã notarize có thể bỏ `--prerelease`.
+- Bản ad-hoc vẫn phát hành là bản chính thức (Latest), giống VieZip. Ghi chú phát hành luôn kèm hướng dẫn mở lần đầu bằng tiếng Việt và tiếng Anh.
 - Tag dạng `v<phiên bản>-build.<build>`.
 
 ## 5. Sau khi phát hành
