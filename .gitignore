@@ -20,9 +20,9 @@ Fixtures/Generated/
 
 __pycache__/
 *.pyc
-Config/Distribution.local.json
 *.xcarchive/
 .release-artifacts/
 
 # Licensed internal reference; never publish its bytes.
 docs/tham-chieu/P01/adobe-workspace-reference.jpg
+dist/

@@ -118,4 +118,4 @@ Gói phục vụ điều tra đã được người dùng đồng ý **ghi nhớ
 
 ## Đầu ra đánh giá
 
-Tiến độ được cập nhật để dẫn báo cáo này và tình trạng rerun môi trường. Ma trận, [READINESS_PUBLIC.json](../READINESS_PUBLIC.json), [RELEASE_CANDIDATE.json](../RELEASE_CANDIDATE.json) giữ nguyên16/27 và `false`. Không push/tag/publish/deploy; không tạo signed artifact mới hoặc gán các ảnh/native lịch sử cho lượt đánh giá này.
+Tiến độ được cập nhật để dẫn báo cáo này và tình trạng rerun môi trường. Ma trận, READINESS_PUBLIC.json, RELEASE_CANDIDATE.json giữ nguyên16/27 và `false`. Không push/tag/publish/deploy; không tạo signed artifact mới hoặc gán các ảnh/native lịch sử cho lượt đánh giá này.

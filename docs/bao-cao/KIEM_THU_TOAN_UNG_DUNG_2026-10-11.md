@@ -144,7 +144,7 @@ Manifest, receipt, Settings native. Handover kiểm hash JSON/log/link/checksum/
 4. **Hiệu năng — PARTIAL:** worker goals/stress ngắn PASS; hosted chưa60FPS, physical-input/longrun/RAMmáy16GB và Metal/QoS còn mở.
 5. **Đóng gói public — BLOCKED_EXTERNAL/CHƯA KIỂM CHỨNG:** publisher/Team/Developer ID, Hardened Runtime, notarizationAccepted/staple, Gatekeeper download và cài sạch/upgrade trên OS đích, CI remote/binary/sourceGPL/DMG21/website đúng phiên bản hiện hành chưa thực hiện trong chặng này.
 
-Gói thiết yếu đã triển khai; bước tiếp theo là qualification các điều kiện còn mở và xử lý lỗi có bằng chứng, không tự tăng phạm vi tính năng. Không cần người dùng duyệt lại hai sửa lỗi/release local đã giao. Tiến độ, [KNOWN_ISSUES](../KNOWN_ISSUES.md), [Readiness](../READINESS_PUBLIC.json), ma trận.
+Gói thiết yếu đã triển khai; bước tiếp theo là qualification các điều kiện còn mở và xử lý lỗi có bằng chứng, không tự tăng phạm vi tính năng. Không cần người dùng duyệt lại hai sửa lỗi/release local đã giao. Tiến độ, [KNOWN_ISSUES](../KNOWN_ISSUES.md), Readiness, ma trận.
 
 ## 9. Tất cả nhóm ca tự động
 

@@ -47,7 +47,7 @@ Script inspect ban đầu nhầm enum alpha của CGImage decode với bitmap pr
 
 Lần copy QA D54 đầu tiên bằng Python đã dereference framework symlink khiến verify deep-strict báo ambiguous bundle format. **Release product luôn có cấu trúc hợp lệ**. Đã dừng đúng app QA synthetic, dựng lại hai QA bundle bằng `ditto`, đổi ID và ký ad-hoc; symlink giữ đúng, verify deep-strict PASS. Capture trước sửa fixture vẫn chạy cùng UUID/đoạn code/Core, nhưng không được tuyên bố chữ ký fixture đã verify ở thời điểm capture. Final binary ledger ghi rõ việc này.
 
-Website hiện dùng cả Perspective và startup Recovery VI/EN trên native D54; ảnh UUID667 giữ làm bằng chứng lịch sử riêng. Không còn dùng hosted Recovery làm ảnh startup. [Provenance website](../../website/asset-provenance.json). Kiểm lại 12 trang static, VI/EN tại CSS 1280/390 px: không tràn ngang, tất cả ảnh nạp, nút tải disabled; số đo và ảnh gallery. Đây là preview local, chưa HTTPS/deploy/download public. Manifest site hiện hành và ZIP/checksum ghi 25 file, CRC PASS và byte từng file khớp website; artifact nằm ngoài Git. Manifest/ZIP P14 giữ nguyên làm lịch sử.
+Website hiện dùng cả Perspective và startup Recovery VI/EN trên native D54; ảnh UUID667 giữ làm bằng chứng lịch sử riêng. Không còn dùng hosted Recovery làm ảnh startup. Provenance website. Kiểm lại 12 trang static, VI/EN tại CSS 1280/390 px: không tràn ngang, tất cả ảnh nạp, nút tải disabled; số đo và ảnh gallery. Đây là preview local, chưa HTTPS/deploy/download public. Manifest site hiện hành và ZIP/checksum ghi 25 file, CRC PASS và byte từng file khớp website; artifact nằm ngoài Git. Manifest/ZIP P14 giữ nguyên làm lịch sử.
 
 ## Điều kiện chưa hoàn tất
 

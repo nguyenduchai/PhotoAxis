@@ -1,3 +1,18 @@
+# ViePhoto 1.0.0 (32): bản phát hành đầu tiên trên GitHub Releases — 02/12/2026
+
+- **Tải về:** `ViePhoto-1.0.0-32.dmg` trên [GitHub Releases](https://github.com/nguyenduchai/PhotoAxis/releases), kèm tệp `.sha256`.
+  - Bản ký ad-hoc, chưa notarize: lần đầu mở cần chọn **Vẫn mở** trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật.
+  - Yêu cầu Mac Apple Silicon, macOS 14 trở lên.
+- **Thay đổi so với build 31:**
+  - Build được với Xcode 16.4 (CI): hàm khởi tạo rõ ràng cho cache ảnh; API Liquid Glass chỉ biên dịch với SDK macOS 26; viết lại phép tính histogram. Không đổi hành vi trên macOS 26.
+- **Dọn repo:**
+  - Gỡ GitHub Pages và website.
+  - Gỡ công cụ cổng phát hành cũ, thay bằng `scripts/make-dmg.sh` (đóng gói DMG có kiểm tra; ký Developer ID và notarize khi có chứng thư).
+  - Gỡ thư mục bằng chứng 141 MB và các tài liệu hết hiệu lực.
+  - README viết lại.
+
+---
+
 # ViePhoto 1.0.0 (31): gỡ tính năng ít dùng — 30/11/2026
 
 Theo danh sách người dùng đã duyệt, đã gỡ hoàn toàn:

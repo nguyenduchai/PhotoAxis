@@ -63,7 +63,7 @@ Ma trận A01–A43 hiện có **16PASS và27chưa đóng**.16PASS: A14/A16/A17/
 |5 | Hồ sơ public/đích/quyền | Publisher/support/điều kiện phân phối/license/giá, owner/repo/source visibility/quyềnrelease/domainhost. Repo hiện không remote; không tự suy danh tính từ Gitauthor |
 |6 | Website/phát hành/vận hành | Gallery đúng artifact đã nghiệm thu, URLversioned/checksum/releasenotes; draft/tag/manifest/site cùng build/commit; tải ẩn danhHTTPS và so hash/ký/staple/cài lại; quyềnrollback/maintenance và thử quy trình |
 
-R01–R12 **chưa gate nào PASS đầy đủ**; R03/R06 có bằng chứng artifact local nhưng thiếu public signed artifact. Preflight read-only giữ BLOCKED_EXTERNAL/`publicReady=false`. [Readiness](../READINESS_PUBLIC.json), [candidate](../RELEASE_CANDIDATE.json), [known issues](../KNOWN_ISSUES.md), [release manifest](../RELEASE_MANIFEST.md), [runbook](../RUNBOOK_PHAT_HANH.md).
+R01–R12 **chưa gate nào PASS đầy đủ**; R03/R06 có bằng chứng artifact local nhưng thiếu public signed artifact. Preflight read-only giữ BLOCKED_EXTERNAL/`publicReady=false`. Readiness, candidate, [known issues](../KNOWN_ISSUES.md), release manifest, runbook.
 
 Chữ ký số hồ sơ/timestamp bên ngoài/mã hóa/kho tập trung vẫn là phạm vi sau; không tự biến thành điều kiện mới của baseline1.0. Nếu dự án cần chúng cho quy trình điều tra tổ chức, phải có phạm vi/acceptance riêng. Các tính năng batchOCR/timeline/clickpoints/PDFbảngOCR cũng chưa có và không được quảng bá như đã triển khai.
 

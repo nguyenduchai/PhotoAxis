@@ -1,29 +1,73 @@
-# Công cụ P13 — ký và đóng gói
+# Phát hành ViePhoto
 
-Chạy từ repository; artifacts ngoài Git trong build root của `scripts/environment.sh`. Dùng Python standard library và công cụ Xcode/macOS. Không cần dependency ngoài.
+Bản phát hành là một tệp DMG gắn vào **GitHub Releases** của kho `nguyenduchai/PhotoAxis`, kèm tệp checksum `.sha256`. Từ 02/12/2026 không còn GitHub Pages; README là trang giới thiệu.
 
-```sh
-scripts/check.sh
-scripts/build.sh Release
-python3 -m unittest discover -s Tests/ReleaseTooling -v
-python3 scripts/distribution.py local
+## 1. Chuẩn bị
+
+1. Tăng `CURRENT_PROJECT_VERSION` trong `Config/Base.xcconfig` khi nội dung app thay đổi (và `MARKETING_VERSION` khi đổi phiên bản).
+2. Cập nhật `docs/RELEASE_NOTES.md`, `docs/KNOWN_ISSUES.md` và số build trong README.
+3. Kiểm tra:
+
+   ```bash
+   ./scripts/check.sh
+   ./scripts/benchmark.sh
+   ```
+
+## 2. Build và đóng gói
+
+```bash
+./scripts/build.sh Release
+./scripts/make-dmg.sh
 ```
 
-Local chỉ tạo DMG `LOCAL-UNSIGNED`, kiểm payload/chữ ký ad-hoc và checksum; không notarize hoặc publish. Không đưa file đó lên nút tải public. Script không ghi đè artifact đã tồn tại và cleanup mount trong finally. macOS27 phát cảnh báo hdiutil deprecated; vẫn dùng giao diện có trên macOS14, warning lưu trong log. Đã sửa parser khi stderr warning làm hỏng plist và kiểm hồi quy bằng stdout XML/stderr riêng.
+`make-dmg.sh` thực hiện các bước sau:
 
-Để chuẩn bị ký, sao chép `Config/Distribution.example.json` thành `Config/Distribution.local.json` (gitignored). Chỉ điền thông tin chủ dự án đã chốt. Không thêm password/token/API private key; script chỉ nhận tên Keychain profile. Chủ máy cấu hình Developer ID Application và credentials notary trong Keychain bằng công cụ Apple. Git author không là publisher.
+- Chép app vào một thư mục tạm, kèm lối tắt **Applications** để người dùng kéo thả.
+- Tạo `ViePhoto-<phiên bản>-<build>.dmg` (UDZO, HFS+) trong `~/Library/Developer/ViePhotoBuilds/<mã>/dist/`. Không ghi đè DMG đã có.
+- Kiểm `hdiutil verify`, mount chỉ đọc, kiểm chữ ký strict của app bên trong, số build và lối tắt Applications.
+- Ghi `ViePhoto-<…>.dmg.sha256`.
 
-```sh
-python3 scripts/distribution.py preflight
-python3 scripts/distribution.py signed
+## 3. Ký số
+
+**Hiện tại (ad-hoc):** app chỉ có chữ ký ad-hoc từ `build.sh`. Người tải về phải xác nhận một lần khi mở lần đầu: Cài đặt hệ thống › Quyền riêng tư & Bảo mật › **Vẫn mở**, hoặc `xattr -dr com.apple.quarantine /Applications/ViePhoto.app`. README và ghi chú release phải ghi rõ điều này.
+
+**Khi có chứng thư Developer ID** (cần tham gia Apple Developer Program; chỉ Account Holder tạo được chứng thư "Developer ID Application"):
+
+1. Tạo chứng thư trong Xcode › Settings › Accounts › Manage Certificates. Kiểm tra bằng:
+
+   ```bash
+   security find-identity -v -p codesigning
+   ```
+
+   Chứng thư "Apple Development" **không** dùng được để phát hành.
+2. Lưu hồ sơ notarize một lần. Người chủ tài khoản tự nhập Apple ID và mật khẩu ứng dụng:
+
+   ```bash
+   xcrun notarytool store-credentials viephoto
+   ```
+
+3. Đóng gói có ký và notarize:
+
+   ```bash
+   DEVELOPER_ID="Developer ID Application: Tên (TEAMID)" NOTARY_PROFILE=viephoto ./scripts/make-dmg.sh
+   ```
+
+   Script ký framework rồi đến app (hardened runtime, timestamp), ký DMG, gửi notarize và chờ kết quả, staple, rồi kiểm bằng `spctl`.
+
+## 4. Đăng lên GitHub Releases
+
+```bash
+gh release create v1.0.0-build.32 \
+  ~/Library/Developer/ViePhotoBuilds/<mã>/dist/ViePhoto-1.0.0-32.dmg \
+  ~/Library/Developer/ViePhotoBuilds/<mã>/dist/ViePhoto-1.0.0-32.dmg.sha256 \
+  --repo nguyenduchai/PhotoAxis --title "ViePhoto 1.0.0 (build 32)" --notes-file <ghi-chú>.md --prerelease
 ```
 
-Preflight cần R02 releaseReady, checkout sạch và nguồn/config không khác candidate đã kiểm; identity Developer ID Application khớp Team, notary Keychain profile hoạt động. `signed` tạo Release archive không testability, Hardened Runtime, namespaces theo config; ký framework trước app với runtime/timestamp và empty release entitlements. Verify nested ID/UTI/signature/runtime/timestamp/entitlements, notarize ZIPapp chờ Accepted và lấy log; staple/validate app→spctl execute→create/sign/notarize/staple/validate DMG→spctl open/context primary-signature→mount/compare→checksum cuối. Không ký --deep, không altool, không xóa quarantine/tắt Gatekeeper/disable-library-validation/get-task-allow.
+- Bản ad-hoc đánh dấu `--prerelease`.
+- Bản đã notarize có thể bỏ `--prerelease`.
+- Tag dạng `v<phiên bản>-build.<build>`.
 
-Notary log nguyên giữ ngoài Git; trước chia sẻ phải bỏ account/contact/path nếu có. Script không gửi ảnh/dự án cá nhân, chỉ artifact build đã nghiệm thu. Submission thất bại dừng; không đưa Accepted giả hoặc checksum cũ. Không chạy script signed khi config mẫu/RC blocked.
+## 5. Sau khi phát hành
 
-Bundle ID/UTI mới tách Settings/Recovery/cache khỏi development namespace. Không tự chuyển recovery/preference cá nhân; chủ dự án cần migration có chủ đích và kiểm Finder association/save panel/Settings/Recovery trên signed build. `.viephoto` schema/source bytes không đổi khi đổi UI/namespace.
-
-Sau ký: dùng máy/tài khoản sạch macOS14 và OSmới thật, tải qua trình duyệt giữ quarantine, copy Applications/mở Gatekeeper chuẩn, thử offline và source→Perspective→chữ Việt→Save/reopen→PNG/JPEG/Recovery. Bằng chứng phải từ app trong DMG đúng checksum, không lấy local Debug thế. Ghi cleanInstallVerified/offlineWorkflowVerified trong manifest chỉ sau có report/test thực.
-
-Nguồn kiểm ngày02/10/2026: [Apple notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution), [custom workflow](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow), [TN2206 nested signing](https://developer.apple.com/library/archive/technotes/tn2206/). `notarytool submit --help`/`stapler --help` đã đối chiếu trên toolchain27.
+- Tải DMG từ trang Release về máy (để có thuộc tính quarantine như người dùng thật), đối chiếu checksum, cài và mở thử.
+- Trên máy phát triển chỉ giữ một app đã kiểm tại `/Applications/ViePhoto.app` (xem [Hướng dẫn build](HUONG_DAN_BUILD.md)).

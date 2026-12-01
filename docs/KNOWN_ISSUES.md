@@ -1,3 +1,12 @@
+# Tồn đọng hiện tại — build 32, 02/12/2026
+
+- **Ký số:** bản trên GitHub Releases chỉ ký ad-hoc, chưa notarize, vì máy phát triển chỉ có chứng thư "Apple Development". macOS chặn lần mở đầu cho tới khi người dùng chọn Vẫn mở. Cần chứng thư Developer ID Application và hồ sơ notarize để phát hành bản mở được ngay.
+- **Kiến trúc:** chỉ build arm64; chưa có bản cho Mac Intel.
+- **Website:** đã gỡ GitHub Pages; README là trang giới thiệu.
+- Các mục của build 31 bên dưới vẫn còn hiệu lực.
+
+---
+
 # Tồn đọng hiện tại — build 31, 30/11/2026
 
 - **Làm nét:** dự án cũ từng lưu bán kính hoặc ngưỡng làm nét khác mặc định vẫn mở được, nhưng nay làm nét với bán kính 1 px và ngưỡng 0, nên kết quả có thể khác một chút so với lúc lưu.
