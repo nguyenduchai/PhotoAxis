@@ -1,8 +1,8 @@
 # Cập nhật công khai03/10/2026
 
-Chủ dự án xác nhận mã nguồn mở trong cùng repository ứng dụng/website và chọn **GNU GPL phiên bản 3 (GPL-3.0-only)**. LICENSE ở root là toàn văn; thông báo quyền/bảo đảm ở README. Điều này thay thế ghi chú “chưa chọn license/source visibility” ở các mốc lịch sử dưới đây. Framework Apple và zlib theo điều khoản của chủ sở hữu tương ứng; không đưa file font hệ thống vào source/app.
+Chủ dự án xác nhận mã nguồn mở trong repository ứng dụng và chọn **GNU GPL phiên bản 3 (GPL-3.0-only)**. LICENSE ở root là toàn văn; thông báo quyền/bảo đảm ở README. Điều này thay thế ghi chú “chưa chọn license/source visibility” ở các mốc lịch sử dưới đây. Framework Apple và zlib theo điều khoản của chủ sở hữu tương ứng; không đưa file font hệ thống vào source/app.
 
-GitHub Pages actions configure-pages v5, upload-pages-artifact v4, deploy-pages v4 và checkout v6 được ghim SHA trong `.github/workflows/pages.yml`; đây là công cụ CI ngoài app. Ảnh Adobe chỉ tham chiếu bằng URL/hash; bản local và lịch sử Git chứa ảnh không được push vào repo public.
+Từ 02/12/2026 không còn GitHub Pages; CI chỉ dùng `actions/checkout` (ghim SHA) trong `.github/workflows/ci.yml`. Ảnh tham chiếu Adobe chưa bao giờ được đưa vào repository.
 
 # Thành phần và giấy phép — P00–P14
 
@@ -18,7 +18,7 @@ Mọi dependency/tài nguyên bổ sung cần ghi mục đích, phiên bản/com
 ## Tài nguyên giao diện P01
 
 - Icon công cụ: vector NSBezierPath tự vẽ trong ToolKind; controls phụ dùng SF Symbols qua NSImage API của macOS, không sao chép font/tập ảnh hệ thống.
-- Bộ tham chiếu nội bộ chứa ảnh workspace từ trang Adobe và mockup PhotoAxis tự tạo trước đó; nguồn/hash được cố định. Ảnh Adobe chỉ là tài liệu đối chiếu có ghi nguồn, không phải tài nguyên sản phẩm hoặc ảnh được cấp phép phân phối lại. Không được đưa vào app/DMG/trang tải. Kiểm tra resource membership P01 xác nhận app chỉ có tài nguyên localization và executable/framework cần thiết.
+- Bộ tham chiếu nội bộ chứa ảnh workspace từ trang Adobe và mockup PhotoAxis tự tạo trước đó; nguồn/hash được cố định. Ảnh Adobe chỉ là tài liệu đối chiếu có ghi nguồn, không phải tài nguyên sản phẩm hoặc ảnh được cấp phép phân phối lại. Không được đưa vào app/DMG/trang tải. Kiểm tra resource membership P01 xác nhận app chỉ có tài nguyên localization và executable/framework cần thiết. (Thư mục tham chiếu đã gỡ khỏi repository ngày 02/12/2026.)
 - Nhận diện P01 là tên PhotoAxis dạng chữ; chưa có icon phát hành. Hoàn thiện icon/giấy phép hồ sơ public ở P13/P14.
 
 ## Chữ và hình P06

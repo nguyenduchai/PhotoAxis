@@ -139,13 +139,11 @@ Chọn layer ảnh chưa khóa, Properties có Exposure −4…+4 EV và Brightn
 
 QA: neutral/bypass, các cực trị, Saturation −100 ra xám, alpha edge, hai layer đã Perspective; Cancel/Undo/Redo, một gesture nhiều tick và một entry History; kiểm đổi tab không nhận frame cũ. Renderer test viết PNG ở `$VIEPHOTO_BUILD_ROOT/p08-native-tests`, không phải tính năng Export UI. Kết quả và provenance native VI/EN ở [P08](bao-cao/P08.md); Save/reopen A25 thuộc P09.
 
-## Các công cụ local sau P12–P15
+## Các công cụ local
 
-- `scripts/benchmark.sh`: Release opt-in, 3 ca thật/không skip; worker latency và quota, không phải native FPS.
-- `scripts/build.sh Release`: binary local không testability; app/DerivedData/results ngoài repository.
-- `python3 -m unittest discover -s Tests/ReleaseTooling -v`: policy và hậu kiểm synthetic.
-- `python3 scripts/distribution.py local`: DMG LOCAL-UNSIGNED/payload/hash, không public.
-- `python3 scripts/build-website.py` và `python3 scripts/check-website.py`: preview 12 trang Việt/Anh, nút tải disabled. Chạy HTTP server theo website README để xem.
-- `python3 scripts/release-audit.py preflight --config Config/Distribution.example.json`: hiện BLOCKED exit2 do config mẫu/gates. Không sửa readiness để bỏ qua nghiệm thu.
+- `scripts/benchmark.sh`: Release opt-in, các ca thật không bỏ qua; đo worker latency và quota, không phải FPS native.
+- `scripts/build.sh Release`: binary local không bật testability; app, DerivedData và kết quả nằm ngoài repository.
+- `scripts/make-dmg.sh`: đóng gói DMG có kiểm tra và checksum. Ký Developer ID và notarize khi có chứng thư; xem [Phát hành](HUONG_DAN_PHAT_HANH.md).
+- `python3 -m unittest discover -s Tests/ReleaseTooling -v`: test cho `check.sh`.
 
-Đọc P12–P15/manifest/known issues cho UUID/commits và khác biệt Release/benchmark/QA/archive. Signed/notary/public cần đầu vào thật; không dùng local DMG để kết luận Gatekeeper hoặc public download.
+GitHub Pages, website và công cụ cổng phát hành cũ (`distribution.py`, `release-audit.py`) đã gỡ ngày 02/12/2026; bản phát hành dùng GitHub Releases.
