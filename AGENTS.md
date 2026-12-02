@@ -1,6 +1,6 @@
 # ViePhoto — quy ước làm việc
 
-Kho GitHub: `https://github.com/nguyenduchai/PhotoAxis` (tên cũ của ứng dụng; app hiện tên **ViePhoto**). Bản sao làm việc nằm ở `~/Developer/PhotoAxis`, ngoài iCloud Documents.
+Kho GitHub: `https://github.com/nguyenduchai/ViePhoto` (trước 02/12/2026 tên là `PhotoAxis`; GitHub tự chuyển hướng địa chỉ cũ). Bản sao làm việc nằm trong `~/Developer`, ngoài iCloud Documents.
 
 ## Build và kiểm thử
 
@@ -25,7 +25,7 @@ Quy ước người dùng chốt ngày 10/11/2026:
 
 ## Phát hành DMG trên GitHub
 
-Bản phát hành là DMG gắn vào **GitHub Releases** của `nguyenduchai/PhotoAxis`, kèm tệp `.sha256`. Không dùng GitHub Pages.
+Bản phát hành là DMG gắn vào **GitHub Releases** của `nguyenduchai/ViePhoto`, kèm tệp `.sha256`. Không dùng GitHub Pages.
 
 1. Tăng `CURRENT_PROJECT_VERSION` (và `MARKETING_VERSION` khi đổi phiên bản) trong `Config/Base.xcconfig`; cập nhật `docs/RELEASE_NOTES.md`, `docs/KNOWN_ISSUES.md` và README.
 2. Chạy `./scripts/check.sh` và `./scripts/benchmark.sh`.
@@ -34,7 +34,7 @@ Bản phát hành là DMG gắn vào **GitHub Releases** của `nguyenduchai/Pho
 
    ```bash
    gh release create v<phiên bản>-build.<build> <dmg> <dmg>.sha256 \
-     --repo nguyenduchai/PhotoAxis --title "ViePhoto <phiên bản> (build <build>)" --notes-file <ghi-chú>.md --prerelease
+     --repo nguyenduchai/ViePhoto --title "ViePhoto <phiên bản> (build <build>)" --notes-file <ghi-chú>.md --prerelease
    ```
 
    Bản ad-hoc luôn đánh dấu `--prerelease`. Ghi chú phát hành phải giữ hướng dẫn mở lần đầu (Quyền riêng tư & Bảo mật → **Vẫn mở**, hoặc `xattr -dr com.apple.quarantine /Applications/ViePhoto.app`).
