@@ -14,7 +14,7 @@
 ![Ngôn ngữ](https://img.shields.io/badge/giao%20di%E1%BB%87n-Ti%E1%BA%BFng%20Vi%E1%BB%87t%20%7C%20English-lightgrey)
 ![Giấy phép](https://img.shields.io/badge/gi%E1%BA%A5y%20ph%C3%A9p-GPL--3.0-blue)
 
-[**⬇️ Tải ViePhoto cho macOS**](https://github.com/nguyenduchai/PhotoAxis/releases)
+[**⬇️ Tải ViePhoto cho macOS**](https://github.com/nguyenduchai/ViePhoto/releases)
 
 <img src="docs/images/khong-gian-lam-viec.jpg" width="820" alt="Không gian làm việc ViePhoto: thanh công cụ bên trái, canvas ở giữa, bảng Thuộc tính với Đường cong và Lớp bên phải">
 
@@ -24,7 +24,7 @@
 
 ## Tải về và cài đặt
 
-1. Tải tệp `ViePhoto-<phiên bản>-<build>.dmg` tại [Releases](https://github.com/nguyenduchai/PhotoAxis/releases).
+1. Tải tệp `ViePhoto-<phiên bản>-<build>.dmg` tại [Releases](https://github.com/nguyenduchai/ViePhoto/releases).
 2. Mở DMG, kéo **ViePhoto** vào thư mục **Applications**.
 3. Mở ViePhoto lần đầu. Vì ứng dụng được ký ad-hoc và chưa notarize với Apple, macOS sẽ báo không xác minh được nhà phát triển. Bấm **Xong**, rồi vào **Cài đặt hệ thống → Quyền riêng tư & Bảo mật**, cuộn xuống và bấm **Vẫn mở** cạnh dòng ViePhoto. Từ lần sau ứng dụng mở bình thường.
 
@@ -124,7 +124,7 @@ Các ca SKIP gồm benchmark chỉ chạy khi gọi riêng, bộ gõ Telex khi m
 ## Cấu trúc dự án
 
 ```text
-PhotoAxis/
+ViePhoto/
 ├── Sources/
 │   ├── ViePhotoCore/            Mô hình tài liệu và hình học (không phụ thuộc AppKit)
 │   └── ViePhotoApp/
@@ -199,7 +199,7 @@ Chi tiết trong [AGENTS.md](AGENTS.md):
 | 10–12 | 05–06/10/2026 | OCR, Bảng ảnh, Làm mờ/che; tối ưu hiệu năng; công cụ cơ bản (tẩy, Levels, vùng chọn) |
 | 3–9 | 03–04/10/2026 | Bản chuẩn bị, xử lý scan, workspace tích hợp, cọ và Clone, thước, Cài đặt |
 
-> Kho GitHub vẫn mang tên cũ `PhotoAxis`. Báo cáo và ghi chú trước build 30 giữ tên PhotoAxis như lịch sử.
+> Kho GitHub đổi tên từ `PhotoAxis` thành `ViePhoto` ngày 02/12/2026; địa chỉ cũ tự chuyển hướng. Báo cáo và ghi chú trước build 30 giữ tên PhotoAxis như lịch sử.
 
 ## Giấy phép
 

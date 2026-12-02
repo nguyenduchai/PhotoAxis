@@ -8,7 +8,6 @@ Cập nhật 02/12/2026. Các mục tồn đọng theo từng build trước đ�
 - **Kiến trúc:** chỉ build arm64; chưa có bản cho Mac Intel.
 - **Xcode:** cần Xcode 26 (SDK macOS 26). Xcode 16.4 không còn biên dịch được mã hiện tại (lỗi kiểu ở `WorkspaceWindowController.swift` và `IDPhotoEngine.swift`), nên CI GitHub Actions đã gỡ.
 - **macOS 14–25:** nhánh hiệu ứng mờ (`NSVisualEffectView`) thay cho Liquid Glass chưa được chạy trên máy macOS 14 thật.
-- **Tên kho:** kho GitHub vẫn là `nguyenduchai/PhotoAxis` dù ứng dụng đã đổi tên thành ViePhoto.
 
 ## Dữ liệu cũ
 
