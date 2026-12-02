@@ -16,7 +16,7 @@
 
 [**⬇️ Tải ViePhoto cho macOS**](https://github.com/nguyenduchai/ViePhoto/releases)
 
-<img src="docs/images/khong-gian-lam-viec.jpg" width="820" alt="Không gian làm việc ViePhoto: thanh công cụ bên trái, canvas ở giữa, bảng Thuộc tính với Đường cong và Lớp bên phải">
+<img src="docs/images/trang-chu.jpg" width="820" alt="Trang chủ ViePhoto: Tạo nhanh, Gần đây và Tiện ích">
 
 </div>
 
@@ -49,6 +49,10 @@ ViePhoto gom các việc hay làm với ảnh vào một cửa sổ: chỉnh mà
 
 Ảnh của bạn ở yên trên máy: **không tài khoản, không gửi ảnh lên mạng, không telemetry, không AI sinh ảnh**. OCR, tách nền và gợi ý gương mặt dùng Vision của macOS ngay trên thiết bị.
 
+<p align="center">
+  <img src="docs/images/khong-gian-lam-viec.jpg" width="820" alt="Không gian làm việc ViePhoto: thanh công cụ bên trái, canvas ở giữa, bảng Thuộc tính với Đường cong & Levels và Lớp bên phải">
+</p>
+
 ## Tính năng chính
 
 | | Tính năng | Mô tả |
@@ -65,6 +69,10 @@ ViePhoto gom các việc hay làm với ảnh vào một cửa sổ: chỉnh mà
 | 🖨️ | **In** | Vừa vùng in hoặc kích thước thực theo PPI, nhiều ảnh trên trang, dấu cắt, lưu PDF |
 | 💾 | **Lưu an toàn** | ⌘S ghi lại đúng định dạng đang mở; dự án `.viephoto` giữ lớp và ảnh gốc; ghi qua tệp tạm; tự lưu bản khôi phục |
 | 🌐 | **Song ngữ** | Tiếng Việt / English / Theo hệ thống; sáng/tối theo macOS; Liquid Glass trên macOS 26 |
+
+<p align="center">
+  <img src="docs/images/cai-dat.jpg" width="640" alt="Cửa sổ Cài đặt của ViePhoto: Giao diện, Không gian, Công cụ, Tệp & Phục hồi, Xuất & In, Phím tắt">
+</p>
 
 ## Định dạng hỗ trợ
 
