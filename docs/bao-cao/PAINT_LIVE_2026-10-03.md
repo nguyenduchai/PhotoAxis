@@ -1,6 +1,6 @@
 # Brush, Clone Stamp và xem trước trực tiếp — 03/10/2026
 
-**Đã triển khai Paint1 trong PhotoAxis1.0.0(6), DONE local.** Yêu cầu mới ngày03/10 cho phép Brush/Clone ngoài baseline1.0-draft.3. Công cụ nằm trong workspace native chung với chức năng điều tra, không mở menu/form riêng. Đặc tả, [hướng dẫn](../HUONG_DAN_BRUSH_CLONE.md).
+**Đã triển khai Paint1 trong PhotoAxis1.0.0(6), DONE local.** Yêu cầu mới ngày03/10 cho phép Brush/Clone ngoài baseline1.0-draft.3. Công cụ nằm trong workspace native chung với chức năng điều tra, không mở menu/form riêng. Đặc tả, [hướng dẫn](../HuongDanSuDung.md).
 
 | Nội dung | Kết quả |
 | --- | --- |

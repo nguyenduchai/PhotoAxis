@@ -25,4 +25,4 @@ Receipt/danh sách xóa và kiểm cuối. `$REPO`, `$PHOTOAXIS_BUILDS` thay đ�
 3. Sau bàn giao chỉ giữ app chính mới nhất; dọn app QA/review/trung gian/trùng, backup lâu dài và gói cũ. Nếu tạo bộ cài, chỉ giữ phiên bản mới nhất cùng mã nguồn/checksum tương ứng.
 4. Giữ mã nguồn, Git, tài liệu và bằng chứng. Chính sách này thay yêu cầu giữ backup lâu dài trước đây; receipt lịch sử vẫn phản ánh thời điểm kiểm, các binary/backup được dẫn có thể không còn sau 10/11/2026.
 
-Đã cập nhật bối cảnh chung, [hướng dẫn build](../HUONG_DAN_BUILD.md), tiến độ và ghi chú nhớ riêng theo yêu cầu. Không thêm tác vụ xóa tự động vào app hoặc `build.sh`. **`releaseReady=false` giữ nguyên**; việc chọn một app local làm bản sử dụng chính không thay nghiệm thu public/Developer ID/notarization.
+Đã cập nhật bối cảnh chung, [hướng dẫn build](../../AGENTS.md), tiến độ và ghi chú nhớ riêng theo yêu cầu. Không thêm tác vụ xóa tự động vào app hoặc `build.sh`. **`releaseReady=false` giữ nguyên**; việc chọn một app local làm bản sử dụng chính không thay nghiệm thu public/Developer ID/notarization.

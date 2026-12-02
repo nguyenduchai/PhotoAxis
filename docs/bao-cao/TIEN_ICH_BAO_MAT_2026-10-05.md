@@ -1,6 +1,6 @@
 # OCR, bảng ảnh và bảo mật — build10, 04–05/10/2026
 
-Đã triển khai yêu cầu mới: bỏ các chức năng điều tra khỏi giao diện sản phẩm, chỉ giữ OCR tiếng Việt và bảng ảnh; thêm làm mờ/che như chỉnh sửa ảnh thông thường. Hướng dẫn hiện hành: [OCR/Bảng ảnh/Bảo mật](../HUONG_DAN_OCR_BANG_ANH_BAO_MAT.md), phạm vi Utilities1.
+Đã triển khai yêu cầu mới: bỏ các chức năng điều tra khỏi giao diện sản phẩm, chỉ giữ OCR tiếng Việt và bảng ảnh; thêm làm mờ/che như chỉnh sửa ảnh thông thường. Hướng dẫn hiện hành: [OCR/Bảng ảnh/Bảo mật](../HuongDanSuDung.md), phạm vi Utilities1.
 
 ## Kết quả triển khai
 

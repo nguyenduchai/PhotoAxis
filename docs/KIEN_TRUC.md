@@ -1,4 +1,6 @@
-# PhotoAxis — Kiến trúc P00–P12
+# ViePhoto — Kiến trúc (P00–P12)
+
+> Viết trong các chặng P00–P12 khi ứng dụng còn tên PhotoAxis; đường dẫn đã cập nhật theo tên ViePhoto. Ranh giới thành phần và hợp đồng tọa độ vẫn đúng; số liệu theo chặng là lịch sử.
 
 Áp dụng đặc tả **1.0-draft.3**, ứng dụng **1.0.0**, `.paxis` schema **1**. Tài liệu này phân biệt mã đã có và hợp đồng dành cho chặng sau. P04 đã bổ sung Crop chữ nhật, clip renderer và các phép đổi kích thước/xoay/lật canvas trên nền tài liệu/import/Layers/Move/Transform/History; P05 có Perspective Crop ảnh đơn với solver, candidate preview và inverse sampling hữu hạn; P06/P07 đã tích hợp text/shape và Perspective nhiều layer giữ editable; P08 thêm điều chỉnh ảnh theo layer. P09 có bounded ZIP/schema và Save/Open; P10 có Image I/O Export/actual ICC/atomic write; P11 có RecoveryStore và preflight đóng nhiều tài liệu. P12 tối ưu preview tương tác và benchmark/stress; chưa thay các gate native/thiết bị.
 
@@ -6,17 +8,17 @@
 
 | Thành phần | Vị trí | Trách nhiệm và chiều phụ thuộc |
 | --- | --- | --- |
-| DocumentModel | `Sources/PhotoAxisCore/DocumentModel` | Giá trị không phụ thuộc UI; hiện có CanvasSize, DocumentLimits, PhotoDocumentModel, source registry và payload image/text/shape; placement/quota có kiểm tra. Không đọc AppKit, file hoặc GPU. |
-| Geometry | `Sources/PhotoAxisCore/Geometry` | Double, projective matrix và document↔view; dùng chung preview/hit-test/export. Hiện có ghép/inverse/ánh xạ điểm, có CropRegion, giao đa giác lồi và phép đổi hình học canvas; có solver Perspective Crop, kiểm tra miền mẫu số và retained support theo clip. |
-| Commands/Undo | `Sources/PhotoAxisApp/Commands` | Điều phối command đã commit và UndoManager mỗi tài liệu; dựa trên Core; không chứa pixel renderer. |
-| Renderer | `Sources/PhotoAxisApp/Renderer` | MTKView, Core Image, cache và snapshot render; phụ thuộc Core; không sửa model. |
-| Tools | `Sources/PhotoAxisApp/Tools` | P01 có ToolKind, tên/phím tắt và vector icon native. P03 có CanvasEditing/TransformOptionsView và phiên Transform; P04 có CropInteraction/CropOptionsView; P05 có PerspectiveInteraction/PerspectiveOptionsView; text thuộc P06. |
-| NativeWorkspace | `Sources/PhotoAxisApp/NativeWorkspace` | P01 có NSWindow/NSView, menu, Tools, Options/overflow, Color/Properties-History/Layers, rulers/status, focus/Tab và WorkspacePreferences. Lệnh backend chưa có được disabled. |
-| Localization | `Sources/PhotoAxisApp/Localization` | 298 khóa vi/en, L10n bất biến theo phiên; Settings lưu System Default/vi/en, áp dụng lần mở sau và có English fallback. |
-| Persistence | `Sources/PhotoAxisApp/Commands/{PhotoDocument,ProjectStore,RecoveryStore}.swift` và `NativeWorkspace/DocumentCoordinator.swift` | NSDocument, nhập ảnh, ZIP/schema, lưu an toàn, recovery; chuyển DTO hợp lệ thành Core; không làm UI chờ I/O. |
-| Export | `Sources/PhotoAxisApp/Commands/{ExportStore,ICCEmbedding}.swift` và `NativeWorkspace/ExportController.swift` | Render snapshot, Image I/O encode PNG/JPEG, ghi tạm/thay thế; dùng chung Renderer, không sửa saved marker. |
+| DocumentModel | `Sources/ViePhotoCore/DocumentModel` | Giá trị không phụ thuộc UI; hiện có CanvasSize, DocumentLimits, PhotoDocumentModel, source registry và payload image/text/shape; placement/quota có kiểm tra. Không đọc AppKit, file hoặc GPU. |
+| Geometry | `Sources/ViePhotoCore/Geometry` | Double, projective matrix và document↔view; dùng chung preview/hit-test/export. Hiện có ghép/inverse/ánh xạ điểm, có CropRegion, giao đa giác lồi và phép đổi hình học canvas; có solver Perspective Crop, kiểm tra miền mẫu số và retained support theo clip. |
+| Commands/Undo | `Sources/ViePhotoApp/Commands` | Điều phối command đã commit và UndoManager mỗi tài liệu; dựa trên Core; không chứa pixel renderer. |
+| Renderer | `Sources/ViePhotoApp/Renderer` | MTKView, Core Image, cache và snapshot render; phụ thuộc Core; không sửa model. |
+| Tools | `Sources/ViePhotoApp/Tools` | P01 có ToolKind, tên/phím tắt và vector icon native. P03 có CanvasEditing/TransformOptionsView và phiên Transform; P04 có CropInteraction/CropOptionsView; P05 có PerspectiveInteraction/PerspectiveOptionsView; text thuộc P06. |
+| NativeWorkspace | `Sources/ViePhotoApp/NativeWorkspace` | P01 có NSWindow/NSView, menu, Tools, Options/overflow, Color/Properties-History/Layers, rulers/status, focus/Tab và WorkspacePreferences. Lệnh backend chưa có được disabled. |
+| Localization | `Sources/ViePhotoApp/Localization` | 298 khóa vi/en, L10n bất biến theo phiên; Settings lưu System Default/vi/en, áp dụng lần mở sau và có English fallback. |
+| Persistence | `Sources/ViePhotoApp/Commands/{PhotoDocument,ProjectStore,RecoveryStore}.swift` và `NativeWorkspace/DocumentCoordinator.swift` | NSDocument, nhập ảnh, ZIP/schema, lưu an toàn, recovery; chuyển DTO hợp lệ thành Core; không làm UI chờ I/O. |
+| Export | `Sources/ViePhotoApp/Commands/{ExportStore,ICCEmbedding}.swift` và `NativeWorkspace/ExportController.swift` | Render snapshot, Image I/O encode PNG/JPEG, ghi tạm/thay thế; dùng chung Renderer, không sửa saved marker. |
 
-`PhotoAxisCore.framework` là module kiểm thử độc lập; `PhotoAxis.app` nhúng module này. Các thư mục còn lại là ranh giới mã nguồn trong target ứng dụng, chưa tách thành hàng loạt framework/package. Không có dependency bên thứ ba. Không dùng webview/Electron/SwiftUI ở P00–P05. Hosted XCTest kiểm tra UI AppKit và preference; Swift Testing kiểm tra Core.
+`ViePhotoCore.framework` là module kiểm thử độc lập; `ViePhoto.app` nhúng module này. Các thư mục còn lại là ranh giới mã nguồn trong target ứng dụng, chưa tách thành hàng loạt framework/package. Không có dependency bên thứ ba. Không dùng webview/Electron/SwiftUI ở P00–P05. Hosted XCTest kiểm tra UI AppKit và preference; Swift Testing kiểm tra Core.
 
 ## Hợp đồng tọa độ
 
