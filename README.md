@@ -151,7 +151,7 @@ ViePhoto/
 │   └── ReleaseTooling/          Test cho scripts/check.sh
 ├── Fixtures/                    Ảnh thử tự tạo
 ├── Config/                      xcconfig và Info.plist
-├── scripts/                     Build, kiểm thử, benchmark, đóng gói DMG, sinh project, icon và fixture
+├── scripts/                     Build, kiểm thử, benchmark, chốt build và phát hành DMG, đẩy GitHub, sinh project, icon và fixture
 ├── docs/
 │   ├── HuongDanSuDung.md        Hướng dẫn sử dụng
 │   ├── KIEN_TRUC.md             Kiến trúc
@@ -169,21 +169,21 @@ ViePhoto/
 
 Chi tiết trong [AGENTS.md](AGENTS.md):
 
-1. Chỉ có **một bản chính thức** tại `/Applications/ViePhoto.app`. Khi cài bản mới, bản cũ vào Thùng rác, không giữ bản sao lưu; dọn bản build tạm và DerivedData.
-2. Build và kiểm tra bản mới trước khi thay bản đang dùng:
+1. Mỗi thay đổi hoàn chỉnh được commit và đẩy ngay lên GitHub:
 
    ```bash
-   ./scripts/check.sh
-   ./scripts/build.sh Release
+   python3 scripts/push-github.py -m "Tiêu đề commit"
    ```
 
-3. Đóng gói DMG có kiểm tra (`hdiutil verify`, chữ ký, số build) và tệp `.sha256`:
+2. Chốt build: tăng `CURRENT_PROJECT_VERSION` trong `Config/Base.xcconfig`, viết mục mới trong `docs/RELEASE_NOTES.md`, chạy `./scripts/check.sh`, đẩy lên, rồi:
 
    ```bash
-   ./scripts/make-dmg.sh
+   python3 scripts/finalize-build.py
    ```
 
-4. Commit và đẩy mã nguồn, rồi tạo GitHub Release tag `v<phiên bản>-build.<build>` kèm DMG và `.sha256`. Bản ad-hoc đánh dấu pre-release. Khi có chứng thư Developer ID, `make-dmg.sh` ký, notarize và staple.
+   Script build Release sạch, thay `/Applications/ViePhoto.app` (bản cũ vào Thùng rác, không giữ bản sao lưu), đóng DMG có kiểm tra (`hdiutil verify`, chữ ký, số build) từ đúng bản đã cài, phát hành lên GitHub Releases với tag `v<phiên bản>-build.<build>`, rồi dọn bản build tạm và DerivedData. Thêm `--dry-run` để chỉ build và đóng DMG thử.
+
+3. Khi có chứng thư Developer ID, `make-dmg.sh` ký, notarize và staple.
 
 ## Tài liệu
 

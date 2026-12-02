@@ -25,7 +25,10 @@ mkdir -p "$out"
 
 staging="$(mktemp -d "${TMPDIR:-/tmp}/viephoto-dmg.XXXXXX")"
 mount=""
-cleanup() { [[ -n "$mount" ]] && hdiutil detach -quiet "$mount" 2>/dev/null || true; rm -rf "${staging:?}"; }
+cleanup() {
+  [[ -n "$mount" ]] && { hdiutil detach -quiet "$mount" 2>/dev/null || true; rmdir "$mount" 2>/dev/null || true; }
+  rm -rf "${staging:?}"
+}
 trap cleanup EXIT
 
 ditto "$app" "$staging/ViePhoto.app"
@@ -58,7 +61,7 @@ hdiutil attach -quiet -readonly -nobrowse -noautoopen -mountpoint "$mount" "$dmg
 codesign --verify --deep --strict "$mount/ViePhoto.app"
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$mount/ViePhoto.app/Contents/Info.plist")" == "$build" ]]
 [[ -L "$mount/Applications" ]]
-hdiutil detach -quiet "$mount"; mount=""
+hdiutil detach -quiet "$mount"; rmdir "$mount"; mount=""
 
 (cd "$out" && shasum -a 256 "$(basename "$dmg")" > "$(basename "$dmg").sha256")
 echo "DMG: $dmg"

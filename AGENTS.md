@@ -23,22 +23,31 @@ Quy ước người dùng chốt ngày 10/11/2026:
 - `/Applications/PhotoAxis.app` và dữ liệu biên dịch mang tên PhotoAxis là bản cũ của cùng ứng dụng. Vùng cài đặt `local.photoaxis.development` và `local.viephoto.development` là dữ liệu người dùng, giữ lại.
 - Luôn giữ mã nguồn, Git, tài liệu, fixture và cài đặt người dùng.
 
-## Phát hành DMG trên GitHub
+## Tự động đẩy lên GitHub và chốt build
 
-Bản phát hành là DMG gắn vào **GitHub Releases** của `nguyenduchai/ViePhoto`, kèm tệp `.sha256`. Không dùng GitHub Pages.
+Người dùng chốt ngày 02/12/2026, thay cho quy tắc cũ “không commit/push khi chưa được đồng ý”:
 
-1. Tăng `CURRENT_PROJECT_VERSION` (và `MARKETING_VERSION` khi đổi phiên bản) trong `Config/Base.xcconfig`; cập nhật `docs/RELEASE_NOTES.md`, `docs/KNOWN_ISSUES.md` và README.
-2. Chạy `./scripts/check.sh` và `./scripts/benchmark.sh`.
-3. `./scripts/build.sh Release` rồi `./scripts/make-dmg.sh`. Script tạo `ViePhoto-<phiên bản>-<build>.dmg` trong `$VIEPHOTO_BUILD_ROOT/dist/`, kiểm `hdiutil verify`, chữ ký, số build, lối tắt Applications và ghi `.sha256`.
-4. Chỉ phát hành khi mã nguồn đã commit và đẩy lên `origin`:
+- **Mỗi chỉnh sửa hoàn chỉnh đều được commit và đẩy lên GitHub ngay**, không cần hỏi lại:
 
-   ```bash
-   gh release create v<phiên bản>-build.<build> <dmg> <dmg>.sha256 \
-     --repo nguyenduchai/ViePhoto --title "ViePhoto <phiên bản> (build <build>)" --notes-file <ghi-chú>.md --prerelease
-   ```
+  ```bash
+  python3 scripts/push-github.py -m "Tiêu đề" [-m "Thân"]
+  ```
 
-   Bản ad-hoc luôn đánh dấu `--prerelease`. Ghi chú phát hành phải giữ hướng dẫn mở lần đầu (Quyền riêng tư & Bảo mật → **Vẫn mở**, hoặc `xattr -dr com.apple.quarantine /Applications/ViePhoto.app`).
-5. Tải DMG từ trang Release về, đối chiếu checksum, cài và mở thử.
+  Script commit mọi thay đổi, đẩy nhánh hiện tại và đưa `main` tới cùng commit (chỉ fast-forward, không force-push). Script dừng lại nếu origin có commit mới chưa kéo về, nếu có tệp trông như bí mật hoặc tệp lớn hơn 50 MB.
+- Chỉ đẩy khi thay đổi đã xong và qua kiểm tra phù hợp (`./scripts/check.sh` khi sửa mã); không đẩy trạng thái dở dang hoặc build hỏng. Thay đổi chỉ là tài liệu/README không cần chốt build.
+- **Chốt build** (khi người dùng nói chốt build, hoặc thay đổi mã đã xong và cần thành bản chính thức):
+  1. Tăng `CURRENT_PROJECT_VERSION` (và `MARKETING_VERSION` khi đổi phiên bản) trong `Config/Base.xcconfig`; viết mục đầu `docs/RELEASE_NOTES.md` dạng `# ViePhoto <phiên bản> (<build>): …`; cập nhật huy hiệu phiên bản và Lịch sử phiên bản trong README, `docs/KNOWN_ISSUES.md` nếu cần.
+  2. Chạy `./scripts/check.sh` (và `./scripts/benchmark.sh` khi đụng tới hiệu năng), rồi đẩy bằng `push-github.py`.
+  3. Chạy `python3 scripts/finalize-build.py`. Script làm trọn chuỗi:
+     - Cổng kiểm tra: ghi chú phát hành đúng build, tag chưa dùng cho commit khác, Git sạch và đã đẩy, project và chuỗi VI/EN.
+     - Build Release sạch trong thư mục tạm.
+     - Thay `/Applications/ViePhoto.app`: bản cũ (và `/Applications/PhotoAxis.app` nếu còn) vào Thùng rác kèm `restore-map.json`, không giữ bản sao lưu.
+     - Đóng DMG từ đúng bản đã cài, tag `v<phiên bản>-build.<build>`, tạo GitHub Release đánh dấu **Latest** kèm DMG và `.sha256`.
+     - Dọn bản build tạm, DMG tạm và DerivedData của ViePhoto/PhotoAxis.
+- `python3 scripts/finalize-build.py --dry-run` chỉ build, ký, đóng DMG và kiểm tra trong thư mục tạm rồi tự xóa; không cài, không đẩy.
+- Script chạy lại được nếu một bước sau lỗi: bước cài được bỏ qua khi bản cài đã đúng build.
+- Nếu ViePhoto đang mở, script dừng lại và nhờ người dùng lưu và thoát app; không đóng cưỡng bức.
+- Bản phát hành ký ad-hoc, chưa notarize. Ghi chú phát hành do script sinh luôn giữ hướng dẫn mở lần đầu (Quyền riêng tư & Bảo mật → **Vẫn mở**, hoặc `xattr -dr com.apple.quarantine /Applications/ViePhoto.app`). Các Release cũ trên GitHub được giữ làm lịch sử.
 
 **Ký Developer ID và notarize** (khi có chứng thư "Developer ID Application" của Apple Developer Program; chứng thư "Apple Development" không dùng được):
 
@@ -48,10 +57,10 @@ xcrun notarytool store-credentials viephoto   # người chủ tài khoản tự
 DEVELOPER_ID="Developer ID Application: Tên (TEAMID)" NOTARY_PROFILE=viephoto ./scripts/make-dmg.sh
 ```
 
-Script ký framework rồi app (hardened runtime, timestamp), ký DMG, notarize, staple và kiểm bằng `spctl`. Bản đã notarize có thể bỏ `--prerelease`.
+`make-dmg.sh` ký framework rồi app (hardened runtime, timestamp), ký DMG, notarize, staple và kiểm bằng `spctl`.
 
 ## Git
 
-- Không commit, push, mở hay merge PR khi người dùng chưa đồng ý.
-- Tạo nhánh từ `main` cho mỗi thay đổi; chỉ xóa nhánh đã xác nhận merge.
+- Commit và đẩy theo mục trên; không bao giờ force-push. Mở PR hay merge PR chỉ khi người dùng yêu cầu.
+- Chỉ xóa nhánh đã xác nhận merge.
 - Không commit `xcuserdata`, bản build, DMG, chứng thư hay tệp `.env`.
