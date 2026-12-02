@@ -1,13 +1,26 @@
+# macOS
 .DS_Store
-.build/
+
+# Xcode và build
 build/
 DerivedData/
-*.xcuserstate
-xcuserdata/
+.build/
 .swiftpm/
+xcuserdata/
+*.xcuserstate
 *.xcresult/
+*.xcarchive/
 *.dSYM/
 *.dmg
+
+# Fixture sinh tạm (scripts/generate-fixtures.swift)
+Fixtures/Generated/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Chứng thư, hồ sơ ký và biến môi trường: không bao giờ commit
 *.p12
 *.p8
 *.mobileprovision
@@ -15,14 +28,3 @@ xcuserdata/
 .env
 .env.*
 !*.example
-recovery/
-Fixtures/Generated/
-
-__pycache__/
-*.pyc
-*.xcarchive/
-.release-artifacts/
-
-# Licensed internal reference; never publish its bytes.
-docs/tham-chieu/P01/adobe-workspace-reference.jpg
-dist/

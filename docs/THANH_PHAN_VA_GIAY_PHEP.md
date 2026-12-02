@@ -2,14 +2,13 @@
 
 Chủ dự án xác nhận mã nguồn mở trong repository ứng dụng và chọn **GNU GPL phiên bản 3 (GPL-3.0-only)**. LICENSE ở root là toàn văn; thông báo quyền/bảo đảm ở README. Điều này thay thế ghi chú “chưa chọn license/source visibility” ở các mốc lịch sử dưới đây. Framework Apple và zlib theo điều khoản của chủ sở hữu tương ứng; không đưa file font hệ thống vào source/app.
 
-Từ 02/12/2026 không còn GitHub Pages; CI chỉ dùng `actions/checkout` (ghim SHA) trong `.github/workflows/ci.yml`. Ảnh tham chiếu Adobe chưa bao giờ được đưa vào repository.
+Từ 02/12/2026 không còn GitHub Pages và GitHub Actions; build, kiểm thử và đóng gói chạy bằng script trên máy. Ảnh tham chiếu Adobe chưa bao giờ được đưa vào repository.
 
 # Thành phần và giấy phép — P00–P14
 
 - Chưa thêm dependency mã nguồn bên thứ ba vào ứng dụng. Xcode không khai báo/tải package ngoài.
 - AppKit/Foundation, MetalKit/Core Image/Core Graphics/Image I/O/Core Text là framework hệ thống Apple; sử dụng theo điều khoản SDK của Apple. Swift Testing và XCTest phục vụ phát triển, không nhúng test bundle vào app Release.
 - Python 3 và shell chỉ phục vụ script build/project; dùng standard library, không cài pip/gem/npm.
-- GitHub Actions checkout v4 được ghim commit `11d5960a326750d5838078e36cf38b85af677262`; action có [MIT License](https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/LICENSE). Action chỉ chạy trong CI, không phân phối cùng app.
 - Fixture là hình học/màu/chữ tự tạo bằng script của repo; font hệ thống chỉ dùng render, không sao chép file font. Không có ảnh cá nhân/ảnh stock/logo ngoài.
 - Chưa gán license công khai cho mã nguồn PhotoAxis. Chủ dự án sẽ xác nhận điều kiện phân phối và danh tính ở P14; không mặc định source là public hoặc MIT.
 

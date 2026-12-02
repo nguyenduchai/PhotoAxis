@@ -95,7 +95,7 @@ Năm lượt Release: JPEG/PNG 24 MP qua bitmap worker giảm 3,7%/6,7%; project
 
 Lưu/⌘S ghi lại PNG/JPEG/HEIC/HEIF/.paxis đang mở; Lưu thành chọn định dạng và giữ đích mới cho lần lưu tiếp theo. PNG giữ alpha, JPEG nền trắng, HEIC dùng ImageIO; .paxis giữ lớp và nguồn nhúng. Tệp sạch không mã hóa lại; ghi an toàn và chặn đích chỉ đọc, bị thay đổi bên ngoài hoặc thuộc tab khác. Sửa tiêu đề cửa sổ sau Save As.
 
-334 ca Debug: **326 PASS / 0 FAIL / 8 SKIP**; chín ca mới, sáu persistence và18 tooling PASS. Native tiếng Việt/đầu ra đã xác minh. Tám SKIP gồm sáu benchmark và hai Telex unavailable; FAIL Telex21 chưa giải quyết. Release22 đã cài và mở từ Applications sau khi process cũ ngừng; backup21 giữ riêng, không can thiệp tài liệu/recovery/preferences. Chưa stable public/notarized/DMG22/CI remote/deploy, `releaseReady=false`. [Hướng dẫn](HUONG_DAN_LUU_DUNG_DINH_DANG.md), [báo cáo](bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md).
+334 ca Debug: **326 PASS / 0 FAIL / 8 SKIP**; chín ca mới, sáu persistence và18 tooling PASS. Native tiếng Việt/đầu ra đã xác minh. Tám SKIP gồm sáu benchmark và hai Telex unavailable; FAIL Telex21 chưa giải quyết. Release22 đã cài và mở từ Applications sau khi process cũ ngừng; backup21 giữ riêng, không can thiệp tài liệu/recovery/preferences. Chưa stable public/notarized/DMG22/CI remote/deploy, `releaseReady=false`. [Hướng dẫn](HuongDanSuDung.md), [báo cáo](bao-cao/LUU_DUNG_DINH_DANG_2026-10-11.md).
 
 ---
 
@@ -109,7 +109,7 @@ Esc hủy vùng chọn đang nhập giữ vùng đã chốt trước đó; ⌘D 
 
 Thêm Tẩy trên Paint (E), Levels/histogram nguồn, Smart Guides/căn theo canvas, sao chép và preset chỉnh ảnh, ba preset xuất nhanh, vùng chọn chữ nhật/elip (M/Shift+M). Vùng chọn giới hạn Brush/Clone/Tẩy; clip được lưu trong từng nét. Eyedropper có mẫu 1/3/5 px và 8 màu gần đây. Bố cục Tập trung mặc định dành chung vùng panel cho Thuộc tính/Lớp/Lịch sử; Đầy đủ hiện Inspector và Lớp cùng lúc. Tối/Sáng/Theo hệ thống được giữ.
 
-Dự án dùng tính năng mới cần schema 5/build 12; đọc dự án cũ 1–4. Tẩy chỉ Paint hiện/không khóa/chưa biến đổi/cùng canvas. Full suite 248 PASS/1 FAIL Telex/6 SKIP, 14 ca mới và 6 benchmark riêng PASS. VI/EN scoped native QA, audit pixel/source và DMG ad-hoc local hoàn tất. Chưa chạy remote CI/publish build 12; chưa notarized stable. [Hướng dẫn](HUONG_DAN_CONG_CU_CO_BAN.md), [báo cáo và giới hạn](bao-cao/CONG_CU_CO_BAN_2026-10-06.md).
+Dự án dùng tính năng mới cần schema 5/build 12; đọc dự án cũ 1–4. Tẩy chỉ Paint hiện/không khóa/chưa biến đổi/cùng canvas. Full suite 248 PASS/1 FAIL Telex/6 SKIP, 14 ca mới và 6 benchmark riêng PASS. VI/EN scoped native QA, audit pixel/source và DMG ad-hoc local hoàn tất. Chưa chạy remote CI/publish build 12; chưa notarized stable. [Hướng dẫn](HuongDanSuDung.md), [báo cáo và giới hạn](bao-cao/CONG_CU_CO_BAN_2026-10-06.md).
 
 Build12 adds Paint Eraser, live Levels/source-brightness histogram, canvas guides/alignment, adjustment presets/copy, quick export, rectangular/elliptical stroke clipping, average Eyedropper/recent colors and a native Focused/Full layout. Schema5 is required for new features; older projects remain readable. Local verification and delivery are scoped above; public signing/target qualification remain open.
 
@@ -119,7 +119,7 @@ Build12 adds Paint Eraser, live Levels/source-brightness histogram, canvas guide
 
 Theo yêu cầu chủdựán đã bỏ mọi chức năng điều tra ngoài OCRtiếngViệt và Bảngảnh khỏigiao diện. OCRdùngcanvasđãchốthoặcROI,cóeditabletext/copy/TXT/cancel. Bảngảnhthiếtkếlạivớiaddcurrent/multifile/reorder/caption/title/note/1-2-4-6A4/orientation/livepreview/PDFallpages/PNGcurrent300PPI. Thêmcoverblack/blur/pixelation vớiROI/strengthlivepreview/optionalofflinefacegợiý;Applythànhlockedordinarylayers,mộtUndo. `.paxis`giữnguồn;shareflattenedimages/PDF. Legacycasearchivegiữnguyên,managedprojectopensordinaryunsavedcopy;writeintoarchiveblocked.
 
-Local227total223PASS/1knownTelexFAIL/3SKIP;17newPASS,Releasead-hocPASS. NativeVIprivacy/modes/Apply/Undo/Redo/Save scoped; exportpipelineđọcprojectnativevàindependentpixel/PDFauditPASS. NativeOCR/Sheet/Export/ENreopenincompleteafterMaclock. Stableinstaller/signing/target/fullacceptancequalificationremainopen. [Guide](HUONG_DAN_OCR_BANG_ANH_BAO_MAT.md), [evidence](bao-cao/TIEN_ICH_BAO_MAT_2026-10-05.md).
+Local227total223PASS/1knownTelexFAIL/3SKIP;17newPASS,Releasead-hocPASS. NativeVIprivacy/modes/Apply/Undo/Redo/Save scoped; exportpipelineđọcprojectnativevàindependentpixel/PDFauditPASS. NativeOCR/Sheet/Export/ENreopenincompleteafterMaclock. Stableinstaller/signing/target/fullacceptancequalificationremainopen. [Guide](HuongDanSuDung.md), [evidence](bao-cao/TIEN_ICH_BAO_MAT_2026-10-05.md).
 
 The current UI retains Vietnamese OCR and photo sheets, removing the former case, video, measurement, audit and comparison workflows. Privacy regions preview black cover, Gaussian blur or pixelation, then commit ordinary locked layers in one Undo step. Photo sheets add the open canvas or files, reorder and caption photos, preview A4 layouts and export all-page raster PDF or current-page PNG at300PPI. Editable projects retain original source bytes. Old archives remain intact; bound projects open as unsaved ordinary copies. Scoped local verification is recorded above; no public notarized stable installer is claimed.
 
@@ -133,7 +133,7 @@ Phân tích trên ảnh đang mở có **Hủy nhận dạng chữ** khi Vision 
 
 Preferences now has six native category pages, Dark/Light/Use System with immediate appearance changes and persistence, brush outline visibility, recovery interval and export defaults. Cancel text recognition restores the workspace and discards unfinished or late OCR results. Valid independent file preferences still save when JPEG quality is invalid. This is a local ad-hoc development build; full target, IME, performance and signed installer acceptance remains open.
 
-[Hướng dẫn Cài đặt](HUONG_DAN_CAI_DAT.md), [báo cáo kiểm](bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md). Fullsuite206PASS/1knownTelexFAIL/3SKIP; CI205PASS/0FAIL/5SKIP; benchmark3PASS riêng, Perspectiveperformance vẫn mở. `releaseReady=false`, chưa installerpublicnotarized.
+[Hướng dẫn Cài đặt](HuongDanSuDung.md), [báo cáo kiểm](bao-cao/CAI_DAT_KIEM_THU_2026-10-04.md). Fullsuite206PASS/1knownTelexFAIL/3SKIP; CI205PASS/0FAIL/5SKIP; benchmark3PASS riêng, Perspectiveperformance vẫn mở. `releaseReady=false`, chưa installerpublicnotarized.
 
 ---
 
@@ -155,7 +155,7 @@ Open-image analysis uses the active tab, including committed edits. Ordinary doc
 - Cài đặt bốn nhóm Chung/Workspace/Canvas/Cọ mặc định; tùy chọn có lưu, reset từng nhóm, cuộn và resize. Nền/ô trong suốt cập nhật trực tiếp; cọ mặc định áp cho tài liệu mở mới.
 - Bốn nút Chỉnh sửa/Nguồn/Phân tích/Đầu ra luôn thấy trong bảng phải. Công cụ điều tra dùng canvas/workspace chung; không có menu/form điều tra riêng.
 
-[Hướng dẫn Cài đặt](HUONG_DAN_CAI_DAT.md), quy trình điều tra, [bằng chứng](bao-cao/WORKSPACE_UI_2026-10-03.md). Bản phát triển ad-hoc; `releaseReady=false`, chưa phải installer notarized. Schema project/case giữ nguyên4/2.
+[Hướng dẫn Cài đặt](HuongDanSuDung.md), quy trình điều tra, [bằng chứng](bao-cao/WORKSPACE_UI_2026-10-03.md). Bản phát triển ad-hoc; `releaseReady=false`, chưa phải installer notarized. Schema project/case giữ nguyên4/2.
 
 # PhotoAxis1.0.0(6) — Paint1 và xem trực tiếp
 
@@ -163,7 +163,7 @@ Open-image analysis uses the active tab, including committed edits. Ordinary doc
 - Clone Stamp S: Option-click hoặc click→Option-Return lấy composite cố định; aligned/unaligned, nguồn sRGB/SHA256 nhúng trong schema4.
 - Scan không cần nút Preview; Crop/Perspective tự hiện inset; Image Size/Canvas Size tự preview khi nhập/đổi neo. Apply chốt Undo; Cancel giữ original.
 - Save/Open/Export/recovery và case audit tiếp nhận paint; derived case giữ mẫu chưa Save, không ghi đè intake.
-- Development build local, chưa stable public/DeveloperID/notary; không pressure/tablet/eraser/healing/texture/mask. [Hướng dẫn](HUONG_DAN_BRUSH_CLONE.md), phạm vi.
+- Development build local, chưa stable public/DeveloperID/notary; không pressure/tablet/eraser/healing/texture/mask. [Hướng dẫn](HuongDanSuDung.md), phạm vi.
 
 # PhotoAxis 1.0.0 (5) — workspace tích hợp, bản phát triển
 
@@ -175,7 +175,7 @@ Investigation tools now share the native editing workspace. Sources, Analysis an
 
 # PhotoAxis1.0.0(4) — Scan1, bản phát triển
 
-Scan1 thêm nhận diện trang/căn góc chữ, làm sạch nền/đen trắng thích nghi, nắn bow hai trục thủ công, chuẩn hóa A4/Letter/pixel/PPI và batch1–50ảnh xuất PNG/project/PDF/manifest. Giữ nguồn và typed layers, một Apply một Undo; file có Scan dùngschema3, reader mới vẫn đọc1/2. Fullsuite155PASS/1knownTelexFAIL/3SKIP;11Scan testsPASS, Release/ad-hoc PASS. [Hướng dẫn](HUONG_DAN_SCAN.md), [bằng chứng và giới hạn](bao-cao/SCAN_2026-10-03.md).
+Scan1 thêm nhận diện trang/căn góc chữ, làm sạch nền/đen trắng thích nghi, nắn bow hai trục thủ công, chuẩn hóa A4/Letter/pixel/PPI và batch1–50ảnh xuất PNG/project/PDF/manifest. Giữ nguồn và typed layers, một Apply một Undo; file có Scan dùngschema3, reader mới vẫn đọc1/2. Fullsuite155PASS/1knownTelexFAIL/3SKIP;11Scan testsPASS, Release/ad-hoc PASS. [Hướng dẫn](HuongDanSuDung.md), [bằng chứng và giới hạn](bao-cao/SCAN_2026-10-03.md).
 
 Scan1 adds page/text-angle detection, paper cleanup and adaptive black/white, manual two-axis bow correction, standard page sizes/PPI and serial batch PNG/editable-project/PDF/hash-manifest output for up to50images. Source bytes remain embedded; Scan projects require schema3, with backward reading of1/2. Real camera/book/fullquota and supported-target qualification are pending. Local155PASS/1knownTelexFAIL/3SKIP;11newScan testsPASS. No signed/notarized stable installer yet.
 

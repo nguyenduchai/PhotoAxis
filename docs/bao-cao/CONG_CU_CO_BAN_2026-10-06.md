@@ -16,7 +16,7 @@
 | C08 Workspace | Tập trung mặc định: Thuộc tính/Lớp/Lịch sử chung panel; Đầy đủ: Inspector và Lớp cùng hiện; lưu lựa chọn. Giữ Tối/Sáng/Theo hệ thống. | Hosted tạo cửa sổ VI/EN ở 1100×700 pt, kiểm đổi panel và NSSlider bằng NSEvent/một Undo; desktop cả hai bố cục, VI Full tồn tại sau khởi động lại, ảnh VI/EN Release cuối. |
 | C09 Lưu dự án | Schema 5 cho Levels không trung tính/nét erase/nét có clip; đọc schema 1–4, không cho payload mới giả phiên bản cũ. | Core validation, save/recovery/Undo/Redo và asset byte identity; desktop .paxis ZIP/CRC/schema/source audit. |
 
-Phạm vi, [hướng dẫn sử dụng](../HUONG_DAN_CONG_CU_CO_BAN.md).
+Phạm vi, [hướng dẫn sử dụng](../HuongDanSuDung.md).
 
 ## Sửa lỗi phát hiện trong quá trình triển khai
 

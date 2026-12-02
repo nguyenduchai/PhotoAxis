@@ -1,6 +1,6 @@
 # Thước, Cài đặt và cách truy cập công cụ hồ sơ — 03/10/2026
 
-**Đã thực hiện trong PhotoAxis 1.0.0 (7), DONE local.** Người dùng yêu cầu sửa chữ thước bị cắt, cải thiện Cài đặt và hướng dẫn các chức năng điều tra đã tích hợp. [Cài đặt](../HUONG_DAN_CAI_DAT.md), quy trình điều tra, ADR-025.
+**Đã thực hiện trong PhotoAxis 1.0.0 (7), DONE local.** Người dùng yêu cầu sửa chữ thước bị cắt, cải thiện Cài đặt và hướng dẫn các chức năng điều tra đã tích hợp. [Cài đặt](../HuongDanSuDung.md), quy trình điều tra, ADR-025.
 
 | Nội dung | Kết quả |
 | --- | --- |

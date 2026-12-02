@@ -1,117 +1,205 @@
 <div align="center">
 
-<img src="docs/images/viephoto-icon.png" width="128" height="128" alt="Biểu tượng ViePhoto">
+<img src="docs/images/app-icon.png" width="128" alt="Biểu tượng ViePhoto">
 
 # ViePhoto
 
-**Trình chỉnh ảnh native cho macOS: gọn nhẹ, chạy hoàn toàn offline, giao diện Liquid Glass, tiếng Việt và tiếng Anh.**
+**Trình chỉnh ảnh native cho macOS — chỉnh màu, ghép lớp, cắt nắn phối cảnh, OCR tiếng Việt, ảnh thẻ và bản scan, chạy hoàn toàn trên máy.**
 
-[![Tải về](https://img.shields.io/badge/T%E1%BA%A3i%20v%E1%BB%81-ViePhoto%201.0.0%20(32)-0A84FF?logo=apple&logoColor=white)](https://github.com/nguyenduchai/PhotoAxis/releases)
-![macOS 14+](https://img.shields.io/badge/macOS-14%2B-111?logo=apple)
+![Phiên bản](https://img.shields.io/badge/phi%C3%AAn%20b%E1%BA%A3n-1.0.0%20(build%2032)-blue)
+![macOS](https://img.shields.io/badge/macOS-14%2B-black?logo=apple)
 ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-555)
-![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
-![License GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)
+![Swift](https://img.shields.io/badge/Swift%206-AppKit%20%C2%B7%20Metal-orange?logo=swift)
+![Kiểm thử](https://img.shields.io/badge/ki%E1%BB%83m%20th%E1%BB%AD-278%20PASS-brightgreen)
+![Ngôn ngữ](https://img.shields.io/badge/giao%20di%E1%BB%87n-Ti%E1%BA%BFng%20Vi%E1%BB%87t%20%7C%20English-lightgrey)
+![Giấy phép](https://img.shields.io/badge/gi%E1%BA%A5y%20ph%C3%A9p-GPL--3.0-blue)
 
-[Tải về](#tải-về-và-cài-đặt) · [Tính năng](#tính-năng) · [Hướng dẫn](#hướng-dẫn-sử-dụng) · [Build từ mã nguồn](#build-từ-mã-nguồn) · [Báo lỗi](https://github.com/nguyenduchai/PhotoAxis/issues)
+[**⬇️ Tải ViePhoto cho macOS**](https://github.com/nguyenduchai/PhotoAxis/releases)
+
+<img src="docs/images/khong-gian-lam-viec.jpg" width="820" alt="Không gian làm việc ViePhoto: thanh công cụ bên trái, canvas ở giữa, bảng Thuộc tính với Đường cong và Lớp bên phải">
 
 </div>
 
-<p align="center">
-  <img src="docs/images/khong-gian-lam-viec.jpg" width="860" alt="Không gian làm việc ViePhoto: rail công cụ bên trái, canvas ở giữa, bảng Thuộc tính với Đường cong và Lớp bên phải">
-</p>
-
-## Giới thiệu
-
-ViePhoto là trình chỉnh ảnh viết bằng AppKit, Metal và Core Image cho Mac Apple Silicon. Ảnh của bạn ở yên trên máy:
-
-- không cần tài khoản;
-- không gửi ảnh lên cloud;
-- không có telemetry;
-- không dùng AI sinh ảnh.
-
-App gom các việc hay làm với ảnh vào một cửa sổ: chỉnh màu và ánh sáng, ghép lớp, cắt và nắn, viết chữ, làm sạch bản scan, che thông tin nhạy cảm, đọc chữ tiếng Việt, làm ảnh thẻ, xếp nhiều ảnh lên trang A4 và in.
+---
 
 ## Tải về và cài đặt
 
-1. Vào trang [Releases](https://github.com/nguyenduchai/PhotoAxis/releases) và tải **`ViePhoto-1.0.0-32.dmg`**. Cần Mac Apple Silicon (M1 trở lên) chạy macOS 14 Sonoma trở lên.
-2. Mở tệp DMG và kéo **ViePhoto** vào thư mục **Applications**.
-3. **Mở lần đầu:** bản này ký ad-hoc, chưa được Apple notarize, nên macOS sẽ báo không kiểm tra được nhà phát triển. Làm một lần như sau:
-   - Mở ViePhoto. Khi macOS chặn, bấm **Xong**.
-   - Vào **Cài đặt hệ thống › Quyền riêng tư & Bảo mật**, kéo xuống mục Bảo mật, bấm **Vẫn mở** (Open Anyway) cạnh dòng ViePhoto, rồi xác nhận.
-   - Hoặc chạy lệnh này trong Terminal:
+1. Tải tệp `ViePhoto-<phiên bản>-<build>.dmg` tại [Releases](https://github.com/nguyenduchai/PhotoAxis/releases).
+2. Mở DMG, kéo **ViePhoto** vào thư mục **Applications**.
+3. Mở ViePhoto lần đầu. Vì ứng dụng được ký ad-hoc và chưa notarize với Apple, macOS sẽ báo không xác minh được nhà phát triển. Bấm **Xong**, rồi vào **Cài đặt hệ thống → Quyền riêng tư & Bảo mật**, cuộn xuống và bấm **Vẫn mở** cạnh dòng ViePhoto. Từ lần sau ứng dụng mở bình thường.
 
-     ```bash
-     xattr -dr com.apple.quarantine /Applications/ViePhoto.app
-     ```
+   Hoặc gỡ cờ cách ly bằng Terminal:
 
-Các lần sau ViePhoto mở bình thường. Mỗi bản phát hành kèm tệp `.sha256` để đối chiếu checksum:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/ViePhoto.app
+   ```
 
-```bash
-shasum -a 256 -c ViePhoto-1.0.0-32.dmg.sha256
-```
+4. Đối chiếu checksum (tùy chọn):
 
-## Tính năng
+   ```bash
+   shasum -a 256 -c ViePhoto-1.0.0-32.dmg.sha256
+   ```
 
-| Nhóm | Có gì |
-|---|---|
-| 🏠 **Trang chủ** | Tạo nhanh theo cỡ có sẵn (Vuông, 16:9, 9:16, A4 300 PPI, Tùy chỉnh), danh sách Gần đây có ảnh thu nhỏ, lối vào nhanh các tiện ích. Kéo thả ảnh hoặc dán từ bộ nhớ tạm. |
-| 🛠 **Công cụ** | Di chuyển, vùng chọn (chữ nhật, elip, đa giác), cắt xén và cắt xén phối cảnh, cọ, tẩy, đóng dấu sao chép, lấy mẫu màu, văn bản, hình (chữ nhật, elip, đường thẳng), bàn tay, thu phóng. |
-| 🗂 **Lớp** | Lớp ảnh, chữ, hình và nét vẽ; độ mờ, khóa, ẩn/hiện, biến đổi, mặt nạ lớp. Hoàn tác/Làm lại theo lịch sử. |
-| 🎨 **Điều chỉnh ảnh** | Phơi sáng, độ sáng, tương phản, bão hòa, nhiệt độ màu, sắc xanh/lục, Levels, Đường cong RGB có histogram, làm nét. Xem nhanh trước/sau. |
-| 🧰 **Tiện ích** | **OCR tiếng Việt**, **Bảng ảnh** (nhiều ảnh trên A4, xuất PDF/PNG), **Làm mờ/che** vùng nhạy cảm, **Ảnh thẻ** (tách nền, cắt đúng cỡ), **Xử lý bản scan** (nhận diện mép trang, chỉnh nghiêng, làm trắng nền, nắn trang cong). |
-| 💾 **Tệp** | Mở PNG, JPEG, HEIC, HEIF. Dự án `.viephoto` giữ nguyên lớp và ảnh gốc nhúng; tệp `.paxis` từ PhotoAxis vẫn mở được. Xuất PNG, JPEG, HEIC. In có xem trước. Tự lưu bản khôi phục khi app thoát đột ngột. |
-| ✨ **Giao diện** | Liquid Glass trên macOS 26 trở lên; hiệu ứng mờ với bố cục giống hệt trên macOS 14–25. Sáng/tối theo hệ thống. Tiếng Việt và tiếng Anh. |
+> [!NOTE]
+> Bản phát hành chạy trên **macOS 14 trở lên, máy Mac Apple Silicon**. Liquid Glass có trên macOS 26; macOS 14–25 dùng hiệu ứng mờ với cùng bố cục.
 
-## Hướng dẫn sử dụng
+## Giới thiệu
 
-| Chủ đề | Tài liệu |
-|---|---|
-| Lớp, vùng chọn, Levels | [Công cụ cơ bản](docs/HUONG_DAN_CONG_CU_CO_BAN.md) |
-| Curves, cân bằng trắng, làm nét, mặt nạ | [Công cụ thiết yếu](docs/HUONG_DAN_CONG_CU_THIET_YEU.md) |
-| Cọ, tẩy, đóng dấu sao chép | [Cọ và Clone](docs/HUONG_DAN_BRUSH_CLONE.md) |
-| OCR, Bảng ảnh, Làm mờ/che | [Tiện ích](docs/HUONG_DAN_OCR_BANG_ANH_BAO_MAT.md) |
-| Ảnh thẻ · Bản scan · In | [Ảnh thẻ](docs/HUONG_DAN_ANH_THE.md) · [Scan](docs/HUONG_DAN_SCAN.md) · [In](docs/HUONG_DAN_IN.md) |
-| Lưu và định dạng tệp · Cài đặt | [Lưu đúng định dạng](docs/HUONG_DAN_LUU_DUNG_DINH_DANG.md) · [Cài đặt](docs/HUONG_DAN_CAI_DAT.md) |
+ViePhoto gom các việc hay làm với ảnh vào một cửa sổ: chỉnh màu và ánh sáng, ghép lớp, cắt và nắn phối cảnh, viết chữ, làm sạch bản scan, che thông tin nhạy cảm, đọc chữ tiếng Việt, làm ảnh thẻ, xếp nhiều ảnh lên trang A4 và in. Ứng dụng viết bằng AppKit, Metal và Core Image, không dùng thư viện bên ngoài.
+
+Ảnh của bạn ở yên trên máy: **không tài khoản, không gửi ảnh lên mạng, không telemetry, không AI sinh ảnh**. OCR, tách nền và gợi ý gương mặt dùng Vision của macOS ngay trên thiết bị.
+
+## Tính năng chính
+
+| | Tính năng | Mô tả |
+|---|---|---|
+| 🏠 | **Trang chủ** | Tạo nhanh theo cỡ có sẵn (Vuông, 16:9, 9:16, A4 300 PPI, Tùy chỉnh), danh sách Gần đây có ảnh thu nhỏ, lối vào nhanh các tiện ích; kéo thả hoặc dán ảnh |
+| 🛠️ | **Bộ công cụ** | Di chuyển, vùng chọn chữ nhật/elip/đa giác, cắt xén và cắt xén phối cảnh, cọ, tẩy, đóng dấu sao chép, lấy mẫu màu, văn bản, hình, bàn tay, thu phóng |
+| 🗂️ | **Lớp và mặt nạ** | Lớp ảnh, chữ, hình và nét vẽ; độ mờ, khóa, ẩn/hiện, biến đổi; mặt nạ lớp ảnh vẽ bằng cọ; Hoàn tác/Làm lại theo Lịch sử |
+| 🎨 | **Điều chỉnh ảnh** | Phơi sáng, độ sáng, tương phản, bão hòa, nhiệt độ màu, sắc xanh/lục, Levels, Đường cong RGB có histogram, làm nét; xem nhanh trước/sau |
+| 🔤 | **OCR tiếng Việt** | Đọc chữ toàn ảnh hoặc một vùng, sửa kết quả, sao chép hoặc lưu TXT |
+| 🧾 | **Bảng ảnh** | 1/2/4/6 ảnh trên trang A4 dọc/ngang, chú thích, tiêu đề, mẫu bố cục; xuất PDF/PNG 300 PPI hoặc in |
+| 🕶️ | **Làm mờ/che** | Che đen, làm mờ, khảm ô vuông cho vùng nhạy cảm; gợi ý vùng gương mặt trên máy |
+| 🪪 | **Ảnh thẻ** | Tách nền tự động hoặc theo phông xanh, đổi nền, tạo tài liệu 3×4 / 4×6 cm đúng 300 PPI |
+| 📄 | **Xử lý bản scan** | Nhận diện mép trang, căn thẳng chữ, làm trắng nền, đen trắng thích nghi, nắn trang cong, chuẩn hóa A4/Letter |
+| 🖨️ | **In** | Vừa vùng in hoặc kích thước thực theo PPI, nhiều ảnh trên trang, dấu cắt, lưu PDF |
+| 💾 | **Lưu an toàn** | ⌘S ghi lại đúng định dạng đang mở; dự án `.viephoto` giữ lớp và ảnh gốc; ghi qua tệp tạm; tự lưu bản khôi phục |
+| 🌐 | **Song ngữ** | Tiếng Việt / English / Theo hệ thống; sáng/tối theo macOS; Liquid Glass trên macOS 26 |
+
+## Định dạng hỗ trợ
+
+| Định dạng | Mở | Lưu (⌘S) | Xuất |
+|---|---|---|---|
+| PNG | ✓ | ✓ giữ trong suốt | ✓ |
+| JPEG | ✓ | ✓ | ✓ |
+| HEIC / HEIF | ✓ | ✓ (bộ mã hóa HEIC) | ✓ |
+| `.viephoto` (dự án) | ✓ | ✓ giữ lớp, mặt nạ, tham số | — |
+| `.paxis` (dự án PhotoAxis cũ) | ✓ | ✓ | — |
+| PDF | — | — | ✓ từ Bảng ảnh và In |
+
+> [!NOTE]
+> PNG/JPEG/HEIC là ảnh đã gộp, không giữ lớp khi mở lại. Đầu ra là sRGB 8-bit, không sao chép GPS/EXIF nguồn. Dự án `.viephoto` giữ nguyên ảnh nguồn nhúng, nên khi chia sẻ hãy gửi ảnh hoặc PDF đã xuất.
 
 ## Build từ mã nguồn
 
-**Cần có:**
+### Yêu cầu
 
-- Mac Apple Silicon.
-- Xcode 26 trở lên để có Liquid Glass; Xcode 16.4 vẫn build được, dùng hiệu ứng mờ thay thế.
-- Python 3.
-- Không cần thư viện ngoài hay tài khoản Apple Developer.
+- Mac Apple Silicon
+- Xcode 26 trở lên (SDK macOS 26)
+- Python 3
+- Không cần thư viện ngoài hay tài khoản Apple Developer
+
+### Build
+
+Mở `ViePhoto.xcodeproj` và chọn scheme **ViePhoto**, hoặc dùng script:
 
 ```bash
-./scripts/check.sh            # kiểm project, chuỗi VI/EN, build Debug và chạy toàn bộ test
-./scripts/benchmark.sh        # đo hiệu năng trên bản Release
-./scripts/build.sh Release    # build ViePhoto.app (ký ad-hoc)
-./scripts/make-dmg.sh         # đóng gói DMG có kiểm tra và tệp checksum
+./scripts/build.sh Release
 ```
 
-Bản build và DMG nằm trong `~/Library/Developer/ViePhotoBuilds/<mã>/`; script in ra đường dẫn chính xác. Xem thêm [Hướng dẫn build](docs/HUONG_DAN_BUILD.md) và [Phát hành](docs/HUONG_DAN_PHAT_HANH.md), gồm cả cách ký Developer ID và notarize khi có chứng thư.
+Bản build nằm trong `~/Library/Developer/ViePhotoBuilds/<mã>/` (ngoài repo); script in ra đường dẫn chính xác. Đặt `VIEPHOTO_BUILD_ROOT` để dùng thư mục khác. Bản build ký ad-hoc.
 
-## Cấu trúc thư mục
+Project được sinh bởi `scripts/generate-project.py`. Khi thêm hoặc xóa tệp Swift, chạy lại generator thay vì sửa `project.pbxproj` bằng tay:
+
+```bash
+python3 scripts/generate-project.py
+```
+
+## Kiểm thử
+
+Bản build 31–32 đạt **278 PASS / 10 SKIP / 0 FAIL** trên 288 ca tự động:
+
+| Bộ kiểm thử | Số ca | Lệnh |
+|---|---:|---|
+| Toàn bộ (project, chuỗi, build Debug, Core + App) | — | `./scripts/check.sh` |
+| Core: mô hình, hình học, định dạng dự án | 27 | (trong `check.sh`) |
+| App: giao diện AppKit, renderer, lưu/xuất, tiện ích | 261 (251 PASS, 10 SKIP) | (trong `check.sh`) |
+| Hiệu năng Release | 6 | `./scripts/benchmark.sh` |
+| Chuỗi giao diện VI/EN | 753 khóa | `python3 scripts/check-localization.py` |
+| Project khớp generator | — | `python3 scripts/generate-project.py --check` |
+| Script kiểm thử | — | `python3 -m unittest discover -s Tests/ReleaseTooling` |
+
+Các ca SKIP gồm benchmark chỉ chạy khi gọi riêng, bộ gõ Telex khi máy không có nguồn Telex, và bố cục 1440×900 khi màn hình đang thu phóng. Test App chạy trong `ViePhoto.app` nên cần phiên macOS có giao diện. Fixture tự tạo bằng `scripts/generate-fixtures.swift`, không dùng ảnh người dùng.
+
+## Cấu trúc dự án
 
 ```text
-Sources/ViePhotoCore    Mô hình tài liệu, hình học, định dạng dự án (không phụ thuộc AppKit)
-Sources/ViePhotoApp     Ứng dụng: giao diện AppKit, renderer Metal/Core Image, tiện ích, bản dịch
-Tests/                  Test Core, test app (XCTest) và test script (Python)
-Fixtures/               Ảnh thử tự tạo, không dùng tài nguyên bên ngoài
-scripts/                Build, kiểm tra, benchmark, đóng gói DMG, tạo project và icon
-docs/                   Hướng dẫn, kiến trúc, định dạng tệp, ghi chú phát hành, báo cáo
+PhotoAxis/
+├── Sources/
+│   ├── ViePhotoCore/            Mô hình tài liệu và hình học (không phụ thuộc AppKit)
+│   └── ViePhotoApp/
+│       ├── main.swift, AppDelegate.swift   Điểm vào, menu, mở tệp
+│       ├── NativeWorkspace/     Cửa sổ, canvas, thanh công cụ, bảng phải, trang chủ, Cài đặt, In
+│       ├── Commands/            Lệnh chỉnh sửa, Undo, lưu/mở dự án, xuất, khôi phục
+│       ├── Renderer/            Metal/Core Image, cache, tách nền
+│       ├── Tools/               Danh sách công cụ, phím tắt, icon vector
+│       ├── Utilities/           OCR, Bảng ảnh, Ảnh thẻ
+│       ├── Scan/                Xử lý bản scan
+│       ├── Localization/        Chuỗi giao diện vi.lproj, en.lproj
+│       └── Resources/           Icon ứng dụng
+├── Tests/
+│   ├── ViePhotoCoreTests/       Swift Testing cho Core
+│   ├── ViePhotoAppTests/        XCTest chạy trong app
+│   └── ReleaseTooling/          Test cho scripts/check.sh
+├── Fixtures/                    Ảnh thử tự tạo
+├── Config/                      xcconfig và Info.plist
+├── scripts/                     Build, kiểm thử, benchmark, đóng gói DMG, sinh project, icon và fixture
+├── docs/
+│   ├── HuongDanSuDung.md        Hướng dẫn sử dụng
+│   ├── KIEN_TRUC.md             Kiến trúc
+│   ├── DINH_DANG_PAXIS.md       Định dạng dự án
+│   ├── RELEASE_NOTES.md         Ghi chú phát hành
+│   ├── KNOWN_ISSUES.md          Vấn đề đã biết
+│   ├── bao-cao/                 Báo cáo triển khai qua các build
+│   └── images/                  Hình minh họa
+├── AGENTS.md                    Quy ước build, phát hành và dọn dẹp
+├── LICENSE                      GPL-3.0
+└── ViePhoto.xcodeproj           Scheme ViePhoto và ViePhotoBenchmark
 ```
 
-## Tài liệu kỹ thuật
+## Phát hành và dọn dẹp
 
-- [Kiến trúc](docs/KIEN_TRUC.md): tọa độ, lớp, cắt ghép, màu, tác vụ nền.
-- Định dạng dự án: [đặc tả](docs/DINH_DANG_PAXIS.md) và [hợp đồng dữ liệu](docs/HOP_DONG_DU_LIEU_PAXIS.md).
-- [Ghi chú phát hành](docs/RELEASE_NOTES.md) · [Vấn đề đã biết](docs/KNOWN_ISSUES.md)
-- [Thành phần và giấy phép](docs/THANH_PHAN_VA_GIAY_PHEP.md) · [Ảnh thử](Fixtures/README.md) · [Báo cáo theo từng build](docs/bao-cao/README.md)
+Chi tiết trong [AGENTS.md](AGENTS.md):
 
-## Lịch sử
+1. Chỉ có **một bản chính thức** tại `/Applications/ViePhoto.app`. Khi cài bản mới, bản cũ vào Thùng rác, không giữ bản sao lưu; dọn bản build tạm và DerivedData.
+2. Build và kiểm tra bản mới trước khi thay bản đang dùng:
 
-Trước ngày 20/11/2026, ứng dụng mang tên **PhotoAxis** (build 1–27). Các báo cáo cũ giữ tên đó như lúc viết. Kho GitHub hiện vẫn dùng địa chỉ `nguyenduchai/PhotoAxis`.
+   ```bash
+   ./scripts/check.sh
+   ./scripts/build.sh Release
+   ```
+
+3. Đóng gói DMG có kiểm tra (`hdiutil verify`, chữ ký, số build) và tệp `.sha256`:
+
+   ```bash
+   ./scripts/make-dmg.sh
+   ```
+
+4. Commit và đẩy mã nguồn, rồi tạo GitHub Release tag `v<phiên bản>-build.<build>` kèm DMG và `.sha256`. Bản ad-hoc đánh dấu pre-release. Khi có chứng thư Developer ID, `make-dmg.sh` ký, notarize và staple.
+
+## Tài liệu
+
+- 📘 [Hướng dẫn sử dụng](docs/HuongDanSuDung.md)
+- 🧱 [Kiến trúc](docs/KIEN_TRUC.md): tọa độ, lớp, cắt ghép, màu, tác vụ nền
+- 📦 Định dạng dự án: [đặc tả](docs/DINH_DANG_PAXIS.md) · [hợp đồng dữ liệu](docs/HOP_DONG_DU_LIEU_PAXIS.md)
+- 📝 [Ghi chú phát hành](docs/RELEASE_NOTES.md) · ⚠️ [Vấn đề đã biết](docs/KNOWN_ISSUES.md)
+- ⚖️ [Thành phần và giấy phép](docs/THANH_PHAN_VA_GIAY_PHEP.md) · 🧪 [Ảnh thử](Fixtures/README.md)
+- 🗃️ [Báo cáo theo từng build](docs/bao-cao/README.md), mới nhất: [Gỡ tính năng ít dùng (31)](docs/bao-cao/GO_TINH_NANG_IT_DUNG_2026-11-30.md) · [Đổi tên ViePhoto (30)](docs/bao-cao/DOI_TEN_VIEPHOTO_2026-11-20.md) · [Liquid Glass (26)](docs/bao-cao/LIQUID_GLASS_2026-11-19.md) · [Đánh giá giao diện và thuật toán (24)](docs/bao-cao/DANH_GIA_GIAO_DIEN_THUAT_TOAN_2026-11-12.md)
+
+## Lịch sử phiên bản
+
+| Build | Ngày | Nội dung chính |
+|---|---|---|
+| **32** | 02/12/2026 | Bản đầu tiên trên GitHub Releases (DMG); gỡ GitHub Pages; dọn repo |
+| 31 | 30/11/2026 | Gỡ tính năng ít dùng: scan hàng loạt, thiết lập chỉnh ảnh đã lưu, menu Văn bản, trang Hiệu năng… |
+| 30 | 19–20/11/2026 | Đổi tên **PhotoAxis → ViePhoto**, định dạng `.viephoto`, trang chủ mới, rà bố cục |
+| 24–26 | 12–19/11/2026 | Đánh giá và tối ưu giao diện/thuật toán, chỉnh Bảng ảnh, giao diện Liquid Glass |
+| 21–23 | 11–14/10/2026 | Sửa vùng chọn, Lưu đúng định dạng đang mở, tối ưu mở tệp |
+| 13–20 | 07–11/10/2026 | Workspace hợp nhất, ảnh thẻ, In, Cài đặt mới, công cụ thiết yếu (đa giác, mặt nạ, Curves) |
+| 10–12 | 05–06/10/2026 | OCR, Bảng ảnh, Làm mờ/che; tối ưu hiệu năng; công cụ cơ bản (tẩy, Levels, vùng chọn) |
+| 3–9 | 03–04/10/2026 | Bản chuẩn bị, xử lý scan, workspace tích hợp, cọ và Clone, thước, Cài đặt |
+
+> Kho GitHub vẫn mang tên cũ `PhotoAxis`. Báo cáo và ghi chú trước build 30 giữ tên PhotoAxis như lịch sử.
 
 ## Giấy phép
 

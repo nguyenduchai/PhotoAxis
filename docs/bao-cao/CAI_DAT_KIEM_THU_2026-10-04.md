@@ -15,7 +15,7 @@ Danh mục bên trái, nội dung bên phải chia nhóm rõ ràng, cuộn theo 
 | Cọ mặc định | Kích cỡ, độ cứng, độ mờ, Clone Aligned cho tài liệu mới; thêm bật/tắt vòng cọ trên canvas ngay, giữ con trỏ tool |
 | Lưu và xuất tệp | Recovery10/30/60giây (luôn bật; từ lượt chờ kế tiếp), PNG/JPEG mặc định, JPEG1–100, giữ tỉ lệ; dùng cho hộp thoại Xuất được mở tiếp theo |
 
-[Hướng dẫn Cài đặt](../HUONG_DAN_CAI_DAT.md). Không thêm tùy chọn GPU/Cloud/cache giả chưa có backend. Màu nền canvas độc lập theme; đổi theme không đổi lịch sử ảnh hoặc màu xuất. Các khóa cũ về workspace/canvas/cọ tương thích; dữ liệu sai có fallback an toàn. Reset nhóm không xóa hồ sơ hoặc nhóm khác.
+[Hướng dẫn Cài đặt](../HuongDanSuDung.md). Không thêm tùy chọn GPU/Cloud/cache giả chưa có backend. Màu nền canvas độc lập theme; đổi theme không đổi lịch sử ảnh hoặc màu xuất. Các khóa cũ về workspace/canvas/cọ tương thích; dữ liệu sai có fallback an toàn. Reset nhóm không xóa hồ sơ hoặc nhóm khác.
 
 _(ảnh Cài đặt Tối đã gỡ khỏi repo)_
 _(ảnh Cài đặt Sáng đã gỡ khỏi repo)_

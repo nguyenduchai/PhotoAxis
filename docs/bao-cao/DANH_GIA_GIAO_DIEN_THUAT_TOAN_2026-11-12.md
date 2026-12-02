@@ -323,7 +323,7 @@ Thêm 4 chuỗi vi/en: `settings.background.automatic`, `utility.outputBlockedTi
 
 ## 12. Build 24 và cài đặt (19/11/2026)
 
-Thực hiện theo [quy tắc bàn giao local](../HUONG_DAN_BUILD.md): kiểm thử → build Release → cài an toàn → xác minh → chỉ giữ một app.
+Thực hiện theo [quy tắc bàn giao local](../../AGENTS.md): kiểm thử → build Release → cài an toàn → xác minh → chỉ giữ một app.
 
 | Bước | Kết quả |
 |---|---|

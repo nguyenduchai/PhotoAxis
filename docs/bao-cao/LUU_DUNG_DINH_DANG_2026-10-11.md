@@ -2,7 +2,7 @@
 
 Kiểm thử và cài local ngày11/10/2026; chốt bàn giao ngày12/10/2026.
 
-**DONE triển khai, kiểm thử và cài vào Applications.** Theo yêu cầu mới, Lưu/⌘S ghi lại tệp đang mở ở định dạng PNG, JPEG, HEIC/HEIF hoặc `.paxis`; Lưu thành có bộ chọn định dạng native và đổi đích cho các lần lưu tiếp theo. Tài liệu mới mặc định `.paxis`; clipboard mặc định PNG. [Hướng dẫn sử dụng](../HUONG_DAN_LUU_DUNG_DINH_DANG.md).
+**DONE triển khai, kiểm thử và cài vào Applications.** Theo yêu cầu mới, Lưu/⌘S ghi lại tệp đang mở ở định dạng PNG, JPEG, HEIC/HEIF hoặc `.paxis`; Lưu thành có bộ chọn định dạng native và đổi đích cho các lần lưu tiếp theo. Tài liệu mới mặc định `.paxis`; clipboard mặc định PNG. [Hướng dẫn sử dụng](../HuongDanSuDung.md).
 
 Source: `1b2ddfb` triển khai, `06115b7` sửa tên cửa sổ sau Lưu thành. Release PhotoAxis **1.0.0 (22)**, arm64/minimum macOS14; UUID **D0EE2156-D9CC-3997-AFE1-CEB64A234822**, source fingerprint **2c87f05954da84b58642e541b01a50c1eba80850ef724b31937e955f72fc7188**. Manifest.
 

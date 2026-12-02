@@ -13,7 +13,7 @@
 | E05 | Unsharp mức 0–200%, bán kính 0,1–10 px, ngưỡng 0–100; so sánh Trước | Dùng chung engine Scan và lớp ảnh thường, giữ alpha. Không AI/phục hồi chi tiết đã mất. |
 | Q01 | Mẫu Bảng ảnh mặc định/lưu/chọn/đổi tên/xóa trên máy | Bảng ảnh hiện có; chỉ lưu số ảnh/trang 1/2/4/6, hướng giấy và hiện tên tệp. Không lưu ảnh, đường dẫn, tiêu đề/chú thích/ghi chú. Giữ bản nháp khi chọn mẫu; tối đa 20 mẫu, tên 64 ký tự, payload 32 KiB. |
 
-Không thêm menu Điều tra hoặc workspace thứ hai, thư viện mới/mô hình tải thêm/cloud. OCR, Scan, Brush/Clone, che thông tin, ảnh thẻ và In tiếp tục luồng hiện có. [Hướng dẫn thao tác](../HUONG_DAN_CONG_CU_THIET_YEU.md) ghi rõ giới hạn và ví dụ.
+Không thêm menu Điều tra hoặc workspace thứ hai, thư viện mới/mô hình tải thêm/cloud. OCR, Scan, Brush/Clone, che thông tin, ảnh thẻ và In tiếp tục luồng hiện có. [Hướng dẫn thao tác](../HuongDanSuDung.md) ghi rõ giới hạn và ví dụ.
 
 So sánh Trước/Sau giữ cùng zoom/pan/hình học; Save/Export/Print dùng trạng thái After đã chốt. `.paxis` dùng schema 6 khi cần payload mới, reader 1–6; kiểm legacy/defaults/round-trip/downgrade/newer-version rejection. Source nhúng không bị thay byte. Mặt nạ chỉ ẩn phần ảnh trong composite, không xóa nguồn khỏi dự án; đầu ra chia sẻ bảo mật là PNG/JPEG/PDF đã rà soát.
 
@@ -104,4 +104,4 @@ Mốc **19/43 PASS thuộc build3 lịch sử**, không tự tăng từ unit tes
 
 Bước tiếp theo ưu tiên qualification và lỗi còn mở theo [Known issues](../KNOWN_ISSUES.md) và ma trận, trước khi mở thêm chức năng. Phần cần đầu vào bên ngoài là fixture chân dung có quyền sử dụng, thiết bị/macOS đích/máy in và tài khoản ký Apple; công việc local độc lập không cần hỏi lại phạm vi E01–E05/Q01 đã chốt.
 
-[Hướng dẫn](../HUONG_DAN_CONG_CU_THIET_YEU.md) · Đặc tả gói · Tiến độ · Bằng chứng.
+[Hướng dẫn](../HuongDanSuDung.md) · Đặc tả gói · Tiến độ · Bằng chứng.
